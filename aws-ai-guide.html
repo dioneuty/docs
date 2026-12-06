@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI와 함께 AWS 구축·운영하기</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--fg:#1c2330;--mut:#5b6678;--bd:#dde2ea;--ac:#2b6cf6;--ac2:#e8f0ff;--code:#0f172a;--codefg:#e2e8f0;
+--tip:#0f9d6b;--tipbg:#e6f7f0;--warn:#b7791f;--warnbg:#fff6e0;--dng:#d6336c;--dngbg:#ffe9f1;--note:#2b6cf6;--notebg:#e8f0ff;--svgbg:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1320;--card:#161c2c;--fg:#e6ebf5;--mut:#9aa6bd;--bd:#2a3350;--ac:#6ea0ff;--ac2:#1b2748;--code:#0a0e18;
+--tipbg:#10291f;--warnbg:#2c2410;--dngbg:#331424;--notebg:#1b2748;--svgbg:#121829}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--bd)}
+nav.toc b{display:block;font-size:.8em;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
+nav.toc a{display:block;padding:5px 10px;margin:1px 0;border-radius:8px;color:var(--mut);text-decoration:none;font-size:.92em;line-height:1.4}
+nav.toc a:hover{background:var(--ac2);color:var(--ac)}
+nav.toc a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+main{padding:0 36px 90px;min-width:0}
+header.hero{margin:36px 0 10px;padding:34px 34px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#2b6cf6,#7b4dff 60%,#c04df0)}
+header.hero h1{margin:0 0 8px;font-size:2em;line-height:1.3}
+header.hero p{margin:4px 0;opacity:.92}
+.badges span{display:inline-block;margin:10px 8px 0 0;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.2);font-size:.85em}
+section{margin-top:54px}
+h2{font-size:1.55em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ac);color:#fff;font-size:.7em;flex:none}
+h3{font-size:1.15em;margin:30px 0 8px}
+p{margin:.7em 0}
+a{color:var(--ac)}
+code{font-family:Consolas,"D2Coding",monospace;background:var(--ac2);color:var(--ac);padding:.1em .42em;border-radius:6px;font-size:.88em}
+pre{position:relative;background:var(--code);color:var(--codefg);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.55;font-size:.86em;margin:14px 0}
+pre code{background:none;color:inherit;padding:0;font-size:1em}
+pre .c{color:#7d8aa5}pre .k{color:#7ee0a5}pre .s{color:#ffc877}
+pre[data-t]::before{content:attr(data-t);position:absolute;top:0;right:48px;padding:2px 10px;font-size:.72em;color:#9fb0cf;background:#1e2740;border-radius:0 0 8px 8px}
+button.cp{position:absolute;top:6px;right:8px;border:0;background:#1e2740;color:#cbd6ee;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.75em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--bd);margin:16px 0;font-size:.95em}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--ac2);color:var(--ac);font-size:.88em}
+tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+.box{display:flex;gap:12px;padding:14px 18px;border-radius:12px;margin:18px 0;border-left:5px solid}
+.box .i{font-size:1.3em;line-height:1.5}
+.box p{margin:.2em 0}
+.tip{background:var(--tipbg);border-color:var(--tip)}.warn{background:var(--warnbg);border-color:var(--warn)}
+.danger{background:var(--dngbg);border-color:var(--dng)}.note{background:var(--notebg);border-color:var(--note)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,50,100,.12)}
+.card .e{font-size:1.8em}.card h4{margin:6px 0 2px;font-size:1.02em}.card p{margin:0;color:var(--mut);font-size:.9em}
+.card .m{margin-top:6px;font-size:.85em;color:var(--ac)}
+figure{margin:20px 0;background:var(--svgbg);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{color:var(--mut);font-size:.85em;margin-top:6px}
+svg text{fill:var(--fg);font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9em}
+.steps li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--bd)}
+.steps li:last-child::after{display:none}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.vs>div{border-radius:12px;padding:14px 18px;border:1px solid var(--bd);background:var(--card)}
+.vs .bad{border-color:var(--dng);background:var(--dngbg)}.vs .good{border-color:var(--tip);background:var(--tipbg)}
+.vs h4{margin:0 0 6px}.vs pre{margin:8px 0 0}
+kbd{font-family:Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:.88em}
+ul,ol{padding-left:1.4em}li{margin:.25em 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--bd);color:var(--mut);font-size:.9em}
+@media(max-width:900px){.layout{display:block}nav.toc{display:none}main{padding:0 16px 70px}.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc"><b>목차</b><a href="#s1">AWS를 한 장으로 이해하기</a><a href="#s2">핵심 서비스 8가지</a><a href="#s3">AI는 어디에 끼어드는가</a><a href="#s4">시작 전 준비: 안전장치 먼저</a><a href="#s5">실습 1: 정적 웹사이트 올리기</a><a href="#s6">실습 2: 웹 서버 + DB 만들기</a><a href="#s7">운영: 모니터링·장애 대응·비용</a><a href="#s8">AI에게 일 잘 시키는 프롬프트</a><a href="#s9">절대 하지 말아야 할 것</a><a href="#s10">학습 로드맵</a></nav>
+<main>
+<header class="hero">
+<h1>AI(Claude)와 함께 AWS 구축·운영하기</h1>
+<p>AWS가 뭔지 모르는 상태에서 시작해, AI에게 시켜서 안전하게 만들고 운영하는 법까지.</p>
+<div class="badges"><span>초보자용</span><span>그림 + 비유</span><span>따라하기 실습 2개</span></div>
+</header>
+
+<section id="s1">
+<h2><span class="n">1</span>AWS를 한 장으로 이해하기</h2>
+<p>AWS는 <b>"인터넷에 있는 거대한 컴퓨터 대여소"</b>입니다. 서버·저장공간·데이터베이스·네트워크를 직접 사지 않고, <b>쓴 만큼만 요금을 내고 빌려 씁니다.</b></p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="AWS 기본 구조">
+<defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cf6"/></marker></defs>
+<rect x="150" y="10" width="600" height="230" rx="16" fill="none" stroke="#2b6cf6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="165" y="34" font-size="14" font-weight="700" fill="#2b6cf6" style="fill:#2b6cf6">☁ AWS 클라우드 (리전: 서울 ap-northeast-2)</text>
+<rect x="10" y="95" width="110" height="60" rx="12" fill="#ffe8cc" stroke="#f08c00"/><text x="65" y="122" text-anchor="middle" font-size="14" style="fill:#5c3a00">👤 사용자</text><text x="65" y="142" text-anchor="middle" font-size="11" style="fill:#5c3a00">브라우저·앱</text>
+<rect x="175" y="85" width="140" height="80" rx="12" fill="#e8f0ff" stroke="#2b6cf6"/><text x="245" y="115" text-anchor="middle" font-size="14" font-weight="700" style="fill:#12307a">🚪 입구</text><text x="245" y="138" text-anchor="middle" font-size="11" style="fill:#12307a">CloudFront / ALB</text>
+<rect x="355" y="85" width="140" height="80" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="425" y="115" text-anchor="middle" font-size="14" font-weight="700" style="fill:#0a5c40">🖥 서버</text><text x="425" y="138" text-anchor="middle" font-size="11" style="fill:#0a5c40">EC2 / Lambda</text>
+<rect x="535" y="85" width="140" height="80" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="605" y="115" text-anchor="middle" font-size="14" font-weight="700" style="fill:#3d1d8a">🗄 데이터</text><text x="605" y="138" text-anchor="middle" font-size="11" style="fill:#3d1d8a">RDS / S3</text>
+<path d="M120 125 H172" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a1)"/><path d="M315 125 H352" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a1)"/><path d="M495 125 H532" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a1)"/>
+<rect x="175" y="190" width="500" height="38" rx="10" fill="#fff0f6" stroke="#d6336c"/><text x="425" y="214" text-anchor="middle" font-size="13" style="fill:#7a1236">🔐 IAM(권한)  ·  👁 CloudWatch(감시)  — 모든 서비스를 감싸고 있어요</text>
+</svg>
+<figcaption>사용자 요청이 입구 → 서버 → 데이터 순으로 흐르고, 권한과 감시가 전체를 보호합니다.</figcaption>
+</figure>
+
+<h3>꼭 알아야 할 3가지 용어</h3>
+<div class="cards">
+<div class="card"><div class="e">🌏</div><h4>리전 (Region)</h4><p>데이터센터가 모여 있는 지역. 서울은 <code>ap-northeast-2</code>.</p><div class="m">비유: 지점이 있는 도시</div></div>
+<div class="card"><div class="e">🏢</div><h4>VPC</h4><p>AWS 안에 만드는 나만의 가상 네트워크.</p><div class="m">비유: 내 전용 건물</div></div>
+<div class="card"><div class="e">🪪</div><h4>IAM</h4><p>누가 무엇을 할 수 있는지 정하는 권한 시스템.</p><div class="m">비유: 출입증 + 권한 카드</div></div>
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>핵심 서비스 8가지</h2>
+<div class="cards">
+<div class="card"><div class="e">🖥</div><h4>EC2</h4><p>가상 서버</p><div class="m">월세 컴퓨터</div></div>
+<div class="card"><div class="e">📦</div><h4>S3</h4><p>파일 저장소</p><div class="m">거대한 창고</div></div>
+<div class="card"><div class="e">🗄</div><h4>RDS</h4><p>관리형 데이터베이스</p><div class="m">관리인 있는 서류 보관실</div></div>
+<div class="card"><div class="e">🌐</div><h4>VPC</h4><p>가상 네트워크</p><div class="m">건물과 복도</div></div>
+<div class="card"><div class="e">🪪</div><h4>IAM</h4><p>권한 관리</p><div class="m">사원증</div></div>
+<div class="card"><div class="e">⚡</div><h4>CloudFront</h4><p>전 세계 캐시 배포(CDN)</p><div class="m">동네마다 있는 편의점</div></div>
+<div class="card"><div class="e">λ</div><h4>Lambda</h4><p>요청 시에만 코드 실행</p><div class="m">부르면 오는 택시</div></div>
+<div class="card"><div class="e">👁</div><h4>CloudWatch</h4><p>로그·지표·알람</p><div class="m">CCTV + 경보기</div></div>
+</div>
+
+<h3>서버 vs 서버리스</h3>
+<div class="tblwrap"><table>
+<tr><th></th><th>서버 (EC2)</th><th>서버리스 (Lambda)</th></tr>
+<tr><td>실행</td><td>24시간 켜져 있음</td><td>요청이 올 때만</td></tr>
+<tr><td>관리</td><td>OS·패치를 내가 관리</td><td>AWS가 관리</td></tr>
+<tr><td>비용</td><td>켜둔 시간만큼 고정 발생</td><td>실행한 만큼만</td></tr>
+<tr><td>적합</td><td>항상 도는 서비스</td><td>가끔 호출되는 작업·API</td></tr>
+</table></div>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>AI는 어디에 끼어드는가</h2>
+<p>AWS 작업은 <b>설계 → 구축 → 배포 → 운영</b>의 반복입니다. AI는 각 단계의 "똑똑한 동료"입니다.</p>
+<figure>
+<svg viewBox="0 0 780 300" role="img" aria-label="AI 활용 순환">
+<defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4dff"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect x="10" y="40" width="150" height="60" rx="14" fill="#e8f0ff" stroke="#2b6cf6"/><text x="85" y="76" style="fill:#12307a">① 설계</text>
+<rect x="210" y="40" width="150" height="60" rx="14" fill="#e6f7f0" stroke="#0f9d6b"/><text x="285" y="76" style="fill:#0a5c40">② 구축</text>
+<rect x="410" y="40" width="150" height="60" rx="14" fill="#fff6e0" stroke="#e8a317"/><text x="485" y="76" style="fill:#5c3a00">③ 배포</text>
+<rect x="610" y="40" width="150" height="60" rx="14" fill="#ffe9f1" stroke="#d6336c"/><text x="685" y="76" style="fill:#7a1236">④ 운영</text>
+</g>
+<path d="M160 70 H208 M360 70 H408 M560 70 H608" stroke="#7b4dff" stroke-width="2.5" marker-end="url(#a2)"/>
+<path d="M685 100 V150 H85 V104" fill="none" stroke="#7b4dff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+<text x="385" y="143" text-anchor="middle" font-size="12" style="fill:#7b4dff">개선 아이디어 → 다시 설계</text>
+<g font-size="12" text-anchor="middle">
+<rect x="10" y="185" width="150" height="90" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="85" y="210" font-weight="700">🤖 AI</text><text x="85" y="232">구조 제안</text><text x="85" y="250">비용 추정</text>
+<rect x="210" y="185" width="150" height="90" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="285" y="210" font-weight="700">🤖 AI</text><text x="285" y="232">Terraform/CDK</text><text x="285" y="250">코드 작성</text>
+<rect x="410" y="185" width="150" height="90" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="485" y="210" font-weight="700">🤖 AI</text><text x="485" y="232">plan 결과 검토</text><text x="485" y="250">오류 수정</text>
+<rect x="610" y="185" width="150" height="90" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="685" y="210" font-weight="700">🤖 AI</text><text x="685" y="232">로그 분석</text><text x="685" y="250">장애 원인 추적</text>
+</g>
+</svg>
+</figure>
+
+<h3>도구 조합</h3>
+<div class="tblwrap"><table>
+<tr><th>도구</th><th>역할</th></tr>
+<tr><td><b>Claude Code</b></td><td>터미널/IDE에서 코드를 읽고 쓰고 명령을 실행하는 AI 에이전트</td></tr>
+<tr><td><b>AWS CLI</b></td><td>명령어로 AWS를 조회·조작</td></tr>
+<tr><td><b>IaC</b> (Terraform, CDK, CloudFormation)</td><td>인프라를 <b>코드</b>로 기록 → 리뷰·재현·되돌리기 가능</td></tr>
+<tr><td><b>MCP 서버</b></td><td>AI가 AWS 문서·비용·리소스를 조회하도록 연결하는 플러그 (AWS 공개 <code>awslabs</code> MCP 서버 등)</td></tr>
+</table></div>
+<div class="box note"><div class="i">💡</div><div><b>왜 콘솔 클릭 대신 코드(IaC)인가?</b><p>클릭은 기록이 남지 않아 사람도 AI도 재현하기 어렵습니다. 코드로 만들면 ① 리뷰 ② 되돌리기 ③ 복제 ④ AI의 수정 제안이 모두 가능해집니다.</p></div></div>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>시작 전 준비: 안전장치 먼저</h2>
+<p>AI가 실수해도 <b>피해가 작도록</b> 먼저 울타리를 칩니다.</p>
+<ol class="steps">
+<li><b>루트 계정 보호</b> — MFA를 켜고, 이후 루트 계정으로는 작업하지 않습니다.</li>
+<li><b>작업용 사용자</b> — IAM Identity Center(SSO) 또는 IAM 사용자를 만듭니다.</li>
+<li><b>예산 알림(Budgets)</b> — 예: 월 $10 초과 시 이메일. 과금 사고를 가장 먼저 막아줍니다.</li>
+<li><b>실습 전용 계정</b>에서 시작 — 운영 계정에서 바로 실험하지 않습니다.</li>
+<li><b>AWS CLI 설치</b> 후 프로필 설정</li>
+</ol>
+
+<h3>권한은 "읽기 전용"부터, 단계적으로</h3>
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="권한 단계">
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="130" width="200" height="80" rx="12" fill="#e6f7f0" stroke="#0f9d6b" stroke-width="2"/><text x="120" y="160" font-weight="700" style="fill:#0a5c40">1단계 · 읽기 전용</text><text x="120" y="182" font-size="12" style="fill:#0a5c40">조회·분석만 (가장 안전)</text>
+<rect x="260" y="85" width="200" height="125" rx="12" fill="#fff6e0" stroke="#e8a317" stroke-width="2"/><text x="360" y="130" font-weight="700" style="fill:#5c3a00">2단계 · 일부 쓰기</text><text x="360" y="152" font-size="12" style="fill:#5c3a00">필요한 서비스만</text><text x="360" y="170" font-size="12" style="fill:#5c3a00">(최소 권한)</text>
+<rect x="500" y="40" width="200" height="170" rx="12" fill="#ffe9f1" stroke="#d6336c" stroke-width="2"/><text x="600" y="100" font-weight="700" style="fill:#7a1236">3단계 · 배포</text><text x="600" y="124" font-size="12" style="fill:#7a1236">사람이 plan을 확인하고</text><text x="600" y="142" font-size="12" style="fill:#7a1236">승인한 뒤에만 apply</text>
+</g>
+<text x="360" y="25" text-anchor="middle" font-size="12" style="fill:#5b6678">위로 갈수록 권한과 위험이 커집니다 →</text>
+</svg>
+</figure>
+<pre data-t="~/.aws/config"><code>[profile ai-readonly]
+sso_session    = my-sso
+sso_account_id = 123456789012
+sso_role_name  = ReadOnlyAccess
+region         = ap-northeast-2</code></pre>
+<pre data-t="터미널"><code><span class="c"># 로그인하고, 내가 누구로 접속했는지 확인</span>
+aws sso login --profile ai-readonly
+aws sts get-caller-identity --profile ai-readonly</code></pre>
+<div class="box danger"><div class="i">🚫</div><div><b>AI에게 관리자(AdministratorAccess) 키를 주지 마세요.</b><p>실수 한 번이 계정 전체에 영향을 줍니다. 읽기 전용에서 시작해 필요한 만큼만 넓히세요.</p></div></div>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>실습 1: 정적 웹사이트 올리기</h2>
+<p>가장 쉽고 저렴한 시작점, <b>S3 + CloudFront</b> 구조입니다.</p>
+<figure>
+<svg viewBox="0 0 720 150" role="img" aria-label="S3 CloudFront 구조">
+<defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cf6"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="10" y="40" width="130" height="70" rx="12" fill="#ffe8cc" stroke="#f08c00"/><text x="75" y="70" style="fill:#5c3a00" font-weight="700">👤 방문자</text><text x="75" y="92" font-size="11" style="fill:#5c3a00">https://내사이트</text>
+<rect x="210" y="40" width="200" height="70" rx="12" fill="#e8f0ff" stroke="#2b6cf6"/><text x="310" y="70" font-weight="700" style="fill:#12307a">⚡ CloudFront</text><text x="310" y="92" font-size="11" style="fill:#12307a">빠른 배포 · HTTPS</text>
+<rect x="480" y="40" width="230" height="70" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="595" y="70" font-weight="700" style="fill:#0a5c40">📦 S3 버킷 (비공개)</text><text x="595" y="92" font-size="11" style="fill:#0a5c40">HTML · CSS · JS 파일</text>
+</g>
+<path d="M140 75 H207 M410 75 H477" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a3)"/>
+</svg>
+<figcaption>S3는 비공개로 두고, CloudFront만 읽도록 허용합니다. 사용자는 CloudFront 주소로만 접속합니다.</figcaption>
+</figure>
+
+<h3>Claude Code에게 이렇게 요청</h3>
+<pre data-t="프롬프트"><code>이 폴더의 정적 사이트(index.html)를 AWS에 배포하고 싶어.
+- S3 버킷은 비공개로, CloudFront로만 접근되게 해줘
+- Terraform으로 작성하고, 실제 apply는 하지 말고 plan 결과만 보여줘
+- 예상 월 비용도 대략 알려줘</code></pre>
+
+<h3>AI가 만들어 줄 코드 (핵심 발췌)</h3>
+<pre data-t="main.tf"><code><span class="k">resource</span> "aws_s3_bucket" "site" {
+  bucket = "my-first-site-12345"
+}
+
+<span class="c"># 퍼블릭 접근 완전 차단</span>
+<span class="k">resource</span> "aws_s3_bucket_public_access_block" "site" {
+  bucket                  = aws_s3_bucket.site.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+<span class="c"># CloudFront가 OAC(Origin Access Control)로 S3를 읽도록 구성 ...</span></code></pre>
+
+<h3>사람이 꼭 해야 할 일: plan 확인</h3>
+<pre data-t="터미널"><code>terraform init
+terraform plan     <span class="c"># ← 무엇이 만들어지는지 반드시 눈으로 확인</span>
+terraform apply    <span class="c"># ← 확인한 뒤에만 실행</span></code></pre>
+<div class="tblwrap"><table>
+<tr><th>기호</th><th>의미</th><th>주의</th></tr>
+<tr><td><code>+</code></td><td>새로 생성</td><td>비용이 늘어나는지</td></tr>
+<tr><td><code>~</code></td><td>수정</td><td>서비스 중단 가능성</td></tr>
+<tr><td><code>-</code></td><td><b>삭제</b></td><td>🔴 특히 주의</td></tr>
+<tr><td><code>-/+</code></td><td>삭제 후 재생성</td><td>🔴 데이터 손실 가능</td></tr>
+</table></div>
+<div class="box tip"><div class="i">✅</div><div><b>팁</b><p>plan 결과를 AI에게 붙여넣고 <i>"삭제되거나 비용이 큰 항목, 보안상 위험한 항목만 짚어줘"</i>라고 물어보세요.</p></div></div>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>실습 2: 웹 서버 + DB 만들기</h2>
+<p>조금 더 현실적인 <b>3계층 구조</b>입니다.</p>
+<figure>
+<svg viewBox="0 0 700 440" role="img" aria-label="3계층 구조">
+<defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cf6"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<text x="350" y="22" font-weight="700">🌍 인터넷</text>
+<path d="M350 30 V58" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a4)"/>
+<rect x="150" y="62" width="400" height="80" rx="14" fill="#e8f0ff" stroke="#2b6cf6" stroke-width="2"/><text x="350" y="92" font-weight="700" style="fill:#12307a">ALB (로드밸런서)</text><text x="350" y="116" font-size="12" style="fill:#12307a">퍼블릭 서브넷 · 요청을 서버들에 나눠줌</text>
+<path d="M270 142 V180 M430 142 V180" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a4)"/>
+<rect x="150" y="184" width="170" height="90" rx="14" fill="#e6f7f0" stroke="#0f9d6b" stroke-width="2"/><text x="235" y="214" font-weight="700" style="fill:#0a5c40">EC2 #1</text><text x="235" y="238" font-size="12" style="fill:#0a5c40">가용영역 A (프라이빗)</text>
+<rect x="380" y="184" width="170" height="90" rx="14" fill="#e6f7f0" stroke="#0f9d6b" stroke-width="2"/><text x="465" y="214" font-weight="700" style="fill:#0a5c40">EC2 #2</text><text x="465" y="238" font-size="12" style="fill:#0a5c40">가용영역 C (프라이빗)</text>
+<path d="M235 274 V318 M465 274 V318" stroke="#2b6cf6" stroke-width="2.5"/>
+<path d="M235 318 H465" stroke="#2b6cf6" stroke-width="2.5"/>
+<path d="M350 318 V346" stroke="#2b6cf6" stroke-width="2.5" marker-end="url(#a4)"/>
+<rect x="210" y="350" width="280" height="80" rx="14" fill="#f3e8ff" stroke="#7b4dff" stroke-width="2"/><text x="350" y="380" font-weight="700" style="fill:#3d1d8a">RDS (데이터베이스)</text><text x="350" y="404" font-size="12" style="fill:#3d1d8a">가장 안쪽 프라이빗 서브넷</text>
+</g>
+</svg>
+</figure>
+<div class="cards">
+<div class="card"><div class="e">🛡</div><h4>공격 면적 감소</h4><p>서버와 DB는 인터넷에서 직접 접근할 수 없습니다.</p></div>
+<div class="card"><div class="e">🏢🏢</div><h4>고가용성</h4><p>서버를 두 가용영역(AZ)에 분산해, 한쪽 데이터센터가 고장나도 서비스가 유지됩니다.</p></div>
+</div>
+
+<h3>한 번에 시키지 말고 쪼개서 진행</h3>
+<div class="tblwrap"><table>
+<tr><th>순서</th><th>AI에게 요청</th><th>내가 확인할 것</th></tr>
+<tr><td>1</td><td>VPC와 서브넷(퍼블릭 2, 프라이빗 2)만 Terraform으로</td><td>CIDR, AZ 분산</td></tr>
+<tr><td>2</td><td>보안 그룹: ALB는 80/443만, EC2는 ALB에서만, DB는 EC2에서만</td><td><code>0.0.0.0/0</code> 허용 범위</td></tr>
+<tr><td>3</td><td>EC2 + Auto Scaling + ALB 추가</td><td>인스턴스 크기(비용)</td></tr>
+<tr><td>4</td><td>RDS 추가, 비밀번호는 Secrets Manager로</td><td>평문 비밀번호 유무</td></tr>
+<tr><td>5</td><td>CloudWatch 알람 추가</td><td>알람 수신처</td></tr>
+</table></div>
+
+<h3>AI 결과물 검토 연습: 나쁜 코드 vs 좋은 코드</h3>
+<div class="vs">
+<div class="bad"><h4>❌ 나쁜 예</h4><p>전 세계에 DB 개방 + 평문 비밀번호</p>
+<pre><code>ingress {
+  from_port   = 3306
+  to_port     = 3306
+  cidr_blocks = ["0.0.0.0/0"]
+}
+password = "admin1234"</code></pre></div>
+<div class="good"><h4>✅ 좋은 예</h4><p>서버 보안그룹에서만 허용 + 비밀 관리 서비스</p>
+<pre><code>ingress {
+  from_port       = 3306
+  to_port         = 3306
+  security_groups = [aws_security_group.app.id]
+}
+manage_master_user_password = true</code></pre></div>
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>운영: 모니터링·장애 대응·비용</h2>
+<h3>운영 루프</h3>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="장애 대응 흐름">
+<defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6678"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<rect x="10" y="105" width="130" height="56" rx="12" fill="#ffe9f1" stroke="#d6336c"/><text x="75" y="130" font-weight="700" style="fill:#7a1236">🔔 알람 발생</text><text x="75" y="148" font-size="11" style="fill:#7a1236">CloudWatch</text>
+<rect x="180" y="105" width="150" height="56" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="255" y="130" font-weight="700" style="fill:#3d1d8a">🤖 AI가 로그·지표</text><text x="255" y="148" style="fill:#3d1d8a">요약 · 원인 후보</text>
+<rect x="400" y="15" width="170" height="50" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="485" y="45" style="fill:#0a5c40">코드 문제 → 수정·재배포</text>
+<rect x="400" y="110" width="170" height="50" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="485" y="135" style="fill:#0a5c40">설정·용량 문제</text><text x="485" y="151" font-size="11" style="fill:#0a5c40">IaC 수정 → plan → apply</text>
+<rect x="400" y="205" width="170" height="50" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="485" y="235" style="fill:#0a5c40">AWS 장애 → 상태 확인·대기</text>
+<rect x="630" y="105" width="120" height="56" rx="12" fill="#e8f0ff" stroke="#2b6cf6"/><text x="690" y="130" font-weight="700" style="fill:#12307a">📝 사후 정리</text><text x="690" y="148" font-size="11" style="fill:#12307a">원인·재발방지</text>
+</g>
+<g stroke="#5b6678" stroke-width="2" fill="none" marker-end="url(#a5)">
+<path d="M140 133 H178"/><path d="M330 133 H365 V40 H398"/><path d="M330 133 H398"/><path d="M365 133 V230 H398"/>
+<path d="M570 40 H600 V120 H628"/><path d="M570 135 H628"/><path d="M570 230 H600 V150 H628"/>
+</g>
+</svg>
+</figure>
+
+<h3>장애 대응 프롬프트 예시</h3>
+<pre data-t="프롬프트"><code>서비스 응답이 느려졌어. 읽기 전용 프로필로 다음을 확인해줘:
+1. 최근 1시간 ALB 5xx 에러 수와 지연시간 추이
+2. EC2 CPU/메모리 사용률
+3. RDS 연결 수와 CPU
+결과를 표로 정리하고, 가장 가능성 높은 원인 3가지와 확인 방법을 알려줘.
+수정 명령은 실행하지 말고 제안만 해줘.</code></pre>
+<p>AI가 실행할 만한 조회 명령 예시:</p>
+<pre data-t="터미널"><code><span class="c"># 최근 ERROR 로그 검색</span>
+aws logs filter-log-events --log-group-name /app/prod \
+  --filter-pattern "ERROR" --start-time $(date -d '1 hour ago' +%s000)
+
+<span class="c"># EC2 CPU 지표 조회</span>
+aws cloudwatch get-metric-statistics --namespace AWS/EC2 \
+  --metric-name CPUUtilization --dimensions Name=InstanceId,Value=i-xxxx \
+  --start-time 2026-01-01T00:00:00Z --end-time 2026-01-01T01:00:00Z \
+  --period 300 --statistics Average</code></pre>
+
+<h3>비용 절감 점검표</h3>
+<div class="tblwrap"><table>
+<tr><th>점검 항목</th><th>방법</th></tr>
+<tr><td>안 쓰는 리소스</td><td>중지된 EC2, 연결 안 된 EBS, 미사용 Elastic IP 찾기</td></tr>
+<tr><td>과한 사양</td><td>CPU 사용률 10% 미만 인스턴스 → 크기 축소</td></tr>
+<tr><td>개발 환경 야간 가동</td><td>업무 시간 외 자동 중지(스케줄)</td></tr>
+<tr><td>스토리지</td><td>S3 수명주기 규칙으로 오래된 파일을 저렴한 등급으로</td></tr>
+<tr><td>꾸준한 워크로드</td><td>Savings Plans 검토</td></tr>
+</table></div>
+<pre data-t="프롬프트"><code>Cost Explorer 기준 지난달 비용 상위 5개 서비스를 정리하고,
+각각 절감 아이디어를 위험도(낮음/중간/높음)와 함께 알려줘.</code></pre>
+
+<h3>운영 자동화 아이디어</h3>
+<ul>
+<li>매일 아침 비용·알람 요약을 AI가 정리해 슬랙/메일로 전송</li>
+<li>PR이 올라오면 AI가 Terraform 변경의 보안·비용 영향을 코멘트</li>
+<li>장애 후 타임라인과 회고 초안을 로그 기반으로 AI가 작성</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="n">8</span>AI에게 일 잘 시키는 프롬프트</h2>
+<div class="box note"><div class="i">🧩</div><div><b>좋은 요청의 공식</b><p><code>목적</code> + <code>제약조건</code> + <code>산출물 형태</code> + <code>실행 범위</code></p></div></div>
+<div class="tblwrap"><table>
+<tr><th>나쁜 요청</th><th>좋은 요청</th></tr>
+<tr><td>"서버 만들어줘"</td><td>"서울 리전에 t3.micro 1대, 퍼블릭 IP 없이 SSM으로만 접속되는 EC2를 Terraform으로 작성해줘. apply는 하지 말고 plan만."</td></tr>
+<tr><td>"비용 줄여줘"</td><td>"지난 30일 CPU 평균 10% 미만 EC2를 표로 정리해줘. 변경은 하지 말고 제안만."</td></tr>
+<tr><td>"에러 고쳐줘"</td><td>"이 terraform 에러의 원인을 설명하고, 수정 전/후 diff를 보여줘."</td></tr>
+</table></div>
+
+<h3>자주 쓰는 프롬프트</h3>
+<details open><summary>설계</summary><pre><code>월 방문자 1만 명 규모의 블로그를 AWS에서 가장 저렴하고 단순하게 운영하는 구조를 3가지 비교해줘.</code></pre></details>
+<details><summary>리뷰</summary><pre><code>이 Terraform 코드를 보안 관점에서 리뷰해줘. 과한 IAM 권한, 공개된 리소스, 암호화 누락 위주로.</code></pre></details>
+<details><summary>학습</summary><pre><code>VPC, 서브넷, 라우팅 테이블, 인터넷 게이트웨이의 관계를 초보자에게 설명하듯 그림으로 그려줘.</code></pre></details>
+<details><summary>정리</summary><pre><code>이 계정에서 태그가 없는 리소스를 찾아 목록으로 보여줘. 삭제는 하지 마.</code></pre></details>
+
+<h3>작업 방식 3원칙</h3>
+<div class="cards">
+<div class="card"><div class="e">1️⃣</div><h4>조회 먼저, 변경은 나중에</h4><p>읽기 전용으로 상황을 파악한 뒤 변경합니다.</p></div>
+<div class="card"><div class="e">2️⃣</div><h4>plan 먼저, apply는 사람이</h4><p>되돌리기 어려운 작업은 승인 후 실행합니다.</p></div>
+<div class="card"><div class="e">3️⃣</div><h4>작게 쪼개서</h4><p>한 번에 하나만 바꾸면 문제 원인을 찾기 쉽습니다.</p></div>
+</div>
+</section>
+
+<section id="s9">
+<h2><span class="n">9</span>절대 하지 말아야 할 것</h2>
+<div class="tblwrap"><table>
+<tr><th>❌ 금지</th><th>✅ 대신</th></tr>
+<tr><td>액세스 키·비밀번호를 채팅이나 코드에 붙여넣기</td><td>SSO 로그인, 환경 변수, Secrets Manager</td></tr>
+<tr><td>루트 계정으로 작업</td><td>최소 권한 IAM 역할</td></tr>
+<tr><td>AI에게 AdministratorAccess 부여</td><td>읽기 전용 → 필요한 서비스만 단계적으로</td></tr>
+<tr><td>보안 그룹에 <code>0.0.0.0/0</code>으로 SSH(22)·DB 포트 개방</td><td>SSM Session Manager, 보안 그룹 간 참조</td></tr>
+<tr><td>S3 버킷 퍼블릭 개방</td><td>Public Access Block + CloudFront OAC</td></tr>
+<tr><td>AI가 만든 apply/delete를 검토 없이 실행</td><td>plan 확인, 삭제 대상 직접 점검</td></tr>
+<tr><td>운영(prod) 계정에서 바로 실험</td><td>개발/스테이징 계정에서 먼저</td></tr>
+<tr><td>예산 알림 없이 시작</td><td>Budgets 알람 먼저</td></tr>
+</table></div>
+<div class="box warn"><div class="i">⚠️</div><div><b>AI는 틀릴 수 있습니다.</b><p>존재하지 않는 옵션을 지어내거나 오래된 문법을 쓰기도 합니다. 결과는 항상 <code>plan</code>, 공식 문서, 보안 스캐너(<code>tfsec</code>, <code>checkov</code> 등)로 교차 검증하세요.</p></div></div>
+</section>
+
+<section id="s10">
+<h2><span class="n">10</span>학습 로드맵</h2>
+<ol class="steps">
+<li><b>1주차</b> — 콘솔 둘러보기, S3 정적 사이트 (실습 1)</li>
+<li><b>2주차</b> — IAM·VPC 개념, AI와 함께 Terraform 기본기</li>
+<li><b>3주차</b> — EC2 + ALB + RDS 구성 (실습 2)</li>
+<li><b>4주차</b> — CloudWatch 알람, 비용 점검, 운영 루프 자동화</li>
+<li><b>이후</b> — CI/CD(GitHub Actions) 연동, 멀티 환경(dev/prod), 컨테이너(ECS/EKS)</li>
+</ol>
+<h3>참고 자료</h3>
+<ul>
+<li>AWS 공식 문서 — <a href="https://docs.aws.amazon.com">docs.aws.amazon.com</a></li>
+<li>AWS Well-Architected Framework (좋은 설계의 기준)</li>
+<li>AWS Free Tier 안내 (무료 범위는 바뀔 수 있으니 최신 내용 확인)</li>
+<li>Terraform AWS Provider 문서</li>
+</ul>
+<footer>다음 문서 → <a href="claude-code-tips.html">Claude Code 명령어·팁·스킬·플러그인 가이드</a></footer>
+</section>
+
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='cp';b.textContent='복사';
+b.onclick=()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='완료';setTimeout(()=>b.textContent='복사',1200)})};p.appendChild(b)});
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
