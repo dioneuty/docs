@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 Docker 컨테이너 (초보자용)</title>
+<style>
+:root{
+  --bg:#f4f8fc; --card:#fff; --ink:#1f2937; --mute:#6b7280; --line:#e0e7f0;
+  --docker:#1d63ed; --green:#16a34a; --orange:#ea580c; --purple:#9333ea; --red:#dc2626; --yellow:#f59e0b;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#0b3d91,#1d63ed 60%,#38bdf8);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:16px}
+/* 사이드바 네비게이션 */
+body{padding-left:250px}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:20px 12px}
+nav::before{content:"🐳 Docker 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+nav a{display:block;padding:9px 12px;margin:2px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#f1f5f9;color:var(--docker)}
+nav a.active{background:#e8f0fe;color:var(--docker);font-weight:700;border-left-color:var(--docker)}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{position:sticky;width:auto;bottom:auto;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 12px}
+  nav::before{display:none}
+  nav a{display:inline-block;border-left:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
+  nav a.active{background:none;border-bottom-color:var(--docker)}
+  section{scroll-margin-top:60px}
+}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--docker);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8effa;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+.fig{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--docker)}
+.warn{background:#fffbeb;border-left:5px solid var(--yellow)}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ===== 다크모드 / 테마 토글 / 참고자료 ===== */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#2a2620}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+</head>
+<body>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+})();
+</script>
+
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <h1>🐳 그림으로 배우는 Docker 컨테이너</h1>
+  <p>"내 컴퓨터에선 되는데?" 를 끝내 주는 도구 — 처음 보는 사람도 이해할 수 있게</p>
+</header>
+
+<nav>
+  <a href="#why">1. 왜 필요할까?</a>
+  <a href="#vm">2. VM과 차이</a>
+  <a href="#terms">3. 핵심 용어</a>
+  <a href="#install">4. 설치·첫 실행</a>
+  <a href="#image">5. 이미지</a>
+  <a href="#life">6. 컨테이너 생명주기</a>
+  <a href="#port">7. 포트 연결</a>
+  <a href="#dockerfile">8. Dockerfile</a>
+  <a href="#volume">9. 볼륨</a>
+  <a href="#network">10. 네트워크</a>
+  <a href="#compose">11. Compose</a>
+  <a href="#arch">12. 내부 구조·동작 원리</a>
+  <a href="#buildadv">13. 이미지 빌드 심화</a>
+  <a href="#registry">14. 레지스트리·이미지 공유</a>
+  <a href="#netstorage">15. 네트워크·스토리지 심화</a>
+  <a href="#limits">16. 자원 제한·재시작·헬스체크</a>
+  <a href="#observe">17. 로그·모니터링·디버깅</a>
+  <a href="#security">18. 보안</a>
+  <a href="#composeadv">19. Compose 심화·CI/CD</a>
+  <a href="#cheat">20. 치트시트</a>
+  <a href="#refs">21. 참고 자료</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="why">
+  <h2>1. Docker는 왜 필요할까?</h2>
+
+  <div class="story">
+    📖 <b>이런 경험 있으신가요?</b><br>
+    개발자 A: "제 컴퓨터에선 잘 돌아가는데요?"<br>
+    개발자 B: "저는 에러가 나요…" (Node 버전이 다르고, DB 설정이 다르고, 운영체제도 다름)<br>
+    → 프로그램을 실행하려면 <b>프로그램 + 필요한 모든 환경</b>이 같아야 하는데, 이걸 사람마다 맞추기가 너무 힘듭니다.
+  </div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <text x="215" y="24" text-anchor="middle" class="b" style="font-size:15px">😵 Docker 없이</text>
+    <rect x="20" y="40" width="190" height="90" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="115" y="68" text-anchor="middle" class="b">A의 PC</text>
+    <text x="115" y="90" text-anchor="middle" class="s">Windows · Node 18 · MySQL 5</text>
+    <text x="115" y="112" text-anchor="middle" class="s">→ 잘 됨 ✅</text>
+    <rect x="230" y="40" width="190" height="90" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="325" y="68" text-anchor="middle" class="b">B의 PC</text>
+    <text x="325" y="90" text-anchor="middle" class="s">Mac · Node 20 · MySQL 8</text>
+    <text x="325" y="112" text-anchor="middle" class="s" style="fill:#dc2626">→ 에러 ❌</text>
+    <rect x="125" y="150" width="190" height="80" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="220" y="178" text-anchor="middle" class="b">서버(Linux)</text>
+    <text x="220" y="200" text-anchor="middle" class="s">Node 16 · MySQL 없음</text>
+    <text x="220" y="220" text-anchor="middle" class="s" style="fill:#dc2626">→ 또 다른 에러 ❌</text>
+
+    <line x1="430" y1="20" x2="430" y2="235" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+
+    <text x="650" y="24" text-anchor="middle" class="b" style="font-size:15px">😄 Docker 사용</text>
+    <rect x="470" y="40" width="360" height="62" rx="10" fill="#e0f2fe" stroke="#1d63ed"/>
+    <text x="650" y="66" text-anchor="middle" class="b">📦 컨테이너 (앱 + Node 18 + MySQL 8 + 설정)</text>
+    <text x="650" y="88" text-anchor="middle" class="s">환경까지 한 상자에 포장</text>
+    <path class="arr" d="M560 104 V135"/><path class="arr" d="M650 104 V135"/><path class="arr" d="M740 104 V135"/>
+    <rect x="480" y="138" width="110" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="535" y="160" text-anchor="middle" class="s b">A의 PC</text><text x="535" y="177" text-anchor="middle" class="s">✅ 동작</text>
+    <rect x="595" y="138" width="110" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="650" y="160" text-anchor="middle" class="s b">B의 PC</text><text x="650" y="177" text-anchor="middle" class="s">✅ 동작</text>
+    <rect x="710" y="138" width="110" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="765" y="160" text-anchor="middle" class="s b">서버</text><text x="765" y="177" text-anchor="middle" class="s">✅ 동작</text>
+    <text x="650" y="220" text-anchor="middle" class="s">어디서 실행해도 똑같이 동작!</text>
+  </svg>
+  </figure>
+
+  <h3>🚢 이름의 유래: "컨테이너 = 택배/화물 상자"</h3>
+  <p>배에 실을 때 화물이 뭔지 상관없이 <b>규격화된 컨테이너 박스</b>에 넣으면 어떤 배·트럭·기차든 똑같이 운반할 수 있죠. Docker도 같습니다. <b>앱과 필요한 모든 것을 규격화된 상자에 넣으면</b> 어떤 컴퓨터에서든 똑같이 실행됩니다.</p>
+
+  <div class="tip">💡 한 줄 요약: <b>Docker = 프로그램을 "실행 환경째로" 포장해서 어디서나 똑같이 실행하게 해 주는 도구</b></div>
+</section>
+
+<!-- 2 -->
+<section id="vm">
+  <h2>2. 가상머신(VM)과는 뭐가 다른가요?</h2>
+  <p>"환경을 분리한다"는 점은 비슷하지만 방식이 다릅니다. VM은 <b>컴퓨터 한 대를 통째로 흉내</b>(OS까지 설치)내고, 컨테이너는 <b>내 컴퓨터의 OS 커널을 공유</b>하면서 프로세스만 격리합니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 340" width="860">
+    <text x="215" y="22" text-anchor="middle" class="b" style="font-size:15px">가상머신 (VM)</text>
+    <rect x="30" y="35" width="370" height="290" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <g>
+      <rect x="45" y="50" width="100" height="150" rx="6" fill="#fff" stroke="#ea580c"/>
+      <rect x="52" y="58" width="86" height="30" rx="4" fill="#fed7aa"/><text x="95" y="77" text-anchor="middle" class="s">앱 A</text>
+      <rect x="52" y="92" width="86" height="30" rx="4" fill="#fde68a"/><text x="95" y="111" text-anchor="middle" class="s">라이브러리</text>
+      <rect x="52" y="126" width="86" height="64" rx="4" fill="#fca5a5"/><text x="95" y="154" text-anchor="middle" class="s b">게스트 OS</text><text x="95" y="170" text-anchor="middle" class="s">(수 GB)</text>
+
+      <rect x="155" y="50" width="100" height="150" rx="6" fill="#fff" stroke="#ea580c"/>
+      <rect x="162" y="58" width="86" height="30" rx="4" fill="#fed7aa"/><text x="205" y="77" text-anchor="middle" class="s">앱 B</text>
+      <rect x="162" y="92" width="86" height="30" rx="4" fill="#fde68a"/><text x="205" y="111" text-anchor="middle" class="s">라이브러리</text>
+      <rect x="162" y="126" width="86" height="64" rx="4" fill="#fca5a5"/><text x="205" y="154" text-anchor="middle" class="s b">게스트 OS</text><text x="205" y="170" text-anchor="middle" class="s">(수 GB)</text>
+
+      <rect x="265" y="50" width="100" height="150" rx="6" fill="#fff" stroke="#ea580c"/>
+      <rect x="272" y="58" width="86" height="30" rx="4" fill="#fed7aa"/><text x="315" y="77" text-anchor="middle" class="s">앱 C</text>
+      <rect x="272" y="92" width="86" height="30" rx="4" fill="#fde68a"/><text x="315" y="111" text-anchor="middle" class="s">라이브러리</text>
+      <rect x="272" y="126" width="86" height="64" rx="4" fill="#fca5a5"/><text x="315" y="154" text-anchor="middle" class="s b">게스트 OS</text><text x="315" y="170" text-anchor="middle" class="s">(수 GB)</text>
+    </g>
+    <rect x="45" y="208" width="320" height="30" rx="5" fill="#cbd5e1"/><text x="205" y="228" text-anchor="middle" class="s b">하이퍼바이저 (VM 관리자)</text>
+    <rect x="45" y="244" width="320" height="30" rx="5" fill="#94a3b8"/><text x="205" y="264" text-anchor="middle" class="s b w">호스트 OS (내 컴퓨터의 운영체제)</text>
+    <rect x="45" y="280" width="320" height="30" rx="5" fill="#475569"/><text x="205" y="300" text-anchor="middle" class="s w">하드웨어 (CPU · 메모리 · 디스크)</text>
+
+    <text x="645" y="22" text-anchor="middle" class="b" style="font-size:15px">Docker 컨테이너</text>
+    <rect x="450" y="35" width="390" height="290" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <g>
+      <rect x="465" y="50" width="105" height="120" rx="6" fill="#fff" stroke="#1d63ed"/>
+      <rect x="472" y="58" width="91" height="40" rx="4" fill="#bfdbfe"/><text x="517" y="82" text-anchor="middle" class="s">앱 A</text>
+      <rect x="472" y="104" width="91" height="56" rx="4" fill="#dbeafe"/><text x="517" y="128" text-anchor="middle" class="s">라이브러리</text><text x="517" y="144" text-anchor="middle" class="s">(수십 MB)</text>
+
+      <rect x="580" y="50" width="105" height="120" rx="6" fill="#fff" stroke="#1d63ed"/>
+      <rect x="587" y="58" width="91" height="40" rx="4" fill="#bfdbfe"/><text x="632" y="82" text-anchor="middle" class="s">앱 B</text>
+      <rect x="587" y="104" width="91" height="56" rx="4" fill="#dbeafe"/><text x="632" y="128" text-anchor="middle" class="s">라이브러리</text><text x="632" y="144" text-anchor="middle" class="s">(수십 MB)</text>
+
+      <rect x="695" y="50" width="130" height="120" rx="6" fill="#fff" stroke="#1d63ed"/>
+      <rect x="702" y="58" width="116" height="40" rx="4" fill="#bfdbfe"/><text x="760" y="82" text-anchor="middle" class="s">앱 C</text>
+      <rect x="702" y="104" width="116" height="56" rx="4" fill="#dbeafe"/><text x="760" y="128" text-anchor="middle" class="s">라이브러리</text><text x="760" y="144" text-anchor="middle" class="s">(수십 MB)</text>
+    </g>
+    <rect x="465" y="178" width="360" height="30" rx="5" fill="#38bdf8"/><text x="645" y="198" text-anchor="middle" class="s b w">Docker Engine (컨테이너 관리자)</text>
+    <rect x="465" y="214" width="360" height="30" rx="5" fill="#94a3b8"/><text x="645" y="234" text-anchor="middle" class="s b w">호스트 OS (커널을 함께 사용!)</text>
+    <rect x="465" y="250" width="360" height="30" rx="5" fill="#475569"/><text x="645" y="270" text-anchor="middle" class="s w">하드웨어</text>
+    <text x="645" y="305" text-anchor="middle" class="s" style="fill:#16a34a">게스트 OS가 없어서 가볍고 빠름 ⚡</text>
+  </svg>
+  </figure>
+
+  <table>
+    <tr><th></th><th>가상머신 (VM)</th><th>Docker 컨테이너</th></tr>
+    <tr><td>크기</td><td>수 GB ~ 수십 GB</td><td>수 MB ~ 수백 MB</td></tr>
+    <tr><td>시작 시간</td><td>수십 초 ~ 분 (OS 부팅)</td><td>1초 안팎</td></tr>
+    <tr><td>OS</td><td>각자 OS를 따로 설치</td><td>호스트 OS 커널 공유</td></tr>
+    <tr><td>격리 수준</td><td>매우 강함</td><td>충분하지만 VM보다는 약함</td></tr>
+    <tr><td>한 PC에서 띄울 수 있는 수</td><td>몇 개</td><td>수십~수백 개</td></tr>
+  </table>
+  <div class="tip">💡 "아파트 건물"로 비유하면: VM은 <b>단독주택을 여러 채 짓기</b>(집마다 기초공사, 배관 따로), 컨테이너는 <b>한 건물 안의 여러 호실</b>(배관·전기는 공유, 방만 분리).</div>
+</section>
+
+<!-- 3 -->
+<section id="terms">
+  <h2>3. 꼭 알아야 할 핵심 용어 6가지</h2>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <!-- Dockerfile -->
+    <rect x="20" y="30" width="170" height="80" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="105" y="58" text-anchor="middle" class="b">📝 Dockerfile</text>
+    <text x="105" y="80" text-anchor="middle" class="s">이미지를 만드는 "레시피"</text>
+    <text x="105" y="96" text-anchor="middle" class="s">(텍스트 파일)</text>
+
+    <path class="arr" d="M192 70 H258"/><text x="225" y="60" text-anchor="middle" class="s m">build</text>
+
+    <!-- Image -->
+    <rect x="260" y="30" width="170" height="80" rx="10" fill="#eff6ff" stroke="#1d63ed" stroke-width="2"/>
+    <text x="345" y="58" text-anchor="middle" class="b">💿 이미지 (Image)</text>
+    <text x="345" y="80" text-anchor="middle" class="s">실행에 필요한 모든 것이</text>
+    <text x="345" y="96" text-anchor="middle" class="s">담긴 "읽기 전용 설계도"</text>
+
+    <path class="arr" d="M432 70 H498"/><text x="465" y="60" text-anchor="middle" class="s m">run</text>
+
+    <!-- Container -->
+    <rect x="500" y="30" width="170" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="585" y="58" text-anchor="middle" class="b">📦 컨테이너</text>
+    <text x="585" y="80" text-anchor="middle" class="s">이미지를 실제로 실행한</text>
+    <text x="585" y="96" text-anchor="middle" class="s">"살아있는 프로세스"</text>
+
+    <!-- Registry -->
+    <rect x="260" y="170" width="170" height="80" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <text x="345" y="198" text-anchor="middle" class="b">☁ 레지스트리</text>
+    <text x="345" y="220" text-anchor="middle" class="s">이미지 저장소</text>
+    <text x="345" y="236" text-anchor="middle" class="s">(Docker Hub 등)</text>
+    <path class="arr2" d="M345 112 V168"/>
+    <text x="395" y="146" class="s m">push / pull</text>
+
+    <!-- Volume -->
+    <rect x="500" y="170" width="170" height="80" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="585" y="198" text-anchor="middle" class="b">💾 볼륨 (Volume)</text>
+    <text x="585" y="220" text-anchor="middle" class="s">컨테이너가 사라져도</text>
+    <text x="585" y="236" text-anchor="middle" class="s">남는 데이터 보관함</text>
+    <path class="arr2" d="M585 112 V168"/>
+
+    <!-- Network -->
+    <rect x="700" y="30" width="140" height="220" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+    <text x="770" y="58" text-anchor="middle" class="b">🌐 네트워크</text>
+    <text x="770" y="82" text-anchor="middle" class="s">컨테이너끼리,</text>
+    <text x="770" y="98" text-anchor="middle" class="s">그리고 바깥과</text>
+    <text x="770" y="114" text-anchor="middle" class="s">통신하는 길</text>
+    <path class="arr2" d="M672 70 H698"/>
+
+    <text x="430" y="290" text-anchor="middle" class="s">핵심: <tspan class="b">Dockerfile → (build) → 이미지 → (run) → 컨테이너</tspan></text>
+  </svg>
+  </figure>
+
+  <table>
+    <tr><th>용어</th><th>쉬운 비유</th><th>설명</th></tr>
+    <tr><td><b>Dockerfile</b></td><td>요리 레시피</td><td>"Node 18 깔고, 코드 복사하고, 이 명령으로 실행"처럼 이미지를 만드는 순서를 적은 텍스트 파일</td></tr>
+    <tr><td><b>이미지 (Image)</b></td><td>붕어빵 틀 / 설치 USB</td><td>앱과 실행 환경이 들어 있는 <b>읽기 전용</b> 템플릿. 한 번 만들면 변하지 않음</td></tr>
+    <tr><td><b>컨테이너 (Container)</b></td><td>구워진 붕어빵 / 실행 중인 프로그램</td><td>이미지로부터 만들어진 <b>실행 인스턴스</b>. 하나의 이미지로 여러 컨테이너를 만들 수 있음</td></tr>
+    <tr><td><b>레지스트리</b></td><td>앱스토어</td><td>이미지를 올리고 내려받는 서버. 대표적으로 <b>Docker Hub</b></td></tr>
+    <tr><td><b>볼륨 (Volume)</b></td><td>외장 하드</td><td>컨테이너가 삭제돼도 데이터를 남기기 위한 저장 공간</td></tr>
+    <tr><td><b>네트워크</b></td><td>사내 전화망</td><td>컨테이너들이 서로 이름으로 통신하게 해 주는 가상 네트워크</td></tr>
+  </table>
+</section>
+
+<!-- 4 -->
+<section id="install">
+  <h2>4. 설치하고 첫 컨테이너 실행해 보기</h2>
+  <ol>
+    <li><b>Docker Desktop</b> 설치 (Windows / Mac 공통) — <code>docker.com</code> 에서 내려받기. Windows는 WSL2 사용을 권장합니다.</li>
+    <li>설치 후 Docker Desktop을 실행해 <b>고래 아이콘</b>이 초록색(Running)이 될 때까지 기다리기</li>
+    <li>터미널(PowerShell 등)에서 확인:</li>
+  </ol>
+<pre><code>docker --version
+docker run hello-world</code></pre>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 240" width="860">
+    <text x="430" y="20" text-anchor="middle" class="b">docker run hello-world 를 치면 일어나는 일</text>
+    <rect x="20" y="40" width="150" height="80" rx="10" fill="#fff" stroke="#475569"/>
+    <text x="95" y="68" text-anchor="middle" class="b">① 명령 입력</text><text x="95" y="90" text-anchor="middle" class="s m">docker run</text><text x="95" y="106" text-anchor="middle" class="s m">hello-world</text>
+
+    <rect x="200" y="40" width="150" height="80" rx="10" fill="#fff" stroke="#1d63ed"/>
+    <text x="275" y="68" text-anchor="middle" class="b">② 내 PC에 이미지?</text><text x="275" y="90" text-anchor="middle" class="s">로컬에서 찾아봄</text><text x="275" y="106" text-anchor="middle" class="s" style="fill:#dc2626">→ 없음!</text>
+
+    <rect x="380" y="40" width="150" height="80" rx="10" fill="#faf5ff" stroke="#9333ea"/>
+    <text x="455" y="68" text-anchor="middle" class="b">③ Docker Hub에서</text><text x="455" y="90" text-anchor="middle" class="s">이미지 자동 다운로드</text><text x="455" y="106" text-anchor="middle" class="s">(pull)</text>
+
+    <rect x="560" y="40" width="130" height="80" rx="10" fill="#eff6ff" stroke="#1d63ed"/>
+    <text x="625" y="68" text-anchor="middle" class="b">④ 컨테이너 생성</text><text x="625" y="90" text-anchor="middle" class="s">이미지로 상자를</text><text x="625" y="106" text-anchor="middle" class="s">만들고 시작</text>
+
+    <rect x="720" y="40" width="120" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="780" y="68" text-anchor="middle" class="b">⑤ 실행·종료</text><text x="780" y="90" text-anchor="middle" class="s">메시지 출력 후</text><text x="780" y="106" text-anchor="middle" class="s">자동 종료</text>
+
+    <path class="arr" d="M172 80 H198"/><path class="arr" d="M352 80 H378"/><path class="arr" d="M532 80 H558"/><path class="arr" d="M692 80 H718"/>
+
+    <rect x="20" y="150" width="820" height="70" rx="8" fill="#0f172a"/>
+    <g class="m" style="font-size:12.5px;fill:#e2e8f0">
+      <text x="34" y="175" style="fill:#e2e8f0;font-family:Consolas,monospace">Unable to find image 'hello-world:latest' locally</text>
+      <text x="34" y="195" style="fill:#e2e8f0;font-family:Consolas,monospace">Hello from Docker!  ← 이 문구가 보이면 설치 성공 🎉</text>
+    </g>
+  </svg>
+  </figure>
+
+  <p>이번엔 진짜 웹서버를 띄워 볼까요? 명령 한 줄이면 됩니다.</p>
+<pre><code>docker run -d -p 8080:80 --name my-web nginx</code></pre>
+  <p>브라우저에서 <code>http://localhost:8080</code> 에 접속하면 nginx 환영 페이지가 보입니다. 아무것도 설치하지 않았는데 웹서버가 돌아가는 것! 지우는 것도 쉽습니다.</p>
+<pre><code>docker stop my-web      <span class="c"># 멈추기</span>
+docker rm my-web        <span class="c"># 삭제 (흔적 없이 깔끔)</span></code></pre>
+</section>
+
+<!-- 5 -->
+<section id="image">
+  <h2>5. 이미지 이해하기 — 레이어 케이크 🍰</h2>
+  <p>이미지는 한 덩어리가 아니라 <b>얇은 층(레이어)을 여러 겹 쌓은 것</b>입니다. Dockerfile의 명령 하나마다 층이 하나씩 생깁니다. 이 구조 덕분에 <b>겹치는 부분은 재사용</b>되어 빠르고 용량도 아낄 수 있어요.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <text x="190" y="22" text-anchor="middle" class="b">이미지 = 읽기 전용 레이어들</text>
+    <rect x="40" y="35" width="300" height="42" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="190" y="61" text-anchor="middle" class="s m">CMD ["node","app.js"]</text>
+    <rect x="40" y="80" width="300" height="42" rx="6" fill="#bfdbfe" stroke="#1d63ed"/><text x="190" y="106" text-anchor="middle" class="s m">COPY . .  (내 소스코드)</text>
+    <rect x="40" y="125" width="300" height="42" rx="6" fill="#ddd6fe" stroke="#7c3aed"/><text x="190" y="151" text-anchor="middle" class="s m">RUN npm install  (패키지)</text>
+    <rect x="40" y="170" width="300" height="42" rx="6" fill="#fde68a" stroke="#ca8a04"/><text x="190" y="196" text-anchor="middle" class="s m">FROM node:18  (Node 환경)</text>
+    <text x="190" y="235" text-anchor="middle" class="s">↑ 아래 층이 기반, 위로 쌓임</text>
+    <text x="190" y="252" text-anchor="middle" class="s" style="fill:#6b7280">모두 읽기 전용 (수정 불가)</text>
+
+    <path class="arr" d="M360 125 H430"/><text x="395" y="115" text-anchor="middle" class="s m">run</text>
+
+    <text x="640" y="22" text-anchor="middle" class="b">컨테이너 = 이미지 + 쓰기 가능 층</text>
+    <rect x="460" y="35" width="360" height="42" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/><text x="640" y="61" text-anchor="middle" class="s b">✏ 쓰기 가능 레이어 (실행 중 변경분)</text>
+    <rect x="460" y="80" width="360" height="42" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="640" y="106" text-anchor="middle" class="s">CMD (읽기 전용)</text>
+    <rect x="460" y="125" width="360" height="42" rx="6" fill="#bfdbfe" stroke="#1d63ed"/><text x="640" y="151" text-anchor="middle" class="s">COPY (읽기 전용)</text>
+    <rect x="460" y="170" width="360" height="42" rx="6" fill="#ddd6fe" stroke="#7c3aed"/><text x="640" y="196" text-anchor="middle" class="s">RUN npm install (읽기 전용)</text>
+    <rect x="460" y="215" width="360" height="42" rx="6" fill="#fde68a" stroke="#ca8a04"/><text x="640" y="241" text-anchor="middle" class="s">FROM node:18 (읽기 전용)</text>
+    <text x="640" y="285" text-anchor="middle" class="s" style="fill:#dc2626">⚠ 컨테이너를 삭제하면 맨 위 빨간 층의 데이터도 함께 사라짐!</text>
+    <text x="640" y="305" text-anchor="middle" class="s">→ 영구 보관이 필요하면 "볼륨"을 쓰세요 (9장)</text>
+  </svg>
+  </figure>
+
+  <h3>하나의 이미지 → 여러 컨테이너</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 700 170" width="700">
+    <rect x="270" y="10" width="160" height="50" rx="10" fill="#eff6ff" stroke="#1d63ed" stroke-width="2"/>
+    <text x="350" y="40" text-anchor="middle" class="b">💿 nginx 이미지 (1개)</text>
+    <path class="arr" d="M300 62 L130 105"/><path class="arr" d="M350 62 V105"/><path class="arr" d="M400 62 L570 105"/>
+    <rect x="50" y="108" width="160" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="130" y="130" text-anchor="middle" class="s b">📦 web1</text><text x="130" y="147" text-anchor="middle" class="s">:8081</text>
+    <rect x="270" y="108" width="160" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="350" y="130" text-anchor="middle" class="s b">📦 web2</text><text x="350" y="147" text-anchor="middle" class="s">:8082</text>
+    <rect x="490" y="108" width="160" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="570" y="130" text-anchor="middle" class="s b">📦 web3</text><text x="570" y="147" text-anchor="middle" class="s">:8083</text>
+  </svg>
+  <figcaption>붕어빵 틀 하나로 붕어빵 여러 개를 구울 수 있듯, 컨테이너는 서로 독립적입니다</figcaption>
+  </figure>
+
+<pre><code>docker pull nginx:1.25     <span class="c"># 이미지 내려받기 (태그 = 버전)</span>
+docker images              <span class="c"># 내 PC의 이미지 목록</span>
+docker rmi nginx:1.25      <span class="c"># 이미지 삭제</span>
+docker image prune         <span class="c"># 쓰지 않는 이미지 정리</span></code></pre>
+  <div class="tip">💡 이미지 이름은 <code>이름:태그</code> 형식입니다. 태그를 생략하면 <code>latest</code>가 되는데, 버전이 바뀔 수 있으니 실무에서는 <code>node:18-alpine</code> 처럼 <b>버전을 명시</b>하세요.</div>
+</section>
+
+<!-- 6 -->
+<section id="life">
+  <h2>6. 컨테이너의 생명주기</h2>
+  <p>컨테이너는 <b>만들기 → 실행 → 멈춤 → 삭제</b>의 흐름을 갖습니다. 멈춘 컨테이너도 삭제하기 전까지는 남아 있어요.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 260" width="860">
+    <rect x="20" y="90" width="130" height="60" rx="30" fill="#eff6ff" stroke="#1d63ed" stroke-width="2"/>
+    <text x="85" y="116" text-anchor="middle" class="b">💿 이미지</text><text x="85" y="134" text-anchor="middle" class="s">준비됨</text>
+
+    <rect x="230" y="90" width="130" height="60" rx="30" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="295" y="116" text-anchor="middle" class="b">Created</text><text x="295" y="134" text-anchor="middle" class="s">생성됨</text>
+
+    <rect x="440" y="90" width="130" height="60" rx="30" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="505" y="116" text-anchor="middle" class="b">Running ▶</text><text x="505" y="134" text-anchor="middle" class="s">실행 중</text>
+
+    <rect x="680" y="90" width="150" height="60" rx="30" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text x="755" y="116" text-anchor="middle" class="b">Exited ⏹</text><text x="755" y="134" text-anchor="middle" class="s">멈춤 (데이터 남아있음)</text>
+
+    <rect x="680" y="200" width="150" height="46" rx="23" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="755" y="228" text-anchor="middle" class="b">🗑 삭제됨</text>
+
+    <path class="arr" d="M152 112 H228"/><text x="190" y="104" text-anchor="middle" class="s m">create</text>
+    <path class="arr" d="M362 112 H438"/><text x="400" y="104" text-anchor="middle" class="s m">start</text>
+    <path class="arr" d="M572 100 H678"/><text x="625" y="92" text-anchor="middle" class="s m">stop</text>
+    <path class="arr-g" d="M678 140 H572"/><text x="625" y="160" text-anchor="middle" class="s m">start</text>
+    <path class="arr-r" d="M755 152 V198"/><text x="800" y="180" text-anchor="middle" class="s m">rm</text>
+    <path class="arr dash" d="M85 150 Q85 230 440 230 Q500 230 505 152" style="display:none"/>
+    <text x="300" y="215" text-anchor="middle" class="s">docker run = create + start 를 한 번에!</text>
+    <path class="ln dash" d="M90 152 Q200 200 420 200 Q500 200 500 152" stroke="#1d63ed" style="fill:none"/>
+  </svg>
+  </figure>
+
+  <h3>가장 많이 쓰는 컨테이너 명령어</h3>
+<pre><code>docker run -d --name web nginx   <span class="c"># 새 컨테이너 만들고 백그라운드(-d)로 실행</span>
+docker ps                        <span class="c"># 실행 중인 컨테이너 목록</span>
+docker ps -a                     <span class="c"># 멈춘 것까지 전부 보기</span>
+docker logs -f web               <span class="c"># 로그 실시간 보기 (-f = follow)</span>
+docker exec -it web bash         <span class="c"># 실행 중인 컨테이너 "안으로 들어가기" 🚪</span>
+docker stop web                  <span class="c"># 멈추기</span>
+docker start web                 <span class="c"># 다시 시작</span>
+docker restart web               <span class="c"># 재시작</span>
+docker rm web                    <span class="c"># 삭제 (멈춘 상태여야 함. 강제는 rm -f)</span>
+docker container prune           <span class="c"># 멈춘 컨테이너 한 번에 정리</span></code></pre>
+
+  <table>
+    <tr><th>옵션</th><th>의미</th></tr>
+    <tr><td><code>-d</code></td><td>detached. 백그라운드로 실행 (터미널을 점유하지 않음)</td></tr>
+    <tr><td><code>-it</code></td><td>interactive + tty. 컨테이너 안에서 키보드로 직접 명령 입력</td></tr>
+    <tr><td><code>--name</code></td><td>컨테이너 이름 지정 (안 하면 랜덤 이름이 붙음)</td></tr>
+    <tr><td><code>--rm</code></td><td>종료되면 컨테이너를 자동 삭제 (일회성 작업에 편리)</td></tr>
+    <tr><td><code>-p 호스트:컨테이너</code></td><td>포트 연결 (다음 장 참고)</td></tr>
+    <tr><td><code>-e KEY=값</code></td><td>환경 변수 전달</td></tr>
+    <tr><td><code>-v</code></td><td>볼륨/폴더 연결 (9장)</td></tr>
+  </table>
+
+  <div class="tip">💡 컨테이너 안에서 실행하는 <b>메인 프로세스가 끝나면 컨테이너도 종료</b>됩니다. 그래서 <code>hello-world</code>는 메시지 출력 후 바로 Exited가 되고, 웹서버(nginx)는 계속 떠 있는 것이에요.</div>
+</section>
+
+<!-- 7 -->
+<section id="port">
+  <h2>7. 포트 연결 — 컨테이너 안의 서비스에 접속하기</h2>
+  <p>컨테이너는 기본적으로 <b>바깥과 단절된 방</b>입니다. 안에서 웹서버가 80번 포트로 돌고 있어도 내 브라우저에서는 보이지 않아요. <b>"내 PC의 8080번으로 오면 컨테이너의 80번으로 전달해줘"</b>라고 문을 하나 뚫어 줘야 합니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <rect x="20" y="30" width="170" height="90" rx="10" fill="#fff" stroke="#475569"/>
+    <text x="105" y="62" text-anchor="middle" class="b">🌍 브라우저</text>
+    <text x="105" y="86" text-anchor="middle" class="s m">localhost:8080</text>
+
+    <rect x="260" y="10" width="580" height="200" rx="14" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="550" y="32" text-anchor="middle" class="b">내 PC (호스트)</text>
+
+    <rect x="290" y="60" width="110" height="110" rx="8" fill="#dbeafe" stroke="#1d63ed"/>
+    <text x="345" y="92" text-anchor="middle" class="b">호스트 포트</text>
+    <text x="345" y="118" text-anchor="middle" class="b m" style="font-size:20px">8080</text>
+    <text x="345" y="148" text-anchor="middle" class="s">내 PC의 문</text>
+
+    <rect x="500" y="50" width="320" height="140" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="660" y="74" text-anchor="middle" class="b">📦 컨테이너</text>
+    <rect x="520" y="90" width="110" height="80" rx="8" fill="#bbf7d0" stroke="#16a34a"/>
+    <text x="575" y="118" text-anchor="middle" class="s b">컨테이너 포트</text>
+    <text x="575" y="148" text-anchor="middle" class="b m" style="font-size:20px">80</text>
+    <rect x="660" y="90" width="145" height="80" rx="8" fill="#fff" stroke="#16a34a"/>
+    <text x="732" y="125" text-anchor="middle" class="s b">nginx 웹서버</text>
+    <text x="732" y="145" text-anchor="middle" class="s">80번에서 대기 중</text>
+
+    <path class="arr" d="M192 75 H288"/>
+    <path class="arr" d="M402 115 H518"/>
+    <path class="arr" d="M632 130 H658"/>
+    <text x="460" y="100" text-anchor="middle" class="s b" style="fill:#1d63ed">-p 8080:80</text>
+
+    <text x="430" y="238" text-anchor="middle" class="s">형식: <tspan class="b m">-p [내 PC 포트]:[컨테이너 포트]</tspan> — 앞이 바깥, 뒤가 안쪽!</text>
+  </svg>
+  </figure>
+
+<pre><code>docker run -d -p 8080:80 nginx          <span class="c"># http://localhost:8080 → 컨테이너 80</span>
+docker run -d -p 8081:80 nginx          <span class="c"># 같은 이미지를 다른 포트로 하나 더</span>
+docker run -d -p 127.0.0.1:3000:3000 app  <span class="c"># 내 PC에서만 접근 가능하게 제한</span></code></pre>
+  <div class="warn">⚠ 같은 호스트 포트(예: 8080)를 두 컨테이너가 동시에 쓸 수 없습니다. <code>port is already allocated</code> 오류가 나면 포트 번호를 바꿔 보세요.</div>
+</section>
+
+<!-- 8 -->
+<section id="dockerfile">
+  <h2>8. 나만의 이미지 만들기 — Dockerfile</h2>
+  <p>이제 내 앱을 컨테이너로 만들어 봅시다. 프로젝트 폴더에 <code>Dockerfile</code>(확장자 없음)을 만듭니다. 예시는 간단한 Node.js 웹앱입니다.</p>
+
+<pre><code><span class="c"># 1) 베이스 이미지: Node 18이 이미 깔린 가벼운 리눅스에서 시작</span>
+FROM node:18-alpine
+
+<span class="c"># 2) 컨테이너 안에서 작업할 폴더</span>
+WORKDIR /app
+
+<span class="c"># 3) 패키지 목록만 먼저 복사 → 설치 (캐시 활용을 위해 분리!)</span>
+COPY package*.json ./
+RUN npm install
+
+<span class="c"># 4) 나머지 소스코드 복사</span>
+COPY . .
+
+<span class="c"># 5) 앱이 사용하는 포트 (문서 용도)</span>
+EXPOSE 3000
+
+<span class="c"># 6) 컨테이너가 시작될 때 실행할 명령</span>
+CMD ["node", "app.js"]</code></pre>
+
+  <table>
+    <tr><th>명령</th><th>하는 일</th></tr>
+    <tr><td><code>FROM</code></td><td>어떤 이미지 위에서 시작할지 (필수, 맨 처음)</td></tr>
+    <tr><td><code>WORKDIR</code></td><td>작업 디렉터리 지정 (cd + mkdir)</td></tr>
+    <tr><td><code>COPY</code></td><td>내 PC의 파일을 이미지 안으로 복사</td></tr>
+    <tr><td><code>RUN</code></td><td><b>이미지를 만드는 중에</b> 실행하는 명령 (설치 등) → 레이어 생성</td></tr>
+    <tr><td><code>ENV</code></td><td>환경 변수 설정</td></tr>
+    <tr><td><code>EXPOSE</code></td><td>"이 포트를 쓴다"는 안내 (실제 연결은 <code>-p</code>)</td></tr>
+    <tr><td><code>CMD</code></td><td><b>컨테이너가 시작될 때</b> 실행하는 기본 명령</td></tr>
+  </table>
+
+  <h3>빌드하고 실행하기</h3>
+<pre><code>docker build -t my-app:1.0 .      <span class="c"># 현재 폴더(.)의 Dockerfile로 이미지 생성</span>
+docker run -d -p 3000:3000 my-app:1.0</code></pre>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 220" width="860">
+    <rect x="20" y="30" width="200" height="150" rx="10" fill="#fff" stroke="#475569"/>
+    <text x="120" y="52" text-anchor="middle" class="b">📁 프로젝트 폴더</text>
+    <text x="40" y="78" class="s m">Dockerfile</text><text x="40" y="98" class="s m">package.json</text><text x="40" y="118" class="s m">app.js</text><text x="40" y="138" class="s m">...</text>
+    <rect x="30" y="64" width="180" height="20" rx="4" fill="none" stroke="#ea580c" stroke-width="2"/>
+
+    <path class="arr" d="M222 105 H298"/><text x="260" y="95" text-anchor="middle" class="s m">docker build</text>
+
+    <rect x="300" y="30" width="200" height="150" rx="10" fill="#eff6ff" stroke="#1d63ed"/>
+    <text x="400" y="52" text-anchor="middle" class="b">💿 my-app:1.0</text>
+    <rect x="315" y="65" width="170" height="24" rx="4" fill="#bfdbfe"/><text x="400" y="82" text-anchor="middle" class="s">COPY . .</text>
+    <rect x="315" y="93" width="170" height="24" rx="4" fill="#ddd6fe"/><text x="400" y="110" text-anchor="middle" class="s">npm install</text>
+    <rect x="315" y="121" width="170" height="24" rx="4" fill="#fde68a"/><text x="400" y="138" text-anchor="middle" class="s">node:18-alpine</text>
+
+    <path class="arr" d="M502 105 H598"/><text x="550" y="95" text-anchor="middle" class="s m">docker run</text>
+
+    <rect x="600" y="30" width="230" height="150" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="715" y="60" text-anchor="middle" class="b">📦 실행 중인 컨테이너</text>
+    <text x="715" y="90" text-anchor="middle" class="s">내 앱이 3000번 포트에서</text>
+    <text x="715" y="108" text-anchor="middle" class="s">돌아가는 중 🚀</text>
+    <text x="715" y="150" text-anchor="middle" class="s m">localhost:3000</text>
+    <text x="430" y="205" text-anchor="middle" class="s">레시피(Dockerfile) → 설계도(이미지) → 실행(컨테이너)</text>
+  </svg>
+  </figure>
+
+  <h3>⚡ 빌드가 빨라지는 비밀: 캐시</h3>
+  <p>Docker는 각 층(레이어)을 캐시합니다. <b>어떤 층이 바뀌면 그 아래(뒤) 층은 모두 다시 만들어집니다.</b> 그래서 자주 바뀌는 것(소스코드)은 뒤쪽에, 잘 안 바뀌는 것(패키지 설치)은 앞쪽에 두는 게 핵심입니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 200" width="860">
+    <text x="215" y="20" text-anchor="middle" class="b">✅ 좋은 순서 (소스만 바뀐 경우)</text>
+    <rect x="20" y="30" width="390" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="30" y="50" class="s m">FROM node:18</text><text x="400" y="50" text-anchor="end" class="s">캐시 사용 ⚡</text>
+    <rect x="20" y="64" width="390" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="30" y="84" class="s m">COPY package*.json ./</text><text x="400" y="84" text-anchor="end" class="s">캐시 사용 ⚡</text>
+    <rect x="20" y="98" width="390" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="30" y="118" class="s m">RUN npm install</text><text x="400" y="118" text-anchor="end" class="s">캐시 사용 ⚡ (오래 걸리는 단계 건너뜀)</text>
+    <rect x="20" y="132" width="390" height="30" rx="5" fill="#fecaca" stroke="#dc2626"/><text x="30" y="152" class="s m">COPY . .</text><text x="400" y="152" text-anchor="end" class="s">다시 빌드 (소스 변경)</text>
+
+    <text x="645" y="20" text-anchor="middle" class="b">❌ 나쁜 순서 (COPY . . 를 먼저)</text>
+    <rect x="450" y="30" width="390" height="30" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="460" y="50" class="s m">FROM node:18</text><text x="830" y="50" text-anchor="end" class="s">캐시 사용</text>
+    <rect x="450" y="64" width="390" height="30" rx="5" fill="#fecaca" stroke="#dc2626"/><text x="460" y="84" class="s m">COPY . .</text><text x="830" y="84" text-anchor="end" class="s">다시 빌드 (소스 변경)</text>
+    <rect x="450" y="98" width="390" height="30" rx="5" fill="#fecaca" stroke="#dc2626"/><text x="460" y="118" class="s m">RUN npm install</text><text x="830" y="118" text-anchor="end" class="s">매번 다시 설치 🐢</text>
+    <text x="430" y="188" text-anchor="middle" class="s">코드 한 줄만 고쳐도 패키지를 전부 다시 설치하게 됩니다</text>
+  </svg>
+  </figure>
+
+  <h3>.dockerignore — 이미지에 넣지 않을 파일</h3>
+<pre><code><span class="c"># .dockerignore</span>
+node_modules
+.git
+.env
+*.log</code></pre>
+  <div class="warn">⚠ 비밀번호·API 키가 든 <code>.env</code> 파일을 이미지에 넣지 마세요. 이미지를 공유하면 키도 함께 유출됩니다. 키는 <code>-e</code> 옵션이나 <code>--env-file</code> 로 <b>실행할 때</b> 전달하세요.</div>
+</section>
+
+<!-- 9 -->
+<section id="volume">
+  <h2>9. 데이터 보존 — 볼륨(Volume)과 바인드 마운트</h2>
+
+  <div class="danger">😱 <b>초보자가 가장 많이 겪는 사고:</b> DB 컨테이너를 삭제했더니 저장해 둔 데이터가 전부 날아갔다! 컨테이너 안의 파일은 컨테이너와 운명을 같이 하기 때문입니다.</div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <text x="215" y="22" text-anchor="middle" class="b">❌ 볼륨 없이</text>
+    <rect x="30" y="40" width="370" height="100" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="215" y="62" text-anchor="middle" class="s b">📦 DB 컨테이너</text>
+    <rect x="60" y="75" width="310" height="50" rx="6" fill="#fecaca" stroke="#dc2626"/><text x="215" y="105" text-anchor="middle" class="s">내부 저장소의 데이터 (컨테이너와 함께 존재)</text>
+    <path class="arr-r" d="M215 142 V175"/><text x="270" y="164" class="s m" style="fill:#dc2626">docker rm</text>
+    <rect x="130" y="180" width="170" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="5 4"/>
+    <text x="215" y="206" text-anchor="middle" class="s b">🗑 컨테이너 삭제</text><text x="215" y="226" text-anchor="middle" class="s" style="fill:#dc2626">데이터도 사라짐!</text>
+
+    <line x1="430" y1="20" x2="430" y2="260" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+
+    <text x="645" y="22" text-anchor="middle" class="b">✅ 볼륨 사용</text>
+    <rect x="460" y="40" width="190" height="100" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="555" y="62" text-anchor="middle" class="s b">📦 DB 컨테이너</text>
+    <rect x="480" y="75" width="150" height="50" rx="6" fill="#fff" stroke="#16a34a"/><text x="555" y="96" text-anchor="middle" class="s m">/var/lib/mysql</text><text x="555" y="112" text-anchor="middle" class="s">(연결된 폴더)</text>
+    <rect x="690" y="40" width="150" height="100" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="765" y="62" text-anchor="middle" class="s b">💾 볼륨 mydata</text>
+    <text x="765" y="90" text-anchor="middle" class="s">Docker가 관리하는</text><text x="765" y="108" text-anchor="middle" class="s">컨테이너 밖 저장소</text>
+    <path class="arr2" d="M632 100 H688"/>
+    <path class="arr-r" d="M555 142 V175"/><text x="600" y="164" class="s m" style="fill:#dc2626">docker rm</text>
+    <rect x="470" y="180" width="170" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="5 4"/>
+    <text x="555" y="206" text-anchor="middle" class="s b">🗑 컨테이너 삭제</text><text x="555" y="226" text-anchor="middle" class="s">그래도…</text>
+    <rect x="690" y="180" width="150" height="60" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="765" y="206" text-anchor="middle" class="s b">💾 볼륨은 그대로!</text><text x="765" y="226" text-anchor="middle" class="s" style="fill:#16a34a">데이터 안전 ✅</text>
+    <text x="430" y="272" text-anchor="middle" class="s">새 컨테이너에 같은 볼륨을 연결하면 데이터를 그대로 이어서 사용</text>
+  </svg>
+  </figure>
+
+  <h3>두 가지 방식</h3>
+  <div class="grid2">
+    <div>
+      <b>① 볼륨 (Named Volume)</b> — 권장
+<pre><code>docker volume create mydata
+docker run -d --name db \
+  -e MYSQL_ROOT_PASSWORD=secret \
+  -v mydata:/var/lib/mysql \
+  mysql:8</code></pre>
+      Docker가 저장 위치를 알아서 관리합니다. DB 같은 데이터 보관에 적합.
+    </div>
+    <div>
+      <b>② 바인드 마운트 (Bind Mount)</b> — 개발용
+<pre><code>docker run -d -p 3000:3000 \
+  -v "$(pwd)":/app \
+  my-app</code></pre>
+      내 PC의 폴더를 컨테이너와 <b>실시간 공유</b>. 코드를 고치면 컨테이너에 바로 반영되어 개발할 때 편리.
+    </div>
+  </div>
+<pre><code>docker volume ls              <span class="c"># 볼륨 목록</span>
+docker volume rm mydata       <span class="c"># 볼륨 삭제 (이때는 진짜 데이터가 사라짐)</span></code></pre>
+  <div class="tip">💡 <code>-v 이름:/경로</code> 처럼 앞이 "이름"이면 볼륨, 앞이 <code>/home/..</code> 같은 "경로"이면 바인드 마운트입니다. (PowerShell에서는 <code>${PWD}</code>, cmd에서는 <code>%cd%</code>)</div>
+</section>
+
+<!-- 10 -->
+<section id="network">
+  <h2>10. 컨테이너끼리 대화하기 — 네트워크</h2>
+  <p>웹앱 컨테이너가 DB 컨테이너에 접속해야 할 때가 많죠. 같은 <b>사용자 정의 네트워크</b>에 넣으면 <b>컨테이너 이름이 곧 주소</b>가 됩니다. IP를 외울 필요가 없어요.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="20" y="20" width="170" height="70" rx="10" fill="#fff" stroke="#475569"/>
+    <text x="105" y="50" text-anchor="middle" class="b">🌍 내 브라우저</text><text x="105" y="72" text-anchor="middle" class="s m">localhost:3000</text>
+
+    <rect x="260" y="10" width="580" height="250" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="550" y="34" text-anchor="middle" class="b" style="fill:#0e7490">🌐 my-net (사용자 정의 네트워크)</text>
+
+    <rect x="290" y="70" width="190" height="110" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="385" y="98" text-anchor="middle" class="b">📦 web</text><text x="385" y="120" text-anchor="middle" class="s">Node.js 앱</text><text x="385" y="140" text-anchor="middle" class="s m">포트 3000 공개</text>
+
+    <rect x="600" y="70" width="210" height="110" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="705" y="98" text-anchor="middle" class="b">📦 db</text><text x="705" y="120" text-anchor="middle" class="s">MySQL</text><text x="705" y="140" text-anchor="middle" class="s">바깥에 공개 안 함 🔒</text>
+
+    <path class="arr" d="M192 55 L288 100"/><text x="215" y="95" class="s m">-p 3000:3000</text>
+    <path class="arr2" d="M482 125 H598"/>
+    <text x="540" y="115" text-anchor="middle" class="s b" style="fill:#0e7490">db:3306</text>
+    <text x="540" y="148" text-anchor="middle" class="s">이름으로 접속</text>
+
+    <rect x="300" y="205" width="500" height="40" rx="6" fill="#0f172a"/>
+    <text x="315" y="230" class="m" style="font-size:12.5px;fill:#e2e8f0;font-family:Consolas,monospace">DB_HOST=db   <tspan fill="#94a3b8"># IP 대신 컨테이너 이름을 사용!</tspan></text>
+  </svg>
+  <figcaption>DB는 바깥에 노출하지 않고, 같은 네트워크의 web 컨테이너만 접근하게 하면 보안에도 좋습니다</figcaption>
+  </figure>
+
+<pre><code>docker network create my-net
+
+docker run -d --name db  --network my-net -e MYSQL_ROOT_PASSWORD=secret mysql:8
+docker run -d --name web --network my-net -p 3000:3000 -e DB_HOST=db my-app
+
+docker network ls              <span class="c"># 네트워크 목록</span>
+docker network inspect my-net  <span class="c"># 어떤 컨테이너가 붙어 있는지 확인</span></code></pre>
+  <div class="warn">⚠ 컨테이너 안에서 <code>localhost</code> 는 <b>자기 자신</b>입니다. web 컨테이너에서 <code>localhost:3306</code> 으로 DB를 찾으면 연결되지 않아요. 반드시 <code>db</code> 같은 컨테이너 이름을 쓰세요.</div>
+</section>
+
+<!-- 11 -->
+<section id="compose">
+  <h2>11. Docker Compose — 여러 컨테이너를 한 번에</h2>
+  <p>위처럼 명령어를 하나씩 치는 건 번거롭고 실수하기 쉽습니다. <b>Docker Compose</b>는 여러 컨테이너의 설정을 <code>compose.yaml</code> 한 파일에 적어 두고 <b>명령 한 번</b>으로 전부 띄우는 도구입니다.</p>
+
+<pre><code><span class="c"># compose.yaml</span>
+services:
+  web:                        <span class="c"># 서비스 이름 = 네트워크상의 주소</span>
+    build: .                  <span class="c"># 현재 폴더의 Dockerfile로 빌드</span>
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_PASSWORD=secret
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8
+    environment:
+      - MYSQL_ROOT_PASSWORD=secret
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:                     <span class="c"># 볼륨 선언</span></code></pre>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 210" width="860">
+    <rect x="20" y="30" width="200" height="140" rx="10" fill="#fff" stroke="#475569"/>
+    <text x="120" y="55" text-anchor="middle" class="b">📄 compose.yaml</text>
+    <text x="40" y="82" class="s m">services: web, db</text><text x="40" y="102" class="s m">volumes: dbdata</text><text x="40" y="122" class="s m">ports, env ...</text>
+    <text x="120" y="152" text-anchor="middle" class="s">설정을 한 곳에 기록</text>
+
+    <path class="arr" d="M222 100 H318"/><text x="270" y="88" text-anchor="middle" class="s m b">docker compose up -d</text>
+
+    <rect x="320" y="10" width="520" height="190" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-dasharray="7 5" stroke-width="2"/>
+    <text x="580" y="34" text-anchor="middle" class="s b" style="fill:#0e7490">자동으로 만들어지는 것들</text>
+    <rect x="345" y="55" width="130" height="70" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="410" y="85" text-anchor="middle" class="b">📦 web</text><text x="410" y="105" text-anchor="middle" class="s">:3000</text>
+    <rect x="515" y="55" width="130" height="70" rx="10" fill="#fefce8" stroke="#ca8a04"/><text x="580" y="85" text-anchor="middle" class="b">📦 db</text><text x="580" y="105" text-anchor="middle" class="s">MySQL 8</text>
+    <rect x="685" y="55" width="130" height="70" rx="10" fill="#fff" stroke="#ca8a04"/><text x="750" y="85" text-anchor="middle" class="b">💾 dbdata</text><text x="750" y="105" text-anchor="middle" class="s">볼륨</text>
+    <path class="arr2" d="M477 90 H513"/><path class="arr2" d="M647 90 H683"/>
+    <text x="580" y="160" text-anchor="middle" class="s">+ 전용 네트워크도 자동 생성 → 이름(db)으로 서로 접속</text>
+    <text x="580" y="182" text-anchor="middle" class="s">한 번에 정리: <tspan class="m b">docker compose down</tspan></text>
+  </svg>
+  </figure>
+
+<pre><code>docker compose up -d          <span class="c"># 전부 빌드·생성·실행 (백그라운드)</span>
+docker compose ps             <span class="c"># 상태 확인</span>
+docker compose logs -f web    <span class="c"># web 서비스 로그</span>
+docker compose stop           <span class="c"># 멈추기</span>
+docker compose down           <span class="c"># 컨테이너·네트워크 삭제 (볼륨은 유지)</span>
+docker compose down -v        <span class="c"># 볼륨까지 삭제 ⚠ 데이터 사라짐</span>
+docker compose up -d --build  <span class="c"># 코드 수정 후 이미지 다시 빌드해서 실행</span></code></pre>
+  <div class="tip">💡 Compose 파일만 공유하면 팀원은 <code>docker compose up</code> 한 줄로 <b>똑같은 개발 환경</b>(앱+DB+캐시 등)을 즉시 만들 수 있습니다. 이것이 Docker의 가장 큰 매력이에요.</div>
+</section>
+
+<!-- 12 -->
+<section id="arch">
+  <h2>12. 내부 구조와 동작 원리 — Docker 는 어떻게 컨테이너를 만들까?</h2>
+  <p>"컨테이너는 작은 VM 이다"라고 흔히 말하지만 정확히는 <b>"리눅스 커널의 격리 기능을 이용해 일반 프로세스를 가둬 놓은 것"</b>입니다. 내부를 알면 문제 해결 능력이 크게 올라갑니다.</p>
+
+  <h3>Docker 의 구성 요소 (클라이언트-서버 구조)</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 260" width="860">
+    <rect x="10" y="90" width="140" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="80" y="118" text-anchor="middle" class="b">⌨ docker CLI</text><text x="80" y="138" text-anchor="middle" class="s m">docker run …</text>
+    <path class="arr" d="M152 125 H198"/><text x="175" y="115" text-anchor="middle" class="s">REST API</text>
+    <rect x="200" y="70" width="170" height="110" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="285" y="98" text-anchor="middle" class="b">dockerd</text><text x="285" y="118" text-anchor="middle" class="s">Docker 데몬 (서버)</text><text x="285" y="138" text-anchor="middle" class="s">이미지·네트워크·볼륨 관리</text><text x="285" y="158" text-anchor="middle" class="s">빌드(BuildKit) 조정</text>
+    <path class="arr" d="M372 125 H408"/>
+    <rect x="410" y="70" width="150" height="110" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="485" y="98" text-anchor="middle" class="b">containerd</text><text x="485" y="118" text-anchor="middle" class="s">컨테이너 수명주기</text><text x="485" y="138" text-anchor="middle" class="s">이미지 pull·저장</text><text x="485" y="158" text-anchor="middle" class="s">(쿠버네티스도 사용)</text>
+    <path class="arr" d="M562 125 H598"/>
+    <rect x="600" y="70" width="110" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="655" y="98" text-anchor="middle" class="b">runc</text><text x="655" y="118" text-anchor="middle" class="s">OCI 런타임</text><text x="655" y="138" text-anchor="middle" class="s">커널 기능으로</text><text x="655" y="156" text-anchor="middle" class="s">컨테이너 생성</text>
+    <path class="arr" d="M712 125 H748"/>
+    <rect x="750" y="90" width="100" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="800" y="120" text-anchor="middle" class="b">📦 컨테이너</text><text x="800" y="140" text-anchor="middle" class="s">(격리된 프로세스)</text>
+    <rect x="200" y="30" width="150" height="30" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="275" y="50" text-anchor="middle" class="s">레지스트리 (Docker Hub)</text><path class="arr2" d="M275 62 V68"/>
+    <text x="430" y="220" text-anchor="middle" class="s">CLI 와 데몬은 분리되어 있어 원격 서버의 Docker 도 조작 가능 (<tspan class="m">docker context</tspan>, <tspan class="m">DOCKER_HOST</tspan>)</text>
+    <text x="430" y="242" text-anchor="middle" class="s">표준: <tspan class="b">OCI(Open Container Initiative)</tspan> 가 이미지·런타임 규격을 정의 → Docker 외 도구(Podman 등)와도 호환</text>
+  </svg>
+  </figure>
+
+  <h3>컨테이너를 가능하게 하는 리눅스 기술 3가지</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="10" y="10" width="270" height="260" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/>
+    <text x="145" y="36" text-anchor="middle" class="b">① Namespace — "보는 범위 격리"</text>
+    <text x="145" y="58" text-anchor="middle" class="s">컨테이너가 보는 세상을 분리</text>
+    <rect x="30" y="72" width="230" height="26" rx="6" fill="#fff" stroke="#1d63ed"/><text x="145" y="90" text-anchor="middle" class="s"><tspan class="m b">pid</tspan> 자기 프로세스만 보임 (PID 1)</text>
+    <rect x="30" y="104" width="230" height="26" rx="6" fill="#fff" stroke="#1d63ed"/><text x="145" y="122" text-anchor="middle" class="s"><tspan class="m b">net</tspan> 자기만의 네트워크 인터페이스·IP</text>
+    <rect x="30" y="136" width="230" height="26" rx="6" fill="#fff" stroke="#1d63ed"/><text x="145" y="154" text-anchor="middle" class="s"><tspan class="m b">mnt</tspan> 자기만의 파일시스템 뷰</text>
+    <rect x="30" y="168" width="230" height="26" rx="6" fill="#fff" stroke="#1d63ed"/><text x="145" y="186" text-anchor="middle" class="s"><tspan class="m b">uts / ipc / user</tspan> 호스트명·IPC·사용자 ID</text>
+    <text x="145" y="226" text-anchor="middle" class="s">"각자 자기 방에 있다고 착각하게"</text><text x="145" y="246" text-anchor="middle" class="s">(실제론 같은 커널)</text>
+
+    <rect x="295" y="10" width="270" height="260" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="430" y="36" text-anchor="middle" class="b">② cgroups — "쓰는 양 제한"</text>
+    <text x="430" y="58" text-anchor="middle" class="s">자원 사용량을 측정하고 제한</text>
+    <rect x="315" y="74" width="230" height="22" rx="5" fill="#fff" stroke="#16a34a"/><rect x="317" y="76" width="110" height="18" rx="4" fill="#86efac"/><text x="430" y="90" text-anchor="middle" class="s">CPU (--cpus 0.5)</text>
+    <rect x="315" y="104" width="230" height="22" rx="5" fill="#fff" stroke="#16a34a"/><rect x="317" y="106" width="150" height="18" rx="4" fill="#86efac"/><text x="430" y="120" text-anchor="middle" class="s">메모리 (--memory 256m)</text>
+    <rect x="315" y="134" width="230" height="22" rx="5" fill="#fff" stroke="#16a34a"/><rect x="317" y="136" width="80" height="18" rx="4" fill="#86efac"/><text x="430" y="150" text-anchor="middle" class="s">프로세스 수 (--pids-limit)</text>
+    <rect x="315" y="164" width="230" height="22" rx="5" fill="#fff" stroke="#16a34a"/><rect x="317" y="166" width="120" height="18" rx="4" fill="#86efac"/><text x="430" y="180" text-anchor="middle" class="s">디스크 I/O 대역폭</text>
+    <text x="430" y="226" text-anchor="middle" class="s">"한 컨테이너가 서버 자원을</text><text x="430" y="246" text-anchor="middle" class="s">독차지하지 못하게"</text>
+
+    <rect x="580" y="10" width="270" height="260" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="715" y="36" text-anchor="middle" class="b">③ Union FS — "층층이 파일시스템"</text>
+    <text x="715" y="58" text-anchor="middle" class="s">읽기 전용 레이어 + 쓰기 레이어 합치기 (overlay2)</text>
+    <rect x="610" y="74" width="210" height="30" rx="5" fill="#fecaca" stroke="#dc2626"/><text x="715" y="94" text-anchor="middle" class="s">✏ 컨테이너 쓰기 층 (임시)</text>
+    <rect x="610" y="108" width="210" height="26" rx="5" fill="#bfdbfe" stroke="#1d63ed"/><text x="715" y="126" text-anchor="middle" class="s">앱 코드 층 (RO)</text>
+    <rect x="610" y="138" width="210" height="26" rx="5" fill="#ddd6fe" stroke="#7c3aed"/><text x="715" y="156" text-anchor="middle" class="s">패키지 층 (RO)</text>
+    <rect x="610" y="168" width="210" height="26" rx="5" fill="#fde68a" stroke="#ca8a04"/><text x="715" y="186" text-anchor="middle" class="s">베이스 OS 층 (RO)</text>
+    <text x="715" y="220" text-anchor="middle" class="s">Copy-on-Write: 읽기 전용 파일을 수정하면</text><text x="715" y="238" text-anchor="middle" class="s">쓰기 층으로 복사된 뒤 수정됨</text><text x="715" y="258" text-anchor="middle" class="s">→ 레이어 공유로 용량 절약</text>
+  </svg>
+  </figure>
+  <div class="tip">💡 컨테이너는 <b>호스트와 커널을 공유</b>합니다. 그래서 Linux 컨테이너는 Linux 커널이 필요하고, <b>Windows/macOS 의 Docker Desktop 은 내부에 작은 Linux VM(WSL 2 등)</b>을 띄워 그 안에서 컨테이너를 실행합니다. Windows 에서 <code>-v C:\..:/app</code> 형태로 Windows 폴더를 마운트하면 Linux 파일시스템보다 느릴 수 있으니, 성능이 중요하면 WSL 2 안의 폴더에 프로젝트를 두는 것이 좋습니다.</div>
+  <div class="grid2">
+    <div class="warn">⚠ <b>컨테이너 ≠ 완전한 보안 경계.</b> 커널을 공유하므로 VM 보다 격리가 약합니다. 신뢰할 수 없는 코드는 추가 격리(gVisor, Kata Containers, VM)를 고려하세요.</div>
+    <div class="tip">💡 <b>대안 도구:</b> Docker Desktop 은 기업 규모에 따라 유료 라이선스 조건이 있으니 확인하세요. Podman, Rancher Desktop, Colima 같은 대안도 있고, 대부분 같은 OCI 이미지를 사용합니다.</div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="buildadv">
+  <h2>13. 이미지 빌드 심화 — 작고, 빠르고, 안전하게</h2>
+
+  <h3>① 멀티 스테이지 빌드 ⭐ (이미지 크기를 극적으로 줄이기)</h3>
+  <p>빌드에는 컴파일러·개발 도구가 필요하지만 <b>실행에는 필요 없습니다</b>. 빌드용 단계와 실행용 단계를 나눠서 <b>결과물만 가져오면</b> 최종 이미지가 훨씬 작고 안전해집니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 270" width="860">
+    <rect x="10" y="20" width="340" height="190" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="180" y="46" text-anchor="middle" class="b">단계 1: builder (버려지는 단계)</text>
+    <rect x="30" y="60" width="300" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="180" y="80" text-anchor="middle" class="s">FROM node:20  (무거운 개발 이미지)</text>
+    <rect x="30" y="96" width="300" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="180" y="116" text-anchor="middle" class="s">devDependencies 설치, 소스 복사</text>
+    <rect x="30" y="132" width="300" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="180" y="152" text-anchor="middle" class="s">npm run build → dist/ 생성</text>
+    <text x="180" y="190" text-anchor="middle" class="s" style="fill:#dc2626">최종 이미지에 포함 ✗ (약 1GB)</text>
+    <path class="arr-g" d="M352 130 H438"/><text x="395" y="120" text-anchor="middle" class="s m b">COPY --from=builder</text><text x="395" y="150" text-anchor="middle" class="s">dist/ 만 복사</text>
+    <rect x="440" y="20" width="410" height="190" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="645" y="46" text-anchor="middle" class="b">단계 2: runtime (최종 이미지)</text>
+    <rect x="460" y="60" width="370" height="30" rx="6" fill="#fff" stroke="#16a34a"/><text x="645" y="80" text-anchor="middle" class="s">FROM node:20-alpine  (가벼운 실행 이미지)</text>
+    <rect x="460" y="96" width="370" height="30" rx="6" fill="#fff" stroke="#16a34a"/><text x="645" y="116" text-anchor="middle" class="s">COPY --from=builder /app/dist ./dist</text>
+    <rect x="460" y="132" width="370" height="30" rx="6" fill="#fff" stroke="#16a34a"/><text x="645" y="152" text-anchor="middle" class="s">USER node · CMD ["node","dist/main.js"]</text>
+    <text x="645" y="190" text-anchor="middle" class="s" style="fill:#16a34a">실행에 필요한 것만 → 훨씬 작고 공격 면적도 작음</text>
+    <text x="430" y="248" text-anchor="middle" class="s">언어별 효과: Go·Rust 는 정적 바이너리라 <tspan class="m">scratch</tspan>/distroless 까지 줄일 수 있어 수 MB 수준도 가능</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># Dockerfile — 멀티 스테이지 예시 (Node.js)</span>
+FROM node:20 AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+COPY --from=builder /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main.js"]</code></pre>
+
+  <h3>② 베이스 이미지 고르기</h3>
+  <table>
+    <tr><th>종류</th><th>특징</th><th>주의</th></tr>
+    <tr><td><code>node:20</code> (풀 이미지)</td><td>Debian 기반, 도구가 풍부하고 호환성 최고. 크기가 큼</td><td>학습·빌드 단계에 적합</td></tr>
+    <tr><td><code>*-slim</code></td><td>필요한 최소 패키지만 있는 Debian. 호환성과 크기의 균형</td><td>일부 도구 직접 설치 필요</td></tr>
+    <tr><td><code>*-alpine</code></td><td>매우 작은 Alpine Linux(musl libc). 수 MB 수준</td><td>glibc 전제의 네이티브 모듈에서 호환성 문제가 날 수 있음</td></tr>
+    <tr><td><b>distroless</b></td><td>셸·패키지 매니저도 없는 최소 런타임. 보안에 유리</td><td>디버깅이 어려움(셸 없음)</td></tr>
+    <tr><td><code>scratch</code></td><td>완전히 빈 이미지. 정적 바이너리(Go, Rust)용</td><td>CA 인증서·타임존 등을 직접 포함해야 함</td></tr>
+  </table>
+
+  <h3>③ ENTRYPOINT vs CMD, ARG vs ENV, COPY vs ADD</h3>
+  <div class="grid2">
+    <div>
+      <b>ENTRYPOINT 와 CMD</b>
+<pre><code>ENTRYPOINT ["python", "app.py"]   <span class="c"># 항상 실행되는 "실행 파일"</span>
+CMD ["--port", "8000"]            <span class="c"># 기본 "인자" (덮어쓰기 쉬움)</span>
+
+<span class="c"># docker run img              → python app.py --port 8000</span>
+<span class="c"># docker run img --port 9000  → python app.py --port 9000</span></code></pre>
+      CMD 만 쓰면 <code>docker run img bash</code> 처럼 명령 전체를 바꿀 수 있습니다. <b>JSON 배열(exec 형식)</b>을 쓰세요. 그래야 SIGTERM 이 앱에 직접 전달되어 정상 종료됩니다.
+    </div>
+    <div>
+      <b>ARG 와 ENV</b>
+<pre><code>ARG APP_VERSION=1.0         <span class="c"># 빌드할 때만 존재</span>
+ENV NODE_ENV=production     <span class="c"># 이미지·컨테이너 실행 중에도 존재</span>
+
+<span class="c"># docker build --build-arg APP_VERSION=2.0 .</span></code></pre>
+      <b>COPY vs ADD</b><br>단순 복사는 <code>COPY</code>. <code>ADD</code> 는 tar 자동 해제·URL 다운로드 기능이 있어 의도치 않은 동작이 생길 수 있으니 특별한 이유가 없으면 쓰지 마세요.
+    </div>
+  </div>
+  <div class="danger">🚫 <code>ARG</code>/<code>ENV</code> 로 비밀번호·토큰을 넣으면 <code>docker history</code> 나 이미지 메타데이터에서 <b>그대로 노출</b>됩니다. 빌드 시 비밀은 BuildKit 의 <code>--mount=type=secret</code> 을 사용하세요 (18장).</div>
+
+  <h3>④ 빌드 속도와 캐시 최적화</h3>
+<pre><code><span class="c"># BuildKit 캐시 마운트: 패키지 캐시를 빌드 사이에 재사용 (이미지에는 남지 않음)</span>
+RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
+
+<span class="c"># 여러 RUN 을 합쳐 레이어 수와 임시 파일을 줄이기</span>
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends curl \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*</code></pre>
+  <ul>
+    <li><b>변경이 적은 것을 위에, 자주 바뀌는 것을 아래에</b> (8장 캐시 규칙)</li>
+    <li><code>.dockerignore</code> 로 <code>node_modules</code>, <code>.git</code>, 빌드 산출물을 제외 → 빌드 컨텍스트 전송량 감소</li>
+    <li>최신 Docker 는 기본으로 <b>BuildKit</b> 을 사용합니다 (병렬 빌드, 캐시 마운트, 비밀 마운트 지원)</li>
+    <li>이미지 크기·레이어 확인: <code>docker history 이미지</code>, <code>docker image ls</code></li>
+  </ul>
+
+  <h3>⑤ 멀티 플랫폼 이미지 (buildx)</h3>
+  <p>Apple Silicon(ARM) Mac 에서 만든 이미지를 x86 서버에서 실행하면 오류가 날 수 있습니다. <b>buildx</b> 로 여러 CPU 아키텍처용 이미지를 한 번에 만들 수 있습니다.</p>
+<pre><code>docker buildx build --platform linux/amd64,linux/arm64 -t myrepo/app:1.0 --push .
+docker run --platform linux/amd64 myrepo/app:1.0     <span class="c"># 특정 플랫폼으로 강제 실행(에뮬레이션)</span></code></pre>
+
+  <h3>⑥ 그 밖의 유용한 Dockerfile 명령</h3>
+  <table>
+    <tr><th>명령</th><th>설명</th></tr>
+    <tr><td><code>USER</code></td><td>이후 명령·컨테이너 실행 사용자 지정 (root 로 실행하지 않기 → 18장)</td></tr>
+    <tr><td><code>HEALTHCHECK</code></td><td>컨테이너 상태 검사 명령 지정 (16장)</td></tr>
+    <tr><td><code>VOLUME</code></td><td>해당 경로를 볼륨으로 선언 (이미지가 데이터 경로를 알림)</td></tr>
+    <tr><td><code>LABEL</code></td><td>메타데이터(관리자, 버전, 소스 저장소)</td></tr>
+    <tr><td><code>STOPSIGNAL</code></td><td>종료 시 보낼 시그널 변경</td></tr>
+    <tr><td><code>SHELL</code></td><td>RUN 에서 쓸 셸 변경 (Windows 컨테이너 등)</td></tr>
+    <tr><td><code>ONBUILD</code></td><td>이 이미지를 베이스로 삼는 빌드에서 실행될 트리거 (잘 쓰지 않음)</td></tr>
+  </table>
+</section>
+
+<!-- 14 -->
+<section id="registry">
+  <h2>14. 레지스트리와 이미지 공유 — tag · push · pull</h2>
+  <p>이미지를 만든 뒤 다른 서버·팀원과 공유하려면 <b>레지스트리</b>에 올립니다. 이미지 이름의 구조부터 이해해 봅시다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <rect x="10" y="40" width="840" height="60" rx="10" fill="#0f172a"/>
+    <text x="30" y="78" style="font-family:Consolas,monospace;font-size:17px;fill:#e2e8f0"><tspan fill="#fbbf24">ghcr.io</tspan>/<tspan fill="#60a5fa">my-team</tspan>/<tspan fill="#34d399">web-api</tspan>:<tspan fill="#f472b6">1.4.2</tspan></text>
+    <text x="30" y="125" class="s" style="fill:#d97706">① 레지스트리 주소</text><text x="30" y="143" class="s">생략하면 Docker Hub(docker.io)</text>
+    <text x="215" y="125" class="s" style="fill:#2563eb">② 네임스페이스(계정/조직)</text><text x="215" y="143" class="s">Docker Hub 공식 이미지는 생략(예: nginx)</text>
+    <text x="470" y="125" class="s" style="fill:#059669">③ 저장소(Repository) 이름</text><text x="470" y="143" class="s">이미지의 이름</text>
+    <text x="680" y="125" class="s" style="fill:#db2777">④ 태그 (버전)</text><text x="680" y="143" class="s">생략하면 latest</text>
+    <text x="430" y="175" text-anchor="middle" class="s">추가로 <tspan class="m b">이미지@sha256:…</tspan> (다이제스트)는 내용이 바뀌면 값도 바뀌는 "불변 주소" 입니다</text>
+  </svg>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 180" width="860">
+    <rect x="10" y="40" width="150" height="80" rx="10" fill="#fff" stroke="#475569"/><text x="85" y="68" text-anchor="middle" class="b">내 PC</text><text x="85" y="90" text-anchor="middle" class="s m">docker build</text><text x="85" y="106" text-anchor="middle" class="s">로컬 이미지</text>
+    <path class="arr" d="M162 80 H238"/><text x="200" y="70" text-anchor="middle" class="s m">tag</text>
+    <rect x="240" y="40" width="160" height="80" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="320" y="68" text-anchor="middle" class="b">이름 붙이기</text><text x="320" y="90" text-anchor="middle" class="s m">myrepo/app:1.0</text><text x="320" y="106" text-anchor="middle" class="s">+ docker login</text>
+    <path class="arr" d="M402 80 H478"/><text x="440" y="70" text-anchor="middle" class="s m">push</text>
+    <rect x="480" y="30" width="170" height="100" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/><text x="565" y="58" text-anchor="middle" class="b">☁ 레지스트리</text><text x="565" y="80" text-anchor="middle" class="s">Docker Hub · GHCR</text><text x="565" y="98" text-anchor="middle" class="s">ECR · GCR · ACR</text><text x="565" y="116" text-anchor="middle" class="s">Harbor (사설)</text>
+    <path class="arr-g" d="M652 80 H728"/><text x="690" y="70" text-anchor="middle" class="s m">pull</text>
+    <rect x="730" y="40" width="120" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="790" y="68" text-anchor="middle" class="b">서버 / 팀원</text><text x="790" y="90" text-anchor="middle" class="s m">docker run</text><text x="790" y="106" text-anchor="middle" class="s">이미지 실행</text>
+  </svg>
+  </figure>
+<pre><code>docker login                                   <span class="c"># Docker Hub (다른 레지스트리: docker login ghcr.io)</span>
+docker tag app:latest myrepo/app:1.0           <span class="c"># 로컬 이미지에 새 이름(태그) 부여</span>
+docker tag app:latest myrepo/app:latest
+docker push myrepo/app:1.0
+docker pull myrepo/app:1.0
+docker logout
+
+<span class="c"># 사설 레지스트리를 로컬에서 직접 띄워 보기 (실습용)</span>
+docker run -d -p 5000:5000 --name registry registry:2
+docker tag app:latest localhost:5000/app:1.0 &amp;&amp; docker push localhost:5000/app:1.0</code></pre>
+
+  <h3>레지스트리 없이 이미지 옮기기</h3>
+<pre><code>docker save -o app.tar myrepo/app:1.0          <span class="c"># 이미지 → tar 파일 (폐쇄망 반입용)</span>
+docker load -i app.tar                         <span class="c"># tar → 이미지 복원</span>
+docker export web &gt; web-fs.tar                 <span class="c"># 컨테이너의 "파일시스템"만 추출 (이미지 이력 없음)</span>
+docker commit web myrepo/app:hotfix            <span class="c"># 컨테이너 상태를 이미지로 저장 (임시 용도, 재현성 낮아 비권장)</span></code></pre>
+
+  <h3>태그 전략 팁</h3>
+  <table>
+    <tr><th>방식</th><th>예</th><th>설명</th></tr>
+    <tr><td>시맨틱 버전</td><td><code>1.4.2</code>, <code>1.4</code>, <code>1</code></td><td>하나의 이미지에 여러 태그를 붙여 선택지를 제공</td></tr>
+    <tr><td>Git 커밋 해시</td><td><code>app:3f2a91c</code></td><td>어떤 코드로 만든 이미지인지 추적 가능 (CI 에서 추천)</td></tr>
+    <tr><td>환경 태그</td><td><code>app:staging</code></td><td>이동하는(mutable) 태그라 운영 배포에는 비권장</td></tr>
+    <tr><td>다이제스트 고정</td><td><code>app@sha256:…</code></td><td>가장 안전한 불변 참조 (재현성·보안 최고)</td></tr>
+  </table>
+  <div class="warn">⚠ <code>latest</code> 는 "가장 최신"이 아니라 <b>"태그를 안 붙였을 때의 기본 이름"</b>일 뿐입니다. 운영에서 <code>latest</code> 에 의존하면 어떤 버전이 떠 있는지 알 수 없습니다. 또 Docker Hub 는 익명 사용자의 이미지 pull 횟수를 제한할 수 있으니 CI 에서는 로그인해서 사용하세요.</div>
+</section>
+
+<!-- 15 -->
+<section id="netstorage">
+  <h2>15. 네트워크와 스토리지 심화</h2>
+
+  <h3>🌐 네트워크 드라이버 종류</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="10" y="10" width="270" height="135" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="145" y="34" text-anchor="middle" class="b">bridge (기본)</text>
+    <rect x="30" y="46" width="90" height="34" rx="6" fill="#fff" stroke="#16a34a"/><text x="75" y="68" text-anchor="middle" class="s">📦 A</text><rect x="170" y="46" width="90" height="34" rx="6" fill="#fff" stroke="#16a34a"/><text x="215" y="68" text-anchor="middle" class="s">📦 B</text>
+    <rect x="30" y="90" width="230" height="20" rx="5" fill="#93c5fd"/><text x="145" y="104" text-anchor="middle" class="s">가상 브리지 네트워크 (호스트 내부)</text>
+    <text x="145" y="128" text-anchor="middle" class="s">같은 호스트 컨테이너끼리 통신, 외부는 -p 로</text>
+
+    <rect x="295" y="10" width="270" height="135" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="34" text-anchor="middle" class="b">host</text>
+    <rect x="320" y="46" width="220" height="40" rx="6" fill="#fff" stroke="#16a34a"/><text x="430" y="70" text-anchor="middle" class="s">📦 컨테이너가 호스트 네트워크를 그대로 사용</text>
+    <text x="430" y="108" text-anchor="middle" class="s">-p 불필요, 격리 없음, 성능 유리</text><text x="430" y="128" text-anchor="middle" class="s">(주로 Linux 에서 사용)</text>
+
+    <rect x="580" y="10" width="270" height="135" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="715" y="34" text-anchor="middle" class="b">none</text>
+    <rect x="620" y="46" width="190" height="40" rx="6" fill="#fff" stroke="#dc2626"/><text x="715" y="70" text-anchor="middle" class="s">📦 네트워크 없음 (lo 만)</text>
+    <text x="715" y="108" text-anchor="middle" class="s">완전 차단이 필요한 배치 작업·보안용</text>
+
+    <rect x="10" y="160" width="410" height="130" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="215" y="184" text-anchor="middle" class="b">overlay</text>
+    <rect x="30" y="196" width="150" height="40" rx="6" fill="#fff" stroke="#7c3aed"/><text x="105" y="214" text-anchor="middle" class="s b">서버 1</text><text x="105" y="228" text-anchor="middle" class="s">📦 A</text>
+    <rect x="250" y="196" width="150" height="40" rx="6" fill="#fff" stroke="#7c3aed"/><text x="325" y="214" text-anchor="middle" class="s b">서버 2</text><text x="325" y="228" text-anchor="middle" class="s">📦 B</text>
+    <path class="arr2" d="M182 216 H248"/>
+    <text x="215" y="262" text-anchor="middle" class="s">여러 서버(Docker Swarm 등)의 컨테이너를 하나의 네트워크로</text><text x="215" y="278" text-anchor="middle" class="s">(대규모는 쿠버네티스의 CNI 가 담당)</text>
+
+    <rect x="435" y="160" width="415" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="642" y="184" text-anchor="middle" class="b">macvlan / ipvlan</text>
+    <text x="642" y="212" text-anchor="middle" class="s">컨테이너에 물리 네트워크의 고유 IP/MAC 부여</text>
+    <text x="642" y="232" text-anchor="middle" class="s">→ 기존 LAN 의 장비처럼 보이게 해야 할 때</text>
+    <text x="642" y="258" text-anchor="middle" class="s">(레거시 연동, 특수 목적)</text>
+  </svg>
+  </figure>
+  <table>
+    <tr><th></th><th>기본 bridge</th><th>사용자 정의 bridge ⭐</th></tr>
+    <tr><td>컨테이너 이름으로 DNS 통신</td><td>❌ (IP 로만, 또는 레거시 link)</td><td>✅ 이름으로 접속 가능</td></tr>
+    <tr><td>격리</td><td>모든 기본 컨테이너가 같은 망</td><td>네트워크별로 분리 가능</td></tr>
+    <tr><td>실시간 연결/해제</td><td>어려움</td><td><code>docker network connect/disconnect</code></td></tr>
+  </table>
+<pre><code>docker network create --driver bridge my-net
+docker network connect my-net web              <span class="c"># 실행 중인 컨테이너를 다른 네트워크에도 연결</span>
+docker network inspect my-net                  <span class="c"># 연결된 컨테이너·IP 확인</span>
+docker run -d --network host nginx             <span class="c"># host 네트워크 (Docker Desktop 에서는 동작이 다를 수 있음)</span>
+docker run -p 127.0.0.1:8080:80 nginx          <span class="c"># 내 PC 에서만 접속 가능하게 바인딩</span>
+docker port web                                <span class="c"># 컨테이너의 포트 매핑 확인</span></code></pre>
+  <div class="tip">💡 컨테이너 → 호스트(내 PC)의 서비스에 접속해야 할 때는 Docker Desktop 에서 <code>host.docker.internal</code> 이라는 특별한 주소를 쓸 수 있습니다. (Linux 에서는 <code>--add-host=host.docker.internal:host-gateway</code> 필요)</div>
+
+  <h3>💾 스토리지 3종 비교</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 240" width="860">
+    <rect x="30" y="20" width="800" height="60" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="430" y="46" text-anchor="middle" class="b">🖥 호스트 (내 PC / 서버)</text>
+    <rect x="50" y="100" width="230" height="120" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/><text x="165" y="124" text-anchor="middle" class="b">Volume</text><text x="165" y="146" text-anchor="middle" class="s">Docker 가 관리하는 영역</text><text x="165" y="164" text-anchor="middle" class="s m">/var/lib/docker/volumes</text><text x="165" y="186" text-anchor="middle" class="s">✔ DB·운영 데이터에 권장</text><text x="165" y="204" text-anchor="middle" class="s">✔ 백업·이동 쉬움</text>
+    <path class="arr2" d="M165 82 V98"/>
+    <rect x="315" y="100" width="230" height="120" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="430" y="124" text-anchor="middle" class="b">Bind Mount</text><text x="430" y="146" text-anchor="middle" class="s">호스트의 특정 폴더를 연결</text><text x="430" y="164" text-anchor="middle" class="s m">-v ./src:/app/src</text><text x="430" y="186" text-anchor="middle" class="s">✔ 개발 중 코드 실시간 반영</text><text x="430" y="204" text-anchor="middle" class="s">⚠ 호스트 경로에 의존</text>
+    <path class="arr2" d="M430 82 V98"/>
+    <rect x="580" y="100" width="230" height="120" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="695" y="124" text-anchor="middle" class="b">tmpfs</text><text x="695" y="146" text-anchor="middle" class="s">메모리(RAM)에만 저장</text><text x="695" y="164" text-anchor="middle" class="s m">--tmpfs /tmp</text><text x="695" y="186" text-anchor="middle" class="s">✔ 비밀·임시 파일, 빠름</text><text x="695" y="204" text-anchor="middle" class="s">⚠ 컨테이너 종료 시 사라짐</text>
+    <path class="arr2" d="M695 82 V98"/>
+  </svg>
+  </figure>
+<pre><code><span class="c"># 더 명시적인 --mount 문법 (실수 방지에 좋음)</span>
+docker run -d --mount type=volume,source=mydata,target=/var/lib/mysql mysql:8
+docker run -d --mount type=bind,source="$(pwd)",target=/app,readonly my-app   <span class="c"># 읽기 전용 마운트</span>
+docker run -d -v "$(pwd)":/app:ro my-app                                      <span class="c"># :ro 도 같은 의미</span>
+
+<span class="c"># 볼륨 백업 / 복원 (임시 컨테이너로 tar 만들기)</span>
+docker run --rm -v mydata:/data -v "$(pwd)":/backup alpine tar czf /backup/mydata.tgz -C /data .
+docker run --rm -v mydata:/data -v "$(pwd)":/backup alpine tar xzf /backup/mydata.tgz -C /data
+
+docker volume inspect mydata                   <span class="c"># 실제 저장 위치 등 확인</span>
+docker volume prune                            <span class="c"># 어떤 컨테이너도 쓰지 않는 볼륨 삭제 ⚠</span></code></pre>
+  <div class="warn">⚠ 바인드 마운트 시 컨테이너 안의 사용자와 호스트 파일 소유자(UID)가 달라서 <b>권한 오류</b>가 나는 일이 흔합니다. <code>--user</code> 로 UID 를 맞추거나 Dockerfile 의 <code>USER</code> 를 점검하세요. 또한 빈 볼륨을 이미지의 데이터가 있는 경로에 마운트하면 처음에는 이미지의 내용이 볼륨으로 복사되지만, 바인드 마운트는 호스트 폴더가 이미지 내용을 <b>가려버립니다</b>.</div>
+</section>
+
+<!-- 16 -->
+<section id="limits">
+  <h2>16. 자원 제한 · 재시작 정책 · 헬스체크</h2>
+
+  <h3>⚖ 자원 제한 (cgroups)</h3>
+  <p>제한이 없으면 컨테이너 하나가 호스트의 CPU·메모리를 독차지해 다른 서비스까지 멈출 수 있습니다.</p>
+<pre><code>docker run -d --name api \
+  --memory 512m --memory-swap 512m \   <span class="c"># 메모리 상한 (초과하면 OOM 으로 종료)</span>
+  --cpus 1.5 \                         <span class="c"># CPU 최대 1.5 코어</span>
+  --pids-limit 200 \                   <span class="c"># 프로세스 수 제한 (fork 폭탄 방어)</span>
+  myrepo/api:1.0
+
+docker stats                           <span class="c"># 실시간 사용량 (CPU%, MEM, NET, IO)</span>
+docker update --memory 1g api          <span class="c"># 실행 중 제한 변경</span></code></pre>
+  <table>
+    <tr><th>옵션</th><th>설명</th></tr>
+    <tr><td><code>--memory</code> / <code>-m</code></td><td>메모리 하드 리밋. 넘으면 커널 OOM Killer 가 프로세스를 종료(종료 코드 137)</td></tr>
+    <tr><td><code>--memory-reservation</code></td><td>소프트 리밋(경쟁 시 이 정도는 보장하려는 목표값)</td></tr>
+    <tr><td><code>--cpus</code></td><td>사용할 수 있는 CPU 양 (예: 0.5 = 반 코어)</td></tr>
+    <tr><td><code>--cpu-shares</code></td><td>경쟁 시 상대적 가중치</td></tr>
+    <tr><td><code>--pids-limit</code></td><td>컨테이너 내 최대 프로세스 수</td></tr>
+    <tr><td><code>--ulimit</code></td><td>파일 디스크립터 수 등 ulimit 값</td></tr>
+  </table>
+  <div class="tip">💡 컨테이너가 <b>종료 코드 137</b> 로 죽었다면 대부분 메모리 초과(OOM) 또는 <code>docker kill</code>(SIGKILL) 때문입니다. <code>docker inspect -f '{{.State.OOMKilled}}' 이름</code> 으로 OOM 여부를 확인할 수 있습니다.</div>
+
+  <h3>🔁 재시작 정책 (Restart Policy)</h3>
+  <p>서버가 재부팅되거나 컨테이너가 죽었을 때 자동으로 다시 띄울지 정합니다. (쿠버네티스 없이도 간단한 자가 복구가 가능)</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <rect x="10" y="20" width="200" height="150" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="110" y="46" text-anchor="middle" class="b m">no (기본)</text><text x="110" y="72" text-anchor="middle" class="s">자동 재시작 안 함</text><text x="110" y="100" text-anchor="middle" class="s">일회성 작업용</text>
+    <rect x="225" y="20" width="200" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="325" y="46" text-anchor="middle" class="b m">on-failure[:N]</text><text x="325" y="72" text-anchor="middle" class="s">비정상 종료(코드 ≠ 0)일 때만</text><text x="325" y="90" text-anchor="middle" class="s">최대 N번 재시도</text><text x="325" y="118" text-anchor="middle" class="s">배치 작업용</text>
+    <rect x="440" y="20" width="200" height="150" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="540" y="46" text-anchor="middle" class="b m">always</text><text x="540" y="72" text-anchor="middle" class="s">항상 재시작</text><text x="540" y="90" text-anchor="middle" class="s">내가 수동으로 stop 해도</text><text x="540" y="108" text-anchor="middle" class="s">Docker 재시작 시 다시 시작</text>
+    <rect x="655" y="20" width="195" height="150" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="752" y="46" text-anchor="middle" class="b m">unless-stopped ⭐</text><text x="752" y="72" text-anchor="middle" class="s">항상 재시작하되</text><text x="752" y="90" text-anchor="middle" class="s">내가 stop 한 것은 유지</text><text x="752" y="118" text-anchor="middle" class="s">서버 서비스 대부분에 적합</text>
+  </svg>
+  </figure>
+<pre><code>docker run -d --restart unless-stopped --name web nginx</code></pre>
+
+  <h3>💓 헬스체크 (HEALTHCHECK)</h3>
+  <p>프로세스가 떠 있어도 앱이 먹통일 수 있습니다. 헬스체크로 컨테이너가 <b>healthy / unhealthy</b> 인지 판단합니다.</p>
+<pre><code><span class="c"># Dockerfile 에 정의</span>
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:3000/health || exit 1
+
+<span class="c"># 확인</span>
+docker ps                                       <span class="c"># STATUS 에 (healthy) / (unhealthy) 표시</span>
+docker inspect --format '{{json .State.Health}}' web</code></pre>
+  <div class="warn">⚠ 일반 Docker 만으로는 <b>unhealthy 라고 해서 자동으로 재시작되지는 않습니다</b>(상태 표시와 Compose 의존성 제어용). 자동 조치까지 원하면 Swarm/쿠버네티스 같은 오케스트레이터나 별도 도구가 필요합니다. 이미지에 <code>curl</code> 이 없다면 <code>wget</code> 이나 앱 자체 명령으로 검사하세요.</div>
+</section>
+
+<!-- 17 -->
+<section id="observe">
+  <h2>17. 로그 · 모니터링 · 디버깅</h2>
+
+  <h3>📋 로그 보기</h3>
+<pre><code>docker logs web                     <span class="c"># 전체 로그</span>
+docker logs -f web                  <span class="c"># 실시간 (follow)</span>
+docker logs --tail 100 web          <span class="c"># 마지막 100줄</span>
+docker logs --since 10m -t web      <span class="c"># 최근 10분, 타임스탬프 포함</span></code></pre>
+  <p>컨테이너 앱은 로그를 파일이 아니라 <b>표준 출력(stdout/stderr)</b>으로 내보내야 <code>docker logs</code> 와 로그 수집 도구가 읽을 수 있습니다.</p>
+  <div class="warn">⚠ 기본 로그 드라이버(<code>json-file</code>)는 <b>로그 파일이 무한히 커질 수 있습니다</b>. 크기·개수 제한을 꼭 설정하세요.</div>
+<pre><code><span class="c"># 컨테이너별</span>
+docker run -d --log-opt max-size=10m --log-opt max-file=3 nginx
+
+<span class="c"># 전체 기본값: /etc/docker/daemon.json (Docker Desktop 은 설정 화면의 Docker Engine 탭)</span>
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" }
+}</code></pre>
+  <p>그 밖의 로그 드라이버: <code>local</code>(회전 기본 제공), <code>journald</code>, <code>syslog</code>, <code>fluentd</code>, <code>gelf</code> 등 → 중앙 로그 시스템(ELK, Loki 등)으로 전송할 때 사용합니다.</p>
+
+  <h3>📊 상태 확인 도구 모음</h3>
+  <table>
+    <tr><th>명령</th><th>용도</th></tr>
+    <tr><td><code>docker ps -a</code></td><td>멈춘 컨테이너까지 목록과 종료 상태 확인</td></tr>
+    <tr><td><code>docker stats</code></td><td>CPU·메모리·네트워크·디스크 I/O 실시간 사용량</td></tr>
+    <tr><td><code>docker top 이름</code></td><td>컨테이너 안에서 돌고 있는 프로세스</td></tr>
+    <tr><td><code>docker inspect 이름</code></td><td>설정·네트워크·마운트·종료 코드 등 모든 상세 정보(JSON). <code>-f '{{.NetworkSettings.IPAddress}}'</code> 처럼 일부만 추출</td></tr>
+    <tr><td><code>docker events</code></td><td>Docker 이벤트(start, die, oom 등)를 실시간으로 관찰</td></tr>
+    <tr><td><code>docker diff 이름</code></td><td>컨테이너가 이미지 대비 바꾼 파일 목록</td></tr>
+    <tr><td><code>docker cp 이름:/경로 ./</code></td><td>컨테이너 ↔ 호스트 파일 복사</td></tr>
+    <tr><td><code>docker system df</code></td><td>이미지·컨테이너·볼륨·빌드 캐시의 디스크 사용량</td></tr>
+  </table>
+
+  <h3>🔍 문제 해결 순서도</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="300" y="10" width="260" height="44" rx="22" fill="#fee2e2" stroke="#dc2626"/><text x="430" y="37" text-anchor="middle" class="b">컨테이너가 이상하다!</text>
+    <path class="arr" d="M430 56 V76"/>
+    <rect x="300" y="78" width="260" height="46" rx="10" fill="#dbeafe" stroke="#1d63ed"/><text x="430" y="98" text-anchor="middle" class="s b m">docker ps -a</text><text x="430" y="114" text-anchor="middle" class="s">Up 인가? Exited(코드)인가? Restarting?</text>
+    <path class="arr" d="M360 126 L170 160"/><path class="arr" d="M430 126 V160"/><path class="arr" d="M500 126 L690 160"/>
+    <rect x="30" y="162" width="280" height="110" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="170" y="184" text-anchor="middle" class="b">Exited / Restarting</text><text x="170" y="206" text-anchor="middle" class="s m">docker logs --tail 50 이름</text><text x="170" y="226" text-anchor="middle" class="s">종료 코드: 0 정상 · 1 앱 오류</text><text x="170" y="244" text-anchor="middle" class="s">125~127 명령 오류 · 137 OOM/kill</text><text x="170" y="262" text-anchor="middle" class="s">(CMD, 환경변수, 의존 서비스 확인)</text>
+    <rect x="320" y="162" width="220" height="110" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="430" y="184" text-anchor="middle" class="b">Up 인데 접속 안 됨</text><text x="430" y="206" text-anchor="middle" class="s m">docker port 이름</text><text x="430" y="226" text-anchor="middle" class="s">-p 매핑 / 앱이 0.0.0.0 에서</text><text x="430" y="244" text-anchor="middle" class="s">대기하는지(127.0.0.1 ✗)</text><text x="430" y="262" text-anchor="middle" class="s">방화벽·같은 네트워크 확인</text>
+    <rect x="550" y="162" width="280" height="110" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="690" y="184" text-anchor="middle" class="b">안에서 직접 확인하고 싶다</text><text x="690" y="206" text-anchor="middle" class="s m">docker exec -it 이름 sh</text><text x="690" y="226" text-anchor="middle" class="s">환경변수 <tspan class="m">env</tspan>, 파일 <tspan class="m">ls</tspan>, 통신 <tspan class="m">curl</tspan></text><text x="690" y="244" text-anchor="middle" class="s">죽는 컨테이너는 임시로</text><text x="690" y="262" text-anchor="middle" class="s m">docker run -it --entrypoint sh 이미지</text>
+  </svg>
+  </figure>
+
+  <h3>🧹 정리 (디스크 확보)</h3>
+<pre><code>docker system df                   <span class="c"># 무엇이 용량을 차지하는지</span>
+docker container prune             <span class="c"># 멈춘 컨테이너 삭제</span>
+docker image prune                 <span class="c"># 이름 없는(dangling) 이미지 삭제  (-a: 사용 안 하는 모든 이미지)</span>
+docker builder prune               <span class="c"># 빌드 캐시 삭제</span>
+docker volume prune                <span class="c"># 안 쓰는 볼륨 삭제 ⚠ 데이터 손실 주의</span>
+docker system prune                <span class="c"># 위 항목(볼륨 제외)을 한 번에</span></code></pre>
+  <div class="tip">💡 운영 환경의 컨테이너 모니터링은 <b>cAdvisor + Prometheus + Grafana</b> 조합이나 Datadog 같은 SaaS 를 많이 씁니다. 컨테이너 수가 많아지면 쿠버네티스의 관측 도구(<a href="kubernetes-guide.html#debug">쿠버네티스 가이드 19장</a>)를 참고하세요.</div>
+</section>
+
+<!-- 18 -->
+<section id="security">
+  <h2>18. Docker 보안 — 꼭 지켜야 할 것들</h2>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="20" y="10" width="820" height="260" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="430" y="34" text-anchor="middle" class="b">보안은 여러 겹으로 (Defense in Depth)</text>
+    <rect x="40" y="50" width="250" height="205" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="165" y="76" text-anchor="middle" class="b">① 이미지 보안</text>
+    <text x="55" y="102" class="s">• 신뢰하는 베이스 이미지 사용</text><text x="55" y="122" class="s">• 버전 고정, 정기 재빌드·패치</text><text x="55" y="142" class="s">• 취약점 스캔 (Docker Scout, Trivy)</text><text x="55" y="162" class="s">• 멀티스테이지로 도구 제거</text><text x="55" y="182" class="s">• 비밀 값 이미지에 굽지 않기</text><text x="55" y="202" class="s">• 불필요한 패키지·셸 제거</text>
+    <rect x="305" y="50" width="250" height="205" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="76" text-anchor="middle" class="b">② 컨테이너 실행 보안</text>
+    <text x="320" y="102" class="s">• <tspan class="m">USER</tspan> 로 비루트 실행</text><text x="320" y="122" class="s">• <tspan class="m">--read-only</tspan> 루트 FS</text><text x="320" y="142" class="s">• <tspan class="m">--cap-drop ALL</tspan> 필요한 것만 add</text><text x="320" y="162" class="s">• <tspan class="m">--security-opt no-new-privileges</tspan></text><text x="320" y="182" class="s">• <tspan class="m">--privileged</tspan> 사용 금지</text><text x="320" y="202" class="s">• 자원 제한 (--memory 등)</text>
+    <rect x="570" y="50" width="250" height="205" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="695" y="76" text-anchor="middle" class="b">③ 호스트·네트워크</text>
+    <text x="585" y="102" class="s">• <tspan class="m">docker.sock</tspan> 마운트 금지</text><text x="585" y="122" class="s">• 필요한 포트만, 127.0.0.1 바인딩</text><text x="585" y="142" class="s">• 사용자 정의 네트워크로 분리</text><text x="585" y="162" class="s">• 호스트 OS·Docker 최신 패치</text><text x="585" y="182" class="s">• Rootless 모드 검토</text><text x="585" y="202" class="s">• 로그·감사 활성화</text>
+  </svg>
+  </figure>
+
+<pre><code><span class="c"># 보안을 강화한 실행 예시</span>
+docker run -d --name api \
+  --user 1000:1000 \
+  --read-only --tmpfs /tmp \
+  --cap-drop ALL --cap-add NET_BIND_SERVICE \
+  --security-opt no-new-privileges \
+  --memory 512m --pids-limit 200 \
+  -p 127.0.0.1:8080:8080 \
+  myrepo/api:1.0</code></pre>
+
+  <h3>🚨 특히 위험한 것 3가지</h3>
+  <div class="danger">
+    <b>1. <code>-v /var/run/docker.sock:/var/run/docker.sock</code></b> — Docker 소켓을 컨테이너에 넘기면 그 컨테이너가 <b>호스트의 모든 컨테이너(사실상 root)</b>를 제어할 수 있습니다. CI 도구 등에서 편해서 쓰지만 반드시 위험을 이해하고 사용하세요.<br>
+    <b>2. <code>--privileged</code></b> — 거의 모든 격리를 해제합니다. 정말 필요한 특수 상황 외에는 금지.<br>
+    <b>3. 컨테이너를 root 로 실행</b> — 컨테이너 탈출 취약점이 있을 때 호스트 root 로 이어질 위험이 커집니다. Dockerfile 에서 <code>USER</code> 를 지정하세요.
+  </div>
+  <div class="warn">⚠ <code>-p 8080:80</code> 처럼 포트를 게시하면 Linux 에서 Docker 가 자체적으로 방화벽(iptables) 규칙을 추가하므로, <b>ufw 같은 호스트 방화벽 설정을 우회해 외부에 노출</b>될 수 있습니다. 내부용 서비스는 <code>127.0.0.1:포트:포트</code> 로 바인딩하거나 DB 는 포트를 아예 게시하지 마세요.</div>
+
+  <h3>🔑 비밀(Secret) 다루기</h3>
+  <table>
+    <tr><th>상황</th><th>방법</th></tr>
+    <tr><td>빌드 중 비밀 필요 (private npm 토큰 등)</td><td>BuildKit secret: <code>RUN --mount=type=secret,id=npmrc cat /run/secrets/npmrc …</code> + <code>docker build --secret id=npmrc,src=.npmrc .</code> → 이미지 레이어에 남지 않음</td></tr>
+    <tr><td>실행 시 비밀 주입</td><td><code>--env-file</code>(파일은 git 에 올리지 않기), Compose 의 <code>secrets:</code>, 오케스트레이터의 Secret 기능</td></tr>
+    <tr><td>실수로 이미지에 넣었다면</td><td>이미지를 지워도 이미 배포했다면 유출로 간주 → <b>키를 즉시 폐기·재발급</b></td></tr>
+  </table>
+<pre><code>docker scout quickview myrepo/api:1.0      <span class="c"># Docker Scout 로 취약점 요약 (Docker Desktop/CLI 플러그인)</span>
+trivy image myrepo/api:1.0                 <span class="c"># 오픈소스 스캐너 Trivy</span>
+docker history --no-trunc myrepo/api:1.0   <span class="c"># 레이어에 비밀이 노출됐는지 점검</span></code></pre>
+  <div class="tip">💡 <b>Rootless Docker</b>(데몬 자체를 일반 사용자 권한으로 실행)와 <b>Docker Content Trust / 이미지 서명</b>(Cosign 등)도 운영 보안을 높이는 선택지입니다. 조직의 요구 수준에 맞춰 검토하세요.</div>
+</section>
+
+<!-- 19 -->
+<section id="composeadv">
+  <h2>19. Compose 심화와 CI/CD · 개발 환경</h2>
+
+  <h3>① 실전 compose.yaml 한눈에</h3>
+<pre><code>services:
+  web:
+    build:
+      context: .
+      target: runtime                 <span class="c"># 멀티스테이지의 특정 단계 선택</span>
+    image: myrepo/web:${TAG:-dev}     <span class="c"># .env 의 TAG 변수 사용 (없으면 dev)</span>
+    ports: ["127.0.0.1:3000:3000"]
+    env_file: .env                    <span class="c"># 환경변수 파일</span>
+    depends_on:
+      db:
+        condition: service_healthy    <span class="c"># db 가 healthy 가 된 뒤에 시작</span>
+    restart: unless-stopped
+    networks: [backend]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_pw
+    secrets: [db_pw]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 5
+    networks: [backend]
+
+  adminer:
+    image: adminer
+    profiles: ["debug"]               <span class="c"># --profile debug 일 때만 실행</span>
+    ports: ["127.0.0.1:8081:8080"]
+
+networks:
+  backend:
+volumes:
+  dbdata:
+secrets:
+  db_pw:
+    file: ./secrets/db_pw.txt</code></pre>
+  <table>
+    <tr><th>기능</th><th>설명</th></tr>
+    <tr><td><code>depends_on</code> + <code>condition</code></td><td>단순히 "시작 순서"가 아니라 <b>healthy</b> 가 될 때까지 기다리게 할 수 있음 (DB 준비 전 앱이 죽는 문제 해결)</td></tr>
+    <tr><td><code>.env</code> 와 <code>${VAR}</code></td><td>같은 폴더의 <code>.env</code> 를 Compose 가 자동으로 읽어 변수 치환. 환경별 값 분리</td></tr>
+    <tr><td><code>profiles</code></td><td>디버그·모니터링 같은 선택 서비스를 필요할 때만 실행</td></tr>
+    <tr><td><code>compose.override.yaml</code></td><td>기본 파일 위에 자동으로 덧입혀지는 개발용 설정(바인드 마운트, 디버그 포트). 운영은 <code>-f compose.yaml -f compose.prod.yaml</code> 로 조합</td></tr>
+    <tr><td><code>secrets</code></td><td>파일 기반 비밀을 컨테이너의 <code>/run/secrets/…</code> 에 읽기 전용으로 제공</td></tr>
+  </table>
+<pre><code>docker compose config                         <span class="c"># 변수 치환·병합이 끝난 최종 설정 보기 (디버깅 필수!)</span>
+docker compose --profile debug up -d          <span class="c"># 프로파일 활성화</span>
+docker compose up -d --scale web=3            <span class="c"># web 을 3개로 (포트 충돌 주의, 앞단 로드밸런서 필요)</span>
+docker compose run --rm web npm test          <span class="c"># 일회성 명령 실행 후 컨테이너 삭제</span>
+docker compose exec db psql -U postgres       <span class="c"># 실행 중 서비스에 접속</span>
+docker compose watch                          <span class="c"># 파일 변경 시 자동 동기화/재빌드 (compose.yaml 의 develop.watch 설정 필요)</span></code></pre>
+
+  <h3>② CI/CD — 이미지를 자동으로 빌드·배포</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 120" width="860">
+    <g class="s">
+      <rect x="10" y="30" width="120" height="60" rx="10" fill="#fff" stroke="#475569"/><text x="70" y="55" text-anchor="middle" class="b" style="font-size:12.5px">git push</text><text x="70" y="73" text-anchor="middle">코드 변경</text>
+      <rect x="150" y="30" width="130" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="215" y="55" text-anchor="middle" class="b" style="font-size:12.5px">CI 서버</text><text x="215" y="73" text-anchor="middle">테스트 실행</text>
+      <rect x="300" y="30" width="130" height="60" rx="10" fill="#dbeafe" stroke="#1d63ed"/><text x="365" y="55" text-anchor="middle" class="b" style="font-size:12.5px">이미지 빌드</text><text x="365" y="73" text-anchor="middle">docker build</text>
+      <rect x="450" y="30" width="130" height="60" rx="10" fill="#faf5ff" stroke="#9333ea"/><text x="515" y="55" text-anchor="middle" class="b" style="font-size:12.5px">레지스트리</text><text x="515" y="73" text-anchor="middle">push (태그=커밋)</text>
+      <rect x="600" y="30" width="120" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="660" y="55" text-anchor="middle" class="b" style="font-size:12.5px">서버 배포</text><text x="660" y="73" text-anchor="middle">pull + 재시작</text>
+      <rect x="740" y="30" width="110" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="795" y="55" text-anchor="middle" class="b" style="font-size:12.5px">서비스 ✔</text><text x="795" y="73" text-anchor="middle">새 버전 운영</text>
+    </g>
+    <path class="arr" d="M132 60 H148"/><path class="arr" d="M282 60 H298"/><path class="arr" d="M432 60 H448"/><path class="arr" d="M582 60 H598"/><path class="arr" d="M722 60 H738"/>
+  </svg>
+  </figure>
+<pre><code><span class="c"># .github/workflows/docker.yml — GitHub Actions 예시 (액션 버전은 최신 문서에서 확인)</span>
+name: build-and-push
+on:
+  push:
+    branches: [main]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}     <span class="c"># 비밀번호 대신 액세스 토큰 사용</span>
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: myrepo/app:${{ github.sha }},myrepo/app:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max</code></pre>
+
+  <h3>③ 개발 환경으로서의 Docker</h3>
+  <ul>
+    <li><b>Dev Container:</b> VS Code 등에서 <code>.devcontainer/devcontainer.json</code> 으로 "프로젝트 전용 개발 환경 컨테이너"를 정의 → 신규 팀원이 열자마자 같은 환경 구성</li>
+    <li><b>의존 서비스 로컬 실행:</b> DB·Redis·메시지 큐를 Compose 로 띄워 로컬 설치 없이 개발</li>
+    <li><b>일회용 도구:</b> <code>docker run --rm -v "$(pwd)":/w -w /w node:20 npm test</code> 처럼 특정 버전 도구를 설치 없이 실행</li>
+  </ul>
+
+  <h3>④ 한 대를 넘어서면: Swarm 과 Kubernetes</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 150" width="860">
+    <rect x="10" y="20" width="270" height="110" rx="12" fill="#dbeafe" stroke="#1d63ed" stroke-width="2"/><text x="145" y="46" text-anchor="middle" class="b">Docker / Compose</text><text x="145" y="70" text-anchor="middle" class="s">서버 1대 · 개발 · 소규모</text><text x="145" y="90" text-anchor="middle" class="s">단순하고 가볍다</text><text x="145" y="110" text-anchor="middle" class="s">자동 복구·확장 한계</text>
+    <path class="arr" d="M282 75 H318"/>
+    <rect x="320" y="20" width="220" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="430" y="46" text-anchor="middle" class="b">Docker Swarm</text><text x="430" y="70" text-anchor="middle" class="s">Docker 내장 오케스트레이션</text><text x="430" y="90" text-anchor="middle" class="s">배우기 쉬움, 기능·생태계는</text><text x="430" y="108" text-anchor="middle" class="s">제한적 (점유율 낮음)</text>
+    <path class="arr" d="M542 75 H578"/>
+    <rect x="580" y="20" width="270" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="715" y="46" text-anchor="middle" class="b">☸ Kubernetes</text><text x="715" y="70" text-anchor="middle" class="s">업계 표준 오케스트레이션</text><text x="715" y="90" text-anchor="middle" class="s">자가치유·오토스케일·롤링업데이트</text><text x="715" y="110" text-anchor="middle" class="s"><tspan style="fill:#2563eb">→ 쿠버네티스 가이드에서 계속</tspan></text>
+  </svg>
+  </figure>
+  <div class="tip">💡 다음 단계: <a href="kubernetes-guide.html"><b>쿠버네티스 가이드</b></a> — 이 문서에서 만든 이미지를 수십~수백 개의 컨테이너로 운영하는 방법을 그림으로 설명합니다.</div>
+</section>
+
+<!-- 12 -->
+<section id="cheat">
+  <h2>20. 치트시트 · 문제 해결 · 학습 순서</h2>
+
+  <h3>한눈에 보는 명령어</h3>
+  <table>
+    <tr><th>목적</th><th>명령어</th></tr>
+    <tr><td>이미지</td><td><code>docker pull</code> · <code>docker images</code> · <code>docker build -t 이름 .</code> · <code>docker rmi</code></td></tr>
+    <tr><td>실행</td><td><code>docker run -d -p 8080:80 --name n 이미지</code></td></tr>
+    <tr><td>상태 확인</td><td><code>docker ps</code> · <code>docker ps -a</code> · <code>docker logs -f n</code> · <code>docker stats</code></td></tr>
+    <tr><td>들어가기</td><td><code>docker exec -it n bash</code> (alpine 이미지는 <code>sh</code>)</td></tr>
+    <tr><td>중지/삭제</td><td><code>docker stop n</code> · <code>docker rm n</code> · <code>docker rm -f n</code></td></tr>
+    <tr><td>데이터</td><td><code>docker volume ls</code> · <code>-v 볼륨:/경로</code></td></tr>
+    <tr><td>Compose</td><td><code>docker compose up -d</code> · <code>down</code> · <code>logs</code> · <code>ps</code></td></tr>
+    <tr><td>이미지 공유</td><td><code>docker tag 원본 새이름</code> · <code>docker login</code> · <code>docker push/pull</code> · <code>docker save/load</code> (14장)</td></tr>
+    <tr><td>빌드 심화</td><td><code>docker build -t 이름 .</code> · <code>--target 단계</code> · <code>docker buildx build --platform …</code> · <code>docker history</code> (13장)</td></tr>
+    <tr><td>자원·재시작</td><td><code>--memory</code> · <code>--cpus</code> · <code>--restart unless-stopped</code> · <code>docker update</code> (16장)</td></tr>
+    <tr><td>진단</td><td><code>docker inspect</code> · <code>docker top</code> · <code>docker events</code> · <code>docker diff</code> · <code>docker cp</code> · <code>docker system df</code> (17장)</td></tr>
+    <tr><td>보안 실행</td><td><code>--user</code> · <code>--read-only</code> · <code>--cap-drop ALL</code> · <code>--security-opt no-new-privileges</code> (18장)</td></tr>
+    <tr><td>Compose 심화</td><td><code>docker compose config</code> · <code>--profile</code> · <code>run --rm</code> · <code>exec</code> · <code>--scale</code> (19장)</td></tr>
+    <tr><td>대청소</td><td><code>docker system prune</code> (안 쓰는 컨테이너·이미지·네트워크 정리, 볼륨 제외)</td></tr>
+  </table>
+
+  <h3>자주 만나는 문제</h3>
+  <table>
+    <tr><th>증상</th><th>원인 &amp; 해결</th></tr>
+    <tr><td><code>Cannot connect to the Docker daemon</code></td><td>Docker Desktop이 실행 중이 아닙니다. 앱을 켜고 초록불을 기다리세요.</td></tr>
+    <tr><td><code>port is already allocated</code></td><td>그 포트를 다른 프로그램/컨테이너가 사용 중. <code>-p 8081:80</code> 처럼 다른 포트 사용</td></tr>
+    <tr><td>컨테이너가 켜지자마자 꺼짐 (Exited)</td><td><code>docker logs 이름</code> 으로 에러 확인. 메인 프로세스가 끝났거나 오류가 난 것</td></tr>
+    <tr><td>브라우저에서 접속이 안 됨</td><td><code>-p</code> 누락 여부, 앱이 <code>127.0.0.1</code> 이 아닌 <code>0.0.0.0</code> 에서 대기하는지 확인</td></tr>
+    <tr><td>수정한 코드가 반영 안 됨</td><td>이미지를 다시 빌드해야 합니다 (<code>--build</code>), 또는 바인드 마운트 사용</td></tr>
+    <tr><td>DB 데이터가 사라짐</td><td>볼륨 없이 사용했거나 <code>down -v</code> 를 실행함 → 9장 참고</td></tr>
+    <tr><td>디스크가 가득 참</td><td><code>docker system df</code> 로 확인 후 <code>docker system prune</code></td></tr>
+  </table>
+
+  <h3>마음 편한 습관 6가지</h3>
+  <ol>
+    <li>컨테이너는 <b>"언제든 지우고 다시 만들 수 있는 일회용품"</b>으로 생각하기 — 중요한 데이터는 반드시 볼륨에</li>
+    <li>이미지 태그에 <code>latest</code> 대신 <b>구체적인 버전</b> 사용</li>
+    <li><b>컨테이너 하나에 프로세스 하나</b> (웹/DB/캐시는 각각 분리)</li>
+    <li>비밀번호·키는 이미지에 굽지 말고 <b>환경변수로 주입</b></li>
+    <li>이미지는 <code>alpine</code> 같은 <b>가벼운 베이스</b>로 시작하고 <code>.dockerignore</code> 활용</li>
+    <li>컨테이너 안에 들어가서(<code>exec</code>) 직접 고친 내용은 컨테이너를 지우면 사라지므로, <b>고칠 땐 Dockerfile을 수정</b>하기</li>
+  </ol>
+
+  <h3>추천 학습 순서</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 110" width="860">
+    <g class="s">
+      <rect x="10" y="25" width="130" height="60" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="75" y="50" text-anchor="middle" class="b" style="font-size:12.5px">1. run / ps / stop</text><text x="75" y="70" text-anchor="middle">기본 조작</text>
+      <rect x="160" y="25" width="130" height="60" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="225" y="50" text-anchor="middle" class="b" style="font-size:12.5px">2. -p 포트 연결</text><text x="225" y="70" text-anchor="middle">nginx 띄우기</text>
+      <rect x="310" y="25" width="130" height="60" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="375" y="50" text-anchor="middle" class="b" style="font-size:12.5px">3. -v 볼륨</text><text x="375" y="70" text-anchor="middle">DB 데이터 보존</text>
+      <rect x="460" y="25" width="130" height="60" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="525" y="50" text-anchor="middle" class="b" style="font-size:12.5px">4. Dockerfile</text><text x="525" y="70" text-anchor="middle">내 앱 컨테이너화</text>
+      <rect x="610" y="25" width="130" height="60" rx="10" fill="#eff6ff" stroke="#1d63ed"/><text x="675" y="50" text-anchor="middle" class="b" style="font-size:12.5px">5. Compose</text><text x="675" y="70" text-anchor="middle">앱+DB 한 번에</text>
+      <rect x="760" y="25" width="95" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="807" y="50" text-anchor="middle" class="b" style="font-size:12.5px">6. 배포</text><text x="807" y="70" text-anchor="middle">CI/CD, 클라우드</text>
+    </g>
+    <path class="arr" d="M142 55 H158"/><path class="arr" d="M292 55 H308"/><path class="arr" d="M442 55 H458"/><path class="arr" d="M592 55 H608"/><path class="arr" d="M742 55 H758"/>
+  </svg>
+  </figure>
+  <div class="tip">💡 처음에는 <code>docker run</code> 으로 nginx, mysql, redis 같은 공식 이미지를 이것저것 띄워 보며 손에 익히는 것이 가장 빠른 길입니다. 망가뜨려도 <code>docker rm -f</code> 한 번이면 처음으로 돌아가니 부담 없이 실험해 보세요!</div>
+</section>
+
+<section id="refs">
+  <h2>21. 참고하면 좋은 사이트와 책</h2>
+  <p>주소와 출판 정보는 작성 시점 기준입니다. 열리지 않거나 달라졌다면 제목으로 검색해 보세요.</p>
+
+  <h3>🎮 직접 해보며 배우기</h3>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Play with Docker (실습 환경)</span><span class="d">설치 없이 브라우저에서 Docker 를 실습할 수 있는 환경과 실습 과제 모음(Labs). 로그인이 필요할 수 있습니다.</span><a href="https://labs.play-with-docker.com" target="_blank" rel="noopener">labs.play-with-docker.com</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Docker Docs — Get started</span><span class="d">공식 입문 가이드. 컨테이너 실행, 이미지 빌드, Compose 까지 단계별로 안내합니다.</span><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">docs.docker.com/get-started</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Docker Hub</span><span class="d">공식 이미지(nginx, mysql, redis, node 등)를 찾고 사용법·태그 목록을 읽는 곳. 이미지마다 사용 예시가 있습니다.</span><a href="https://hub.docker.com" target="_blank" rel="noopener">hub.docker.com</a></div>
+  </div>
+
+  <h3>📘 레퍼런스와 책</h3>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Dockerfile / Compose 레퍼런스</span><span class="d">Dockerfile 명령, Compose 파일 문법의 정확한 정의. 막힐 때 가장 먼저 확인하세요.</span><a href="https://docs.docker.com/reference/" target="_blank" rel="noopener">docs.docker.com/reference</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Dockerfile 모범 사례</span><span class="d">이미지 크기 줄이기, 캐시 활용, 보안 등 실무 팁(멀티 스테이지 빌드 포함)을 다룹니다.</span><a href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">docs.docker.com/build/building/best-practices</a></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span>Docker Deep Dive</span><span class="d">Nigel Poulton 저. 개념부터 이미지·컨테이너·네트워크·볼륨·Compose 까지 쉽게 풀어 설명하는 입문서. 개정판이 꾸준히 나옵니다.</span></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span><span class="badge kr">한국어</span>시작하세요! 도커/쿠버네티스</span><span class="d">용찬호 저 (위키북스). 한국어로 도커와 쿠버네티스를 차례로 배우고 싶을 때 선택할 수 있는 책입니다. 판본은 서점에서 확인하세요.</span></div>
+  </div>
+
+  <h3>➡ 다음 단계로 배울 것</h3>
+  <div class="refs">
+    <div class="ref"><span class="t">멀티 스테이지 빌드</span><span class="d">빌드용 환경과 실행용 환경을 분리해 이미지를 아주 작게 만드는 기법.</span></div>
+    <div class="ref"><span class="t"><a href="kubernetes-guide.html" style="font-size:1em">Kubernetes (쿠버네티스) — 이 시리즈의 다음 가이드 ➡</a></span><span class="d">수십~수백 개의 컨테이너를 여러 서버에서 자동으로 운영하는 오케스트레이션 도구.</span><a href="https://kubernetes.io/ko/docs/home/" target="_blank" rel="noopener">kubernetes.io/ko/docs</a></div>
+    <div class="ref"><span class="t">CI/CD 와 컨테이너 배포</span><span class="d">GitHub Actions 등으로 이미지를 자동 빌드·푸시하고 서버에 배포하는 흐름.</span></div>
+    <div class="ref"><span class="t">컨테이너 보안</span><span class="d">비루트 사용자 실행, 이미지 취약점 스캔, 시크릿 관리 같은 운영 필수 주제.</span></div>
+  </div>
+  <div class="tip">💡 추천 순서: <b>이 가이드로 개념 → Play with Docker 에서 따라 하기 → 내 프로젝트를 Dockerfile + Compose 로 컨테이너화 → Dockerfile 모범 사례로 개선</b></div>
+</section>
+
+</main>
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&act.scrollIntoView&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+</body>
+</html>

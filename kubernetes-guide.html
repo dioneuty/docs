@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 Kubernetes (쿠버네티스) 완전 정복</title>
+<style>
+:root{
+  --bg:#f3f6fc; --card:#fff; --ink:#1f2937; --mute:#6b7280; --line:#e0e6f2;
+  --main:#326ce5; --main-d:#1e4db7; --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:260px;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#0f2a6b,#326ce5 65%,#60a5fa);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.92}
+nav{position:fixed;top:0;left:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:20px 12px}
+nav::before{content:"☸ Kubernetes 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:7px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.9rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#eaf0fd;color:var(--main-d)}
+nav a.active{background:#dce8fc;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0f7ff;border-left:5px solid var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#edf2fb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{position:sticky;width:auto;bottom:auto;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 12px}
+  nav::before,nav .grp{display:none}
+  nav a{display:inline-block;border-left:0;border-bottom:3px solid transparent;border-radius:0;margin:0;padding:12px 10px}
+  nav a.active{background:none;border-bottom-color:var(--main)}
+  section{scroll-margin-top:60px}
+}
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+/* ===== 다크모드 / 테마 토글 / 참고자료 ===== */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+</head>
+<body>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<nav>
+  <div class="grp">입문</div>
+  <a href="#why">1. 왜 쿠버네티스?</a>
+  <a href="#arch">2. 전체 아키텍처</a>
+  <a href="#declarative">3. 선언형 모델·YAML</a>
+  <a href="#kubectl">4. 실습 환경·kubectl</a>
+  <div class="grp">워크로드</div>
+  <a href="#pod">5. Pod</a>
+  <a href="#deploy">6. Deployment</a>
+  <a href="#probe">7. 헬스체크·종료</a>
+  <a href="#others">8. StatefulSet·Job 등</a>
+  <div class="grp">네트워크·설정·저장</div>
+  <a href="#service">9. Service</a>
+  <a href="#ingress">10. Ingress·Gateway</a>
+  <a href="#config">11. ConfigMap·Secret</a>
+  <a href="#storage">12. 스토리지</a>
+  <div class="grp">운영</div>
+  <a href="#ns">13. Namespace·Label</a>
+  <a href="#sched">14. 스케줄링·리소스</a>
+  <a href="#scale">15. 오토스케일링</a>
+  <a href="#netpol">16. 네트워크 심화</a>
+  <a href="#rbac">17. 보안·RBAC</a>
+  <a href="#deploytools">18. Helm·GitOps</a>
+  <a href="#debug">19. 관측·디버깅</a>
+  <a href="#ops">20. 운영·클라우드</a>
+  <div class="grp">정리</div>
+  <a href="#cheat">21. 치트시트·로드맵</a>
+  <a href="#refs">22. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>☸ 그림으로 배우는 Kubernetes</h1>
+  <p>컨테이너를 "대규모로, 자동으로" 운영하는 기술 — 개념부터 배포·스케일링·보안·디버깅까지 한 문서로</p>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section id="why">
+  <h2>1. 쿠버네티스는 왜 필요할까?</h2>
+  <p>Docker로 컨테이너 하나를 실행하는 건 쉽습니다. 그런데 서비스가 커지면 이런 고민이 생깁니다.</p>
+  <ul>
+    <li>컨테이너가 <b>수십~수백 개</b>인데 어느 서버에 띄우지?</li>
+    <li>컨테이너나 서버가 <b>죽으면</b> 누가 다시 살리지? (새벽 3시에도!)</li>
+    <li>접속자가 몰리면 컨테이너를 <b>자동으로 늘리고</b>, 한가하면 줄일 수 없을까?</li>
+    <li>서비스를 <b>멈추지 않고</b> 새 버전으로 바꾸고, 문제가 생기면 즉시 되돌릴 수 없을까?</li>
+    <li>컨테이너 IP는 계속 바뀌는데, 서로 어떻게 <b>찾아서 통신</b>하지?</li>
+  </ul>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <text x="215" y="22" text-anchor="middle" class="b" style="font-size:15px">😵 사람이 직접 운영</text>
+    <rect x="20" y="35" width="390" height="250" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <g>
+      <rect x="40" y="55" width="100" height="100" rx="8" fill="#fff" stroke="#94a3b8"/><text x="90" y="75" text-anchor="middle" class="s b">서버 1</text>
+      <rect x="52" y="85" width="34" height="24" rx="4" fill="#bfdbfe"/><rect x="94" y="85" width="34" height="24" rx="4" fill="#bfdbfe"/><rect x="52" y="115" width="34" height="24" rx="4" fill="#bfdbfe"/>
+      <rect x="155" y="55" width="100" height="100" rx="8" fill="#fff" stroke="#dc2626" stroke-dasharray="4 3"/><text x="205" y="75" text-anchor="middle" class="s b" style="fill:#dc2626">서버 2 (다운!)</text>
+      <rect x="167" y="85" width="34" height="24" rx="4" fill="#fecaca"/><rect x="209" y="85" width="34" height="24" rx="4" fill="#fecaca"/>
+      <rect x="270" y="55" width="100" height="100" rx="8" fill="#fff" stroke="#94a3b8"/><text x="320" y="75" text-anchor="middle" class="s b">서버 3</text>
+      <rect x="282" y="85" width="34" height="24" rx="4" fill="#bfdbfe"/>
+    </g>
+    <text x="215" y="190" text-anchor="middle" class="s">👨‍💻 "서버 2 죽었네… 컨테이너를 서버 3에 수동으로 옮기자"</text>
+    <text x="215" y="212" text-anchor="middle" class="s">👨‍💻 "트래픽 폭주… 밤새 컨테이너 늘리기"</text>
+    <text x="215" y="234" text-anchor="middle" class="s">👨‍💻 "배포할 땐 서비스를 잠깐 내려야 해요"</text>
+    <text x="215" y="262" text-anchor="middle" class="s" style="fill:#dc2626">사람이 계속 붙어 있어야 함 😭</text>
+
+    <text x="645" y="22" text-anchor="middle" class="b" style="font-size:15px">😄 쿠버네티스가 운영</text>
+    <rect x="450" y="35" width="390" height="250" rx="10" fill="#eff6ff" stroke="#326ce5"/>
+    <rect x="470" y="50" width="350" height="46" rx="10" fill="#326ce5"/><text x="645" y="70" text-anchor="middle" class="w">☸ Kubernetes</text><text x="645" y="86" text-anchor="middle" class="s" style="fill:#dbeafe">"컨테이너 5개를 항상 유지해!" (원하는 상태만 선언)</text>
+    <path class="arr" d="M520 98 V120"/><path class="arr" d="M645 98 V120"/><path class="arr" d="M770 98 V120"/>
+    <rect x="470" y="122" width="100" height="70" rx="8" fill="#fff" stroke="#94a3b8"/><text x="520" y="140" text-anchor="middle" class="s b">서버 1</text><rect x="482" y="150" width="34" height="24" rx="4" fill="#bbf7d0"/><rect x="522" y="150" width="34" height="24" rx="4" fill="#bbf7d0"/>
+    <rect x="595" y="122" width="100" height="70" rx="8" fill="#fff" stroke="#dc2626" stroke-dasharray="4 3"/><text x="645" y="140" text-anchor="middle" class="s b" style="fill:#dc2626">서버 2 ✗</text><text x="645" y="166" text-anchor="middle" class="s">(자동 감지)</text>
+    <rect x="720" y="122" width="100" height="70" rx="8" fill="#fff" stroke="#94a3b8"/><text x="770" y="140" text-anchor="middle" class="s b">서버 3</text><rect x="732" y="150" width="34" height="24" rx="4" fill="#bbf7d0"/><rect x="772" y="150" width="34" height="24" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+    <path class="arr-g dash" d="M630 120 Q700 105 780 148"/><text x="700" y="108" text-anchor="middle" class="s" style="fill:#16a34a">자동 재배치</text>
+    <text x="645" y="222" text-anchor="middle" class="s">✔ 자동 복구  ✔ 자동 확장/축소  ✔ 무중단 배포</text>
+    <text x="645" y="244" text-anchor="middle" class="s">✔ 서비스 발견·로드밸런싱  ✔ 설정·비밀 관리</text>
+    <text x="645" y="270" text-anchor="middle" class="s" style="fill:#16a34a">사람은 "원하는 상태"만 말하면 됨 ✨</text>
+  </svg>
+  </figure>
+
+  <div class="story">🎼 <b>오케스트라 비유:</b> 컨테이너는 연주자, 쿠버네티스는 지휘자입니다. 지휘자가 "바이올린 5명, 항상 유지!" 라고 정하면, 한 명이 쓰러져도 다른 연주자가 자리를 채우고, 곡이 바뀌어도 연주가 끊기지 않습니다. <b>Kubernetes(K8s)</b> 는 그리스어 "조타수"에서 왔고, 'K'와 's' 사이에 8글자라 <b>K8s</b> 라고 줄여 부릅니다. 원래 Google 의 내부 시스템(Borg) 경험에서 출발했고, 지금은 CNCF 가 관리하는 오픈소스입니다.</div>
+
+  <h3>쿠버네티스가 해 주는 일 한눈에</h3>
+  <table>
+    <tr><th>기능</th><th>설명</th></tr>
+    <tr><td>🔁 자가 치유 (Self-healing)</td><td>죽은 컨테이너 재시작, 죽은 노드의 워크로드를 다른 노드로 이동, 헬스체크 실패 시 트래픽 차단</td></tr>
+    <tr><td>📈 자동 확장 (Auto scaling)</td><td>CPU 사용률 등 지표에 따라 Pod 개수·노드 개수를 자동 조절</td></tr>
+    <tr><td>🚀 롤링 업데이트 / 롤백</td><td>구 버전을 조금씩 새 버전으로 교체, 문제 시 이전 버전으로 되돌리기</td></tr>
+    <tr><td>🌐 서비스 디스커버리 & 로드밸런싱</td><td>고정된 이름/주소로 접속하면 살아있는 Pod들에 분산</td></tr>
+    <tr><td>🗂 설정·비밀 관리</td><td>이미지를 다시 빌드하지 않고 설정·비밀번호를 주입</td></tr>
+    <tr><td>💾 스토리지 오케스트레이션</td><td>로컬 디스크·클라우드 디스크를 필요할 때 자동 연결</td></tr>
+    <tr><td>🧩 확장성</td><td>CRD·Operator 로 DB 운영 같은 도메인 지식까지 자동화</td></tr>
+  </table>
+  <div class="tip">💡 <b>꼭 알아야 할 전제:</b> 쿠버네티스는 컨테이너를 만드는 도구가 아니라 <b>컨테이너(이미지)를 운영하는 플랫폼</b>입니다. 먼저 <a href="docker-guide.html">Docker 가이드</a>의 이미지·컨테이너 개념을 익히면 훨씬 쉽습니다. 작은 서비스 한두 개라면 쿠버네티스가 과할 수 있다는 점도 기억하세요.</div>
+</section>
+
+<!-- 2 -->
+<section id="arch">
+  <h2>2. 전체 아키텍처 — 컨트롤 플레인과 노드</h2>
+  <p>쿠버네티스 <b>클러스터</b>는 크게 <b>두뇌(컨트롤 플레인)</b>와 <b>일꾼(워커 노드)</b>로 나뉩니다. 여러 대의 서버를 하나의 거대한 컴퓨터처럼 쓰는 구조예요.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 880 470" width="880">
+    <!-- user -->
+    <rect x="20" y="20" width="150" height="60" rx="10" fill="#fff" stroke="#475569"/><text x="95" y="46" text-anchor="middle" class="b">👤 개발자 / 운영자</text><text x="95" y="66" text-anchor="middle" class="s m">kubectl apply -f …</text>
+    <path class="arr" d="M172 50 H278"/>
+
+    <!-- control plane -->
+    <rect x="280" y="10" width="590" height="190" rx="14" fill="#eaf0fd" stroke="#326ce5" stroke-width="2"/>
+    <text x="575" y="32" text-anchor="middle" class="b" style="fill:#1e4db7">🧠 컨트롤 플레인 (Control Plane) — 클러스터의 두뇌</text>
+    <rect x="300" y="48" width="170" height="64" rx="10" fill="#326ce5"/><text x="385" y="74" text-anchor="middle" class="w">API Server</text><text x="385" y="94" text-anchor="middle" class="s" style="fill:#dbeafe">모든 요청의 단일 창구</text>
+    <rect x="490" y="48" width="170" height="64" rx="10" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="575" y="74" text-anchor="middle" class="b">etcd</text><text x="575" y="94" text-anchor="middle" class="s">클러스터 상태 저장소(DB)</text>
+    <rect x="680" y="48" width="170" height="64" rx="10" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="765" y="74" text-anchor="middle" class="b">Scheduler</text><text x="765" y="94" text-anchor="middle" class="s">Pod 를 둘 노드를 결정</text>
+    <rect x="300" y="126" width="260" height="62" rx="10" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="430" y="152" text-anchor="middle" class="b">Controller Manager</text><text x="430" y="172" text-anchor="middle" class="s">현재 상태 → 원하는 상태로 맞추는 컨트롤러들</text>
+    <rect x="580" y="126" width="270" height="62" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="715" y="152" text-anchor="middle" class="b">Cloud Controller Manager</text><text x="715" y="172" text-anchor="middle" class="s">(클라우드 사용 시) LB·디스크·노드 연동</text>
+    <path class="arr2" d="M472 80 H488"/><path class="arr2" d="M662 80 H678"/>
+
+    <!-- nodes -->
+    <path class="arr2" d="M385 202 V250"/><path class="arr2" d="M575 202 V250"/><path class="arr2" d="M765 202 V250"/>
+    <text x="150" y="238" class="s" style="fill:#475569">각 노드의 kubelet 이</text><text x="150" y="254" class="s" style="fill:#475569">API Server 와 통신</text>
+
+    <rect x="20" y="258" width="270" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="155" y="280" text-anchor="middle" class="b" style="fill:#166534">🖥 워커 노드 1</text>
+    <rect x="35" y="292" width="115" height="40" rx="8" fill="#fff" stroke="#16a34a"/><text x="92" y="310" text-anchor="middle" class="s b">kubelet</text><text x="92" y="324" text-anchor="middle" class="s">Pod 실행·보고</text>
+    <rect x="160" y="292" width="115" height="40" rx="8" fill="#fff" stroke="#16a34a"/><text x="217" y="310" text-anchor="middle" class="s b">kube-proxy</text><text x="217" y="324" text-anchor="middle" class="s">Service 네트워크</text>
+    <rect x="35" y="340" width="240" height="30" rx="8" fill="#fff" stroke="#16a34a"/><text x="155" y="360" text-anchor="middle" class="s b">컨테이너 런타임 (containerd / CRI-O)</text>
+    <rect x="35" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="70" y="410" text-anchor="middle" class="s b">Pod</text><text x="70" y="426" text-anchor="middle" class="s">📦📦</text>
+    <rect x="115" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="150" y="410" text-anchor="middle" class="s b">Pod</text><text x="150" y="426" text-anchor="middle" class="s">📦</text>
+    <rect x="195" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="230" y="410" text-anchor="middle" class="s b">Pod</text><text x="230" y="426" text-anchor="middle" class="s">📦</text>
+
+    <rect x="305" y="258" width="270" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="440" y="280" text-anchor="middle" class="b" style="fill:#166534">🖥 워커 노드 2</text>
+    <rect x="320" y="292" width="115" height="40" rx="8" fill="#fff" stroke="#16a34a"/><text x="377" y="310" text-anchor="middle" class="s b">kubelet</text><text x="377" y="324" text-anchor="middle" class="s">Pod 실행·보고</text>
+    <rect x="445" y="292" width="115" height="40" rx="8" fill="#fff" stroke="#16a34a"/><text x="502" y="310" text-anchor="middle" class="s b">kube-proxy</text><text x="502" y="324" text-anchor="middle" class="s">Service 네트워크</text>
+    <rect x="320" y="340" width="240" height="30" rx="8" fill="#fff" stroke="#16a34a"/><text x="440" y="360" text-anchor="middle" class="s b">컨테이너 런타임</text>
+    <rect x="320" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="355" y="410" text-anchor="middle" class="s b">Pod</text><text x="355" y="426" text-anchor="middle" class="s">📦</text>
+    <rect x="400" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="435" y="410" text-anchor="middle" class="s b">Pod</text><text x="435" y="426" text-anchor="middle" class="s">📦📦</text>
+    <rect x="480" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="515" y="410" text-anchor="middle" class="s b">Pod</text><text x="515" y="426" text-anchor="middle" class="s">📦</text>
+
+    <rect x="590" y="258" width="270" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="725" y="280" text-anchor="middle" class="b" style="fill:#166534">🖥 워커 노드 3</text>
+    <text x="725" y="310" text-anchor="middle" class="s">kubelet · kube-proxy · 런타임</text>
+    <rect x="605" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="640" y="410" text-anchor="middle" class="s b">Pod</text><text x="640" y="426" text-anchor="middle" class="s">📦</text>
+    <rect x="685" y="380" width="70" height="66" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="720" y="410" text-anchor="middle" class="s b">Pod</text><text x="720" y="426" text-anchor="middle" class="s">📦</text>
+    <text x="810" y="418" text-anchor="middle" class="s">…</text>
+  </svg>
+  <figcaption>실제 운영 환경에서는 컨트롤 플레인도 보통 3대 이상으로 이중화합니다 (고가용성)</figcaption>
+  </figure>
+
+  <h3>구성 요소 역할 정리</h3>
+  <table>
+    <tr><th>구성 요소</th><th>위치</th><th>비유</th><th>하는 일</th></tr>
+    <tr><td><b>kube-apiserver</b></td><td>컨트롤 플레인</td><td>접수 창구</td><td>모든 요청(kubectl, 컨트롤러, kubelet)이 거치는 REST API. 인증·인가·검증 후 etcd 에 저장</td></tr>
+    <tr><td><b>etcd</b></td><td>컨트롤 플레인</td><td>장부(기록부)</td><td>분산 키-값 저장소. 클러스터의 <b>모든 상태</b>가 여기에 있어서 백업이 매우 중요</td></tr>
+    <tr><td><b>kube-scheduler</b></td><td>컨트롤 플레인</td><td>배정 담당</td><td>아직 노드가 없는 Pod 를 감시하다가 자원·조건에 맞는 최적의 노드에 배정</td></tr>
+    <tr><td><b>kube-controller-manager</b></td><td>컨트롤 플레인</td><td>관리자들</td><td>Deployment/ReplicaSet/Node/Job 등 컨트롤러가 "현재 상태 ≠ 원하는 상태"를 계속 맞춤</td></tr>
+    <tr><td><b>kubelet</b></td><td>각 노드</td><td>현장 반장</td><td>배정된 Pod 를 런타임으로 실제 실행하고 상태를 API Server 에 보고, 헬스체크 수행</td></tr>
+    <tr><td><b>kube-proxy</b></td><td>각 노드</td><td>교환원</td><td>Service 의 가상 IP 로 온 트래픽을 실제 Pod 로 전달하는 규칙(iptables/IPVS 등) 관리</td></tr>
+    <tr><td><b>컨테이너 런타임</b></td><td>각 노드</td><td>엔진</td><td>컨테이너를 실제로 실행 (containerd, CRI-O). Docker Engine 직접 지원(dockershim)은 1.24 에서 제거됨</td></tr>
+  </table>
+
+  <h3>kubectl apply 한 번에 일어나는 일</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 880 250" width="880">
+    <g class="s">
+      <rect x="10" y="30" width="125" height="86" rx="10" fill="#fff" stroke="#475569"/><text x="72" y="52" text-anchor="middle" class="b" style="font-size:12.5px">① 요청</text><text x="72" y="72" text-anchor="middle">kubectl apply</text><text x="72" y="88" text-anchor="middle">Deployment(3개)</text>
+      <rect x="155" y="30" width="125" height="86" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="217" y="52" text-anchor="middle" class="b" style="font-size:12.5px">② API Server</text><text x="217" y="72" text-anchor="middle">인증·검증 후</text><text x="217" y="88" text-anchor="middle">etcd 에 저장</text>
+      <rect x="300" y="30" width="125" height="86" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="362" y="52" text-anchor="middle" class="b" style="font-size:12.5px">③ 컨트롤러</text><text x="362" y="72" text-anchor="middle">ReplicaSet → Pod</text><text x="362" y="88" text-anchor="middle">3개 객체 생성</text>
+      <rect x="445" y="30" width="125" height="86" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="507" y="52" text-anchor="middle" class="b" style="font-size:12.5px">④ Scheduler</text><text x="507" y="72" text-anchor="middle">각 Pod 를 둘</text><text x="507" y="88" text-anchor="middle">노드를 결정</text>
+      <rect x="590" y="30" width="125" height="86" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="652" y="52" text-anchor="middle" class="b" style="font-size:12.5px">⑤ kubelet</text><text x="652" y="72" text-anchor="middle">이미지 pull 후</text><text x="652" y="88" text-anchor="middle">컨테이너 실행</text>
+      <rect x="735" y="30" width="135" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="802" y="52" text-anchor="middle" class="b" style="font-size:12.5px">⑥ Running ✅</text><text x="802" y="72" text-anchor="middle">상태를 보고하고</text><text x="802" y="88" text-anchor="middle">계속 감시</text>
+    </g>
+    <path class="arr" d="M137 73 H153"/><path class="arr" d="M282 73 H298"/><path class="arr" d="M427 73 H443"/><path class="arr" d="M572 73 H588"/><path class="arr" d="M717 73 H733"/>
+    <text x="440" y="165" text-anchor="middle" class="s">핵심: 모든 구성 요소는 <tspan class="b">API Server 를 통해서만</tspan> 대화합니다. (서로 직접 통신 ✗)</text>
+    <text x="440" y="188" text-anchor="middle" class="s">각 컨트롤러는 API Server 를 "관찰(watch)"하다가 자기 할 일이 생기면 움직입니다.</text>
+    <text x="440" y="214" text-anchor="middle" class="s" style="fill:#7c3aed">→ 이 구조 덕분에 일부 컴포넌트가 잠시 죽어도 시스템이 스스로 복구합니다.</text>
+  </svg>
+  </figure>
+</section>
+
+<!-- 3 -->
+<section id="declarative">
+  <h2>3. 선언형 모델 — "무엇을 원하는지"만 말하세요</h2>
+  <p>쿠버네티스의 가장 중요한 철학입니다. "컨테이너를 3개 실행해라"(명령형)가 아니라 <b>"컨테이너가 항상 3개 있는 상태를 원해"(선언형)</b>라고 YAML 에 적습니다. 그러면 쿠버네티스가 <b>현재 상태</b>를 계속 비교하면서 <b>원하는 상태(Desired State)</b>와 같아지도록 알아서 맞춥니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="20" y="30" width="210" height="80" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="125" y="58" text-anchor="middle" class="b">📝 원하는 상태 (Spec)</text><text x="125" y="80" text-anchor="middle" class="s">replicas: 3</text><text x="125" y="96" text-anchor="middle" class="s">image: myapp:2.0</text>
+    <rect x="20" y="170" width="210" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="125" y="198" text-anchor="middle" class="b">📊 현재 상태 (Status)</text><text x="125" y="220" text-anchor="middle" class="s">실행 중 Pod: 2개</text><text x="125" y="236" text-anchor="middle" class="s">(하나가 죽음)</text>
+
+    <rect x="330" y="85" width="200" height="110" rx="55" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+    <text x="430" y="125" text-anchor="middle" class="b">🔄 컨트롤러</text><text x="430" y="146" text-anchor="middle" class="s">끝없이 비교·조정</text><text x="430" y="162" text-anchor="middle" class="s">(Reconciliation Loop)</text>
+    <path class="arr" d="M232 70 Q300 70 342 108"/><path class="arr" d="M232 210 Q300 210 342 172"/>
+    <text x="290" y="62" class="s">"3개여야 해"</text><text x="290" y="232" class="s">"지금 2개네?"</text>
+
+    <path class="arr-g" d="M532 140 H628"/><text x="580" y="130" text-anchor="middle" class="s" style="fill:#16a34a">차이 발견!</text>
+    <rect x="630" y="95" width="210" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="735" y="125" text-anchor="middle" class="b">➕ Pod 1개 새로 생성</text><text x="735" y="148" text-anchor="middle" class="s">현재 3개 = 원하는 3개</text><text x="735" y="166" text-anchor="middle" class="s" style="fill:#16a34a">✔ 일치 → 대기하며 계속 감시</text>
+    <path class="arr dash" d="M735 187 Q735 262 125 262 Q60 262 60 252" style="fill:none"/>
+    <text x="440" y="276" text-anchor="middle" class="s">이 루프는 24시간 계속 돕니다 → 그래서 "자가 치유"가 가능합니다</text>
+  </svg>
+  </figure>
+
+  <table>
+    <tr><th></th><th>명령형 (Imperative)</th><th>선언형 (Declarative) ⭐</th></tr>
+    <tr><td>방식</td><td>"이 컨테이너 하나 실행해"를 순서대로 지시</td><td>"이런 상태가 되게 해줘"를 파일에 기술</td></tr>
+    <tr><td>예시</td><td><code>kubectl run</code>, <code>kubectl scale</code>, <code>kubectl create</code></td><td><code>kubectl apply -f deployment.yaml</code></td></tr>
+    <tr><td>장점</td><td>빠른 실험·학습</td><td>Git 으로 이력 관리, 재현·리뷰·자동화(GitOps) 가능</td></tr>
+  </table>
+
+  <h3>쿠버네티스 YAML 의 4가지 기본 필드</h3>
+  <p>모든 쿠버네티스 오브젝트는 같은 뼈대를 가집니다.</p>
+<pre><code>apiVersion: apps/v1          <span class="c"># ① 이 오브젝트가 속한 API 그룹/버전</span>
+kind: Deployment             <span class="c"># ② 오브젝트 종류 (Pod, Service, Deployment …)</span>
+metadata:                    <span class="c"># ③ 이름, 네임스페이스, 라벨 등 "식별 정보"</span>
+  name: web
+  labels:
+    app: web
+spec:                        <span class="c"># ④ 원하는 상태 (종류마다 내용이 다름)</span>
+  replicas: 3
+  ...</code></pre>
+  <figure class="fig">
+  <svg viewBox="0 0 800 130" width="800">
+    <rect x="20" y="20" width="170" height="90" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="105" y="48" text-anchor="middle" class="b m">apiVersion</text><text x="105" y="70" text-anchor="middle" class="s">어떤 버전의 API 로</text><text x="105" y="86" text-anchor="middle" class="s">해석할까?</text>
+    <rect x="210" y="20" width="170" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="295" y="48" text-anchor="middle" class="b m">kind</text><text x="295" y="70" text-anchor="middle" class="s">무엇을 만들까?</text><text x="295" y="86" text-anchor="middle" class="s">(Pod? Service?)</text>
+    <rect x="400" y="20" width="170" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="485" y="48" text-anchor="middle" class="b m">metadata</text><text x="485" y="70" text-anchor="middle" class="s">이름은? 라벨은?</text><text x="485" y="86" text-anchor="middle" class="s">어느 네임스페이스?</text>
+    <rect x="590" y="20" width="190" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="685" y="48" text-anchor="middle" class="b m">spec</text><text x="685" y="70" text-anchor="middle" class="s">어떤 상태를 원하나?</text><text x="685" y="86" text-anchor="middle" class="s">(+ 시스템이 채우는 status)</text>
+  </svg>
+  </figure>
+  <div class="tip">💡 YAML 의 필드가 기억나지 않을 땐 <code>kubectl explain deployment.spec</code> 처럼 터미널에서 바로 설명을 볼 수 있습니다. YAML 은 <b>들여쓰기(공백 2칸)</b>가 문법이므로 탭을 쓰면 안 됩니다.</div>
+</section>
+
+<!-- 4 -->
+<section id="kubectl">
+  <h2>4. 실습 환경 만들기와 kubectl</h2>
+
+  <h3>내 PC 에서 쿠버네티스 클러스터 만들기</h3>
+  <table>
+    <tr><th>도구</th><th>특징</th><th>시작 명령</th></tr>
+    <tr><td><b>Docker Desktop</b></td><td>설정에서 Kubernetes 를 켜기만 하면 단일 노드 클러스터. 가장 쉬움</td><td>Settings → Kubernetes → Enable</td></tr>
+    <tr><td><b>minikube</b></td><td>단일 노드 로컬 클러스터의 대표 도구, 애드온(ingress, metrics-server 등) 지원</td><td><code>minikube start</code></td></tr>
+    <tr><td><b>kind</b></td><td>"Kubernetes IN Docker". 컨테이너를 노드로 삼아 멀티 노드 구성이 가볍고 빠름</td><td><code>kind create cluster</code></td></tr>
+    <tr><td><b>k3s / k3d</b></td><td>경량 쿠버네티스. 라즈베리파이·엣지·소규모 서버에 적합</td><td>k3s 설치 스크립트 / <code>k3d cluster create</code></td></tr>
+    <tr><td><b>클라우드 매니지드</b></td><td>EKS(AWS), GKE(Google), AKS(Azure). 컨트롤 플레인을 클라우드가 운영 (20장)</td><td>각 클라우드 콘솔/CLI</td></tr>
+  </table>
+  <div class="tip">💡 처음엔 <b>Docker Desktop 의 Kubernetes</b> 또는 <b>kind</b> 를 추천합니다. 어차피 <code>kubectl</code> 명령은 모두 같아요.</div>
+
+  <h3>kubectl — 클러스터와 대화하는 리모컨</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 140" width="860">
+    <rect x="20" y="30" width="190" height="80" rx="10" fill="#fff" stroke="#475569"/><text x="115" y="58" text-anchor="middle" class="b">⌨ kubectl</text><text x="115" y="80" text-anchor="middle" class="s">내 PC 의 CLI 도구</text>
+    <path class="arr" d="M212 70 H328"/><text x="270" y="60" text-anchor="middle" class="s">REST 요청</text>
+    <rect x="330" y="30" width="200" height="80" rx="10" fill="#326ce5"/><text x="430" y="58" text-anchor="middle" class="w">API Server</text><text x="430" y="80" text-anchor="middle" class="s" style="fill:#dbeafe">~/.kube/config 의 주소로</text>
+    <path class="arr" d="M532 70 H648"/>
+    <rect x="650" y="30" width="190" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="58" text-anchor="middle" class="b">☸ 클러스터</text><text x="745" y="80" text-anchor="middle" class="s">조회·생성·수정·삭제</text>
+  </svg>
+  <figcaption>접속 정보(클러스터 주소·인증서·사용자)는 <code>~/.kube/config</code> 파일의 <b>context</b> 로 관리됩니다</figcaption>
+  </figure>
+
+<pre><code>kubectl version                    <span class="c"># 클라이언트/서버 버전</span>
+kubectl cluster-info               <span class="c"># 클러스터 주소 확인</span>
+kubectl get nodes                  <span class="c"># 노드 목록 (STATUS 가 Ready 이면 정상)</span>
+
+<span class="c"># ----- 조회 -----</span>
+kubectl get pods                   <span class="c"># 현재 네임스페이스의 Pod</span>
+kubectl get pods -A                <span class="c"># 모든 네임스페이스</span>
+kubectl get pods -o wide           <span class="c"># 노드·IP 까지 보기</span>
+kubectl get pods -l app=web        <span class="c"># 라벨로 필터</span>
+kubectl get all                    <span class="c"># 주요 리소스 한 번에</span>
+kubectl get pod web-1 -o yaml      <span class="c"># 전체 YAML 보기</span>
+kubectl describe pod web-1         <span class="c"># 상세 정보 + 이벤트 (디버깅 1순위!)</span>
+
+<span class="c"># ----- 생성/수정/삭제 -----</span>
+kubectl apply -f app.yaml          <span class="c"># 선언형 적용 (없으면 생성, 있으면 변경)</span>
+kubectl apply -f ./manifests/      <span class="c"># 폴더 전체</span>
+kubectl delete -f app.yaml         <span class="c"># 파일에 정의된 것 삭제</span>
+kubectl delete pod web-1           <span class="c"># 개별 삭제</span>
+kubectl diff -f app.yaml           <span class="c"># 적용 전 변경점 미리보기</span>
+
+<span class="c"># ----- 컨테이너 접근 -----</span>
+kubectl logs web-1                 <span class="c"># 로그 (-f 실시간, --previous 직전 컨테이너)</span>
+kubectl exec -it web-1 -- sh       <span class="c"># 컨테이너 안으로 들어가기</span>
+kubectl port-forward pod/web-1 8080:80   <span class="c"># 내 PC:8080 → Pod:80 (테스트용)</span>
+kubectl cp web-1:/app/log.txt ./log.txt  <span class="c"># 파일 복사</span>
+
+<span class="c"># ----- 학습·편의 -----</span>
+kubectl explain pod.spec.containers      <span class="c"># 필드 설명</span>
+kubectl api-resources                    <span class="c"># 사용 가능한 리소스 종류</span>
+kubectl config get-contexts              <span class="c"># 접속 대상 클러스터 목록</span>
+kubectl config use-context 이름          <span class="c"># 클러스터 전환</span>
+kubectl config set-context --current --namespace=dev   <span class="c"># 기본 네임스페이스 변경</span></code></pre>
+  <div class="tip">💡 <b>YAML 템플릿 뽑기:</b> <code>kubectl create deployment web --image=nginx --dry-run=client -o yaml &gt; web.yaml</code> — 실제로 만들지 않고 YAML 만 생성해서 편집하면 처음부터 쓰는 것보다 훨씬 빠릅니다. 자주 쓰는 별칭: <code>alias k=kubectl</code>. 자동완성 설정도 강력 추천!</div>
+  <div class="warn">⚠ 운영(prod)과 개발(dev) 클러스터를 같이 쓸 때는 <b>현재 context 를 꼭 확인</b>하세요(<code>kubectl config current-context</code>). 잘못된 클러스터에 <code>delete</code> 를 실행하는 사고가 흔합니다.</div>
+</section>
+
+<!-- 5 -->
+<section id="pod">
+  <h2>5. Pod — 쿠버네티스의 최소 배포 단위</h2>
+  <p>쿠버네티스는 컨테이너를 직접 다루지 않고 <b>Pod</b> 라는 포장 단위로 다룹니다. Pod 는 <b>하나 이상의 컨테이너</b>를 담고, 같은 Pod 안의 컨테이너들은 <b>같은 IP, 같은 네트워크(localhost), 같은 볼륨</b>을 공유하는 "한 지붕 아래 룸메이트"예요. 항상 같은 노드에서 함께 실행됩니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="30" y="20" width="400" height="260" rx="16" fill="#eaf0fd" stroke="#326ce5" stroke-width="3"/>
+    <text x="230" y="46" text-anchor="middle" class="b" style="fill:#1e4db7">📦 Pod  (IP: 10.244.1.7)</text>
+    <rect x="55" y="62" width="165" height="90" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="137" y="88" text-anchor="middle" class="b">컨테이너 A</text><text x="137" y="108" text-anchor="middle" class="s">메인 앱 (포트 8080)</text><text x="137" y="126" text-anchor="middle" class="s m">localhost:8080</text>
+    <rect x="240" y="62" width="165" height="90" rx="10" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="322" y="88" text-anchor="middle" class="b">컨테이너 B (보조)</text><text x="322" y="108" text-anchor="middle" class="s">로그 수집 · 프록시 등</text><text x="322" y="126" text-anchor="middle" class="s">A 와 localhost 로 통신</text>
+    <rect x="55" y="170" width="350" height="40" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="230" y="195" text-anchor="middle" class="s b">💾 공유 볼륨 (같은 폴더를 함께 사용)</text>
+    <rect x="55" y="222" width="350" height="40" rx="8" fill="#dbeafe" stroke="#326ce5" stroke-dasharray="4 3"/><text x="230" y="247" text-anchor="middle" class="s b">🌐 공유 네트워크 네임스페이스 (IP·포트 공유)</text>
+
+    <rect x="470" y="20" width="370" height="260" rx="12" fill="#fff" stroke="#d6dbe8"/>
+    <text x="655" y="46" text-anchor="middle" class="b">알아둘 점</text>
+    <text x="490" y="76" class="s">• Pod 는 <tspan class="b">일회용(ephemeral)</tspan> — 죽으면 새로 만들어지고</text><text x="500" y="92" class="s">  IP 도 <tspan class="b">바뀝니다</tspan> → 그래서 Service 가 필요</text>
+    <text x="490" y="120" class="s">• 보통 <tspan class="b">Pod 하나 = 컨테이너 하나</tspan> (가장 흔함)</text>
+    <text x="490" y="146" class="s">• 여러 컨테이너는 "긴밀히 협력"할 때만</text><text x="500" y="162" class="s">  (사이드카: 로그 수집, 프록시, 설정 동기화)</text>
+    <text x="490" y="190" class="s">• Pod 를 직접 만들기보다 <tspan class="b">Deployment</tspan> 같은</text><text x="500" y="206" class="s">  컨트롤러를 통해 만들어야 자가치유 가능</text>
+    <text x="490" y="234" class="s">• 확장은 "Pod 안 컨테이너 늘리기"가 아니라</text><text x="500" y="250" class="s">  <tspan class="b">Pod 자체를 복제</tspan>하는 것</text>
+  </svg>
+  </figure>
+
+<pre><code><span class="c"># pod.yaml</span>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello
+  labels:
+    app: hello
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+      resources:                  <span class="c"># 자원 요청/제한 (14장)</span>
+        requests: { cpu: "100m", memory: "128Mi" }
+        limits:   { cpu: "500m", memory: "256Mi" }</code></pre>
+<pre><code>kubectl apply -f pod.yaml
+kubectl get pod hello -o wide
+kubectl port-forward pod/hello 8080:80    <span class="c"># http://localhost:8080 접속</span>
+kubectl delete pod hello                  <span class="c"># 지우면 그대로 사라짐 (자가치유 없음!)</span></code></pre>
+
+  <h3>Pod 의 상태 (Phase) 흐름</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <rect x="10" y="50" width="150" height="70" rx="35" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="85" y="80" text-anchor="middle" class="b">Pending</text><text x="85" y="100" text-anchor="middle" class="s">노드 배정·이미지 다운로드 중</text>
+    <rect x="230" y="50" width="150" height="70" rx="35" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="305" y="80" text-anchor="middle" class="b">Running</text><text x="305" y="100" text-anchor="middle" class="s">컨테이너 하나 이상 실행 중</text>
+    <rect x="460" y="20" width="170" height="60" rx="30" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="545" y="46" text-anchor="middle" class="b">Succeeded</text><text x="545" y="64" text-anchor="middle" class="s">정상 종료 (Job 등)</text>
+    <rect x="460" y="100" width="170" height="60" rx="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="545" y="126" text-anchor="middle" class="b">Failed</text><text x="545" y="144" text-anchor="middle" class="s">비정상 종료</text>
+    <rect x="690" y="50" width="160" height="70" rx="35" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="770" y="80" text-anchor="middle" class="b">Unknown</text><text x="770" y="100" text-anchor="middle" class="s">노드와 통신 불가</text>
+    <path class="arr" d="M162 85 H228"/><path class="arr" d="M382 70 L458 55"/><path class="arr" d="M382 100 L458 125"/>
+    <text x="430" y="180" text-anchor="middle" class="s">kubectl get pod 의 STATUS 열에는 CrashLoopBackOff, ImagePullBackOff 같은 상세 사유도 표시됩니다 (19장)</text>
+  </svg>
+  </figure>
+
+  <h3>Init 컨테이너 & 사이드카</h3>
+  <ul>
+    <li><b>Init 컨테이너:</b> 메인 컨테이너 시작 <b>전에</b> 순서대로 실행되고 끝나야 하는 준비 작업(DB 준비 대기, 설정 파일 생성 등). <code>spec.initContainers</code></li>
+    <li><b>사이드카:</b> 메인 앱 옆에서 함께 도는 보조 컨테이너(로그 수집, 서비스 메시 프록시). 최신 버전에서는 Init 컨테이너에 <code>restartPolicy: Always</code> 를 주는 "네이티브 사이드카" 방식도 지원합니다(버전 확인 필요).</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section id="deploy">
+  <h2>6. Deployment — 배포·확장·롤백의 주인공</h2>
+  <p>Pod 를 직접 만들면 죽었을 때 아무도 살려주지 않습니다. 그래서 실무에서는 <b>Deployment</b> 를 만들어 "이 Pod 를 N개 유지해줘"라고 선언합니다. Deployment 는 내부적으로 <b>ReplicaSet</b> 을 만들고, ReplicaSet 이 Pod 개수를 지킵니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="320" y="15" width="220" height="60" rx="12" fill="#326ce5"/><text x="430" y="42" text-anchor="middle" class="w">Deployment</text><text x="430" y="62" text-anchor="middle" class="s" style="fill:#dbeafe">버전 관리·롤링업데이트·롤백 담당</text>
+    <path class="arr" d="M430 77 V110"/>
+    <rect x="320" y="112" width="220" height="60" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="430" y="138" text-anchor="middle" class="b">ReplicaSet (v2)</text><text x="430" y="158" text-anchor="middle" class="s">Pod 개수를 항상 N개로 유지</text>
+    <path class="arr" d="M390 174 L250 215"/><path class="arr" d="M430 174 V215"/><path class="arr" d="M470 174 L610 215"/>
+    <rect x="170" y="217" width="160" height="60" rx="10" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="250" y="243" text-anchor="middle" class="b">Pod</text><text x="250" y="262" text-anchor="middle" class="s">📦 myapp:2.0</text>
+    <rect x="350" y="217" width="160" height="60" rx="10" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="430" y="243" text-anchor="middle" class="b">Pod</text><text x="430" y="262" text-anchor="middle" class="s">📦 myapp:2.0</text>
+    <rect x="530" y="217" width="160" height="60" rx="10" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="610" y="243" text-anchor="middle" class="b">Pod</text><text x="610" y="262" text-anchor="middle" class="s">📦 myapp:2.0</text>
+    <rect x="620" y="112" width="220" height="60" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4"/><text x="730" y="138" text-anchor="middle" class="b">ReplicaSet (v1)</text><text x="730" y="158" text-anchor="middle" class="s">이전 버전 · Pod 0개 · 롤백용 보관</text>
+    <path class="ln dash" d="M542 140 H618"/>
+    <text x="70" y="140" text-anchor="middle" class="s">Pod 하나가 죽으면?</text><text x="70" y="158" text-anchor="middle" class="s" style="fill:#16a34a">ReplicaSet 이 즉시</text><text x="70" y="174" text-anchor="middle" class="s" style="fill:#16a34a">새 Pod 생성 ✔</text>
+  </svg>
+  </figure>
+
+<pre><code><span class="c"># deployment.yaml</span>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3                        <span class="c"># 항상 3개 유지</span>
+  selector:
+    matchLabels:
+      app: web                       <span class="c"># 이 라벨의 Pod 를 내가 관리</span>
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                    <span class="c"># 업데이트 중 추가로 만들 수 있는 Pod 수</span>
+      maxUnavailable: 0              <span class="c"># 업데이트 중 사용 불가 허용 수 (0 = 무중단)</span>
+  template:                          <span class="c"># ↓ Pod 설계도 (Pod 의 metadata + spec)</span>
+    metadata:
+      labels:
+        app: web                     <span class="c"># selector 와 반드시 일치!</span>
+    spec:
+      containers:
+        - name: web
+          image: myrepo/web:1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits:   { memory: "256Mi" }</code></pre>
+
+  <h3>롤링 업데이트 — 서비스 중단 없이 버전 교체</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <g class="s">
+      <text x="20" y="22" class="b" style="font-size:13px">① 시작 (v1 × 3)</text>
+      <rect x="170" y="8" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="210" y="26" text-anchor="middle">v1</text>
+      <rect x="260" y="8" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="300" y="26" text-anchor="middle">v1</text>
+      <rect x="350" y="8" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="390" y="26" text-anchor="middle">v1</text>
+
+      <text x="20" y="72" class="b" style="font-size:13px">② v2 하나 생성</text>
+      <rect x="170" y="58" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="210" y="76" text-anchor="middle">v1</text>
+      <rect x="260" y="58" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="300" y="76" text-anchor="middle">v1</text>
+      <rect x="350" y="58" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="390" y="76" text-anchor="middle">v1</text>
+      <rect x="440" y="58" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 2"/><text x="480" y="76" text-anchor="middle">v2 (준비중)</text>
+
+      <text x="20" y="122" class="b" style="font-size:13px">③ v2 Ready → v1 하나 종료</text>
+      <rect x="170" y="108" width="80" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="210" y="126" text-anchor="middle" style="fill:#94a3b8">v1 종료</text>
+      <rect x="260" y="108" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="300" y="126" text-anchor="middle">v1</text>
+      <rect x="350" y="108" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="390" y="126" text-anchor="middle">v1</text>
+      <rect x="440" y="108" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="480" y="126" text-anchor="middle">v2</text>
+
+      <text x="20" y="172" class="b" style="font-size:13px">④ 반복</text>
+      <rect x="170" y="158" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="210" y="176" text-anchor="middle">v2</text>
+      <rect x="260" y="158" width="80" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="300" y="176" text-anchor="middle" style="fill:#94a3b8">v1 종료</text>
+      <rect x="350" y="158" width="80" height="26" rx="6" fill="#bfdbfe" stroke="#326ce5"/><text x="390" y="176" text-anchor="middle">v1</text>
+      <rect x="440" y="158" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="480" y="176" text-anchor="middle">v2</text>
+
+      <text x="20" y="222" class="b" style="font-size:13px">⑤ 완료 (v2 × 3)</text>
+      <rect x="170" y="208" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="210" y="226" text-anchor="middle">v2</text>
+      <rect x="260" y="208" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="300" y="226" text-anchor="middle">v2</text>
+      <rect x="350" y="208" width="80" height="26" rx="6" fill="#bbf7d0" stroke="#16a34a"/><text x="390" y="226" text-anchor="middle">v2</text>
+    </g>
+    <rect x="560" y="10" width="290" height="230" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="705" y="36" text-anchor="middle" class="b">핵심 포인트</text>
+    <text x="578" y="64" class="s">• 항상 일부 Pod 는 살아서 요청을 처리 →</text><text x="588" y="80" class="s"><tspan class="b">무중단</tspan></text>
+    <text x="578" y="108" class="s">• 새 Pod 가 <tspan class="b">Ready</tspan> 가 되어야 구 Pod 종료</text><text x="588" y="124" class="s">(그래서 readinessProbe 가 중요! 7장)</text>
+    <text x="578" y="152" class="s">• <tspan class="m">maxSurge</tspan>: 동시에 더 만들 수 있는 수</text>
+    <text x="578" y="176" class="s">• <tspan class="m">maxUnavailable</tspan>: 동시에 내려갈 수 있는 수</text>
+    <text x="578" y="204" class="s">• 기본값은 둘 다 25%</text>
+    <text x="430" y="285" text-anchor="middle" class="s">다른 전략: <tspan class="m">Recreate</tspan> = 전부 내린 뒤 새로 띄움 (잠깐 중단되지만 버전이 섞이면 안 될 때)</text>
+    <text x="430" y="308" text-anchor="middle" class="s">카나리/블루그린 같은 고급 배포는 Ingress·서비스 메시·Argo Rollouts 등과 함께 구현</text>
+  </svg>
+  </figure>
+
+<pre><code>kubectl apply -f deployment.yaml
+kubectl get deploy,rs,pods                      <span class="c"># 3계층 한눈에</span>
+
+<span class="c"># ----- 확장 -----</span>
+kubectl scale deployment web --replicas=5       <span class="c"># 수동 확장 (자동은 15장 HPA)</span>
+
+<span class="c"># ----- 업데이트 -----</span>
+kubectl set image deployment/web web=myrepo/web:2.0   <span class="c"># 이미지 교체 → 롤링 업데이트 시작</span>
+kubectl rollout status deployment/web           <span class="c"># 진행 상황 지켜보기</span>
+kubectl rollout history deployment/web          <span class="c"># 변경 이력</span>
+
+<span class="c"># ----- 문제 생겼을 때 -----</span>
+kubectl rollout undo deployment/web             <span class="c"># 직전 버전으로 롤백!</span>
+kubectl rollout undo deployment/web --to-revision=2
+kubectl rollout pause deployment/web            <span class="c"># 업데이트 일시 정지 (카나리 느낌으로 확인)</span>
+kubectl rollout restart deployment/web          <span class="c"># 같은 설정으로 Pod 순차 재시작</span></code></pre>
+  <div class="warn">⚠ 이미지 태그를 <code>latest</code> 로 쓰면 어떤 버전이 떠 있는지 알 수 없고 롤백도 어렵습니다. <b>구체적인 버전 태그(또는 다이제스트)</b>를 사용하세요. 운영에서는 YAML 을 수정해 <code>apply</code> 하고 Git 에 기록하는 방식을 권장합니다.</div>
+</section>
+
+<!-- 7 -->
+<section id="probe">
+  <h2>7. 헬스체크(Probe)와 안전한 종료</h2>
+  <p>쿠버네티스는 컨테이너의 "프로세스가 떠 있는지"만 알 수 있어서, 앱이 <b>실제로 일할 수 있는지</b>는 우리가 알려줘야 합니다. 이것이 Probe 입니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="20" y="20" width="260" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="150" y="46" text-anchor="middle" class="b">🚦 startupProbe</text><text x="150" y="68" text-anchor="middle" class="s">"시작이 끝났니?"</text><text x="150" y="88" text-anchor="middle" class="s">기동이 오래 걸리는 앱용</text><text x="150" y="112" text-anchor="middle" class="s" style="fill:#d97706">성공할 때까지 아래 두 검사 보류</text>
+    <rect x="300" y="20" width="260" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="430" y="46" text-anchor="middle" class="b">✅ readinessProbe</text><text x="430" y="68" text-anchor="middle" class="s">"요청 받을 준비 됐니?"</text><text x="430" y="88" text-anchor="middle" class="s">실패 → Service 트래픽 대상에서 <tspan class="b">제외</tspan></text><text x="430" y="112" text-anchor="middle" class="s" style="fill:#16a34a">(재시작은 안 함)</text>
+    <rect x="580" y="20" width="260" height="130" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="710" y="46" text-anchor="middle" class="b">💓 livenessProbe</text><text x="710" y="68" text-anchor="middle" class="s">"살아 있니? (먹통 아니니?)"</text><text x="710" y="88" text-anchor="middle" class="s">실패 → 컨테이너 <tspan class="b">재시작</tspan></text><text x="710" y="112" text-anchor="middle" class="s" style="fill:#dc2626">데드락·무한루프 복구용</text>
+    <text x="430" y="182" text-anchor="middle" class="b">검사 방식 3가지</text>
+    <rect x="60" y="195" width="220" height="60" rx="8" fill="#fff" stroke="#94a3b8"/><text x="170" y="220" text-anchor="middle" class="s b m">httpGet</text><text x="170" y="240" text-anchor="middle" class="s">지정 경로가 200~399 응답?</text>
+    <rect x="320" y="195" width="220" height="60" rx="8" fill="#fff" stroke="#94a3b8"/><text x="430" y="220" text-anchor="middle" class="s b m">tcpSocket</text><text x="430" y="240" text-anchor="middle" class="s">포트 연결이 되는가?</text>
+    <rect x="580" y="195" width="220" height="60" rx="8" fill="#fff" stroke="#94a3b8"/><text x="690" y="220" text-anchor="middle" class="s b m">exec</text><text x="690" y="240" text-anchor="middle" class="s">명령의 종료 코드가 0?</text>
+  </svg>
+  </figure>
+<pre><code>containers:
+  - name: web
+    image: myrepo/web:1.0
+    readinessProbe:                 <span class="c"># 준비되면 트래픽 받기 시작</span>
+      httpGet: { path: /ready, port: 8080 }
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    livenessProbe:                  <span class="c"># 먹통이면 재시작</span>
+      httpGet: { path: /healthz, port: 8080 }
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      failureThreshold: 3</code></pre>
+  <div class="warn">⚠ livenessProbe 를 너무 민감하게 설정하면 일시적으로 느릴 때 계속 재시작되는 <b>재시작 지옥</b>에 빠집니다. 또 liveness 에서 외부 DB 같은 의존 서비스를 검사하지 마세요. (readiness 에서는 고려 가능)</div>
+
+  <h3>Pod 가 종료될 때 (Graceful Shutdown)</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 150" width="860">
+    <rect x="10" y="30" width="150" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="85" y="58" text-anchor="middle" class="b">① 삭제 요청</text><text x="85" y="80" text-anchor="middle" class="s">Pod → Terminating</text>
+    <rect x="185" y="30" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="270" y="58" text-anchor="middle" class="b">② 트래픽 차단</text><text x="270" y="80" text-anchor="middle" class="s">Service 엔드포인트에서 제외</text>
+    <rect x="380" y="30" width="150" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="455" y="58" text-anchor="middle" class="b">③ preStop 훅</text><text x="455" y="80" text-anchor="middle" class="s">(있다면) 정리 작업</text>
+    <rect x="555" y="30" width="150" height="70" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="630" y="58" text-anchor="middle" class="b">④ SIGTERM</text><text x="630" y="80" text-anchor="middle" class="s">앱이 정상 종료 처리</text>
+    <rect x="730" y="30" width="120" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="790" y="58" text-anchor="middle" class="b">⑤ SIGKILL</text><text x="790" y="80" text-anchor="middle" class="s">30초 후 강제 종료</text>
+    <path class="arr" d="M162 65 H183"/><path class="arr" d="M357 65 H378"/><path class="arr" d="M532 65 H553"/><path class="arr" d="M707 65 H728"/>
+    <text x="430" y="130" text-anchor="middle" class="s">대기 시간은 <tspan class="m b">terminationGracePeriodSeconds</tspan> (기본 30초). 앱은 SIGTERM 을 받으면 진행 중 요청을 마치고 종료하도록 구현해야 합니다.</text>
+  </svg>
+  </figure>
+</section>
+
+<!-- 8 -->
+<section id="others">
+  <h2>8. 용도별 워크로드 — StatefulSet · DaemonSet · Job · CronJob</h2>
+  <p>웹 서버처럼 "똑같은 복제본 여러 개"에는 Deployment 가 적합하지만, 다른 성격의 작업에는 전용 컨트롤러가 있습니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <rect x="10" y="10" width="415" height="150" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/>
+    <text x="217" y="34" text-anchor="middle" class="b">Deployment — "서로 똑같은 일회용 복제본"</text>
+    <rect x="30" y="50" width="110" height="40" rx="8" fill="#fff" stroke="#326ce5"/><text x="85" y="75" text-anchor="middle" class="s m">web-7d9f-abc12</text>
+    <rect x="155" y="50" width="110" height="40" rx="8" fill="#fff" stroke="#326ce5"/><text x="210" y="75" text-anchor="middle" class="s m">web-7d9f-x8k3p</text>
+    <rect x="280" y="50" width="125" height="40" rx="8" fill="#fff" stroke="#326ce5"/><text x="342" y="75" text-anchor="middle" class="s m">web-7d9f-q2m9z</text>
+    <text x="217" y="115" text-anchor="middle" class="s">이름은 랜덤, 서로 교체 가능, 디스크를 공유하거나 없음</text>
+    <text x="217" y="135" text-anchor="middle" class="s">예) 웹/API 서버 (Stateless)</text>
+
+    <rect x="435" y="10" width="415" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="642" y="34" text-anchor="middle" class="b">StatefulSet — "각자 고유한 이름·디스크"</text>
+    <rect x="455" y="50" width="110" height="40" rx="8" fill="#fff" stroke="#d97706"/><text x="510" y="68" text-anchor="middle" class="s m b">db-0</text><text x="510" y="82" text-anchor="middle" class="s">💾 data-db-0</text>
+    <rect x="580" y="50" width="110" height="40" rx="8" fill="#fff" stroke="#d97706"/><text x="635" y="68" text-anchor="middle" class="s m b">db-1</text><text x="635" y="82" text-anchor="middle" class="s">💾 data-db-1</text>
+    <rect x="705" y="50" width="125" height="40" rx="8" fill="#fff" stroke="#d97706"/><text x="767" y="68" text-anchor="middle" class="s m b">db-2</text><text x="767" y="82" text-anchor="middle" class="s">💾 data-db-2</text>
+    <text x="642" y="115" text-anchor="middle" class="s">순서대로 생성(0→1→2), 고정된 이름, 재시작해도 같은 디스크</text>
+    <text x="642" y="135" text-anchor="middle" class="s">예) DB, Kafka, Elasticsearch (Stateful)</text>
+
+    <rect x="10" y="175" width="415" height="145" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="217" y="199" text-anchor="middle" class="b">DaemonSet — "모든 노드에 하나씩"</text>
+    <rect x="30" y="212" width="115" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="87" y="232" text-anchor="middle" class="s b">노드 1</text><text x="87" y="250" text-anchor="middle" class="s">📦 agent</text>
+    <rect x="160" y="212" width="115" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="217" y="232" text-anchor="middle" class="s b">노드 2</text><text x="217" y="250" text-anchor="middle" class="s">📦 agent</text>
+    <rect x="290" y="212" width="115" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="347" y="232" text-anchor="middle" class="s b">노드 3</text><text x="347" y="250" text-anchor="middle" class="s">📦 agent</text>
+    <text x="217" y="285" text-anchor="middle" class="s">노드가 늘면 자동으로 따라 늘어남</text>
+    <text x="217" y="305" text-anchor="middle" class="s">예) 로그 수집기, 모니터링 에이전트, CNI</text>
+
+    <rect x="435" y="175" width="415" height="145" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="642" y="199" text-anchor="middle" class="b">Job / CronJob — "끝나는 일, 정해진 시간의 일"</text>
+    <rect x="455" y="212" width="170" height="50" rx="8" fill="#fff" stroke="#7c3aed"/><text x="540" y="232" text-anchor="middle" class="s b">Job</text><text x="540" y="250" text-anchor="middle" class="s">1회 실행 → 완료 후 종료</text>
+    <rect x="640" y="212" width="190" height="50" rx="8" fill="#fff" stroke="#7c3aed"/><text x="735" y="232" text-anchor="middle" class="s b">CronJob</text><text x="735" y="250" text-anchor="middle" class="s">"0 2 * * *" 매일 새벽 2시</text>
+    <text x="642" y="285" text-anchor="middle" class="s">예) 데이터 마이그레이션, 배치 집계, 백업</text>
+    <text x="642" y="305" text-anchor="middle" class="s">실패 시 재시도(backoffLimit)</text>
+  </svg>
+  </figure>
+
+<pre><code><span class="c"># CronJob 예시 — 매일 새벽 2시에 백업</span>
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid          <span class="c"># 이전 작업이 안 끝났으면 건너뜀</span>
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure   <span class="c"># Job 은 Never/OnFailure 만 가능</span>
+          containers:
+            - name: backup
+              image: myrepo/backup:1.0
+              command: ["sh", "-c", "./backup.sh"]</code></pre>
+
+  <table>
+    <tr><th>종류</th><th>쓰는 때</th><th>특징</th></tr>
+    <tr><td><b>Deployment</b></td><td>무상태(Stateless) 앱</td><td>롤링업데이트, 자유로운 확장·교체</td></tr>
+    <tr><td><b>StatefulSet</b></td><td>DB·메시지 큐 등 상태 있는 앱</td><td>고정 이름(<code>db-0</code>), 순차 배포, Pod 별 전용 PVC(<code>volumeClaimTemplates</code>), 보통 Headless Service 와 함께</td></tr>
+    <tr><td><b>DaemonSet</b></td><td>노드마다 필요한 에이전트</td><td>새 노드에 자동 배치</td></tr>
+    <tr><td><b>Job</b></td><td>한 번 실행하고 끝나는 일</td><td><code>completions</code>, <code>parallelism</code>, <code>backoffLimit</code></td></tr>
+    <tr><td><b>CronJob</b></td><td>주기적 반복 작업</td><td>cron 문법, <code>concurrencyPolicy</code>, 이력 보존 개수 설정</td></tr>
+  </table>
+  <div class="tip">💡 DB 는 StatefulSet 으로 직접 운영하기보다 <b>클라우드 관리형 DB</b>나 검증된 <b>Operator</b> 를 쓰는 편이 안전한 경우가 많습니다. (복제·백업·장애 조치가 까다롭기 때문)</div>
+</section>
+
+<!-- 9 -->
+<section id="service">
+  <h2>9. Service — 변하는 Pod 에 "고정 주소" 주기</h2>
+  <p>Pod 는 죽고 새로 만들어질 때마다 <b>IP 가 바뀝니다</b>. 그래서 다른 서비스가 Pod IP 로 직접 접속할 수 없어요. <b>Service</b> 는 Pod 들 앞에 놓이는 <b>고정 IP + DNS 이름 + 로드밸런서</b>입니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <rect x="20" y="115" width="150" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="95" y="143" text-anchor="middle" class="b">클라이언트</text><text x="95" y="165" text-anchor="middle" class="s m">curl http://web-svc</text>
+    <path class="arr" d="M172 150 H278"/>
+    <rect x="280" y="95" width="200" height="110" rx="14" fill="#326ce5"/>
+    <text x="380" y="125" text-anchor="middle" class="w">🔗 Service: web-svc</text><text x="380" y="148" text-anchor="middle" class="s" style="fill:#dbeafe">ClusterIP 10.96.12.5 (고정)</text><text x="380" y="166" text-anchor="middle" class="s" style="fill:#dbeafe">DNS: web-svc.default.svc</text><text x="380" y="188" text-anchor="middle" class="s" style="fill:#fff">selector: app=web</text>
+    <path class="arr" d="M482 125 L600 50"/><path class="arr" d="M482 150 H600"/><path class="arr" d="M482 175 L600 250"/>
+    <rect x="602" y="20" width="230" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="717" y="45" text-anchor="middle" class="b">Pod  app=web</text><text x="717" y="65" text-anchor="middle" class="s m">10.244.1.7 ✔ Ready</text>
+    <rect x="602" y="120" width="230" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="717" y="145" text-anchor="middle" class="b">Pod  app=web</text><text x="717" y="165" text-anchor="middle" class="s m">10.244.2.3 ✔ Ready</text>
+    <rect x="602" y="220" width="230" height="60" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="717" y="245" text-anchor="middle" class="b" style="fill:#94a3b8">Pod  app=web</text><text x="717" y="265" text-anchor="middle" class="s" style="fill:#94a3b8">Ready 아님 → 제외됨</text>
+    <path class="arr-r dash" d="M482 175 L600 250" style="display:none"/>
+    <text x="380" y="240" text-anchor="middle" class="s">selector 의 <tspan class="b">라벨이 일치하는 Ready Pod</tspan> 만</text><text x="380" y="256" text-anchor="middle" class="s">자동으로 대상(Endpoints)에 포함</text>
+    <text x="430" y="312" text-anchor="middle" class="s">Pod 가 죽고 새로 생겨도 Service 주소는 그대로 → 클라이언트는 신경 쓸 필요 없음</text>
+  </svg>
+  </figure>
+
+<pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  type: ClusterIP            <span class="c"># 기본값: 클러스터 내부 전용</span>
+  selector:
+    app: web                 <span class="c"># 이 라벨을 가진 Pod 로 트래픽 전달</span>
+  ports:
+    - port: 80               <span class="c"># Service 가 받는 포트</span>
+      targetPort: 8080       <span class="c"># Pod(컨테이너)의 실제 포트</span></code></pre>
+
+  <h3>Service 의 종류 4가지</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="10" y="10" width="205" height="280" rx="12" fill="#eaf0fd" stroke="#326ce5" stroke-width="2"/>
+    <text x="112" y="34" text-anchor="middle" class="b">ClusterIP (기본)</text>
+    <rect x="30" y="50" width="165" height="50" rx="8" fill="#fff" stroke="#94a3b8"/><text x="112" y="80" text-anchor="middle" class="s">다른 Pod (클러스터 내부)</text>
+    <path class="arr" d="M112 102 V130"/>
+    <rect x="45" y="132" width="135" height="40" rx="8" fill="#326ce5"/><text x="112" y="157" text-anchor="middle" class="s w">Service</text>
+    <path class="arr" d="M112 174 V200"/>
+    <rect x="45" y="202" width="135" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a"/><text x="112" y="225" text-anchor="middle" class="s">Pods</text>
+    <text x="112" y="262" text-anchor="middle" class="s">내부 통신용 (DB, API)</text><text x="112" y="278" text-anchor="middle" class="s">외부에서는 접속 ✗</text>
+
+    <rect x="228" y="10" width="205" height="280" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="330" y="34" text-anchor="middle" class="b">NodePort</text>
+    <rect x="248" y="50" width="165" height="50" rx="8" fill="#fff" stroke="#94a3b8"/><text x="330" y="72" text-anchor="middle" class="s">외부 사용자</text><text x="330" y="88" text-anchor="middle" class="s m">노드IP:30080</text>
+    <path class="arr" d="M330 102 V130"/>
+    <rect x="263" y="132" width="135" height="40" rx="8" fill="#d97706"/><text x="330" y="157" text-anchor="middle" class="s w">Service</text>
+    <path class="arr" d="M330 174 V200"/>
+    <rect x="263" y="202" width="135" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a"/><text x="330" y="225" text-anchor="middle" class="s">Pods</text>
+    <text x="330" y="262" text-anchor="middle" class="s">모든 노드의 30000~32767</text><text x="330" y="278" text-anchor="middle" class="s">포트를 열어줌 (테스트용)</text>
+
+    <rect x="446" y="10" width="205" height="280" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="548" y="34" text-anchor="middle" class="b">LoadBalancer</text>
+    <rect x="466" y="50" width="165" height="50" rx="8" fill="#fff" stroke="#94a3b8"/><text x="548" y="72" text-anchor="middle" class="s">인터넷 사용자</text><text x="548" y="88" text-anchor="middle" class="s m">공인 IP (클라우드 LB)</text>
+    <path class="arr" d="M548 102 V130"/>
+    <rect x="481" y="132" width="135" height="40" rx="8" fill="#16a34a"/><text x="548" y="157" text-anchor="middle" class="s w">Service</text>
+    <path class="arr" d="M548 174 V200"/>
+    <rect x="481" y="202" width="135" height="36" rx="8" fill="#bbf7d0" stroke="#16a34a"/><text x="548" y="225" text-anchor="middle" class="s">Pods</text>
+    <text x="548" y="262" text-anchor="middle" class="s">클라우드가 LB 를 자동 생성</text><text x="548" y="278" text-anchor="middle" class="s">(서비스마다 비용 발생)</text>
+
+    <rect x="664" y="10" width="186" height="280" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="757" y="34" text-anchor="middle" class="b">ExternalName / Headless</text>
+    <text x="757" y="70" text-anchor="middle" class="s b">ExternalName</text><text x="757" y="88" text-anchor="middle" class="s">외부 DNS 이름의 별칭</text><text x="757" y="104" text-anchor="middle" class="s m">db.example.com</text>
+    <text x="757" y="150" text-anchor="middle" class="s b">Headless</text><text x="757" y="168" text-anchor="middle" class="s m">clusterIP: None</text><text x="757" y="186" text-anchor="middle" class="s">가상 IP 없이 Pod IP 들을</text><text x="757" y="202" text-anchor="middle" class="s">DNS 로 직접 반환</text><text x="757" y="226" text-anchor="middle" class="s">(StatefulSet 에서 사용)</text>
+  </svg>
+  </figure>
+
+  <h3>서비스 이름으로 접속하기 (클러스터 DNS)</h3>
+  <p>클러스터에는 CoreDNS 가 있어서 Service 이름이 곧 주소입니다. 같은 네임스페이스에서는 짧게 <code>web-svc</code>, 다른 네임스페이스에서는 <code>web-svc.prod</code>, 전체 이름은 <code>web-svc.prod.svc.cluster.local</code> 입니다.</p>
+<pre><code>kubectl expose deployment web --port=80 --target-port=8080   <span class="c"># 명령으로 Service 만들기</span>
+kubectl get svc
+kubectl get endpoints web-svc        <span class="c"># 실제로 연결된 Pod IP 확인 (비어 있으면 selector 점검!)</span></code></pre>
+  <div class="warn">⚠ Service 에 연결이 안 될 때 가장 흔한 원인: <b>selector 라벨 오타</b>, 또는 Pod 가 <b>Ready 가 아님</b>. <code>kubectl get endpoints</code> 가 비어 있으면 둘 중 하나입니다.</div>
+</section>
+
+<!-- 10 -->
+<section id="ingress">
+  <h2>10. Ingress / Gateway API — 도메인과 경로로 라우팅</h2>
+  <p>LoadBalancer 를 서비스마다 만들면 비용이 크고 관리가 힘듭니다. <b>Ingress</b> 는 하나의 입구(공인 IP)로 들어온 HTTP(S) 요청을 <b>도메인·URL 경로</b>에 따라 여러 Service 로 나눠 보내는 L7 라우터입니다. TLS(HTTPS) 인증서 종료도 여기서 합니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 310" width="860">
+    <rect x="10" y="120" width="130" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="75" y="148" text-anchor="middle" class="b">🌍 사용자</text><text x="75" y="168" text-anchor="middle" class="s">https://example.com</text>
+    <path class="arr" d="M142 155 H198"/>
+    <rect x="200" y="100" width="170" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="285" y="130" text-anchor="middle" class="b">☁ 로드밸런서</text><text x="285" y="150" text-anchor="middle" class="s">공인 IP 하나</text><text x="285" y="170" text-anchor="middle" class="s">(클라우드 LB)</text>
+    <path class="arr" d="M372 155 H428"/>
+    <rect x="430" y="85" width="190" height="140" rx="12" fill="#326ce5"/><text x="525" y="112" text-anchor="middle" class="w">Ingress Controller</text><text x="525" y="132" text-anchor="middle" class="s" style="fill:#dbeafe">(nginx, Traefik 등 Pod)</text>
+    <text x="525" y="158" text-anchor="middle" class="s" style="fill:#fff">Ingress 규칙을 읽어</text><text x="525" y="174" text-anchor="middle" class="s" style="fill:#fff">라우팅 + TLS 처리</text><text x="525" y="200" text-anchor="middle" class="s" style="fill:#fde68a">example.com/api ?</text>
+
+    <path class="arr" d="M622 120 L698 50"/><path class="arr" d="M622 155 H698"/><path class="arr" d="M622 190 L698 260"/>
+    <rect x="700" y="20" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="775" y="44" text-anchor="middle" class="b">web-svc</text><text x="775" y="62" text-anchor="middle" class="s m">/  (프론트엔드)</text>
+    <rect x="700" y="125" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="775" y="149" text-anchor="middle" class="b">api-svc</text><text x="775" y="167" text-anchor="middle" class="s m">/api</text>
+    <rect x="700" y="230" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="775" y="254" text-anchor="middle" class="b">admin-svc</text><text x="775" y="272" text-anchor="middle" class="s m">admin.example.com</text>
+  </svg>
+  </figure>
+
+<pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: main-ingress
+spec:
+  ingressClassName: nginx            <span class="c"># 어떤 Ingress Controller 가 처리할지</span>
+  tls:
+    - hosts: [example.com]
+      secretName: example-tls        <span class="c"># 인증서가 담긴 Secret</span>
+  rules:
+    - host: example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: api-svc, port: { number: 80 } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: web-svc, port: { number: 80 } }</code></pre>
+  <div class="warn">⚠ <b>Ingress 리소스만 만들면 동작하지 않습니다.</b> 실제로 트래픽을 처리하는 <b>Ingress Controller</b>(nginx, Traefik, 클라우드 전용 등)를 클러스터에 먼저 설치해야 합니다. minikube 는 <code>minikube addons enable ingress</code> 로 켤 수 있어요.</div>
+
+  <h3>Gateway API — Ingress 의 후속 표준</h3>
+  <p>Ingress 는 기능이 단순하고 컨트롤러마다 어노테이션이 제각각이라는 한계가 있어, 더 표현력이 풍부하고 역할 분리가 되는 <b>Gateway API</b>(<code>GatewayClass</code> / <code>Gateway</code> / <code>HTTPRoute</code>)가 표준 후속으로 자리 잡고 있습니다. 인프라 담당자는 Gateway 를, 앱 개발자는 HTTPRoute 를 관리하는 식으로 책임을 나눌 수 있습니다. 신규 구축이라면 Gateway API 지원 여부를 함께 검토하세요. (또한 널리 쓰이던 ingress-nginx 컨트롤러는 유지보수 종료가 공지된 바 있으니 사용 중이라면 공식 공지를 확인하세요.)</p>
+</section>
+
+<!-- 11 -->
+<section id="config">
+  <h2>11. ConfigMap & Secret — 설정과 비밀번호 분리</h2>
+  <p>"개발/운영 환경마다 DB 주소가 다른데 이미지를 매번 다시 빌드해야 하나?" — 아닙니다. <b>설정은 이미지 밖(ConfigMap)</b>에 두고 실행 시 주입합니다. 비밀번호·토큰·인증서처럼 민감한 값은 <b>Secret</b> 에 둡니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="20" y="20" width="230" height="100" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="135" y="46" text-anchor="middle" class="b">🗂 ConfigMap</text><text x="135" y="68" text-anchor="middle" class="s m">LOG_LEVEL=info</text><text x="135" y="86" text-anchor="middle" class="s m">DB_HOST=mysql-svc</text><text x="135" y="104" text-anchor="middle" class="s m">app.properties (파일)</text>
+    <rect x="20" y="150" width="230" height="100" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="135" y="176" text-anchor="middle" class="b">🔑 Secret</text><text x="135" y="198" text-anchor="middle" class="s m">DB_PASSWORD=****</text><text x="135" y="216" text-anchor="middle" class="s m">API_TOKEN=****</text><text x="135" y="234" text-anchor="middle" class="s">(base64 인코딩 저장)</text>
+    <path class="arr" d="M252 70 L338 105"/><path class="arr" d="M252 200 L338 160"/>
+    <rect x="340" y="60" width="300" height="160" rx="14" fill="#eaf0fd" stroke="#326ce5" stroke-width="3"/><text x="490" y="86" text-anchor="middle" class="b">📦 Pod</text>
+    <rect x="360" y="100" width="260" height="46" rx="8" fill="#fff" stroke="#16a34a"/><text x="490" y="120" text-anchor="middle" class="s b">방법 ①  환경 변수</text><text x="490" y="136" text-anchor="middle" class="s m">process.env.DB_HOST</text>
+    <rect x="360" y="156" width="260" height="46" rx="8" fill="#fff" stroke="#d97706"/><text x="490" y="176" text-anchor="middle" class="s b">방법 ②  볼륨으로 파일 마운트</text><text x="490" y="192" text-anchor="middle" class="s m">/etc/config/app.properties</text>
+    <rect x="670" y="60" width="180" height="160" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="760" y="84" text-anchor="middle" class="b">장점</text>
+    <text x="684" y="108" class="s">• 이미지 재빌드 없이 설정 변경</text><text x="684" y="128" class="s">• 환경별로 값만 교체</text><text x="684" y="148" class="s">• 파일 마운트는 값이 바뀌면</text><text x="694" y="164" class="s">  (잠시 후) 자동 반영</text><text x="684" y="184" class="s">• 환경변수는 Pod 재시작 필요</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># 만들기 (명령형)</span>
+kubectl create configmap app-config --from-literal=LOG_LEVEL=info --from-file=app.properties
+kubectl create secret generic db-secret --from-literal=DB_PASSWORD='s3cr3t!'
+
+<span class="c"># Deployment 의 컨테이너에서 사용 (선언형)</span>
+containers:
+  - name: web
+    image: myrepo/web:1.0
+    env:
+      - name: LOG_LEVEL
+        valueFrom:
+          configMapKeyRef: { name: app-config, key: LOG_LEVEL }
+      - name: DB_PASSWORD
+        valueFrom:
+          secretKeyRef: { name: db-secret, key: DB_PASSWORD }
+    envFrom:                         <span class="c"># 모든 키를 한 번에 환경변수로</span>
+      - configMapRef: { name: app-config }
+    volumeMounts:
+      - { name: cfg, mountPath: /etc/config }
+volumes:
+  - name: cfg
+    configMap: { name: app-config }</code></pre>
+  <div class="danger">🚫 <b>Secret 은 암호화가 아닙니다!</b> 기본적으로는 base64 로 <b>인코딩</b>만 되어 있어 누구나 디코딩할 수 있습니다. ① RBAC 으로 Secret 읽기 권한을 최소화 ② etcd 저장 시 <b>암호화(encryption at rest)</b> 활성화 ③ 외부 시크릿 관리(Vault, 클라우드 Secret Manager + External Secrets) 사용 ④ Secret YAML 을 Git 에 평문으로 커밋하지 않기(Sealed Secrets 등 활용)를 권장합니다.</div>
+</section>
+
+<!-- 12 -->
+<section id="storage">
+  <h2>12. 스토리지 — Volume, PV, PVC, StorageClass</h2>
+  <p>컨테이너의 파일은 컨테이너가 사라지면 함께 사라집니다. 데이터를 보존하려면 Pod 밖의 저장소를 연결해야 하는데, 쿠버네티스는 <b>"저장소를 제공하는 사람"과 "사용하는 사람"을 분리</b>해서 추상화합니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 290" width="860">
+    <rect x="10" y="115" width="150" height="70" rx="10" fill="#eaf0fd" stroke="#326ce5" stroke-width="2"/><text x="85" y="143" text-anchor="middle" class="b">📦 Pod</text><text x="85" y="163" text-anchor="middle" class="s">"1GB 저장소 필요해요"</text>
+    <path class="arr" d="M162 150 H218"/>
+    <rect x="220" y="100" width="180" height="100" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="310" y="128" text-anchor="middle" class="b">PVC</text><text x="310" y="148" text-anchor="middle" class="s">PersistentVolumeClaim</text><text x="310" y="168" text-anchor="middle" class="s">"사용자의 저장소 신청서"</text><text x="310" y="186" text-anchor="middle" class="s m">1Gi · ReadWriteOnce</text>
+    <path class="arr2" d="M402 150 H458"/><text x="430" y="140" text-anchor="middle" class="s">바인딩</text>
+    <rect x="460" y="100" width="180" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="550" y="128" text-anchor="middle" class="b">PV</text><text x="550" y="148" text-anchor="middle" class="s">PersistentVolume</text><text x="550" y="168" text-anchor="middle" class="s">"실제로 확보된 저장소"</text><text x="550" y="186" text-anchor="middle" class="s m">1Gi 디스크</text>
+    <path class="arr" d="M642 150 H698"/>
+    <rect x="700" y="100" width="150" height="100" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="775" y="128" text-anchor="middle" class="b">💽 실제 스토리지</text><text x="775" y="150" text-anchor="middle" class="s">클라우드 디스크(EBS 등)</text><text x="775" y="168" text-anchor="middle" class="s">NFS · Ceph · 로컬 디스크</text>
+    <rect x="320" y="10" width="260" height="62" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="450" y="36" text-anchor="middle" class="b">StorageClass</text><text x="450" y="56" text-anchor="middle" class="s">"어떤 종류로 자동 생성할지" (SSD/HDD…)</text>
+    <path class="arr-g dash" d="M450 74 L450 98"/><text x="520" y="92" class="s" style="fill:#16a34a">동적 프로비저닝</text>
+    <text x="430" y="250" text-anchor="middle" class="s">개발자는 PVC 만 쓰면 되고, 디스크 생성·삭제는 PV/StorageClass 가 담당 (역할 분리)</text>
+    <text x="430" y="272" text-anchor="middle" class="s">Pod 가 지워져도 PVC/PV 는 남아 데이터 보존 (회수 정책: Retain / Delete)</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># PVC 신청 — StorageClass 가 있으면 PV 는 자동 생성됨</span>
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-pvc
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: { storage: 1Gi }
+  <span class="c"># storageClassName: standard   (생략하면 기본 StorageClass 사용)</span>
+---
+<span class="c"># Pod 에서 사용</span>
+spec:
+  containers:
+    - name: db
+      image: mysql:8
+      volumeMounts:
+        - { name: data, mountPath: /var/lib/mysql }
+  volumes:
+    - name: data
+      persistentVolumeClaim: { claimName: data-pvc }</code></pre>
+  <table>
+    <tr><th>접근 모드</th><th>의미</th></tr>
+    <tr><td><code>ReadWriteOnce (RWO)</code></td><td>한 노드에서 읽기/쓰기 (가장 흔함, 블록 디스크)</td></tr>
+    <tr><td><code>ReadOnlyMany (ROX)</code></td><td>여러 노드에서 읽기 전용</td></tr>
+    <tr><td><code>ReadWriteMany (RWX)</code></td><td>여러 노드에서 동시에 읽기/쓰기 (NFS, 파일 스토리지 등)</td></tr>
+    <tr><td><code>ReadWriteOncePod (RWOP)</code></td><td>단 하나의 Pod 만 읽기/쓰기</td></tr>
+  </table>
+  <table>
+    <tr><th>볼륨 종류</th><th>설명</th></tr>
+    <tr><td><code>emptyDir</code></td><td>Pod 가 살아 있는 동안만 존재하는 임시 폴더. 같은 Pod 의 컨테이너 간 공유·캐시용</td></tr>
+    <tr><td><code>hostPath</code></td><td>노드의 폴더를 직접 마운트. 보안상 위험, 특수 용도(에이전트)에만</td></tr>
+    <tr><td><code>configMap</code> / <code>secret</code></td><td>설정·비밀을 파일처럼 마운트 (11장)</td></tr>
+    <tr><td><code>persistentVolumeClaim</code></td><td>영구 저장소 (위 그림)</td></tr>
+  </table>
+  <div class="tip">💡 StatefulSet 의 <code>volumeClaimTemplates</code> 는 복제본마다 PVC 를 자동으로 하나씩 만들어 줍니다(<code>data-db-0</code>, <code>data-db-1</code>…). 중요한 데이터는 스냅샷/백업 전략도 반드시 함께 마련하세요.</div>
+</section>
+
+<!-- 13 -->
+<section id="ns">
+  <h2>13. Namespace 와 Label — 정리·분리·선택의 도구</h2>
+
+  <h3>🗂 Namespace — 클러스터 안의 "가상 방"</h3>
+  <p>하나의 클러스터를 여러 팀·환경이 나눠 쓸 때 <b>이름 충돌을 막고 자원/권한을 분리</b>하는 논리적 구획입니다. 같은 이름의 <code>web</code> 이라도 <code>dev</code> 와 <code>prod</code> 에 각각 존재할 수 있어요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 220" width="860">
+    <rect x="10" y="10" width="840" height="200" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><text x="430" y="34" text-anchor="middle" class="b">☸ 하나의 클러스터</text>
+    <rect x="30" y="50" width="250" height="140" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="155" y="74" text-anchor="middle" class="b">ns: dev</text><rect x="45" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#326ce5"/><text x="97" y="109" text-anchor="middle" class="s">deploy/web</text><rect x="160" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#326ce5"/><text x="212" y="109" text-anchor="middle" class="s">svc/web</text><text x="155" y="150" text-anchor="middle" class="s">개발팀 · 낮은 자원 한도</text><text x="155" y="168" text-anchor="middle" class="s">관대한 권한</text>
+    <rect x="305" y="50" width="250" height="140" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="430" y="74" text-anchor="middle" class="b">ns: staging</text><rect x="320" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#d97706"/><text x="372" y="109" text-anchor="middle" class="s">deploy/web</text><rect x="435" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#d97706"/><text x="487" y="109" text-anchor="middle" class="s">svc/web</text><text x="430" y="150" text-anchor="middle" class="s">테스트·검증</text>
+    <rect x="580" y="50" width="250" height="140" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="705" y="74" text-anchor="middle" class="b">ns: prod</text><rect x="595" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#16a34a"/><text x="647" y="109" text-anchor="middle" class="s">deploy/web</text><rect x="710" y="88" width="105" height="34" rx="6" fill="#fff" stroke="#16a34a"/><text x="762" y="109" text-anchor="middle" class="s">svc/web</text><text x="705" y="150" text-anchor="middle" class="s">운영 · 엄격한 권한</text><text x="705" y="168" text-anchor="middle" class="s">ResourceQuota 적용</text>
+  </svg>
+  </figure>
+<pre><code>kubectl get ns                          <span class="c"># 기본: default, kube-system, kube-public, kube-node-lease</span>
+kubectl create namespace dev
+kubectl apply -f app.yaml -n dev        <span class="c"># 특정 네임스페이스에 배포</span>
+kubectl get pods -n dev
+kubectl get pods -A                     <span class="c"># 전체</span></code></pre>
+  <ul>
+    <li><b>ResourceQuota:</b> 네임스페이스가 쓸 수 있는 총 CPU/메모리/오브젝트 수 제한</li>
+    <li><b>LimitRange:</b> 컨테이너 하나당 기본·최대 자원값 지정</li>
+    <li><b>RBAC:</b> 네임스페이스별로 사용자 권한 부여 (17장)</li>
+    <li>Node, PV, StorageClass 같은 일부 리소스는 <b>네임스페이스에 속하지 않는</b> 클러스터 전역 리소스</li>
+    <li>네임스페이스는 <b>보안 경계가 아닙니다</b>. 기본 설정에서는 서로 통신이 가능하므로 격리가 필요하면 NetworkPolicy 를 함께 쓰세요.</li>
+  </ul>
+
+  <h3>🏷 Label / Selector / Annotation</h3>
+  <p><b>Label</b> 은 오브젝트에 붙이는 <code>key=value</code> 꼬리표이고, <b>Selector</b> 는 라벨로 대상을 골라내는 조건입니다. Deployment 가 Pod 를 찾고, Service 가 트래픽 대상을 고르는 것 모두 라벨 덕분입니다. 쿠버네티스의 "느슨한 연결"의 핵심이에요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 220" width="860">
+    <rect x="20" y="20" width="210" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="125" y="44" text-anchor="middle" class="b">Pod A</text><text x="125" y="66" text-anchor="middle" class="s m">app=web, env=prod, tier=front</text>
+    <rect x="20" y="105" width="210" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="125" y="129" text-anchor="middle" class="b">Pod B</text><text x="125" y="151" text-anchor="middle" class="s m">app=web, env=prod, tier=front</text>
+    <rect x="20" y="190" width="210" height="28" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="125" y="209" text-anchor="middle" class="s m">Pod C  app=db, env=prod</text>
+    <path class="arr" d="M330 130 L232 62"/><path class="arr" d="M330 130 L232 140"/><path class="arr dash" d="M330 140 L232 203" style="stroke:#cbd5e1"/>
+    <rect x="332" y="90" width="230" height="90" rx="12" fill="#326ce5"/><text x="447" y="120" text-anchor="middle" class="w">Service / Deployment</text><text x="447" y="142" text-anchor="middle" class="s" style="fill:#fff">selector:</text><text x="447" y="160" text-anchor="middle" class="s m" style="fill:#fde68a">app=web  (AND)  env=prod</text>
+    <rect x="600" y="40" width="250" height="150" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="725" y="64" text-anchor="middle" class="b">명령으로 라벨 활용</text>
+    <text x="615" y="92" class="s m">kubectl get pods -l app=web</text><text x="615" y="112" class="s m">kubectl get pods -l 'env in (prod,stg)'</text><text x="615" y="132" class="s m">kubectl label pod A tier=front</text><text x="615" y="152" class="s m">kubectl get pods --show-labels</text>
+    <text x="725" y="176" text-anchor="middle" class="s">Annotation: 선택에 안 쓰이는 메타데이터(설명, 도구 설정)</text>
+  </svg>
+  </figure>
+  <div class="tip">💡 권장 라벨 예: <code>app.kubernetes.io/name</code>, <code>app.kubernetes.io/version</code>, <code>app.kubernetes.io/component</code>. 일관된 라벨 규칙은 나중에 모니터링·비용 분석·정책 적용에서 큰 도움이 됩니다.</div>
+</section>
+
+<!-- 14 -->
+<section id="sched">
+  <h2>14. 스케줄링과 리소스 관리</h2>
+  <h3>① 자원 요청(requests)과 제한(limits)</h3>
+  <p>각 컨테이너에 "최소 이만큼은 보장해줘(requests)"와 "이 이상은 쓰지 마(limits)"를 선언합니다. <b>스케줄러는 requests 를 보고 노드를 선택</b>하고, 런타임은 limits 로 사용량을 제한합니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 220" width="860">
+    <rect x="20" y="30" width="520" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="22" y="32" width="150" height="36" rx="6" fill="#bbf7d0"/><text x="97" y="55" text-anchor="middle" class="s b">requests (보장)</text>
+    <rect x="172" y="32" width="190" height="36" rx="6" fill="#fde68a"/><text x="267" y="55" text-anchor="middle" class="s b">여유분 (버스트 가능)</text>
+    <line x1="362" y1="22" x2="362" y2="78" stroke="#dc2626" stroke-width="3"/><text x="362" y="96" text-anchor="middle" class="s b" style="fill:#dc2626">limits (상한)</text>
+    <text x="450" y="55" class="s">초과 시…</text>
+    <rect x="560" y="20" width="290" height="190" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="705" y="44" text-anchor="middle" class="b">limits 를 넘으면?</text>
+    <text x="575" y="72" class="s b">CPU</text><text x="615" y="72" class="s">→ <tspan class="b">스로틀링</tspan>(느려질 뿐 죽지 않음)</text>
+    <text x="575" y="100" class="s b">메모리</text><text x="630" y="100" class="s">→ <tspan class="b" style="fill:#dc2626">OOMKilled</tspan> (프로세스 강제 종료)</text>
+    <text x="575" y="138" class="s b">단위</text><text x="575" y="158" class="s m">cpu: 500m  = 0.5 코어 (1000m = 1코어)</text><text x="575" y="178" class="s m">memory: 256Mi / 1Gi (Mi, Gi = 2진 단위)</text>
+    <text x="270" y="130" text-anchor="middle" class="s">requests 는 <tspan class="b">스케줄링 기준</tspan>, limits 는 <tspan class="b">사용 상한</tspan></text>
+    <text x="270" y="152" text-anchor="middle" class="s">requests 합계가 노드 용량을 넘으면 그 노드엔 배치 ✗ → Pending</text>
+    <text x="270" y="176" text-anchor="middle" class="s">둘을 설정하지 않으면 노드 자원 경쟁 시 가장 먼저 쫓겨남(BestEffort)</text>
+  </svg>
+  </figure>
+  <table>
+    <tr><th>QoS 등급</th><th>조건</th><th>자원 부족 시</th></tr>
+    <tr><td><b>Guaranteed</b></td><td>모든 컨테이너의 requests = limits (CPU·메모리 모두)</td><td>가장 마지막에 쫓겨남</td></tr>
+    <tr><td><b>Burstable</b></td><td>requests 만 있거나 requests &lt; limits</td><td>중간</td></tr>
+    <tr><td><b>BestEffort</b></td><td>requests/limits 모두 없음</td><td>가장 먼저 쫓겨남</td></tr>
+  </table>
+
+  <h3>② 스케줄러는 어떻게 노드를 고를까?</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 200" width="860">
+    <rect x="10" y="60" width="150" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="85" y="88" text-anchor="middle" class="b">새 Pod</text><text x="85" y="108" text-anchor="middle" class="s">nodeName 미지정</text>
+    <path class="arr" d="M162 95 H218"/>
+    <rect x="220" y="30" width="250" height="130" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="345" y="56" text-anchor="middle" class="b">1단계: 필터링 (Filter)</text><text x="345" y="80" text-anchor="middle" class="s">자원이 부족한 노드 ✗</text><text x="345" y="98" text-anchor="middle" class="s">Taint 를 견딜 수 없는 노드 ✗</text><text x="345" y="116" text-anchor="middle" class="s">nodeSelector / Affinity 불일치 ✗</text><text x="345" y="134" text-anchor="middle" class="s">포트·볼륨 충돌 ✗</text>
+    <path class="arr" d="M472 95 H528"/>
+    <rect x="530" y="30" width="190" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="625" y="56" text-anchor="middle" class="b">2단계: 점수 (Score)</text><text x="625" y="80" text-anchor="middle" class="s">남는 자원이 균형적인 노드</text><text x="625" y="98" text-anchor="middle" class="s">이미지가 이미 있는 노드</text><text x="625" y="116" text-anchor="middle" class="s">선호 Affinity 일치 …</text>
+    <path class="arr" d="M722 95 H758"/>
+    <rect x="760" y="55" width="90" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="805" y="88" text-anchor="middle" class="b">🏆 최고점</text><text x="805" y="108" text-anchor="middle" class="s">노드에 배정</text>
+    <text x="430" y="190" text-anchor="middle" class="s">후보 노드가 하나도 없으면 Pod 는 <tspan class="b">Pending</tspan> 상태로 대기 (describe 의 Events 에 이유가 표시됨)</text>
+  </svg>
+  </figure>
+
+  <h3>③ 배치를 직접 제어하는 방법</h3>
+  <table>
+    <tr><th>방법</th><th>설명</th><th>예</th></tr>
+    <tr><td><b>nodeSelector</b></td><td>특정 라벨의 노드에서만 실행 (가장 단순)</td><td><code>nodeSelector: { disktype: ssd }</code></td></tr>
+    <tr><td><b>Node Affinity</b></td><td>필수(required)/선호(preferred) 조건을 유연하게 표현</td><td>GPU 노드에만, 가능하면 SSD 노드</td></tr>
+    <tr><td><b>Pod Affinity / Anti-Affinity</b></td><td>다른 Pod 와 <b>같이/떨어져서</b> 배치</td><td>같은 앱 복제본은 서로 다른 노드·가용영역에 분산</td></tr>
+    <tr><td><b>Taint & Toleration</b></td><td>노드가 "아무나 오지 마"(Taint) 하고, 허락된 Pod 만 "괜찮아"(Toleration)</td><td>GPU·전용 노드 보호, 컨트롤 플레인 격리</td></tr>
+    <tr><td><b>Topology Spread Constraints</b></td><td>노드·존 사이에 Pod 를 균등하게 분산</td><td>고가용성 확보</td></tr>
+    <tr><td><b>PriorityClass</b></td><td>중요한 Pod 가 자원 부족 시 덜 중요한 Pod 를 밀어냄(preemption)</td><td>핵심 서비스 우선</td></tr>
+  </table>
+<pre><code>kubectl label node worker1 disktype=ssd
+kubectl taint nodes worker2 dedicated=gpu:NoSchedule     <span class="c"># 효과: NoSchedule / PreferNoSchedule / NoExecute</span>
+kubectl cordon worker1          <span class="c"># 새 Pod 배치만 막기 (기존 Pod 유지)</span>
+kubectl drain worker1 --ignore-daemonsets --delete-emptydir-data   <span class="c"># 점검 전 Pod 를 안전하게 비우기</span>
+kubectl uncordon worker1        <span class="c"># 다시 배치 허용</span></code></pre>
+  <div class="tip">💡 <b>PodDisruptionBudget(PDB)</b> 로 "점검(drain) 중에도 최소 N개는 항상 살아 있어야 한다"를 선언할 수 있습니다. 고가용성 서비스에는 필수예요.</div>
+</section>
+
+<!-- 15 -->
+<section id="scale">
+  <h2>15. 오토스케일링 — 부하에 맞춰 자동으로 늘리고 줄이기</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 330" width="860">
+    <rect x="10" y="10" width="270" height="310" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="145" y="36" text-anchor="middle" class="b">HPA (수평 Pod 확장)</text><text x="145" y="54" text-anchor="middle" class="s">Pod 개수를 조절</text>
+    <rect x="30" y="70" width="230" height="46" rx="8" fill="#fff" stroke="#16a34a"/><text x="145" y="90" text-anchor="middle" class="s">CPU 평균 80% 😰</text><text x="145" y="106" text-anchor="middle" class="s">목표는 50%</text>
+    <path class="arr" d="M145 118 V142"/>
+    <rect x="30" y="144" width="230" height="40" rx="8" fill="#16a34a"/><text x="145" y="169" text-anchor="middle" class="s w">replicas 3 → 5</text>
+    <rect x="30" y="204" width="50" height="30" rx="5" fill="#bbf7d0"/><rect x="88" y="204" width="50" height="30" rx="5" fill="#bbf7d0"/><rect x="146" y="204" width="50" height="30" rx="5" fill="#bbf7d0"/><rect x="204" y="204" width="50" height="30" rx="5" fill="#86efac" stroke="#16a34a" stroke-dasharray="3 2"/>
+    <text x="145" y="262" text-anchor="middle" class="s">가장 많이 쓰는 방식 ⭐</text><text x="145" y="280" text-anchor="middle" class="s">metrics-server 필요</text><text x="145" y="298" text-anchor="middle" class="s">requests 설정 필수</text>
+
+    <rect x="295" y="10" width="270" height="310" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="430" y="36" text-anchor="middle" class="b">VPA (수직 확장)</text><text x="430" y="54" text-anchor="middle" class="s">Pod 하나의 크기를 조절</text>
+    <rect x="315" y="70" width="230" height="46" rx="8" fill="#fff" stroke="#d97706"/><text x="430" y="90" text-anchor="middle" class="s">사용량 분석 → 추천</text><text x="430" y="106" text-anchor="middle" class="s">requests/limits 값</text>
+    <path class="arr" d="M430 118 V142"/>
+    <rect x="315" y="144" width="230" height="40" rx="8" fill="#d97706"/><text x="430" y="169" text-anchor="middle" class="s w">CPU 0.5 → 1.0 코어</text>
+    <rect x="360" y="204" width="60" height="40" rx="6" fill="#fde68a"/><rect x="440" y="196" width="80" height="56" rx="6" fill="#fcd34d"/>
+    <text x="430" y="274" text-anchor="middle" class="s">별도 설치 필요(애드온)</text><text x="430" y="292" text-anchor="middle" class="s">적용 시 Pod 재시작이 필요할 수 있음</text><text x="430" y="310" text-anchor="middle" class="s">HPA 와 같은 지표로 동시 사용 주의</text>
+
+    <rect x="580" y="10" width="270" height="310" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/>
+    <text x="715" y="36" text-anchor="middle" class="b">Cluster Autoscaler / Karpenter</text><text x="715" y="54" text-anchor="middle" class="s">노드(서버) 개수를 조절</text>
+    <rect x="600" y="70" width="230" height="46" rx="8" fill="#fff" stroke="#326ce5"/><text x="715" y="90" text-anchor="middle" class="s">Pending Pod 발생 😢</text><text x="715" y="106" text-anchor="middle" class="s">(노드 자원 부족)</text>
+    <path class="arr" d="M715 118 V142"/>
+    <rect x="600" y="144" width="230" height="40" rx="8" fill="#326ce5"/><text x="715" y="169" text-anchor="middle" class="s w">클라우드에 새 노드 추가 🖥</text>
+    <rect x="610" y="204" width="60" height="40" rx="6" fill="#bfdbfe"/><rect x="680" y="204" width="60" height="40" rx="6" fill="#bfdbfe"/><rect x="750" y="204" width="60" height="40" rx="6" fill="#93c5fd" stroke="#326ce5" stroke-dasharray="3 2"/>
+    <text x="715" y="274" text-anchor="middle" class="s">한가해지면 노드 제거로 비용 절감</text><text x="715" y="292" text-anchor="middle" class="s">주로 클라우드 환경에서 사용</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># hpa.yaml — CPU 평균 50% 를 유지하도록 2~10개 사이로 자동 조절</span>
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 50 }</code></pre>
+<pre><code>kubectl autoscale deployment web --cpu-percent=50 --min=2 --max=10   <span class="c"># 명령으로 간단히</span>
+kubectl get hpa -w                                                   <span class="c"># 변화 지켜보기</span>
+kubectl top pods ; kubectl top nodes                                 <span class="c"># 사용량 (metrics-server 필요)</span></code></pre>
+  <div class="tip">💡 HPA 의 사용률(%)은 컨테이너의 <b>requests 대비</b> 비율이라서, requests 를 설정하지 않으면 동작하지 않습니다. CPU 외에 메모리·커스텀 지표(요청 수, 큐 길이)로 확장하려면 Prometheus Adapter 나 <b>KEDA</b>(이벤트 기반 오토스케일러)를 함께 쓰기도 합니다.</div>
+</section>
+
+<!-- 16 -->
+<section id="netpol">
+  <h2>16. 네트워크 심화 — 통신 규칙과 NetworkPolicy</h2>
+
+  <h3>쿠버네티스 네트워크 모델의 3대 원칙</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <rect x="10" y="20" width="270" height="150" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="145" y="46" text-anchor="middle" class="b">① Pod ↔ Pod</text><text x="145" y="70" text-anchor="middle" class="s">NAT 없이 서로의 IP 로</text><text x="145" y="88" text-anchor="middle" class="s">직접 통신 가능</text><text x="145" y="112" text-anchor="middle" class="s">(다른 노드의 Pod 도!)</text><text x="145" y="146" text-anchor="middle" class="s m">10.244.1.7 → 10.244.2.3</text>
+    <rect x="295" y="20" width="270" height="150" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="46" text-anchor="middle" class="b">② Node ↔ Pod</text><text x="430" y="70" text-anchor="middle" class="s">노드의 에이전트(kubelet)가</text><text x="430" y="88" text-anchor="middle" class="s">모든 Pod 와 통신 가능</text><text x="430" y="112" text-anchor="middle" class="s">(헬스체크 등)</text>
+    <rect x="580" y="20" width="270" height="150" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="715" y="46" text-anchor="middle" class="b">③ Pod 가 보는 자기 IP</text><text x="715" y="70" text-anchor="middle" class="s">자신이 보는 IP = 남들이 보는 IP</text><text x="715" y="94" text-anchor="middle" class="s">Pod 마다 고유 IP 를 가짐</text><text x="715" y="118" text-anchor="middle" class="s">(포트 충돌 걱정 없음)</text>
+  </svg>
+  </figure>
+  <p>이 모델은 <b>CNI(Container Network Interface) 플러그인</b>(Calico, Cilium, Flannel, Weave 등)이 구현합니다. CNI 를 설치하지 않으면 노드가 NotReady 로 남을 수 있어요. 어떤 CNI 를 쓰느냐에 따라 NetworkPolicy 지원, 성능, 관측 기능이 달라집니다.</p>
+
+  <h3>NetworkPolicy — Pod 단위 방화벽</h3>
+  <p>기본적으로 모든 Pod 는 서로 자유롭게 통신합니다. <b>NetworkPolicy</b> 로 "누가 누구에게 접속할 수 있는지"를 제한할 수 있습니다(<b>지원하는 CNI 필요</b>).</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 260" width="860">
+    <rect x="20" y="20" width="180" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="110" y="46" text-anchor="middle" class="b">frontend</text><text x="110" y="64" text-anchor="middle" class="s m">role=frontend</text>
+    <rect x="20" y="100" width="180" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="110" y="126" text-anchor="middle" class="b">해킹된 다른 Pod</text><text x="110" y="144" text-anchor="middle" class="s m">role=other</text>
+    <rect x="320" y="60" width="240" height="110" rx="14" fill="#eaf0fd" stroke="#326ce5" stroke-width="3"/><text x="440" y="90" text-anchor="middle" class="b">🔒 db Pod</text><text x="440" y="112" text-anchor="middle" class="s m">role=db</text><text x="440" y="134" text-anchor="middle" class="s">NetworkPolicy 적용 대상</text><text x="440" y="152" text-anchor="middle" class="s">허용: role=frontend → 3306</text>
+    <path class="arr-g" d="M202 55 L318 100"/><text x="250" y="68" class="s" style="fill:#16a34a">✔ 허용</text>
+    <path class="arr-r" d="M202 130 L318 130"/><text x="250" y="122" class="s" style="fill:#dc2626">✗ 차단</text>
+    <rect x="600" y="20" width="250" height="220" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="725" y="44" text-anchor="middle" class="b">핵심 규칙</text>
+    <text x="614" y="72" class="s">• 정책이 <tspan class="b">없으면</tspan> 모두 허용</text><text x="614" y="96" class="s">• Pod 에 정책이 하나라도 <tspan class="b">적용되면</tspan></text><text x="624" y="112" class="s">  명시적으로 허용된 것만 통과</text><text x="614" y="138" class="s">• ingress(들어오는), egress(나가는)</text><text x="624" y="154" class="s">  각각 지정</text><text x="614" y="180" class="s">• 모범 사례: 네임스페이스에</text><text x="624" y="196" class="s">  <tspan class="b">default-deny</tspan> 를 먼저 깔고</text><text x="624" y="212" class="s">  필요한 통신만 열기</text>
+  </svg>
+  </figure>
+<pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-allow-frontend
+spec:
+  podSelector:
+    matchLabels: { role: db }        <span class="c"># 이 정책이 보호할 Pod</span>
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { role: frontend }
+      ports:
+        - { protocol: TCP, port: 3306 }</code></pre>
+
+  <h3>Pod 가 서로를 찾는 법 정리</h3>
+  <table>
+    <tr><th>대상</th><th>주소 형태</th></tr>
+    <tr><td>같은 네임스페이스의 Service</td><td><code>http://api-svc</code></td></tr>
+    <tr><td>다른 네임스페이스의 Service</td><td><code>http://api-svc.prod</code> 또는 <code>api-svc.prod.svc.cluster.local</code></td></tr>
+    <tr><td>StatefulSet 의 특정 Pod (Headless)</td><td><code>db-0.db-headless.default.svc.cluster.local</code></td></tr>
+    <tr><td>환경변수</td><td><code>API_SVC_SERVICE_HOST</code> 등이 자동 주입됨(DNS 를 더 권장)</td></tr>
+  </table>
+</section>
+
+<!-- 17 -->
+<section id="rbac">
+  <h2>17. 보안 — 인증·인가(RBAC)와 Pod 보안</h2>
+  <p>쿠버네티스 API 요청은 <b>인증(Authentication: 누구냐) → 인가(Authorization: 해도 되냐) → 어드미션(Admission: 규칙에 맞냐)</b> 3단계를 거칩니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 150" width="860">
+    <rect x="10" y="40" width="130" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="75" y="68" text-anchor="middle" class="b">요청</text><text x="75" y="90" text-anchor="middle" class="s">kubectl / Pod</text>
+    <rect x="170" y="30" width="190" height="90" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="265" y="56" text-anchor="middle" class="b">① 인증 (AuthN)</text><text x="265" y="78" text-anchor="middle" class="s">인증서·토큰·OIDC</text><text x="265" y="96" text-anchor="middle" class="s">"당신은 누구인가?"</text>
+    <rect x="390" y="30" width="190" height="90" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="485" y="56" text-anchor="middle" class="b">② 인가 (AuthZ)</text><text x="485" y="78" text-anchor="middle" class="s">RBAC 규칙 확인</text><text x="485" y="96" text-anchor="middle" class="s">"이 작업을 해도 되나?"</text>
+    <rect x="610" y="30" width="170" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="695" y="56" text-anchor="middle" class="b">③ 어드미션</text><text x="695" y="78" text-anchor="middle" class="s">정책 검사·값 보정</text><text x="695" y="96" text-anchor="middle" class="s">(Pod Security 등)</text>
+    <rect x="800" y="45" width="50" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="825" y="80" text-anchor="middle" class="s b">etcd</text>
+    <path class="arr" d="M142 75 H168"/><path class="arr" d="M362 75 H388"/><path class="arr" d="M582 75 H608"/><path class="arr" d="M782 75 H798"/>
+  </svg>
+  </figure>
+
+  <h3>RBAC (Role-Based Access Control)</h3>
+  <p><b>누가(Subject) → 어떤 역할(Role)을 → 어디서(Namespace) 가지는지</b>를 연결합니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 260" width="860">
+    <rect x="10" y="30" width="210" height="130" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="115" y="56" text-anchor="middle" class="b">👤 Subject (주체)</text><text x="115" y="80" text-anchor="middle" class="s">User (사람)</text><text x="115" y="98" text-anchor="middle" class="s">Group (그룹)</text><text x="115" y="116" text-anchor="middle" class="s">ServiceAccount (Pod 용)</text>
+    <path class="arr2" d="M222 95 H318"/>
+    <rect x="320" y="45" width="210" height="100" rx="12" fill="#326ce5"/><text x="425" y="76" text-anchor="middle" class="w">RoleBinding</text><text x="425" y="98" text-anchor="middle" class="s" style="fill:#dbeafe">"이 주체에게 이 역할을 부여"</text><text x="425" y="118" text-anchor="middle" class="s" style="fill:#fff">(ClusterRoleBinding = 전체 범위)</text>
+    <path class="arr2" d="M532 95 H628"/>
+    <rect x="630" y="30" width="220" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="740" y="56" text-anchor="middle" class="b">📜 Role / ClusterRole</text><text x="740" y="80" text-anchor="middle" class="s">"무엇을 할 수 있는가"</text><text x="740" y="100" text-anchor="middle" class="s m">resources: [pods, logs]</text><text x="740" y="118" text-anchor="middle" class="s m">verbs: [get, list, watch]</text><text x="740" y="142" text-anchor="middle" class="s">Role=네임스페이스 / Cluster=전역</text>
+    <text x="430" y="200" text-anchor="middle" class="s">예) "dev 팀원(Group)은 dev 네임스페이스에서 pods 를 읽을 수 있다(Role)"</text>
+    <text x="430" y="222" text-anchor="middle" class="s" style="fill:#dc2626">최소 권한 원칙: 필요한 권한만, 가능하면 Role(네임스페이스 범위)로</text>
+    <text x="430" y="244" text-anchor="middle" class="s">cluster-admin 은 최후의 수단!</text>
+  </svg>
+  </figure>
+<pre><code>apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: pod-reader, namespace: dev }
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: read-pods, namespace: dev }
+subjects:
+  - kind: User
+    name: jane
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io</code></pre>
+<pre><code>kubectl auth can-i delete pods -n dev                       <span class="c"># 내 권한 확인</span>
+kubectl auth can-i list secrets --as jane -n dev            <span class="c"># 다른 사용자로 가정해 확인</span>
+kubectl create serviceaccount app-sa -n dev                 <span class="c"># Pod 가 쓸 계정</span></code></pre>
+
+  <h3>Pod / 컨테이너 보안 체크리스트</h3>
+<pre><code>spec:
+  serviceAccountName: app-sa
+  automountServiceAccountToken: false     <span class="c"># 필요 없으면 API 토큰 자동 마운트 끄기</span>
+  securityContext:
+    runAsNonRoot: true                    <span class="c"># root 로 실행 금지</span>
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: app
+      image: myrepo/app:1.0
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true      <span class="c"># 루트 파일시스템 읽기 전용</span>
+        capabilities: { drop: ["ALL"] }   <span class="c"># 리눅스 권한 전부 제거</span></code></pre>
+  <table>
+    <tr><th>영역</th><th>실천 사항</th></tr>
+    <tr><td><b>Pod Security Standards</b></td><td>네임스페이스 라벨(<code>pod-security.kubernetes.io/enforce: restricted</code>)로 <code>privileged</code> / <code>baseline</code> / <code>restricted</code> 수준 강제</td></tr>
+    <tr><td><b>이미지</b></td><td>신뢰하는 레지스트리, 버전 고정, 취약점 스캔(Trivy 등), 최소 이미지(distroless/alpine)</td></tr>
+    <tr><td><b>네트워크</b></td><td>default-deny NetworkPolicy, 불필요한 서비스 외부 노출 금지</td></tr>
+    <tr><td><b>비밀 관리</b></td><td>etcd 암호화, 외부 Secret 관리, 로그에 비밀 출력 금지</td></tr>
+    <tr><td><b>API 서버·노드</b></td><td>API 서버 접근 제한, kubelet 인증, 노드 OS 최신 패치, 감사 로그(audit log)</td></tr>
+    <tr><td><b>정책 엔진</b></td><td>OPA Gatekeeper / Kyverno 로 "latest 태그 금지", "limits 필수" 같은 규칙 자동 검사</td></tr>
+  </table>
+</section>
+
+<!-- 18 -->
+<section id="deploytools">
+  <h2>18. 패키징과 배포 자동화 — Helm · Kustomize · GitOps</h2>
+  <p>실제 서비스는 Deployment, Service, Ingress, ConfigMap… 수십 개의 YAML 이 필요하고 환경(dev/prod)마다 값이 조금씩 다릅니다. 이걸 관리하는 도구들이 있습니다.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <rect x="10" y="20" width="270" height="210" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="145" y="46" text-anchor="middle" class="b">⛵ Helm — 패키지 매니저</text>
+    <text x="145" y="72" text-anchor="middle" class="s">YAML 템플릿 + values.yaml</text>
+    <rect x="30" y="86" width="100" height="40" rx="6" fill="#fff" stroke="#326ce5"/><text x="80" y="110" text-anchor="middle" class="s">Chart</text>
+    <text x="145" y="110" text-anchor="middle" class="s">+</text>
+    <rect x="160" y="86" width="100" height="40" rx="6" fill="#fff" stroke="#326ce5"/><text x="210" y="110" text-anchor="middle" class="s">values</text>
+    <path class="arr" d="M145 128 V150"/>
+    <rect x="45" y="152" width="200" height="34" rx="6" fill="#326ce5"/><text x="145" y="174" text-anchor="middle" class="s w">완성된 YAML → 설치(Release)</text>
+    <text x="145" y="208" text-anchor="middle" class="s">설치·업그레이드·롤백을 한 번에</text>
+
+    <rect x="295" y="20" width="270" height="210" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="430" y="46" text-anchor="middle" class="b">🧩 Kustomize — 덧입히기</text>
+    <text x="430" y="72" text-anchor="middle" class="s">템플릿 없이 "기본 + 환경별 패치"</text>
+    <rect x="315" y="86" width="230" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="430" y="106" text-anchor="middle" class="s">base/ (공통 YAML)</text>
+    <path class="arr" d="M430 118 V132"/>
+    <rect x="315" y="134" width="105" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="367" y="154" text-anchor="middle" class="s">overlays/dev</text>
+    <rect x="440" y="134" width="105" height="30" rx="6" fill="#fff" stroke="#d97706"/><text x="492" y="154" text-anchor="middle" class="s">overlays/prod</text>
+    <text x="430" y="190" text-anchor="middle" class="s m">kubectl apply -k overlays/prod</text><text x="430" y="212" text-anchor="middle" class="s">kubectl 에 내장되어 별도 설치 불필요</text>
+
+    <rect x="580" y="20" width="270" height="210" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="715" y="46" text-anchor="middle" class="b">🔄 GitOps — Git 이 진실의 원천</text>
+    <rect x="600" y="62" width="100" height="40" rx="6" fill="#fff" stroke="#16a34a"/><text x="650" y="86" text-anchor="middle" class="s">Git 저장소</text>
+    <path class="arr" d="M702 82 H728"/>
+    <rect x="730" y="62" width="100" height="40" rx="6" fill="#16a34a"/><text x="780" y="86" text-anchor="middle" class="s w">Argo CD / Flux</text>
+    <path class="arr" d="M780 104 V128"/>
+    <rect x="690" y="130" width="140" height="34" rx="6" fill="#fff" stroke="#16a34a"/><text x="760" y="152" text-anchor="middle" class="s">☸ 클러스터 자동 동기화</text>
+    <text x="715" y="190" text-anchor="middle" class="s">Git 에 커밋(PR 승인) = 배포</text><text x="715" y="208" text-anchor="middle" class="s">수동 변경(drift)도 감지·복원</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># Helm 기본 사용</span>
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update
+helm search repo nginx
+helm install my-web bitnami/nginx -n web --create-namespace -f my-values.yaml
+helm list -A
+helm upgrade my-web bitnami/nginx -f my-values.yaml
+helm rollback my-web 1                 <span class="c"># 1번 리비전으로 롤백</span>
+helm uninstall my-web -n web
+helm template my-web ./mychart         <span class="c"># 클러스터에 적용하지 않고 YAML 만 렌더링</span></code></pre>
+
+  <h3>CI/CD 흐름 예시</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 120" width="860">
+    <g class="s">
+      <rect x="10" y="30" width="120" height="60" rx="10" fill="#fff" stroke="#475569"/><text x="70" y="55" text-anchor="middle" class="b" style="font-size:12.5px">코드 Push</text><text x="70" y="73" text-anchor="middle">Git</text>
+      <rect x="150" y="30" width="130" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="215" y="55" text-anchor="middle" class="b" style="font-size:12.5px">CI</text><text x="215" y="73" text-anchor="middle">테스트·이미지 빌드</text>
+      <rect x="300" y="30" width="130" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="365" y="55" text-anchor="middle" class="b" style="font-size:12.5px">레지스트리</text><text x="365" y="73" text-anchor="middle">이미지 push</text>
+      <rect x="450" y="30" width="140" height="60" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="520" y="55" text-anchor="middle" class="b" style="font-size:12.5px">매니페스트 갱신</text><text x="520" y="73" text-anchor="middle">이미지 태그 변경 커밋</text>
+      <rect x="610" y="30" width="110" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="665" y="55" text-anchor="middle" class="b" style="font-size:12.5px">Argo CD</text><text x="665" y="73" text-anchor="middle">변경 감지·적용</text>
+      <rect x="740" y="30" width="110" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="795" y="55" text-anchor="middle" class="b" style="font-size:12.5px">롤링 업데이트</text><text x="795" y="73" text-anchor="middle">무중단 배포 ✔</text>
+    </g>
+    <path class="arr" d="M132 60 H148"/><path class="arr" d="M282 60 H298"/><path class="arr" d="M432 60 H448"/><path class="arr" d="M592 60 H608"/><path class="arr" d="M722 60 H738"/>
+  </svg>
+  </figure>
+</section>
+
+<!-- 19 -->
+<section id="debug">
+  <h2>19. 관측(Observability)과 디버깅</h2>
+
+  <h3>관측의 3대 요소</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <rect x="10" y="20" width="270" height="150" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="145" y="46" text-anchor="middle" class="b">📋 로그 (Logs)</text><text x="145" y="70" text-anchor="middle" class="s">"무슨 일이 있었나?"</text><text x="145" y="94" text-anchor="middle" class="s m">kubectl logs</text><text x="145" y="118" text-anchor="middle" class="s">중앙 수집: Fluent Bit / Loki /</text><text x="145" y="134" text-anchor="middle" class="s">EFK(Elasticsearch)</text>
+    <rect x="295" y="20" width="270" height="150" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="46" text-anchor="middle" class="b">📈 메트릭 (Metrics)</text><text x="430" y="70" text-anchor="middle" class="s">"얼마나 쓰고 있나?"</text><text x="430" y="94" text-anchor="middle" class="s m">kubectl top</text><text x="430" y="118" text-anchor="middle" class="s">Prometheus 로 수집 + Grafana 로</text><text x="430" y="134" text-anchor="middle" class="s">대시보드·Alertmanager 로 알림</text>
+    <rect x="580" y="20" width="270" height="150" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="715" y="46" text-anchor="middle" class="b">🧵 트레이스 (Traces)</text><text x="715" y="70" text-anchor="middle" class="s">"요청이 어디서 느려졌나?"</text><text x="715" y="94" text-anchor="middle" class="s">서비스 간 호출 경로 추적</text><text x="715" y="118" text-anchor="middle" class="s">OpenTelemetry · Jaeger · Tempo</text>
+  </svg>
+  </figure>
+
+  <h3>🔍 Pod 가 이상할 때 디버깅 순서</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <g class="s">
+      <rect x="10" y="20" width="150" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="85" y="45" text-anchor="middle" class="b m" style="font-size:12px">kubectl get pods</text><text x="85" y="66" text-anchor="middle">STATUS 확인</text>
+      <rect x="190" y="20" width="150" height="70" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="265" y="45" text-anchor="middle" class="b m" style="font-size:12px">kubectl describe</text><text x="265" y="66" text-anchor="middle">맨 아래 Events 읽기 ⭐</text>
+      <rect x="370" y="20" width="150" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="445" y="45" text-anchor="middle" class="b m" style="font-size:12px">kubectl logs</text><text x="445" y="66" text-anchor="middle">앱 에러 확인 (--previous)</text>
+      <rect x="550" y="20" width="150" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="625" y="45" text-anchor="middle" class="b m" style="font-size:12px">kubectl exec -it</text><text x="625" y="66" text-anchor="middle">컨테이너 안에서 직접 확인</text>
+      <rect x="730" y="20" width="120" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="790" y="45" text-anchor="middle" class="b m" style="font-size:12px">get events</text><text x="790" y="66" text-anchor="middle">클러스터 이벤트</text>
+    </g>
+    <path class="arr" d="M162 55 H188"/><path class="arr" d="M342 55 H368"/><path class="arr" d="M522 55 H548"/><path class="arr" d="M702 55 H728"/>
+    <rect x="10" y="115" width="840" height="120" rx="10" fill="#fffdfb" stroke="#d6dbe8"/>
+    <text x="30" y="140" class="s b">추가 도구</text>
+    <text x="30" y="162" class="s m">kubectl get events --sort-by=.lastTimestamp</text>
+    <text x="30" y="182" class="s m">kubectl debug -it pod/web-1 --image=busybox --target=web   <tspan class="s" style="font-family:sans-serif">← 셸이 없는 이미지에 임시 디버그 컨테이너 붙이기</tspan></text>
+    <text x="30" y="202" class="s m">kubectl run tmp --rm -it --image=busybox -- sh   <tspan class="s" style="font-family:sans-serif">← 임시 Pod 로 DNS·네트워크 테스트 (nslookup, wget)</tspan></text>
+    <text x="30" y="222" class="s m">kubectl get endpoints web-svc    kubectl port-forward svc/web-svc 8080:80</text>
+  </svg>
+  </figure>
+
+  <h3>자주 보는 에러 상태와 원인</h3>
+  <table>
+    <tr><th>STATUS</th><th>의미</th><th>주요 원인 / 해결</th></tr>
+    <tr><td><code>Pending</code></td><td>노드에 배정되지 못함</td><td>자원 부족(requests 과다), nodeSelector/Taint 불일치, PVC 바인딩 안 됨 → <code>describe pod</code> 의 Events 확인, 노드 추가·requests 조정</td></tr>
+    <tr><td><code>ContainerCreating</code></td><td>컨테이너 생성 중 (오래 지속 시 문제)</td><td>이미지 다운로드 지연, 볼륨 마운트 실패, CNI 문제</td></tr>
+    <tr><td><code>ImagePullBackOff</code> / <code>ErrImagePull</code></td><td>이미지를 못 받아옴</td><td>이미지 이름/태그 오타, 프라이빗 레지스트리 인증 누락(<code>imagePullSecrets</code>), 네트워크 문제</td></tr>
+    <tr><td><code>CrashLoopBackOff</code></td><td>시작했다가 계속 죽어서 재시작 대기 중</td><td><code>kubectl logs --previous</code> 로 에러 확인: 앱 설정 오류, 환경변수/Secret 누락, 잘못된 command, 의존 서비스 연결 실패, liveness 과민</td></tr>
+    <tr><td><code>OOMKilled</code></td><td>메모리 limit 초과로 강제 종료</td><td>메모리 limit 상향 또는 메모리 누수 수정</td></tr>
+    <tr><td><code>CreateContainerConfigError</code></td><td>설정 참조 오류</td><td>존재하지 않는 ConfigMap/Secret/키 참조</td></tr>
+    <tr><td><code>Running</code> 인데 <code>0/1 READY</code></td><td>readinessProbe 실패</td><td>Probe 경로·포트 확인, 앱 기동 시간 확인(startupProbe)</td></tr>
+    <tr><td><code>Terminating</code> 에서 안 끝남</td><td>종료 지연</td><td>SIGTERM 처리 안 함, finalizer, 노드 장애. 최후엔 <code>--grace-period=0 --force</code> (주의)</td></tr>
+    <tr><td>Service 접속 불가</td><td>트래픽이 Pod 에 안 감</td><td><code>get endpoints</code> 비어있음 → selector 라벨·Ready 확인, targetPort 확인, NetworkPolicy 확인</td></tr>
+    <tr><td>노드 <code>NotReady</code></td><td>노드 이상</td><td>kubelet·CNI·디스크/메모리 압박 확인 (<code>describe node</code>)</td></tr>
+  </table>
+  <div class="tip">💡 <b>디버깅의 황금률:</b> ① <code>describe</code> 의 Events → ② <code>logs</code> → ③ 설정(YAML) 순으로 보면 대부분 5분 안에 원인이 나옵니다. 문제가 생긴 직후 <b>"무엇을 바꿨는지"</b>부터 떠올리세요.</div>
+</section>
+
+<!-- 20 -->
+<section id="ops">
+  <h2>20. 운영과 클라우드 — 실제 서비스로 가기 전에</h2>
+
+  <h3>☁ 매니지드 쿠버네티스</h3>
+  <p>컨트롤 플레인을 직접 운영하는 건 매우 어렵기 때문에, 대부분은 클라우드의 <b>관리형 서비스</b>를 사용합니다. 클라우드가 컨트롤 플레인(두뇌)의 설치·패치·고가용성을 책임지고, 사용자는 워커 노드와 워크로드에 집중합니다.</p>
+  <table>
+    <tr><th>서비스</th><th>제공</th><th>특징</th></tr>
+    <tr><td><b>EKS</b></td><td>AWS</td><td>AWS 서비스(ELB, IAM, EBS)와 긴밀히 통합. 노드 그룹/Fargate/Karpenter</td></tr>
+    <tr><td><b>GKE</b></td><td>Google Cloud</td><td>쿠버네티스 원조 쪽의 성숙한 운영 경험, Autopilot 모드(노드 관리까지 위임)</td></tr>
+    <tr><td><b>AKS</b></td><td>Microsoft Azure</td><td>Azure AD·Azure 서비스와 통합</td></tr>
+    <tr><td><b>NKS / 국내 클라우드</b></td><td>네이버클라우드 등</td><td>국내 클라우드도 관리형 쿠버네티스를 제공</td></tr>
+    <tr><td><b>자체 구축</b></td><td>kubeadm, Rancher, OpenShift 등</td><td>온프레미스·특수 요건. 운영 부담이 큼</td></tr>
+  </table>
+
+  <h3>✅ 운영 투입 전 체크리스트</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <rect x="10" y="10" width="270" height="125" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="145" y="34" text-anchor="middle" class="b">🔁 안정성</text>
+    <text x="26" y="58" class="s">☑ replicas ≥ 2, 여러 노드·존에 분산</text><text x="26" y="78" class="s">☑ readiness/liveness probe</text><text x="26" y="98" class="s">☑ requests/limits 설정</text><text x="26" y="118" class="s">☑ PodDisruptionBudget</text>
+    <rect x="295" y="10" width="270" height="125" rx="12" fill="#dbeafe" stroke="#326ce5" stroke-width="2"/><text x="430" y="34" text-anchor="middle" class="b">🔒 보안</text>
+    <text x="311" y="58" class="s">☑ RBAC 최소 권한</text><text x="311" y="78" class="s">☑ non-root, readOnlyRootFilesystem</text><text x="311" y="98" class="s">☑ NetworkPolicy, Secret 암호화</text><text x="311" y="118" class="s">☑ 이미지 스캔·버전 고정</text>
+    <rect x="580" y="10" width="270" height="125" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="715" y="34" text-anchor="middle" class="b">📈 관측</text>
+    <text x="596" y="58" class="s">☑ 중앙 로그 수집</text><text x="596" y="78" class="s">☑ 메트릭 대시보드 + 알림</text><text x="596" y="98" class="s">☑ 트레이싱(선택)</text><text x="596" y="118" class="s">☑ SLO/알림 기준</text>
+    <rect x="10" y="150" width="270" height="120" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="145" y="174" text-anchor="middle" class="b">🚀 배포</text>
+    <text x="26" y="198" class="s">☑ 롤링 업데이트·롤백 절차</text><text x="26" y="218" class="s">☑ GitOps / CI·CD 파이프라인</text><text x="26" y="238" class="s">☑ Helm/Kustomize 로 환경 분리</text><text x="26" y="258" class="s">☑ 이미지 태그 불변·버전 관리</text>
+    <rect x="295" y="150" width="270" height="120" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="174" text-anchor="middle" class="b">💾 데이터·복구</text>
+    <text x="311" y="198" class="s">☑ etcd 백업(직접 운영 시)</text><text x="311" y="218" class="s">☑ PV 스냅샷 / DB 백업·복구 훈련</text><text x="311" y="238" class="s">☑ 재해복구(DR) 계획</text><text x="311" y="258" class="s">☑ 관리형 DB 사용 검토</text>
+    <rect x="580" y="150" width="270" height="120" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="715" y="174" text-anchor="middle" class="b">🧹 비용·유지보수</text>
+    <text x="596" y="198" class="s">☑ 정기 쿠버네티스 버전 업그레이드</text><text x="596" y="218" class="s">☑ 네임스페이스 ResourceQuota</text><text x="596" y="238" class="s">☑ 오토스케일링·불필요 자원 정리</text><text x="596" y="258" class="s">☑ 비용 모니터링</text>
+  </svg>
+  </figure>
+
+  <h3>그 밖에 알아두면 좋은 개념</h3>
+  <table>
+    <tr><th>개념</th><th>설명</th></tr>
+    <tr><td><b>CRD / Operator</b></td><td>쿠버네티스 API 를 확장해 <code>kind: PostgresCluster</code> 같은 새 리소스를 정의하고, 운영 지식(백업·장애조치)을 코드로 자동화하는 패턴</td></tr>
+    <tr><td><b>서비스 메시 (Istio, Linkerd)</b></td><td>서비스 간 통신에 사이드카/에이전트를 붙여 mTLS, 재시도, 트래픽 분할, 관측을 제공</td></tr>
+    <tr><td><b>멀티 클러스터 / 페더레이션</b></td><td>여러 클러스터를 지역·환경별로 운영하고 함께 관리</td></tr>
+    <tr><td><b>클러스터 업그레이드</b></td><td>마이너 버전은 보통 약 연 3회 릴리스되고 지원 기간이 한정적 → 컨트롤 플레인 → 노드 순으로 한 단계씩 정기 업그레이드. 업그레이드 전 deprecated API 점검</td></tr>
+    <tr><td><b>etcd 백업</b></td><td><code>etcdctl snapshot save</code> 로 스냅샷. 관리형 서비스는 대부분 클라우드가 처리</td></tr>
+    <tr><td><b>Windows 노드, GPU, 엣지</b></td><td>특수 워크로드용 노드풀을 taint/label 로 분리해 운영</td></tr>
+  </table>
+  <div class="warn">⚠ 쿠버네티스는 강력하지만 <b>학습·운영 비용이 큽니다</b>. 트래픽이 작고 팀이 작다면 Docker Compose, PaaS(Cloud Run, App Service 등), 서버리스가 더 적합할 수 있습니다. "필요해서 도입"하는 것이 좋습니다.</div>
+</section>
+
+<!-- 21 -->
+<section id="cheat">
+  <h2>21. 치트시트와 학습 로드맵</h2>
+
+  <h3>오브젝트 한눈에 보기</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 340" width="860">
+    <rect x="10" y="10" width="840" height="320" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="430" y="34" text-anchor="middle" class="b">전체 그림: 요청이 들어와 Pod 에 닿기까지</text>
+    <rect x="25" y="150" width="110" height="60" rx="10" fill="#fff" stroke="#475569"/><text x="80" y="176" text-anchor="middle" class="b">🌍 사용자</text><text x="80" y="194" text-anchor="middle" class="s">HTTPS</text>
+    <path class="arr" d="M137 180 H168"/>
+    <rect x="170" y="140" width="120" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="230" y="168" text-anchor="middle" class="b">Ingress</text><text x="230" y="188" text-anchor="middle" class="s">도메인/경로</text><text x="230" y="204" text-anchor="middle" class="s">TLS 종료</text>
+    <path class="arr" d="M292 180 H323"/>
+    <rect x="325" y="140" width="110" height="80" rx="10" fill="#326ce5"/><text x="380" y="168" text-anchor="middle" class="w">Service</text><text x="380" y="188" text-anchor="middle" class="s" style="fill:#dbeafe">고정 주소</text><text x="380" y="204" text-anchor="middle" class="s" style="fill:#dbeafe">로드밸런싱</text>
+    <path class="arr" d="M437 180 H468"/>
+    <rect x="470" y="60" width="370" height="250" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="655" y="82" text-anchor="middle" class="b">Deployment → ReplicaSet</text>
+    <rect x="490" y="96" width="100" height="70" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="540" y="118" text-anchor="middle" class="s b">Pod</text><text x="540" y="136" text-anchor="middle" class="s">📦 컨테이너</text><text x="540" y="152" text-anchor="middle" class="s">probe</text>
+    <rect x="605" y="96" width="100" height="70" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="655" y="118" text-anchor="middle" class="s b">Pod</text><text x="655" y="136" text-anchor="middle" class="s">📦 컨테이너</text><text x="655" y="152" text-anchor="middle" class="s">probe</text>
+    <rect x="720" y="96" width="100" height="70" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="770" y="118" text-anchor="middle" class="s b">Pod</text><text x="770" y="136" text-anchor="middle" class="s">📦 컨테이너</text><text x="770" y="152" text-anchor="middle" class="s">probe</text>
+    <rect x="490" y="182" width="150" height="40" rx="8" fill="#dbeafe" stroke="#326ce5"/><text x="565" y="206" text-anchor="middle" class="s">🗂 ConfigMap / 🔑 Secret</text>
+    <rect x="655" y="182" width="165" height="40" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="737" y="206" text-anchor="middle" class="s">💾 PVC → PV (스토리지)</text>
+    <rect x="490" y="236" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="565" y="258" text-anchor="middle" class="s b">HPA</text><text x="565" y="276" text-anchor="middle" class="s">부하에 따라 개수 조절</text>
+    <rect x="655" y="236" width="165" height="56" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="737" y="258" text-anchor="middle" class="s b">RBAC · NetworkPolicy</text><text x="737" y="276" text-anchor="middle" class="s">접근·통신 통제</text>
+    <rect x="25" y="260" width="400" height="55" rx="8" fill="#fff" stroke="#d6dbe8"/><text x="225" y="282" text-anchor="middle" class="s">📁 Namespace 로 구획 · 🏷 Label 로 연결 · ☸ 컨트롤 플레인이 상태를 맞춤</text><text x="225" y="302" text-anchor="middle" class="s">Helm/Kustomize/GitOps 로 YAML 관리</text>
+  </svg>
+  </figure>
+
+  <h3>자주 쓰는 명령어 모음</h3>
+  <table>
+    <tr><th>목적</th><th>명령어</th></tr>
+    <tr><td>조회</td><td><code>kubectl get pods|svc|deploy|nodes|ns|ing|pvc</code> · <code>-o wide|yaml|json</code> · <code>-A</code> · <code>-n 네임스페이스</code> · <code>-l 라벨</code> · <code>-w</code></td></tr>
+    <tr><td>상세 확인</td><td><code>kubectl describe 종류 이름</code> · <code>kubectl get events</code> · <code>kubectl explain 필드</code></td></tr>
+    <tr><td>적용·삭제</td><td><code>kubectl apply -f 파일|폴더|URL</code> · <code>kubectl apply -k 디렉터리</code> · <code>kubectl delete -f 파일</code> · <code>kubectl diff -f</code></td></tr>
+    <tr><td>배포 관리</td><td><code>kubectl rollout status|history|undo|restart|pause|resume deploy/이름</code> · <code>kubectl scale</code> · <code>kubectl set image</code></td></tr>
+    <tr><td>접근·디버깅</td><td><code>kubectl logs -f 이름 [-c 컨테이너] [--previous]</code> · <code>kubectl exec -it 이름 -- sh</code> · <code>kubectl port-forward</code> · <code>kubectl debug</code> · <code>kubectl cp</code></td></tr>
+    <tr><td>자원 사용량</td><td><code>kubectl top pods|nodes</code></td></tr>
+    <tr><td>노드 관리</td><td><code>kubectl cordon|uncordon|drain 노드</code> · <code>kubectl taint</code> · <code>kubectl label node</code></td></tr>
+    <tr><td>컨텍스트</td><td><code>kubectl config get-contexts|use-context|current-context</code></td></tr>
+    <tr><td>권한</td><td><code>kubectl auth can-i 동사 리소스 [--as 사용자]</code></td></tr>
+    <tr><td>YAML 생성</td><td><code>kubectl create ... --dry-run=client -o yaml</code></td></tr>
+  </table>
+
+  <h3>추천 학습 로드맵</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 140" width="860">
+    <g class="s">
+      <rect x="10" y="30" width="125" height="80" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="72" y="55" text-anchor="middle" class="b" style="font-size:12.5px">1. Docker 기초</text><text x="72" y="75" text-anchor="middle">이미지·컨테이너</text><text x="72" y="91" text-anchor="middle">Compose</text>
+      <rect x="150" y="30" width="125" height="80" rx="10" fill="#dbeafe" stroke="#326ce5"/><text x="212" y="55" text-anchor="middle" class="b" style="font-size:12.5px">2. 로컬 클러스터</text><text x="212" y="75" text-anchor="middle">kind/minikube</text><text x="212" y="91" text-anchor="middle">kubectl 익히기</text>
+      <rect x="290" y="30" width="125" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="352" y="55" text-anchor="middle" class="b" style="font-size:12.5px">3. 핵심 오브젝트</text><text x="352" y="75" text-anchor="middle">Pod·Deployment</text><text x="352" y="91" text-anchor="middle">Service·Ingress</text>
+      <rect x="430" y="30" width="125" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="492" y="55" text-anchor="middle" class="b" style="font-size:12.5px">4. 설정·저장소</text><text x="492" y="75" text-anchor="middle">ConfigMap·Secret</text><text x="492" y="91" text-anchor="middle">PVC·StatefulSet</text>
+      <rect x="570" y="30" width="125" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="632" y="55" text-anchor="middle" class="b" style="font-size:12.5px">5. 운영 기능</text><text x="632" y="75" text-anchor="middle">HPA·Probe·RBAC</text><text x="632" y="91" text-anchor="middle">모니터링</text>
+      <rect x="710" y="30" width="140" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="780" y="55" text-anchor="middle" class="b" style="font-size:12.5px">6. 자동화·클라우드</text><text x="780" y="75" text-anchor="middle">Helm·GitOps</text><text x="780" y="91" text-anchor="middle">EKS/GKE/AKS</text>
+    </g>
+    <path class="arr" d="M137 70 H148"/><path class="arr" d="M277 70 H288"/><path class="arr" d="M417 70 H428"/><path class="arr" d="M557 70 H568"/><path class="arr" d="M697 70 H708"/>
+  </svg>
+  </figure>
+  <div class="story">🌱 <b>첫 실습 미션:</b> ① kind 로 클러스터 만들기 → ② nginx Deployment(replicas 3) 배포 → ③ Pod 하나를 <code>kubectl delete</code> 해서 자가 치유 확인 → ④ Service 만들고 <code>port-forward</code> 로 접속 → ⑤ <code>set image</code> 로 롤링 업데이트 후 <code>rollout undo</code> 로 롤백 → ⑥ ConfigMap 으로 설정 주입. 여기까지 해 보면 쿠버네티스의 80%가 손에 익습니다!</div>
+</section>
+
+<!-- 22 -->
+<section id="refs">
+  <h2>22. 참고하면 좋은 사이트와 책</h2>
+  <p>주소와 출판 정보는 작성 시점 기준입니다. 열리지 않거나 달라졌다면 제목으로 검색해 보세요. 쿠버네티스는 버전이 자주 올라가므로 <b>공식 문서의 버전</b>을 확인하세요.</p>
+
+  <h3>📚 공식 문서</h3>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span><span class="badge kr">한국어</span>Kubernetes 공식 문서</span><span class="d">개념(Concepts), 튜토리얼, 작업(Tasks), 레퍼런스. 한국어 번역이 상당 부분 제공됩니다.</span><a href="https://kubernetes.io/ko/docs/home/" target="_blank" rel="noopener">kubernetes.io/ko/docs/home</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Kubernetes Basics 튜토리얼</span><span class="d">브라우저에서 따라 하는 공식 입문 튜토리얼 (배포, 탐색, 확장, 업데이트).</span><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank" rel="noopener">kubernetes.io/docs/tutorials/kubernetes-basics</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>kubectl 치트시트</span><span class="d">공식 문서의 명령어 요약표.</span><a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/" target="_blank" rel="noopener">kubernetes.io/docs/reference/kubectl/quick-reference</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Helm 문서</span><span class="d">차트 사용·작성법.</span><a href="https://helm.sh/docs/" target="_blank" rel="noopener">helm.sh/docs</a></div>
+  </div>
+
+  <h3>🎮 실습 환경과 인증</h3>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>kind / minikube</span><span class="d">로컬 클러스터 도구. 설치 안내와 퀵스타트가 있습니다.</span><a href="https://kind.sigs.k8s.io" target="_blank" rel="noopener">kind.sigs.k8s.io</a> · <a href="https://minikube.sigs.k8s.io" target="_blank" rel="noopener">minikube.sigs.k8s.io</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Killercoda</span><span class="d">설치 없이 브라우저에서 실습하는 쿠버네티스 시나리오 모음.</span><a href="https://killercoda.com" target="_blank" rel="noopener">killercoda.com</a></div>
+    <div class="ref"><span class="t">CKA / CKAD / CKS</span><span class="d">CNCF 의 공식 자격증 (관리자 / 개발자 / 보안). 실제 터미널에서 문제를 푸는 실습형 시험이라 실력 점검에 좋습니다. 상세·비용은 CNCF 사이트에서 확인하세요.</span></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>CNCF Landscape</span><span class="d">쿠버네티스 생태계의 도구 지도 (모니터링, 서비스 메시, 보안 등).</span><a href="https://landscape.cncf.io" target="_blank" rel="noopener">landscape.cncf.io</a></div>
+  </div>
+
+  <h3>📖 책</h3>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge book">책</span>Kubernetes in Action</span><span class="d">Marko Lukša 저. 쿠버네티스 내부 동작까지 깊이 설명하는 대표 입문서 (개정판은 서점에서 확인).</span></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span>Kubernetes Up &amp; Running</span><span class="d">Brendan Burns, Joe Beda, Kelsey Hightower 등 저. 핵심 개념을 간결하게 다룹니다.</span></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span><span class="badge kr">한국어</span>시작하세요! 도커/쿠버네티스</span><span class="d">용찬호 저 (위키북스). 한국어로 도커에서 쿠버네티스까지 이어서 배우기 좋은 입문서.</span></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span>Kubernetes Patterns</span><span class="d">Bilgin Ibryam, Roland Huß 저. Pod 설계, 사이드카, 오퍼레이터 등 재사용 가능한 설계 패턴을 소개합니다.</span></div>
+  </div>
+  <div class="tip">💡 이 가이드 시리즈: <a href="docker-guide.html">Docker</a> → <b>Kubernetes</b>. 컨테이너를 만들고(Docker), 대규모로 운영하는(Kubernetes) 순서로 학습하면 가장 자연스럽습니다.</div>
+  <div class="warn">⚠ 서적의 출판 정보(번역판 제목·개정판)와 자격증 정책은 바뀔 수 있으니 서점·공식 사이트에서 직접 확인해 주세요. 위 주소들은 접속 확인을 거치지 않은 것이므로 열리지 않을 수 있습니다.</div>
+</section>
+
+</main>
+</div>
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+</body>
+</html>
