@@ -1,222 +1,352 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code 명령어·팁·스킬·플러그인</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 Claude Code 활용법</title>
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--fg:#1c2330;--mut:#5b6678;--bd:#dde2ea;--ac:#2b6cf6;--ac2:#e8f0ff;--code:#0f172a;--codefg:#e2e8f0;
---tip:#0f9d6b;--tipbg:#e6f7f0;--warn:#b7791f;--warnbg:#fff6e0;--dng:#d6336c;--dngbg:#ffe9f1;--note:#2b6cf6;--notebg:#e8f0ff;--svgbg:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1320;--card:#161c2c;--fg:#e6ebf5;--mut:#9aa6bd;--bd:#2a3350;--ac:#6ea0ff;--ac2:#1b2748;--code:#0a0e18;
---tipbg:#10291f;--warnbg:#2c2410;--dngbg:#331424;--notebg:#1b2748;--svgbg:#121829}}
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#d97757;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#b85a3c;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
-nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--bd)}
-nav.toc b{display:block;font-size:.8em;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
-nav.toc a{display:block;padding:5px 10px;margin:1px 0;border-radius:8px;color:var(--mut);text-decoration:none;font-size:.92em;line-height:1.4}
-nav.toc a:hover{background:var(--ac2);color:var(--ac)}
-nav.toc a.on{background:var(--ac2);color:var(--ac);font-weight:600}
-main{padding:0 36px 90px;min-width:0}
-header.hero{margin:36px 0 10px;padding:34px 34px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#2b6cf6,#7b4dff 60%,#c04df0)}
-header.hero h1{margin:0 0 8px;font-size:2em;line-height:1.3}
-header.hero p{margin:4px 0;opacity:.92}
-.badges span{display:inline-block;margin:10px 8px 0 0;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.2);font-size:.85em}
-section{margin-top:54px}
-h2{font-size:1.55em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ac);color:#fff;font-size:.7em;flex:none}
-h3{font-size:1.15em;margin:30px 0 8px}
-p{margin:.7em 0}
-a{color:var(--ac)}
-code{font-family:Consolas,"D2Coding",monospace;background:var(--ac2);color:var(--ac);padding:.1em .42em;border-radius:6px;font-size:.88em}
-pre{position:relative;background:var(--code);color:var(--codefg);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.55;font-size:.86em;margin:14px 0}
-pre code{background:none;color:inherit;padding:0;font-size:1em}
-pre .c{color:#7d8aa5}pre .k{color:#7ee0a5}pre .s{color:#ffc877}
-pre[data-t]::before{content:attr(data-t);position:absolute;top:0;right:48px;padding:2px 10px;font-size:.72em;color:#9fb0cf;background:#1e2740;border-radius:0 0 8px 8px}
-button.cp{position:absolute;top:6px;right:8px;border:0;background:#1e2740;color:#cbd6ee;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.75em}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--bd);margin:16px 0;font-size:.95em}
-th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
-th{background:var(--ac2);color:var(--ac);font-size:.88em}
-tr:last-child td{border-bottom:0}
-.tblwrap{overflow-x:auto}
-.box{display:flex;gap:12px;padding:14px 18px;border-radius:12px;margin:18px 0;border-left:5px solid}
-.box .i{font-size:1.3em;line-height:1.5}
-.box p{margin:.2em 0}
-.tip{background:var(--tipbg);border-color:var(--tip)}.warn{background:var(--warnbg);border-color:var(--warn)}
-.danger{background:var(--dngbg);border-color:var(--dng)}.note{background:var(--notebg);border-color:var(--note)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;transition:.15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,50,100,.12)}
-.card .e{font-size:1.8em}.card h4{margin:6px 0 2px;font-size:1.02em}.card p{margin:0;color:var(--mut);font-size:.9em}
-.card .m{margin-top:6px;font-size:.85em;color:var(--ac)}
-figure{margin:20px 0;background:var(--svgbg);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center}
-figure svg{max-width:100%;height:auto}
-figcaption{color:var(--mut);font-size:.85em;margin-top:6px}
-svg text{fill:var(--fg);font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
-.steps{counter-reset:s;list-style:none;padding:0}
-.steps li{counter-increment:s;position:relative;padding:4px 0 14px 48px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9em}
-.steps li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--bd)}
-.steps li:last-child::after{display:none}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.vs>div{border-radius:12px;padding:14px 18px;border:1px solid var(--bd);background:var(--card)}
-.vs .bad{border-color:var(--dng);background:var(--dngbg)}.vs .good{border-color:var(--tip);background:var(--tipbg)}
-.vs h4{margin:0 0 6px}.vs pre{margin:8px 0 0}
-kbd{font-family:Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:.88em}
-ul,ol{padding-left:1.4em}li{margin:.25em 0}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;margin:12px 0}
-summary{cursor:pointer;font-weight:600}
-footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--bd);color:var(--mut);font-size:.9em}
-@media(max-width:900px){.layout{display:block}nav.toc{display:none}main{padding:0 16px 70px}.vs{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#f0b79f);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"✳ Claude Code 활용법 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#fbefe9;color:var(--main-d)}
+nav a.active{background:#fbe6dc;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
 </style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
 </head>
 <body>
-<div class="layout">
-<nav class="toc"><b>목차</b><a href="#s1">Claude Code 한눈에 보기</a><a href="#s2">기본 사용법</a><a href="#s3">슬래시 명령어</a><a href="#s4">단축키와 입력 요령</a><a href="#s5">CLAUDE.md: AI에게 주는 설명서</a><a href="#s6">권한과 안전 모드</a><a href="#s7">활용 팁 20선</a><a href="#s8">스킬 (Skills)</a><a href="#s9">서브에이전트 · 훅 · MCP</a><a href="#s10">플러그인 (Plugins)</a><a href="#s11">AWS 작업에 응용하기</a><a href="#s12">자주 겪는 문제</a></nav>
-<main>
-<header class="hero">
-<h1>Claude Code 명령어 · 팁 · 스킬 · 플러그인</h1>
-<p>설치 직후부터 자동화까지, 알아두면 바로 쓸모 있는 기능을 한 곳에 정리했습니다.</p>
-<div class="badges"><span>슬래시 명령어</span><span>단축키</span><span>CLAUDE.md</span><span>스킬</span><span>플러그인</span></div>
-</header>
-<div class="box note" style="margin-top:20px"><div class="i">ℹ️</div><div>Claude Code는 업데이트가 빠릅니다. 명령어·옵션은 대화 중 <code>/help</code> 와 공식 문서에서 최신 내용을 확인하세요.</div></div>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.getElementById('navMask').addEventListener('click',close);
+  document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
 
-<section id="s1">
-<h2><span class="n">1</span>Claude Code 한눈에 보기</h2>
-<p>Claude Code는 <b>터미널(또는 VS Code 같은 IDE)에서 동작하는 AI 코딩 에이전트</b>입니다. 채팅과 달리 파일을 직접 읽고, 수정하고, 명령을 실행합니다.</p>
-<figure>
-<svg viewBox="0 0 760 270" role="img" aria-label="Claude Code 구조">
-<defs><marker id="b1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4dff"/></marker></defs>
-<g font-size="14" text-anchor="middle">
-<rect x="10" y="95" width="120" height="70" rx="14" fill="#ffe8cc" stroke="#f08c00"/><text x="70" y="125" font-weight="700" style="fill:#5c3a00">👤 나</text><text x="70" y="146" font-size="11" style="fill:#5c3a00">자연어로 요청</text>
-<rect x="230" y="85" width="170" height="90" rx="16" fill="#f3e8ff" stroke="#7b4dff" stroke-width="2"/><text x="315" y="124" font-weight="700" style="fill:#3d1d8a">🤖 Claude Code</text><text x="315" y="148" font-size="11" style="fill:#3d1d8a">계획 → 실행 → 보고</text>
-</g>
-<path d="M130 120 H228" stroke="#7b4dff" stroke-width="2.5" marker-end="url(#b1)"/>
-<path d="M228 142 H132" stroke="#7b4dff" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#b1)"/>
-<text x="180" y="112" text-anchor="middle" font-size="11" style="fill:#5b6678">요청</text><text x="180" y="162" text-anchor="middle" font-size="11" style="fill:#5b6678">결과·승인 요청</text>
-<g font-size="13" text-anchor="middle">
-<rect x="480" y="10" width="270" height="44" rx="10" fill="#e8f0ff" stroke="#2b6cf6"/><text x="615" y="38" style="fill:#12307a">📄 파일 읽기 / 수정 (Read · Edit)</text>
-<rect x="480" y="68" width="270" height="44" rx="10" fill="#e6f7f0" stroke="#0f9d6b"/><text x="615" y="96" style="fill:#0a5c40">⌨ 셸 명령 실행 (Bash)</text>
-<rect x="480" y="126" width="270" height="44" rx="10" fill="#fff6e0" stroke="#e8a317"/><text x="615" y="154" style="fill:#5c3a00">🔍 검색 · 웹 조회</text>
-<rect x="480" y="184" width="270" height="44" rx="10" fill="#ffe9f1" stroke="#d6336c"/><text x="615" y="212" style="fill:#7a1236">🔌 MCP 서버 (외부 도구)</text>
-</g>
-<path d="M400 130 L478 32 M400 130 L478 90 M400 130 L478 148 M400 130 L478 206" stroke="#7b4dff" stroke-width="2" marker-end="url(#b1)"/>
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
 </svg>
-</figure>
 
-<h3>확장 기능 지도</h3>
-<div class="cards">
-<div class="card"><div class="e">🧠</div><h4>CLAUDE.md</h4><p>항상 읽는 프로젝트 규칙·설명</p><div class="m">= 기억</div></div>
-<div class="card"><div class="e">🎛</div><h4>슬래시 명령어</h4><p><code>/</code>로 시작하는 단축 동작</p><div class="m">= 리모컨</div></div>
-<div class="card"><div class="e">📘</div><h4>스킬 (Skills)</h4><p>특정 작업 절차서, 필요할 때만 로드</p><div class="m">= 매뉴얼</div></div>
-<div class="card"><div class="e">🧑‍🔧</div><h4>서브에이전트</h4><p>별도 맥락에서 일하는 전문 조수</p><div class="m">= 전문가</div></div>
-<div class="card"><div class="e">🪝</div><h4>훅 (Hooks)</h4><p>특정 시점에 자동 실행되는 스크립트</p><div class="m">= 자동 센서</div></div>
-<div class="card"><div class="e">🔌</div><h4>MCP</h4><p>외부 서비스·도구 연결 규격</p><div class="m">= 플러그 소켓</div></div>
-<div class="card"><div class="e">🧩</div><h4>플러그인</h4><p>위 요소들을 묶어 설치·공유</p><div class="m">= 앱스토어</div></div>
-</div>
+<div id="navMask"></div>
+<nav>
+  <a href="#what">1. Claude Code란?</a>
+  <a href="#install">2. 설치와 시작</a>
+  <a href="#slash">3. 슬래시 명령어</a>
+  <a href="#keys">4. 입력 요령·단축키</a>
+  <a href="#claudemd">5. CLAUDE.md</a>
+  <a href="#perm">6. 권한과 안전 모드</a>
+  <a href="#tips">7. 활용 팁 20선</a>
+  <a href="#skills">8. 스킬</a>
+  <a href="#ext">9. 서브에이전트·훅·MCP</a>
+  <a href="#plugin">10. 플러그인</a>
+  <a href="#aws">11. AWS에 응용하기</a>
+  <a href="#cheat">12. 문제 해결</a>
+  <a href="#refs">13. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>✳ 그림으로 배우는 Claude Code 활용법</h1>
+  <p>명령어 · 단축키 · CLAUDE.md · 스킬 · 훅 · MCP · 플러그인까지, 한 페이지로 정리</p>
+</header>
+
+<main>
+
+<section id="what">
+  <h2>1. Claude Code란?</h2>
+  <p>Claude Code는 <b>터미널(그리고 VS Code 같은 IDE)에서 동작하는 AI 코딩 에이전트</b>입니다. 채팅창에 코드를 복사해 붙이는 대신, Claude가 <b>내 프로젝트 폴더 안에서 직접</b> 파일을 읽고, 고치고, 명령을 실행하고, 테스트까지 돌립니다.</p>
+  <div class="warn">ℹ️ Claude Code는 업데이트가 빠릅니다. 명령어·옵션은 대화 중 <code>/help</code> 와 공식 문서에서 최신 내용을 확인하세요. 버전에 따라 일부는 다를 수 있습니다.</div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 240" width="860">
+    <text x="215" y="22" text-anchor="middle" class="b" style="font-size:15px">💬 일반 채팅 AI</text>
+    <rect x="20" y="40" width="130" height="60" rx="10" fill="#fff" stroke="#78716c"/><text x="85" y="66" text-anchor="middle" class="b">👤 나</text><text x="85" y="86" text-anchor="middle" class="s">코드를 복사</text>
+    <rect x="280" y="40" width="130" height="60" rx="10" fill="#fff" stroke="#78716c"/><text x="345" y="66" text-anchor="middle" class="b">🤖 채팅창</text><text x="345" y="86" text-anchor="middle" class="s">답변만 제공</text>
+    <path class="arr" d="M152 60 H278"/><path class="arr" d="M278 85 H152"/>
+    <rect x="20" y="130" width="390" height="90" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+    <text x="215" y="162" text-anchor="middle" class="s">복사 → 파일에 붙이기 → 실행 → 에러 복사 → 다시 질문…</text>
+    <text x="215" y="190" text-anchor="middle" class="s" style="fill:#dc2626">반복 작업이 전부 사람 몫</text>
+
+    <line x1="430" y1="20" x2="430" y2="230" stroke="#d6cfc8" stroke-dasharray="5 5"/>
+
+    <text x="645" y="22" text-anchor="middle" class="b" style="font-size:15px">✳ Claude Code</text>
+    <rect x="460" y="40" width="130" height="60" rx="10" fill="#fff" stroke="#78716c"/><text x="525" y="66" text-anchor="middle" class="b">👤 나</text><text x="525" y="86" text-anchor="middle" class="s">"버그 고쳐줘"</text>
+    <rect x="690" y="40" width="150" height="60" rx="10" fill="#fbe6dc" stroke="#d97757" stroke-width="2"/><text x="765" y="66" text-anchor="middle" class="b">✳ Claude Code</text><text x="765" y="86" text-anchor="middle" class="s">내 프로젝트 안에서 작업</text>
+    <path class="arr" d="M592 70 H688"/>
+    <rect x="460" y="130" width="380" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="650" y="162" text-anchor="middle" class="s">파일 읽기 → 수정 → 테스트 실행 → 실패하면 다시 수정</text>
+    <text x="650" y="190" text-anchor="middle" class="s" style="fill:#16a34a">Claude가 반복하고, 나는 승인·방향만</text>
+  </svg>
+  </figure>
+
+  <h3>무엇을 시킬 수 있나요?</h3>
+  <table>
+    <tr><th>분류</th><th>예시 요청</th></tr>
+    <tr><td>🧭 코드 이해</td><td>"이 프로젝트 구조를 설명해줘", "결제 로직은 어느 파일에서 처리해?"</td></tr>
+    <tr><td>🛠 기능 구현</td><td>"회원가입 API에 이메일 중복 검사를 추가해줘"</td></tr>
+    <tr><td>🐞 디버깅</td><td>"이 에러 메시지 원인을 찾아서 고쳐줘" (에러 로그 붙여넣기)</td></tr>
+    <tr><td>🧪 테스트</td><td>"utils.js의 단위 테스트를 작성하고 실행해줘"</td></tr>
+    <tr><td>🔀 Git 작업</td><td>"변경사항을 커밋해줘", "PR 설명을 써줘"</td></tr>
+    <tr><td>☁ 인프라</td><td>"Terraform으로 S3 버킷을 만들고 plan 결과만 보여줘"</td></tr>
+  </table>
+
+  <h3>확장 기능 지도</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 340" width="860">
+    <rect x="320" y="130" width="220" height="80" rx="40" fill="#fbe6dc" stroke="#d97757" stroke-width="3"/>
+    <text x="430" y="165" text-anchor="middle" class="b" style="font-size:16px">✳ Claude Code</text><text x="430" y="187" text-anchor="middle" class="s">기본 에이전트</text>
+    <rect x="20" y="10" width="270" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="155" y="36" text-anchor="middle" class="b">🧠 CLAUDE.md</text><text x="155" y="58" text-anchor="middle" class="s">항상 읽는 프로젝트 규칙 = "기억"</text><text x="155" y="80" text-anchor="middle" class="s m">./CLAUDE.md</text>
+    <rect x="570" y="10" width="270" height="100" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="705" y="36" text-anchor="middle" class="b">📘 스킬 (Skills)</text><text x="705" y="58" text-anchor="middle" class="s">필요할 때 불러오는 절차서 = "매뉴얼"</text><text x="705" y="80" text-anchor="middle" class="s m">.claude/skills/이름/SKILL.md</text>
+    <rect x="20" y="230" width="270" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="155" y="256" text-anchor="middle" class="b">🧑‍🔧 서브에이전트</text><text x="155" y="278" text-anchor="middle" class="s">독립된 맥락의 전문 조수 = "전문가"</text><text x="155" y="300" text-anchor="middle" class="s m">.claude/agents/이름.md</text>
+    <rect x="570" y="230" width="270" height="100" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="705" y="256" text-anchor="middle" class="b">🪝 훅 (Hooks)</text><text x="705" y="278" text-anchor="middle" class="s">특정 시점에 자동 실행 = "자동 센서"</text><text x="705" y="300" text-anchor="middle" class="s m">settings.json 의 hooks</text>
+    <path class="arr2" d="M290 90 L350 132"/><path class="arr2" d="M570 90 L510 132"/><path class="arr2" d="M290 250 L350 208"/><path class="arr2" d="M570 250 L510 208"/>
+    <rect x="330" y="10" width="200" height="50" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="430" y="32" text-anchor="middle" class="b">🔌 MCP</text><text x="430" y="50" text-anchor="middle" class="s">외부 도구 연결 = "소켓"</text>
+    <path class="arr2" d="M430 62 V128"/>
+    <rect x="330" y="280" width="200" height="50" rx="10" fill="#f1f5f9" stroke="#64748b"/><text x="430" y="302" text-anchor="middle" class="b">🧩 플러그인</text><text x="430" y="320" text-anchor="middle" class="s">위 기능들을 묶은 패키지</text>
+    <path class="arr2" d="M430 278 V212"/>
+  </svg>
+  </figure>
 </section>
 
-<section id="s2">
-<h2><span class="n">2</span>기본 사용법</h2>
-<pre data-t="터미널"><code><span class="c"># 설치는 공식 문서의 최신 안내를 따르세요. (예: npm 방식)</span>
+<section id="install">
+  <h2>2. 설치하고 시작하기</h2>
+<pre><code><span class="c"># 설치 방법은 공식 문서의 최신 안내를 따르세요. (예: npm 방식)</span>
 npm install -g @anthropic-ai/claude-code
 
-cd my-project     <span class="c"># 작업할 폴더로 이동</span>
+cd my-project     <span class="c"># 작업할 프로젝트 폴더로 이동</span>
 claude            <span class="c"># 실행 → 처음에는 로그인 안내가 나옵니다</span></code></pre>
-<h3>대화는 이렇게 흘러갑니다</h3>
-<figure>
-<svg viewBox="0 0 720 330" role="img" aria-label="대화 흐름">
-<defs><marker id="b2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6678"/></marker></defs>
-<g font-size="14" font-weight="700" text-anchor="middle">
-<rect x="20" y="10" width="120" height="36" rx="10" fill="#ffe8cc" stroke="#f08c00"/><text x="80" y="34" style="fill:#5c3a00">👤 나</text>
-<rect x="300" y="10" width="120" height="36" rx="10" fill="#f3e8ff" stroke="#7b4dff"/><text x="360" y="34" style="fill:#3d1d8a">🤖 Claude</text>
-<rect x="580" y="10" width="120" height="36" rx="10" fill="#e6f7f0" stroke="#0f9d6b"/><text x="640" y="34" style="fill:#0a5c40">💻 내 컴퓨터</text>
-</g>
-<g stroke="#c0c8d6" stroke-dasharray="4 4"><path d="M80 46 V320"/><path d="M360 46 V320"/><path d="M640 46 V320"/></g>
-<g stroke="#5b6678" stroke-width="2" fill="none" marker-end="url(#b2)">
-<path d="M80 80 H356"/><path d="M360 115 H636"/><path d="M356 150 H84"/><path d="M356 185 H84"/><path d="M84 220 H356"/><path d="M360 255 H636"/><path d="M356 295 H84"/>
-</g>
-<g font-size="12" text-anchor="middle">
-<text x="220" y="72">"로그인 버그 고쳐줘"</text><text x="500" y="107">관련 파일 검색·읽기</text><text x="220" y="142">수정 계획 설명</text><text x="220" y="177">"파일을 수정해도 될까요?"</text><text x="220" y="212">승인</text><text x="500" y="247">파일 수정 + 테스트 실행</text><text x="220" y="287">결과 보고</text>
-</g>
-</svg>
-</figure>
-<h3>첫 5분 따라하기</h3>
-<ol class="steps">
-<li><code>claude</code> 실행</li>
-<li><i>"이 프로젝트 구조를 설명해줘"</i> — 코드 파악</li>
-<li><code>/init</code> — <code>CLAUDE.md</code> 자동 생성</li>
-<li><i>"README에 설치 방법 섹션을 추가해줘"</i> — 작은 작업 시켜보기</li>
-<li>변경 내용을 확인하고 승인/거절</li>
-</ol>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="25" width="150" height="80" rx="10" fill="#fff" stroke="#78716c"/><text x="85" y="52" class="b" style="font-size:12.5px">① 폴더 이동</text><text x="85" y="76" class="m">cd my-project</text>
+      <rect x="185" y="25" width="150" height="80" rx="10" fill="#fff" stroke="#78716c"/><text x="260" y="52" class="b" style="font-size:12.5px">② 실행</text><text x="260" y="76" class="m">claude</text>
+      <rect x="360" y="25" width="150" height="80" rx="10" fill="#fff" stroke="#78716c"/><text x="435" y="52" class="b" style="font-size:12.5px">③ 로그인</text><text x="435" y="76">브라우저에서 승인</text>
+      <rect x="535" y="25" width="150" height="80" rx="10" fill="#fbe6dc" stroke="#d97757"/><text x="610" y="52" class="b" style="font-size:12.5px">④ 프로젝트 이해</text><text x="610" y="76" class="m">/init</text>
+      <rect x="710" y="25" width="140" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a"/><text x="780" y="52" class="b" style="font-size:12.5px">⑤ 대화 시작!</text><text x="780" y="76">요청을 입력</text>
+    </g>
+    <path class="arr" d="M162 65 H183"/><path class="arr" d="M337 65 H358"/><path class="arr" d="M512 65 H533"/><path class="arr" d="M687 65 H708"/>
+    <rect x="10" y="130" width="840" height="50" rx="8" fill="#1c1917"/>
+    <text x="26" y="151" style="fill:#d97757;font-family:Consolas,monospace;font-size:12.5px">✳ Welcome to Claude Code</text>
+    <text x="26" y="170" style="fill:#f5f5f4;font-family:Consolas,monospace;font-size:12.5px">&gt; 이 프로젝트가 뭘 하는 건지 설명해줘_</text>
+  </svg>
+  <figcaption>항상 <b>작업할 프로젝트 폴더</b>에서 실행하세요. Claude는 현재 폴더를 작업 범위로 삼습니다.</figcaption>
+  </figure>
+  <div class="warn">⚠ 홈 폴더(<code>~</code>)나 드라이브 루트(<code>C:\</code>)에서는 실행하지 마세요. 작업 범위가 너무 넓어집니다.</div>
+
+  <h3>대화는 이렇게 흘러갑니다</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 720 330" width="720">
+    <g class="b" text-anchor="middle" style="font-size:14px">
+      <rect x="20" y="10" width="120" height="36" rx="10" fill="#fff7ed" stroke="#ea580c"/><text x="80" y="34">👤 나</text>
+      <rect x="300" y="10" width="120" height="36" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="360" y="34">🤖 Claude</text>
+      <rect x="580" y="10" width="120" height="36" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="34">💻 내 컴퓨터</text>
+    </g>
+    <g stroke="#c0c8d6" stroke-dasharray="4 4"><path d="M80 46 V325"/><path d="M360 46 V325"/><path d="M640 46 V325"/></g>
+    <g class="arr"><path d="M82 80 H356"/><path d="M362 115 H636"/><path d="M356 150 H84"/><path d="M356 185 H84"/><path d="M84 220 H356"/><path d="M362 255 H636"/><path d="M356 295 H84"/></g>
+    <g class="s" text-anchor="middle">
+      <text x="220" y="72">"로그인 버그 고쳐줘"</text><text x="500" y="107">관련 파일 검색·읽기</text><text x="220" y="142">수정 계획 설명</text><text x="220" y="177">"파일을 수정해도 될까요?"</text><text x="220" y="212">승인</text><text x="500" y="247">파일 수정 + 테스트 실행</text><text x="220" y="287">결과 보고</text>
+    </g>
+  </svg>
+  </figure>
+  <div class="tip">💡 <b>첫 5분 따라하기:</b> ① <code>claude</code> 실행 → ② "이 프로젝트 구조를 설명해줘" → ③ <code>/init</code> 으로 CLAUDE.md 생성 → ④ "README에 설치 방법 섹션을 추가해줘" → ⑤ 변경 내용을 보고 승인/거절</div>
 </section>
 
-<section id="s3">
-<h2><span class="n">3</span>슬래시 명령어</h2>
-<p>입력창에 <kbd>/</kbd> 를 치면 사용 가능한 목록이 나옵니다. 자주 쓰는 것들입니다.</p>
-<div class="tblwrap"><table>
-<tr><th>명령어</th><th>용도</th><th>언제 쓰나</th></tr>
-<tr><td><code>/help</code></td><td>도움말과 명령어 목록</td><td>막혔을 때</td></tr>
-<tr><td><code>/init</code></td><td>프로젝트 분석 후 <code>CLAUDE.md</code> 생성</td><td>새 프로젝트 시작</td></tr>
-<tr><td><code>/clear</code></td><td>대화 맥락 초기화</td><td>전혀 다른 작업으로 넘어갈 때</td></tr>
-<tr><td><code>/compact</code></td><td>대화를 요약해 공간 확보</td><td>대화가 길어졌을 때</td></tr>
-<tr><td><code>/context</code></td><td>맥락(토큰) 사용량 확인</td><td>응답이 이상해질 때</td></tr>
-<tr><td><code>/cost</code></td><td>사용량·비용 확인</td><td>비용 관리</td></tr>
-<tr><td><code>/model</code></td><td>사용 모델 변경</td><td>빠른 모델 ↔ 강력한 모델</td></tr>
-<tr><td><code>/resume</code></td><td>이전 대화 이어서 진행</td><td>어제 하던 작업 재개</td></tr>
-<tr><td><code>/memory</code></td><td>메모리(CLAUDE.md) 편집</td><td>규칙 추가</td></tr>
-<tr><td><code>/permissions</code></td><td>허용/거부 규칙 관리</td><td>반복 승인 줄이기</td></tr>
-<tr><td><code>/config</code></td><td>설정 화면</td><td>테마·동작 설정</td></tr>
-<tr><td><code>/mcp</code></td><td>MCP 서버 상태·인증</td><td>외부 도구 연결 확인</td></tr>
-<tr><td><code>/agents</code></td><td>서브에이전트 관리</td><td>전문 조수 만들기</td></tr>
-<tr><td><code>/hooks</code></td><td>훅 설정</td><td>자동화 규칙</td></tr>
-<tr><td><code>/plugin</code></td><td>플러그인 설치·관리</td><td>확장 기능 추가</td></tr>
-<tr><td><code>/review</code></td><td>코드 리뷰 요청</td><td>PR 전 점검</td></tr>
-<tr><td><code>/doctor</code></td><td>설치·환경 진단</td><td>문제 해결</td></tr>
-<tr><td><code>/status</code></td><td>계정·모델·설정 상태</td><td>상태 확인</td></tr>
-</table></div>
-<div class="box note"><div class="i">ℹ️</div><div>버전에 따라 일부 명령어가 없거나 이름이 다를 수 있습니다. <code>/help</code>가 정답입니다.</div></div>
+<section id="slash">
+  <h2>3. 슬래시 명령어</h2>
+  <p>입력창에 <kbd>/</kbd> 를 치면 사용 가능한 명령 목록이 나옵니다. 자주 쓰는 것을 용도별로 정리했어요. <b>(버전에 따라 일부 다를 수 있으니 <code>/help</code> 로 확인)</b></p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 290" width="860">
+    <rect x="20" y="10" width="400" height="125" rx="12" fill="#fbe6dc" stroke="#d97757"/><text x="220" y="34" text-anchor="middle" class="b">🗂 대화 / 컨텍스트</text>
+    <text x="40" y="62" class="s m">/clear</text><text x="130" y="62" class="s">새 대화 시작 (컨텍스트 비우기)</text>
+    <text x="40" y="84" class="s m">/compact</text><text x="130" y="84" class="s">대화를 요약해 공간 확보</text>
+    <text x="40" y="106" class="s m">/resume</text><text x="130" y="106" class="s">이전 대화 이어가기</text>
+    <text x="40" y="126" class="s m">/context</text><text x="130" y="126" class="s">컨텍스트 사용량 확인</text>
+    <rect x="440" y="10" width="400" height="125" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="640" y="34" text-anchor="middle" class="b">⚙ 설정 / 정보</text>
+    <text x="460" y="62" class="s m">/model</text><text x="550" y="62" class="s">모델 변경</text>
+    <text x="460" y="84" class="s m">/config</text><text x="550" y="84" class="s">설정 화면</text>
+    <text x="460" y="106" class="s m">/permissions</text><text x="550" y="106" class="s">허용·거부 규칙 관리</text>
+    <text x="460" y="126" class="s m">/status · /cost</text><text x="550" y="126" class="s">상태 · 사용량 (버전에 따라 다름)</text>
+    <rect x="20" y="155" width="400" height="125" rx="12" fill="#ede9fe" stroke="#7c3aed"/><text x="220" y="179" text-anchor="middle" class="b">📚 프로젝트 / 확장</text>
+    <text x="40" y="207" class="s m">/init</text><text x="130" y="207" class="s">CLAUDE.md 자동 생성</text>
+    <text x="40" y="229" class="s m">/memory</text><text x="130" y="229" class="s">메모리(CLAUDE.md) 편집</text>
+    <text x="40" y="251" class="s m">/mcp · /agents</text><text x="130" y="251" class="s">MCP 서버 · 서브에이전트</text>
+    <text x="40" y="271" class="s m">/hooks · /plugin</text><text x="130" y="271" class="s">훅 · 플러그인</text>
+    <rect x="440" y="155" width="400" height="125" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="640" y="179" text-anchor="middle" class="b">🔍 작업 보조</text>
+    <text x="460" y="207" class="s m">/review</text><text x="550" y="207" class="s">변경사항·PR 리뷰</text>
+    <text x="460" y="229" class="s m">/doctor</text><text x="550" y="229" class="s">설치·환경 진단</text>
+    <text x="460" y="251" class="s m">/login · /logout</text><text x="550" y="251" class="s">계정 전환</text>
+    <text x="460" y="271" class="s m">/help · /exit</text><text x="550" y="271" class="s">도움말 / 종료</text>
+  </svg>
+  </figure>
+  <div class="tip">💡 직접 만든 스킬(<code>.claude/skills/이름/SKILL.md</code>)도 <code>/이름</code> 으로 호출할 수 있습니다 (8장).</div>
 
-<h3>맥락 관리: /clear vs /compact</h3>
-<figure>
-<svg viewBox="0 0 700 190" role="img" aria-label="맥락 창">
-<text x="20" y="26" font-size="14" font-weight="700">맥락 창 (AI가 한 번에 기억하는 공간)</text>
-<rect x="20" y="40" width="660" height="34" rx="17" fill="none" stroke="#5b6678" stroke-width="2"/>
-<rect x="22" y="42" width="450" height="30" rx="15" fill="#e8a317"/>
-<text x="250" y="63" text-anchor="middle" font-size="13" font-weight="700" style="fill:#3a2600">약 70% 사용</text>
-<g font-size="13" text-anchor="middle">
-<rect x="20" y="105" width="320" height="70" rx="12" fill="#fff6e0" stroke="#e8a317"/><text x="180" y="132" font-weight="700" style="fill:#5c3a00">/compact</text><text x="180" y="154" style="fill:#5c3a00">요약해서 압축 → 같은 작업 계속</text>
-<rect x="360" y="105" width="320" height="70" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="520" y="132" font-weight="700" style="fill:#0a5c40">/clear</text><text x="520" y="154" style="fill:#0a5c40">완전히 비움 → 새 작업 시작</text>
-</g>
-</svg>
-</figure>
-<div class="box tip"><div class="i">✅</div><div>맥락이 가득 차면 초반 내용을 놓치거나 품질이 떨어질 수 있습니다. <b>작업 단위가 끝나면 <code>/clear</code></b> 하는 습관이 좋습니다.</div></div>
+  <h3>컨텍스트 관리: /clear vs /compact</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 800 210" width="800">
+    <text x="20" y="22" class="b">컨텍스트 창 (Claude가 한 번에 기억하는 공간)</text>
+    <rect x="20" y="35" width="760" height="40" rx="8" fill="#fff" stroke="#78716c" stroke-width="2"/>
+    <rect x="22" y="37" width="90" height="36" rx="6" fill="#ddd6fe"/><text x="67" y="60" text-anchor="middle" class="s b">CLAUDE.md</text>
+    <rect x="114" y="37" width="150" height="36" rx="6" fill="#bfdbfe"/><text x="189" y="60" text-anchor="middle" class="s b">대화 내용</text>
+    <rect x="266" y="37" width="190" height="36" rx="6" fill="#fde68a"/><text x="361" y="60" text-anchor="middle" class="s b">읽은 파일들</text>
+    <rect x="458" y="37" width="160" height="36" rx="6" fill="#fed7aa"/><text x="538" y="60" text-anchor="middle" class="s b">명령 출력/로그</text>
+    <rect x="620" y="37" width="158" height="36" rx="6" fill="#f5f5f4"/><text x="699" y="60" text-anchor="middle" class="s">남은 공간</text>
+    <text x="20" y="98" class="s">→ 시간이 지날수록 오른쪽 빈 공간이 줄어듭니다. 가득 차면 앞부분을 잊거나 품질이 떨어질 수 있어요.</text>
+    <rect x="20" y="115" width="250" height="85" rx="12" fill="#fbe6dc" stroke="#d97757" stroke-width="2"/><text x="145" y="142" text-anchor="middle" class="b">/clear</text><text x="145" y="164" text-anchor="middle" class="s">완전히 새로 시작</text><text x="145" y="182" text-anchor="middle" class="s">주제가 바뀔 때</text>
+    <rect x="285" y="115" width="250" height="85" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="410" y="142" text-anchor="middle" class="b">/compact [지시]</text><text x="410" y="164" text-anchor="middle" class="s">요약해서 압축</text><text x="410" y="182" text-anchor="middle" class="s">같은 작업을 계속할 때</text>
+    <rect x="550" y="115" width="230" height="85" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="665" y="142" text-anchor="middle" class="b">/resume · claude -c</text><text x="665" y="164" text-anchor="middle" class="s">과거 대화 다시 열기</text><text x="665" y="182" text-anchor="middle" class="s">터미널을 껐다 켜도 OK</text>
+  </svg>
+  </figure>
 </section>
 
-<section id="s4">
-<h2><span class="n">4</span>단축키와 입력 요령</h2>
-<div class="tblwrap"><table>
-<tr><th>입력</th><th>동작</th></tr>
-<tr><td><kbd>Enter</kbd></td><td>전송</td></tr>
-<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd> 또는 <kbd>\</kbd>+<kbd>Enter</kbd></td><td>줄바꿈 (환경에 따라 다름. 안 되면 <code>/terminal-setup</code> 확인)</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>진행 중인 응답 중단</td></tr>
-<tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>이전 메시지로 되돌아가 수정·되감기</td></tr>
-<tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>모드 순환 (일반 → 자동 편집 승인 → 플랜 모드 등)</td></tr>
-<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>이전 입력 불러오기</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>작업 취소 (두 번 누르면 종료)</td></tr>
-<tr><td><code>@파일경로</code></td><td>파일·폴더를 맥락에 포함 (예: <code>@src/app.py</code>)</td></tr>
-<tr><td><code>!명령어</code></td><td>셸 명령 즉시 실행 (예: <code>!git status</code>)</td></tr>
-<tr><td>이미지 붙여넣기</td><td>스크린샷을 보여주며 질문 가능</td></tr>
-</table></div>
-<pre data-t="입력 예시"><code>@src/login.js 이 파일의 로그인 실패 처리 로직을 설명해줘
+<section id="keys">
+  <h2>4. 입력 요령과 단축키</h2>
+  <h3>입력창의 특수 기호 3가지</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 860 170" width="860">
+    <rect x="20" y="10" width="260" height="150" rx="12" fill="#fbe6dc" stroke="#d97757" stroke-width="2"/><text x="150" y="44" text-anchor="middle" class="b" style="font-size:22px">/</text><text x="150" y="70" text-anchor="middle" class="b">슬래시 명령</text><text x="150" y="94" text-anchor="middle" class="s">명령어·스킬 실행</text><text x="150" y="116" text-anchor="middle" class="s m">/clear /compact /model</text><text x="150" y="140" text-anchor="middle" class="s">입력 맨 앞에</text>
+    <rect x="300" y="10" width="260" height="150" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="430" y="44" text-anchor="middle" class="b" style="font-size:22px">@</text><text x="430" y="70" text-anchor="middle" class="b">파일 지정</text><text x="430" y="94" text-anchor="middle" class="s">자동완성으로 파일 선택</text><text x="430" y="116" text-anchor="middle" class="s m">@src/login.js 설명해줘</text><text x="430" y="140" text-anchor="middle" class="s">정확한 파일을 가리킬 때</text>
+    <rect x="580" y="10" width="260" height="150" rx="12" fill="#1c1917" stroke="#57534e" stroke-width="2"/><text x="710" y="44" text-anchor="middle" class="b" style="font-size:22px;fill:#fcd34d">!</text><text x="710" y="70" text-anchor="middle" class="b" style="fill:#f5f5f4">셸 모드</text><text x="710" y="94" text-anchor="middle" class="s" style="fill:#d6d3d1">명령을 바로 실행하고</text><text x="710" y="112" text-anchor="middle" class="s" style="fill:#d6d3d1">출력이 대화에 추가됨</text><text x="710" y="140" text-anchor="middle" class="s m" style="fill:#86efac">! git status</text>
+  </svg>
+  </figure>
 
-!npm test
+  <h3>자주 쓰는 단축키</h3>
+  <table>
+    <tr><th>키</th><th>동작</th></tr>
+    <tr><td><kbd>Enter</kbd></td><td>전송</td></tr>
+    <tr><td><kbd>\</kbd>+<kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>줄바꿈 (<kbd>Shift</kbd>+<kbd>Enter</kbd>이 안 되면 <code>/terminal-setup</code> 확인)</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Claude의 작업을 <b>중단</b> (지금까지 한 작업은 유지)</td></tr>
+    <tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>입력창이 비어 있으면 <b>되감기(rewind)</b> 메뉴 열기</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>권한 모드 전환 (일반 → 자동 편집 승인 → 플랜 모드…)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>작업 취소 (두 번 누르면 종료)</td></tr>
+    <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>이전 입력 불러오기</td></tr>
+    <tr><td><code>이미지 붙여넣기</code></td><td>스크린샷을 보여주며 "이 디자인대로 만들어줘"</td></tr>
+  </table>
 
-@docs/ 폴더의 문서들을 읽고 목차를 만들어줘</code></pre>
-
-<h3>터미널에서 실행할 때의 옵션</h3>
-<pre data-t="터미널"><code>claude                          <span class="c"># 대화형 시작</span>
+  <h3>터미널에서 실행할 때의 옵션</h3>
+<pre><code>claude                          <span class="c"># 대화형 시작</span>
 claude "이 프로젝트 설명해줘"      <span class="c"># 첫 질문과 함께 시작</span>
 claude -p "git diff를 요약해줘"   <span class="c"># 한 번 답하고 종료 (스크립트·자동화용)</span>
 claude -c                       <span class="c"># 가장 최근 대화 이어하기</span>
@@ -228,52 +358,69 @@ cat error.log | claude -p "이 로그의 원인을 3줄로 요약해줘"
 git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</code></pre>
 </section>
 
-<section id="s5">
-<h2><span class="n">5</span>CLAUDE.md: AI에게 주는 설명서</h2>
-<p>Claude Code는 시작할 때 <code>CLAUDE.md</code>를 자동으로 읽습니다. <b>매번 같은 설명을 반복하지 않게 해주는, 가장 효과 큰 설정</b>입니다.</p>
-<div class="tblwrap"><table>
-<tr><th>위치</th><th>적용 범위</th></tr>
-<tr><td><code>프로젝트/CLAUDE.md</code></td><td>팀 공유 규칙 (Git에 커밋)</td></tr>
-<tr><td><code>프로젝트/하위폴더/CLAUDE.md</code></td><td>해당 폴더 작업 시 추가로 읽음</td></tr>
-<tr><td><code>~/.claude/CLAUDE.md</code></td><td>모든 프로젝트에 적용되는 내 전역 규칙</td></tr>
-</table></div>
-<pre data-t="CLAUDE.md 예시"><code># 프로젝트 개요
+<section id="claudemd">
+  <h2>5. CLAUDE.md — Claude에게 주는 "프로젝트 설명서"</h2>
+  <p>Claude는 새 대화를 시작할 때마다 프로젝트를 처음 보는 것과 같습니다. <b>CLAUDE.md</b>에 규칙을 적어 두면 <b>매 세션 시작 때 자동으로 읽고</b> 항상 같은 기준으로 일합니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <rect x="20" y="15" width="330" height="55" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="185" y="40" text-anchor="middle" class="b">👤 사용자 CLAUDE.md</text><text x="185" y="58" text-anchor="middle" class="s m">~/.claude/CLAUDE.md (내 모든 프로젝트)</text>
+    <rect x="20" y="85" width="330" height="55" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="185" y="110" text-anchor="middle" class="b">📁 프로젝트 CLAUDE.md</text><text x="185" y="128" text-anchor="middle" class="s m">./CLAUDE.md (git으로 팀 공유)</text>
+    <rect x="20" y="155" width="330" height="55" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="185" y="180" text-anchor="middle" class="b">📂 하위 폴더 CLAUDE.md</text><text x="185" y="198" text-anchor="middle" class="s m">./src/CLAUDE.md (그 폴더 작업 시 추가)</text>
+    <path class="arr" d="M352 112 H430"/>
+    <rect x="432" y="35" width="410" height="180" rx="14" fill="#fbe6dc" stroke="#d97757" stroke-width="2"/>
+    <text x="637" y="65" text-anchor="middle" class="b">✳ 세션 시작 시 자동 로드</text>
+    <text x="637" y="95" text-anchor="middle" class="s">현재 폴더와 상위 폴더의 CLAUDE.md 를 읽음</text>
+    <rect x="460" y="115" width="354" height="85" rx="8" fill="#fff" stroke="#d6cfc8"/>
+    <text x="637" y="140" text-anchor="middle" class="s b">ℹ CLAUDE.md = "지침", 100% 강제는 아님</text>
+    <text x="637" y="162" text-anchor="middle" class="s">꼭 막아야 하면 훅(hook)·권한 규칙을 사용</text>
+    <text x="637" y="182" text-anchor="middle" class="s">짧고 구체적일수록 잘 지켜집니다</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># CLAUDE.md 예시</span>
+
+<span class="c">## 프로젝트 개요</span>
 사내 문서 사이트. HTML로 작성하고 정적 사이트로 배포한다.
 
-# 자주 쓰는 명령어
+<span class="c">## 자주 쓰는 명령어</span>
 - 로컬 미리보기: `npm run dev`
 - 빌드: `npm run build`
 
-# 작성 규칙
+<span class="c">## 작성 규칙</span>
 - 모든 문서는 한국어, 초보자 눈높이로 작성
-- 문서마다 그림(SVG)을 1개 이상 포함
+- 문서마다 SVG 그림을 1개 이상 포함
 
-# 주의
+<span class="c">## 주의</span>
 - `.env` 파일은 절대 읽거나 출력하지 않는다
 - 인프라 변경(`terraform apply`)은 항상 사람 승인 후 실행</code></pre>
-<div class="box tip"><div class="i">✅</div><div><b>짧고 구체적일수록 잘 지켜집니다.</b> "깔끔하게 짜줘"보다 "함수는 30줄 이하"가 낫습니다.</div></div>
+  <div class="grid2">
+    <div class="tip">✅ <b>넣으면 좋은 것</b><br>빌드/테스트 명령어, 코딩 규칙, 폴더 구조의 의도, "항상 ~하라" 같은 규칙</div>
+    <div class="warn">❌ <b>피할 것</b><br>너무 긴 문서, 코드만 봐도 아는 내용, 자주 바뀌는 정보, 비밀번호·API 키(절대 금지!)</div>
+  </div>
+  <div class="tip">💡 <code>/init</code> 한 번으로 초안이 만들어집니다. "깔끔하게 짜줘"보다 "함수는 30줄 이하"처럼 구체적으로 쓰세요.</div>
 </section>
 
-<section id="s6">
-<h2><span class="n">6</span>권한과 안전 모드</h2>
-<p>Claude Code는 기본적으로 <b>위험할 수 있는 동작 전에 먼저 묻습니다.</b></p>
-<figure>
-<svg viewBox="0 0 760 160" role="img" aria-label="안전 모드 스펙트럼">
-<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0f9d6b"/><stop offset=".6" stop-color="#e8a317"/><stop offset="1" stop-color="#d6336c"/></linearGradient></defs>
-<rect x="20" y="20" width="720" height="14" rx="7" fill="url(#g1)"/>
-<text x="20" y="54" font-size="12" style="fill:#5b6678">안전함</text><text x="740" y="54" text-anchor="end" font-size="12" style="fill:#5b6678">자유로움</text>
-<g font-size="13" text-anchor="middle">
-<rect x="20" y="70" width="170" height="78" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="105" y="96" font-weight="700" style="fill:#0a5c40">기본 모드</text><text x="105" y="118" font-size="11" style="fill:#0a5c40">매번 묻기</text>
-<rect x="205" y="70" width="170" height="78" rx="12" fill="#e8f0ff" stroke="#2b6cf6"/><text x="290" y="96" font-weight="700" style="fill:#12307a">플랜 모드</text><text x="290" y="118" font-size="11" style="fill:#12307a">계획만, 수정·실행 안 함</text>
-<rect x="390" y="70" width="170" height="78" rx="12" fill="#fff6e0" stroke="#e8a317"/><text x="475" y="96" font-weight="700" style="fill:#5c3a00">자동 편집 승인</text><text x="475" y="118" font-size="11" style="fill:#5c3a00">파일 수정은 자동</text>
-<rect x="575" y="70" width="165" height="78" rx="12" fill="#ffe9f1" stroke="#d6336c"/><text x="657" y="96" font-weight="700" style="fill:#7a1236">전체 자동</text><text x="657" y="118" font-size="11" style="fill:#7a1236">격리 환경에서만!</text>
-</g>
-</svg>
-</figure>
-<div class="box tip"><div class="i">🧭</div><div><b>초보자에게 가장 추천: 플랜 모드.</b> <kbd>Shift</kbd>+<kbd>Tab</kbd>으로 전환합니다. 코드를 건드리지 않고 <b>계획만</b> 세워 보여주므로, 큰 작업 전에 방향을 먼저 맞출 수 있습니다.</div></div>
-<h3>반복 승인 줄이기</h3>
-<p>안전한 명령은 허용 목록에, 위험한 대상은 거부 목록에 등록합니다 (<code>/permissions</code> 또는 <code>.claude/settings.json</code>).</p>
-<pre data-t=".claude/settings.json"><code>{
+<section id="perm">
+  <h2>6. 권한과 안전 모드</h2>
+  <p>Claude는 파일을 고치거나 명령을 실행하기 전에 기본적으로 <b>먼저 허락을 구합니다.</b> 이 안전장치의 강도를 모드로 조절해요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <defs><linearGradient id="gmode" x1="0" x2="1"><stop offset="0" stop-color="#16a34a"/><stop offset=".6" stop-color="#d97706"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+    <rect x="20" y="15" width="820" height="12" rx="6" fill="url(#gmode)"/>
+    <text x="20" y="46" class="s">안전함</text><text x="840" y="46" text-anchor="end" class="s">자유로움</text>
+    <g text-anchor="middle">
+      <rect x="20" y="60" width="190" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="115" y="88" class="b">기본 모드</text><text x="115" y="110" class="s">수정·실행 전 매번 확인</text><text x="115" y="130" class="s">처음 쓸 때 추천</text>
+      <rect x="230" y="60" width="190" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="325" y="88" class="b">플랜 모드 ⭐</text><text x="325" y="110" class="s">계획만 세우고</text><text x="325" y="128" class="s">수정·실행은 안 함</text>
+      <rect x="440" y="60" width="190" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="535" y="88" class="b">자동 편집 승인</text><text x="535" y="110" class="s">파일 수정은 자동</text><text x="535" y="128" class="s">git으로 되돌릴 수 있을 때</text>
+      <rect x="650" y="60" width="190" height="110" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="745" y="88" class="b">모든 확인 생략</text><text x="745" y="110" class="s">격리된 환경(컨테이너 등)</text><text x="745" y="128" class="s" style="fill:#dc2626">에서만!</text>
+    </g>
+  </svg>
+  <figcaption><kbd>Shift</kbd>+<kbd>Tab</kbd> 으로 모드를 순환합니다. (표시되는 모드 이름은 버전에 따라 다를 수 있음)</figcaption>
+  </figure>
+  <div class="tip">🧭 <b>초보자에게 가장 추천: 플랜 모드.</b> 코드를 건드리지 않고 계획만 보여주므로, 큰 작업 전에 방향을 먼저 맞출 수 있습니다.</div>
+
+  <h3>허용 / 거부 규칙 직접 정하기</h3>
+  <p><code>/permissions</code> 로 확인하거나 <code>.claude/settings.json</code> 에 적습니다. 안전한 명령은 허용, 비밀 파일은 거부해 두세요.</p>
+<pre><code>{
   "permissions": {
     "allow": [
       "Bash(git status)",
@@ -286,80 +433,102 @@ git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</c
     ]
   }
 }</code></pre>
-<div class="box danger"><div class="i">🚫</div><div>위험한 명령(<code>rm -rf</code>, <code>terraform destroy</code>, <code>aws ... delete-*</code>)은 허용 목록에 넣지 마세요. 비밀 파일은 <code>deny</code>로 막아두세요.</div></div>
+  <div class="danger">🚫 위험한 명령(<code>rm -rf</code>, <code>terraform destroy</code>, <code>aws ... delete-*</code>)은 허용 목록에 넣지 마세요. 권한 규칙의 정확한 문법은 버전에 따라 다를 수 있으니 <code>/permissions</code> 와 공식 문서를 확인하세요.</div>
 </section>
 
-<section id="s7">
-<h2><span class="n">7</span>활용 팁 20선</h2>
-<h3>요청하는 법</h3>
-<ol>
-<li><b>먼저 이해시키기</b> — "수정 전에 관련 코드를 읽고 이해한 내용을 먼저 설명해줘"</li>
-<li><b>작게 쪼개기</b> — 큰 기능은 "1단계만 해줘"로 시작</li>
-<li><b>성공 기준 알려주기</b> — "<code>npm test</code>가 통과하면 완료"</li>
-<li><b>예시 주기</b> — 원하는 출력 형식 샘플 첨부</li>
-<li><b>하지 말 것도 명시</b> — "기존 API 시그니처는 바꾸지 마"</li>
-<li><b>계획 먼저</b> — 복잡한 작업은 플랜 모드로 확인 후 실행</li>
-</ol>
-<h3>맥락 다루기</h3>
-<ol start="7">
-<li>작업이 끝나면 <code>/clear</code></li>
-<li>길어지면 <code>/compact</code> (방향 지정 가능: <code>/compact 테스트 결과 위주로</code>)</li>
-<li><code>@파일</code>로 필요한 파일만 정확히 지정</li>
-<li>중요한 규칙은 대화가 아니라 <code>CLAUDE.md</code>에 기록</li>
-</ol>
-<h3>안전·품질</h3>
-<ol start="11">
-<li>변경 후 <code>git diff</code>로 직접 확인</li>
-<li>작업 전에 커밋/브랜치로 되돌릴 지점 만들기</li>
-<li>테스트를 AI가 직접 돌리게 하고, 실패하면 고치게 하기</li>
-<li>같은 실수가 반복되면 CLAUDE.md에 규칙 추가</li>
-<li>맹신하지 말고 "근거가 뭐야? 어느 파일 몇 번째 줄이야?" 되묻기</li>
-</ol>
-<h3>생산성</h3>
-<ol start="16">
-<li><kbd>Esc</kbd> 두 번으로 잘못 간 지점으로 되돌리기</li>
-<li>반복 작업은 <b>스킬·슬래시 명령어로 저장</b></li>
-<li>독립적인 조사는 <b>서브에이전트</b>에게 맡겨 맥락 절약</li>
-<li><code>claude -p</code>를 스크립트·CI에 끼워 자동화</li>
-<li>스크린샷을 붙여넣고 "이 UI처럼 만들어줘"</li>
-</ol>
-<h3>약한 요청 vs 강한 요청</h3>
-<div class="vs">
-<div class="bad"><h4>❌ 약한 요청</h4><p>"버그 고쳐줘"</p><p>"리팩토링해줘"</p><p>"문서 만들어줘"</p></div>
-<div class="good"><h4>✅ 강한 요청</h4>
-<p>"로그인 시 빈 비밀번호가 통과돼. <code>@src/auth.js</code>에서 원인을 찾아 고치고 테스트를 추가해줘."</p>
-<p>"<code>utils.js</code>의 중복 함수 3개를 하나로 합쳐줘. 외부 이름은 유지하고 테스트가 통과해야 해."</p>
-<p>"초보자용 Docker 가이드를 만들어줘. 그림 2개 이상, 예제 명령어 포함."</p></div>
-</div>
+<section id="tips">
+  <h2>7. 활용 팁 20선</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 120" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="25" width="130" height="70" rx="10" fill="#fff" stroke="#78716c"/><text x="75" y="52" class="b" style="font-size:12.5px">cd 프로젝트</text><text x="75" y="72" class="m">claude</text>
+      <rect x="160" y="25" width="130" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="225" y="52" class="b" style="font-size:12.5px">Shift+Tab</text><text x="225" y="72">플랜 모드로 계획</text>
+      <rect x="310" y="25" width="130" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="375" y="52" class="b" style="font-size:12.5px">@파일 지정</text><text x="375" y="72">구체적으로 요청</text>
+      <rect x="460" y="25" width="130" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="525" y="52" class="b" style="font-size:12.5px">승인·검토</text><text x="525" y="72">diff 확인, Esc 중단</text>
+      <rect x="610" y="25" width="110" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="665" y="52" class="b" style="font-size:12.5px">테스트·커밋</text><text x="665" y="72">검증 후 저장</text>
+      <rect x="740" y="25" width="110" height="70" rx="10" fill="#fbe6dc" stroke="#d97757"/><text x="795" y="52" class="b" style="font-size:12.5px">/clear</text><text x="795" y="72">다음 작업으로</text>
+    </g>
+    <path class="arr" d="M142 60 H158"/><path class="arr" d="M292 60 H308"/><path class="arr" d="M442 60 H458"/><path class="arr" d="M592 60 H608"/><path class="arr" d="M722 60 H738"/>
+  </svg>
+  <figcaption>하루 작업의 기본 리듬</figcaption>
+  </figure>
+  <div class="grid2">
+    <div>
+      <h3>요청하는 법</h3>
+      <ol>
+        <li><b>먼저 이해시키기</b> — "수정 전에 관련 코드를 읽고 설명해줘"</li>
+        <li><b>작게 쪼개기</b> — "1단계만 해줘"</li>
+        <li><b>성공 기준 알려주기</b> — "<code>npm test</code> 통과하면 완료"</li>
+        <li><b>예시 주기</b> — 원하는 출력 샘플 첨부</li>
+        <li><b>하지 말 것도 명시</b> — "기존 API 시그니처는 바꾸지 마"</li>
+        <li><b>계획 먼저</b> — 복잡한 작업은 플랜 모드</li>
+      </ol>
+    </div>
+    <div>
+      <h3>맥락 다루기</h3>
+      <ol start="7">
+        <li>작업이 끝나면 <code>/clear</code></li>
+        <li>길어지면 <code>/compact</code> (방향 지정 가능)</li>
+        <li><code>@파일</code>로 필요한 파일만 지정</li>
+        <li>중요한 규칙은 대화가 아니라 <code>CLAUDE.md</code>에</li>
+      </ol>
+    </div>
+    <div>
+      <h3>안전·품질</h3>
+      <ol start="11">
+        <li>변경 후 <code>git diff</code>로 직접 확인</li>
+        <li>작업 전 커밋/브랜치로 되돌릴 지점 만들기</li>
+        <li>테스트를 직접 돌리게 하고 실패하면 고치게 하기</li>
+        <li>같은 실수가 반복되면 CLAUDE.md에 규칙 추가</li>
+        <li>"근거가 뭐야? 몇 번째 줄이야?" 되묻기</li>
+      </ol>
+    </div>
+    <div>
+      <h3>생산성</h3>
+      <ol start="16">
+        <li><kbd>Esc</kbd><kbd>Esc</kbd>로 잘못 간 지점으로 되돌리기</li>
+        <li>반복 작업은 스킬·슬래시 명령어로 저장</li>
+        <li>독립 조사는 서브에이전트에게 위임</li>
+        <li><code>claude -p</code>를 스크립트·CI에 끼워 자동화</li>
+        <li>스크린샷 붙여넣고 "이 UI처럼"</li>
+      </ol>
+    </div>
+  </div>
+  <h3>약한 요청 vs 강한 요청</h3>
+  <table>
+    <tr><th>❌ 약한 요청</th><th>✅ 강한 요청</th></tr>
+    <tr><td>"버그 고쳐줘"</td><td>"로그인 시 빈 비밀번호가 통과돼. <code>@src/auth.js</code>에서 원인을 찾아 고치고 테스트를 추가해줘."</td></tr>
+    <tr><td>"리팩토링해줘"</td><td>"<code>utils.js</code>의 중복 함수 3개를 하나로 합쳐줘. 외부 이름은 유지하고 테스트가 통과해야 해."</td></tr>
+    <tr><td>"문서 만들어줘"</td><td>"초보자용 Docker 가이드를 만들어줘. 그림 2개 이상, 예제 명령어 포함."</td></tr>
+  </table>
 </section>
 
-<section id="s8">
-<h2><span class="n">8</span>스킬 (Skills)</h2>
-<p>스킬은 <b>특정 작업을 하는 방법을 적어둔 "절차서 + 도구 모음"</b>입니다. 평소에는 이름과 설명만 알고 있다가, 관련 요청이 오면 <b>그때 본문을 불러와</b> 따릅니다. 그래서 맥락을 낭비하지 않습니다.</p>
-<figure>
-<svg viewBox="0 0 760 150" role="img" aria-label="스킬 동작">
-<defs><marker id="b3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4dff"/></marker></defs>
-<g font-size="13" text-anchor="middle">
-<rect x="10" y="40" width="200" height="70" rx="12" fill="#ffe8cc" stroke="#f08c00"/><text x="110" y="70" font-weight="700" style="fill:#5c3a00">👤 요청</text><text x="110" y="92" style="fill:#5c3a00">"PDF에서 표를 추출해줘"</text>
-<rect x="280" y="40" width="200" height="70" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="380" y="68" font-weight="700" style="fill:#3d1d8a">🤖 스킬 목록 확인</text><text x="380" y="90" style="fill:#3d1d8a">'pdf' 설명이 일치!</text>
-<rect x="550" y="40" width="200" height="70" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="650" y="68" font-weight="700" style="fill:#0a5c40">📘 스킬 본문 로드</text><text x="650" y="90" style="fill:#0a5c40">절차·스크립트대로 수행</text>
-</g>
-<path d="M210 75 H278 M480 75 H548" stroke="#7b4dff" stroke-width="2.5" marker-end="url(#b3)"/>
-</svg>
-</figure>
-<div class="tblwrap"><table>
-<tr><th></th><th>CLAUDE.md</th><th>스킬</th><th>슬래시 명령어</th></tr>
-<tr><td>로드 시점</td><td><b>항상</b></td><td><b>필요할 때</b></td><td>내가 <code>/이름</code> 입력할 때</td></tr>
-<tr><td>용도</td><td>프로젝트 규칙</td><td>특정 작업 절차</td><td>반복 프롬프트 단축</td></tr>
-<tr><td>분량</td><td>짧게</td><td>길어도 됨 (스크립트·자료 포함 가능)</td><td>짧은 프롬프트</td></tr>
-</table></div>
+<section id="skills">
+  <h2>8. 스킬 (Skills)</h2>
+  <p>스킬은 <b>특정 작업을 하는 방법을 적어둔 "절차서 + 도구 모음"</b>입니다. 평소에는 이름과 설명만 알고 있다가, 관련 요청이 오면 <b>그때 본문을 불러와</b> 따릅니다. 그래서 컨텍스트를 낭비하지 않아요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 140" width="860">
+    <g text-anchor="middle">
+      <rect x="10" y="30" width="230" height="80" rx="12" fill="#fff7ed" stroke="#ea580c"/><text x="125" y="60" class="b">👤 요청</text><text x="125" y="84" class="s">"PDF에서 표를 추출해줘"</text>
+      <rect x="315" y="30" width="230" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="430" y="58" class="b">🤖 스킬 목록 확인</text><text x="430" y="82" class="s">'pdf' 스킬의 설명이 일치!</text>
+      <rect x="620" y="30" width="230" height="80" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="735" y="58" class="b">📘 스킬 본문 로드</text><text x="735" y="82" class="s">절차·스크립트대로 수행</text>
+    </g>
+    <path class="arr" d="M242 70 H313"/><path class="arr" d="M547 70 H618"/>
+  </svg>
+  </figure>
+  <table>
+    <tr><th></th><th>CLAUDE.md</th><th>스킬</th><th>슬래시 명령어</th></tr>
+    <tr><td>로드 시점</td><td><b>항상</b></td><td><b>필요할 때</b></td><td>내가 <code>/이름</code> 입력할 때</td></tr>
+    <tr><td>용도</td><td>프로젝트 규칙</td><td>특정 작업 절차</td><td>반복 프롬프트 단축</td></tr>
+    <tr><td>분량</td><td>짧게</td><td>길어도 됨 (스크립트·자료 포함)</td><td>짧은 프롬프트</td></tr>
+  </table>
 
-<h3>스킬 만들기: 폴더 하나 + SKILL.md 하나</h3>
-<pre data-t="폴더 구조"><code>.claude/skills/            <span class="c"># 프로젝트용  (개인 전역은 ~/.claude/skills/)</span>
+  <h3>스킬 만들기: 폴더 하나 + SKILL.md 하나</h3>
+<pre><code>.claude/skills/            <span class="c"># 프로젝트용  (개인 전역은 ~/.claude/skills/)</span>
 └─ aws-plan-review/
     ├─ SKILL.md            <span class="c"># 필수: 이름·설명·절차</span>
     └─ checklist.md        <span class="c"># 선택: 참고 자료, 스크립트 등</span></code></pre>
-<pre data-t="SKILL.md"><code>---
+<pre><code>---
 name: aws-plan-review
 description: Terraform plan 출력을 검토해 삭제·보안·비용 위험을 요약한다. terraform plan 결과를 검토해달라는 요청에 사용.
 ---
@@ -373,52 +542,56 @@ description: Terraform plan 출력을 검토해 삭제·보안·비용 위험을
    - 과도한 IAM 권한 (`*` 사용)
 3. 결과를 표로 출력한다: | 리소스 | 변경 | 위험도 | 이유 |
 4. 마지막에 "진행 / 보류" 의견을 한 줄로 제시한다.</code></pre>
-<div class="box warn"><div class="i">⭐</div><div><b>가장 중요한 부분은 <code>description</code>입니다.</b> Claude가 "지금 이 스킬을 쓸까?" 판단하는 근거이므로 <b>무엇을 하는지 + 언제 쓰는지</b>를 구체적으로 쓰세요.</div></div>
-<p>사용: 요청이 설명과 맞으면 Claude가 자동으로 사용합니다. 버전·설정에 따라 <code>/스킬이름</code>으로 직접 부를 수도 있습니다.</p>
+  <div class="warn">⭐ <b>가장 중요한 부분은 <code>description</code>입니다.</b> Claude가 "지금 이 스킬을 쓸까?" 판단하는 근거이므로 <b>무엇을 하는지 + 언제 쓰는지</b>를 구체적으로 쓰세요. 스킬이 자동으로 안 쓰이면 대부분 설명이 모호한 탓입니다.</div>
 
-<h3>스킬로 만들면 좋은 것</h3>
-<div class="cards">
-<div class="card"><div class="e">🔍</div><h4>PR 리뷰 체크리스트</h4><p>매번 같은 품질의 리뷰</p></div>
-<div class="card"><div class="e">💰</div><h4>AWS 비용 점검 절차</h4><p>월말 점검 표준화</p></div>
-<div class="card"><div class="e">🚨</div><h4>장애 보고서 템플릿</h4><p>일관된 회고 문서</p></div>
-<div class="card"><div class="e">🚀</div><h4>배포 전 점검</h4><p>실수 방지</p></div>
-<div class="card"><div class="e">✍️</div><h4>문서 스타일 가이드</h4><p>초보자용 문서 톤 유지</p></div>
-</div>
+  <h3>스킬로 만들면 좋은 것</h3>
+  <table>
+    <tr><th>아이디어</th><th>효과</th></tr>
+    <tr><td>우리 팀 PR 리뷰 체크리스트</td><td>매번 같은 품질의 리뷰</td></tr>
+    <tr><td>AWS 비용 점검 절차</td><td>월말 점검 표준화</td></tr>
+    <tr><td>장애 보고서 작성 템플릿</td><td>일관된 회고 문서</td></tr>
+    <tr><td>배포 전 점검 절차</td><td>실수 방지</td></tr>
+    <tr><td>문서 작성 스타일 가이드</td><td>초보자용 문서 톤·구조 유지</td></tr>
+  </table>
 </section>
 
-<section id="s9">
-<h2><span class="n">9</span>서브에이전트 · 훅 · MCP</h2>
-<h3>🧑‍🔧 서브에이전트: 전문 조수</h3>
-<p><b>별도의 맥락 창에서 일하고 결과 요약만 돌려주는 조수</b>입니다. 큰 조사를 맡겨도 내 대화가 오염되지 않습니다.</p>
-<figure>
-<svg viewBox="0 0 700 140" role="img" aria-label="서브에이전트">
-<defs><marker id="b4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4dff"/></marker></defs>
-<g font-size="13" text-anchor="middle">
-<rect x="10" y="40" width="190" height="60" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="105" y="66" font-weight="700" style="fill:#3d1d8a">메인 대화</text><text x="105" y="86" font-size="11" style="fill:#3d1d8a">깔끔하게 유지됨</text>
-<rect x="470" y="20" width="220" height="100" rx="12" fill="#e8f0ff" stroke="#2b6cf6" stroke-dasharray="5 4"/><text x="580" y="50" font-weight="700" style="fill:#12307a">서브에이전트 (별도 맥락)</text><text x="580" y="74" font-size="11" style="fill:#12307a">파일 수십 개를 읽고 조사</text>
-</g>
-<path d="M200 55 H468" stroke="#7b4dff" stroke-width="2.5" marker-end="url(#b4)"/><text x="334" y="48" text-anchor="middle" font-size="11">"인증 코드 전부 조사해줘"</text>
-<path d="M468 90 H202" stroke="#7b4dff" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#b4)"/><text x="334" y="112" text-anchor="middle" font-size="11">핵심 요약만 반환</text>
-</svg>
-</figure>
-<p><code>/agents</code>로 만들거나 <code>.claude/agents/이름.md</code>에 작성합니다.</p>
-<pre data-t=".claude/agents/security-reviewer.md"><code>---
+<section id="ext">
+  <h2>9. 서브에이전트 · 훅 · MCP</h2>
+  <h3>🧑‍🔧 서브에이전트 — 전문 조수에게 맡기기</h3>
+  <p><b>자기만의 컨텍스트 창</b>에서 일하고 결과 요약만 돌려줍니다. 파일을 많이 읽는 조사를 맡겨도 내 대화가 깨끗하게 유지돼요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 170" width="860">
+    <rect x="20" y="30" width="230" height="110" rx="12" fill="#fbe6dc" stroke="#d97757" stroke-width="2"/><text x="135" y="58" text-anchor="middle" class="b">메인 대화</text><text x="135" y="82" text-anchor="middle" class="s">"결제 모듈 구조를 조사해줘"</text><text x="135" y="108" text-anchor="middle" class="s" style="fill:#16a34a">컨텍스트 깨끗함 ✨</text>
+    <path class="arr" d="M252 70 H338"/><text x="295" y="60" text-anchor="middle" class="s">위임</text>
+    <rect x="340" y="15" width="290" height="140" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/><text x="485" y="42" text-anchor="middle" class="b">🧑 서브에이전트 (별도 컨텍스트)</text><text x="485" y="70" text-anchor="middle" class="s">파일 수십 개 읽기·검색</text><text x="485" y="90" text-anchor="middle" class="s">시행착오·긴 출력 처리</text><text x="485" y="118" text-anchor="middle" class="s">→ 컨텍스트 소모는 여기서만</text>
+    <path class="arr-g" d="M632 110 H700"/><text x="665" y="100" text-anchor="middle" class="s">요약만</text>
+    <rect x="702" y="75" width="140" height="70" rx="12" fill="#fff" stroke="#16a34a"/><text x="772" y="105" text-anchor="middle" class="s b">📋 결과 요약</text><text x="772" y="125" text-anchor="middle" class="s">메인에 전달</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># .claude/agents/security-reviewer.md</span>
+---
 name: security-reviewer
 description: 코드와 인프라 코드의 보안 취약점을 점검한다. 보안 리뷰 요청 시 사용.
 tools: Read, Grep, Glob
 ---
 당신은 보안 리뷰어입니다. 하드코딩된 비밀, 과한 권한, 공개된 리소스를 찾아
 심각도 순으로 보고하세요. 코드는 수정하지 마세요.</code></pre>
+  <div class="tip">💡 <code>tools</code> 에 읽기 도구만 허용하면 이 에이전트는 파일을 고칠 수 없습니다. 권한을 최소화하면 안심하고 맡길 수 있어요. <code>/agents</code> 로 만들 수도 있습니다.</div>
 
-<h3>🪝 훅(Hooks): 자동 실행 규칙</h3>
-<p>특정 시점에 <b>내 스크립트를 자동 실행</b>합니다. AI의 판단에 맡기는 게 아니라 <b>확실하게 실행되는</b> 규칙입니다.</p>
-<div class="tblwrap"><table>
-<tr><th>시점</th><th>활용 예</th></tr>
-<tr><td>도구 실행 <b>전</b></td><td>위험한 명령 차단 (<code>rm -rf</code>, <code>terraform destroy</code>)</td></tr>
-<tr><td>도구 실행 <b>후</b></td><td>파일 수정 뒤 자동 포맷팅·린트</td></tr>
-<tr><td>작업 종료 시</td><td>알림 보내기</td></tr>
-</table></div>
-<pre data-t="개념 예시 — 정확한 형식은 /hooks 와 공식 문서 참고"><code>{
+  <h3>🪝 훅(Hooks) — "반드시" 실행되게 만들기</h3>
+  <p>CLAUDE.md는 "부탁"이고 훅은 <b>"강제"</b>입니다. 특정 시점마다 내가 정한 스크립트가 <b>자동으로</b> 실행됩니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 150" width="860">
+    <path class="ln" d="M40 60 H820"/>
+    <circle cx="120" cy="60" r="9" fill="#78716c"/><text x="120" y="32" text-anchor="middle" class="s b">UserPromptSubmit</text><text x="120" y="90" text-anchor="middle" class="s">내가 프롬프트 제출</text>
+    <circle cx="330" cy="60" r="9" fill="#d97706"/><text x="330" y="32" text-anchor="middle" class="s b">PreToolUse</text><text x="330" y="90" text-anchor="middle" class="s">도구 실행 직전</text><text x="330" y="108" text-anchor="middle" class="s" style="fill:#dc2626">→ 차단도 가능 🚫</text>
+    <circle cx="540" cy="60" r="9" fill="#16a34a"/><text x="540" y="32" text-anchor="middle" class="s b">PostToolUse</text><text x="540" y="90" text-anchor="middle" class="s">도구 실행 직후</text><text x="540" y="108" text-anchor="middle" class="s" style="fill:#16a34a">→ 자동 포맷 등</text>
+    <circle cx="740" cy="60" r="9" fill="#7c3aed"/><text x="740" y="32" text-anchor="middle" class="s b">Stop</text><text x="740" y="90" text-anchor="middle" class="s">Claude 응답 종료</text>
+    <text x="430" y="138" text-anchor="middle" class="s">이 밖에도 다양한 시점이 있습니다. 목록은 <tspan class="m">/hooks</tspan> 와 공식 문서에서 확인하세요.</text>
+  </svg>
+  </figure>
+<pre><code><span class="c"># .claude/settings.json — 개념 예시 (정확한 형식은 /hooks 와 공식 문서 참고)</span>
+{
   "hooks": {
     "PostToolUse": [
       {
@@ -428,116 +601,162 @@ tools: Read, Grep, Glob
     ]
   }
 }</code></pre>
+  <table>
+    <tr><th>시점</th><th>활용 예</th></tr>
+    <tr><td>도구 실행 <b>전</b></td><td>위험한 명령 차단 (<code>rm -rf</code>, <code>terraform destroy</code>)</td></tr>
+    <tr><td>도구 실행 <b>후</b></td><td>파일 수정 뒤 자동 포맷팅·린트</td></tr>
+    <tr><td>작업 종료 시</td><td>알림 보내기</td></tr>
+  </table>
+  <div class="warn">⚠ 훅 스크립트는 <b>내 권한으로 자동 실행</b>됩니다. 출처를 모르는 훅은 추가하지 마세요.</div>
 
-<h3>🔌 MCP: 외부 도구 연결</h3>
-<p><b>MCP(Model Context Protocol)</b>는 Claude가 외부 서비스(DB, GitHub, 문서, 클라우드 등)를 쓰도록 연결하는 표준 규격입니다.</p>
-<pre data-t="터미널"><code>claude mcp add &lt;이름&gt; -- &lt;실행 명령&gt;   <span class="c"># 서버 추가 (형식은 서버마다 다름)</span>
+  <h3>🔌 MCP — 외부 도구 연결</h3>
+  <p><b>MCP(Model Context Protocol)</b>는 Claude가 외부 서비스(DB, GitHub, 문서, 클라우드 등)를 쓰도록 연결하는 표준 규격입니다.</p>
+<pre><code>claude mcp add &lt;이름&gt; -- &lt;실행 명령&gt;   <span class="c"># 서버 추가 (형식은 서버마다 다름)</span>
 claude mcp list                         <span class="c"># 등록된 서버 목록</span>
 <span class="c"># 대화 중에는 /mcp 로 상태 확인</span></code></pre>
-<div class="box warn"><div class="i">⚠️</div><div><b>보안 주의:</b> MCP 서버는 내 계정 권한으로 동작할 수 있습니다. 출처가 확실한 서버만, 최소 권한으로 연결하세요.</div></div>
+  <div class="warn">⚠ MCP 서버는 내 계정 권한으로 동작할 수 있습니다. 출처가 확실한 서버만, <b>최소 권한</b>으로 연결하세요. (예: AWS는 읽기 전용 프로필)</div>
+
+  <table>
+    <tr><th>무엇이 필요한가?</th><th>선택</th></tr>
+    <tr><td>"항상 이 규칙을 알고 있어야 해"</td><td>CLAUDE.md</td></tr>
+    <tr><td>"가끔 쓰는 긴 절차를 저장하고 싶어"</td><td>스킬</td></tr>
+    <tr><td>"조사가 길어서 메인 대화가 지저분해져"</td><td>서브에이전트</td></tr>
+    <tr><td>"외부 서비스와 연결하고 싶어"</td><td>MCP</td></tr>
+    <tr><td>"어떤 경우에도 반드시 실행/차단되어야 해"</td><td>훅 · 권한 규칙</td></tr>
+  </table>
 </section>
 
-<section id="s10">
-<h2><span class="n">10</span>플러그인 (Plugins)</h2>
-<p>플러그인은 <b>슬래시 명령어 + 스킬 + 서브에이전트 + 훅 + MCP 설정을 하나로 묶은 설치 패키지</b>입니다. 팀이나 커뮤니티가 만든 기능을 한 줄로 설치할 수 있습니다.</p>
-<figure>
-<svg viewBox="0 0 760 170" role="img" aria-label="플러그인 설치 흐름">
-<defs><marker id="b5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b4dff"/></marker></defs>
-<g font-size="13" text-anchor="middle">
-<rect x="10" y="40" width="200" height="80" rx="12" fill="#ffe8cc" stroke="#f08c00"/><text x="110" y="70" font-weight="700" style="fill:#5c3a00">🏬 마켓플레이스</text><text x="110" y="92" font-size="11" style="fill:#5c3a00">플러그인 목록 저장소(Git)</text>
-<rect x="280" y="40" width="200" height="80" rx="12" fill="#f3e8ff" stroke="#7b4dff"/><text x="380" y="70" font-weight="700" style="fill:#3d1d8a">🧩 플러그인 선택</text><text x="380" y="92" font-size="11" style="fill:#3d1d8a">/plugin install 이름@마켓</text>
-<rect x="550" y="25" width="200" height="110" rx="12" fill="#e6f7f0" stroke="#0f9d6b"/><text x="650" y="55" font-weight="700" style="fill:#0a5c40">✅ 설치 완료</text><text x="650" y="80" font-size="11" style="fill:#0a5c40">명령어 · 스킬 · 에이전트</text><text x="650" y="98" font-size="11" style="fill:#0a5c40">훅 · MCP 한꺼번에 추가</text>
-</g>
-<path d="M210 80 H278 M480 80 H548" stroke="#7b4dff" stroke-width="2.5" marker-end="url(#b5)"/>
-<text x="244" y="70" text-anchor="middle" font-size="10">marketplace add</text>
-</svg>
-</figure>
-<pre data-t="Claude Code 안에서"><code>/plugin                                      <span class="c"># 관리 화면 (탐색·설치·활성/비활성)</span>
+<section id="plugin">
+  <h2>10. 플러그인 (Plugins)</h2>
+  <p>플러그인은 <b>슬래시 명령어 + 스킬 + 서브에이전트 + 훅 + MCP 설정을 하나로 묶은 설치 패키지</b>입니다. 팀이나 커뮤니티가 만든 기능을 한 줄로 설치할 수 있어요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 170" width="860">
+    <g text-anchor="middle">
+      <rect x="10" y="35" width="230" height="90" rx="12" fill="#fff7ed" stroke="#ea580c"/><text x="125" y="68" class="b">🏬 마켓플레이스</text><text x="125" y="92" class="s">플러그인 목록 저장소(Git)</text>
+      <rect x="315" y="35" width="230" height="90" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="430" y="68" class="b">🧩 플러그인 선택</text><text x="430" y="92" class="s m">/plugin install 이름@마켓</text>
+      <rect x="620" y="20" width="230" height="120" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="735" y="52" class="b">✅ 설치 완료</text><text x="735" y="78" class="s">명령어 · 스킬 · 에이전트</text><text x="735" y="96" class="s">훅 · MCP 가 한꺼번에 추가</text>
+    </g>
+    <path class="arr" d="M242 80 H313"/><text x="278" y="70" text-anchor="middle" class="s">marketplace add</text>
+    <path class="arr" d="M547 80 H618"/>
+  </svg>
+  </figure>
+<pre><code>/plugin                                      <span class="c"># 관리 화면 (탐색·설치·활성/비활성)</span>
 /plugin marketplace add &lt;owner&gt;/&lt;repo&gt;       <span class="c"># 마켓플레이스 등록 (GitHub 저장소 등)</span>
 /plugin install &lt;플러그인&gt;@&lt;마켓플레이스&gt;     <span class="c"># 설치</span></code></pre>
-<div class="box note"><div class="i">ℹ️</div><div>정확한 하위 명령은 버전에 따라 다를 수 있으니 <code>/plugin</code> 화면의 안내를 따르세요.</div></div>
+  <div class="tip">ℹ️ 정확한 하위 명령은 버전에 따라 다를 수 있으니 <code>/plugin</code> 화면의 안내를 따르세요.</div>
 
-<h3>어떤 플러그인을 찾아볼까?</h3>
-<div class="tblwrap"><table>
-<tr><th>카테고리</th><th>예시 기능</th></tr>
-<tr><td>코드 리뷰</td><td>PR 자동 리뷰, 보안 점검</td></tr>
-<tr><td>Git 워크플로</td><td>커밋·PR 생성 자동화</td></tr>
-<tr><td>언어/프레임워크</td><td>특정 언어 린터·타입 정보(LSP) 연동</td></tr>
-<tr><td>클라우드/인프라</td><td>AWS·Terraform·Kubernetes 스킬과 MCP 묶음</td></tr>
-<tr><td>문서 작업</td><td>PDF·Word·엑셀·슬라이드 생성</td></tr>
-<tr><td>사내 표준</td><td>우리 팀 규칙을 담은 비공개 플러그인</td></tr>
-</table></div>
-<div class="box danger"><div class="i">🔒</div><div><b>플러그인은 임의의 명령을 실행하는 훅·스크립트를 포함할 수 있습니다.</b>
-<ul><li>출처(작성자·저장소)를 확인한다</li><li>설치 전에 포함된 훅·MCP·스크립트를 훑어본다</li><li>필요 없으면 비활성화·제거한다</li><li>정체 불명의 플러그인을 운영 환경 계정에서 쓰지 않는다</li></ul></div></div>
+  <h3>어떤 플러그인을 찾아볼까?</h3>
+  <table>
+    <tr><th>카테고리</th><th>예시 기능</th></tr>
+    <tr><td>코드 리뷰</td><td>PR 자동 리뷰, 보안 점검</td></tr>
+    <tr><td>Git 워크플로</td><td>커밋·PR 생성 자동화</td></tr>
+    <tr><td>언어/프레임워크</td><td>특정 언어 린터·타입 정보(LSP) 연동</td></tr>
+    <tr><td>클라우드/인프라</td><td>AWS·Terraform·Kubernetes 스킬과 MCP 묶음</td></tr>
+    <tr><td>문서 작업</td><td>PDF·Word·엑셀·슬라이드 생성</td></tr>
+    <tr><td>사내 표준</td><td>우리 팀 규칙을 담은 비공개 플러그인</td></tr>
+  </table>
+  <div class="danger">🔒 <b>플러그인은 임의의 명령을 실행하는 훅·스크립트를 포함할 수 있습니다.</b> 출처(작성자·저장소)를 확인하고, 설치 전에 포함된 훅·MCP·스크립트를 훑어보세요. 정체 불명의 플러그인을 운영 환경 계정에서 쓰지 마세요.</div>
 
-<h3>내 플러그인 만들어 팀에 공유하기 (개념)</h3>
-<pre data-t="폴더 구조"><code>my-team-plugin/
+  <h3>내 플러그인 만들어 팀에 공유하기 (개념)</h3>
+<pre><code>my-team-plugin/
 ├─ .claude-plugin/
 │   └─ plugin.json     <span class="c"># 이름, 버전, 설명</span>
 ├─ commands/           <span class="c"># 슬래시 명령어 (.md)</span>
 ├─ skills/             <span class="c"># 스킬 폴더들</span>
 ├─ agents/             <span class="c"># 서브에이전트 (.md)</span>
 └─ hooks/              <span class="c"># 훅 설정</span></code></pre>
-<p>Git 저장소에 올리고 마켓플레이스로 등록하면, 팀원은 설치 명령 한 줄로 같은 환경을 갖게 됩니다. (세부 형식은 공식 플러그인 문서 참고)</p>
+  <p>Git 저장소에 올리고 마켓플레이스로 등록하면, 팀원은 설치 명령 한 줄로 같은 환경을 갖게 됩니다. (세부 형식은 공식 플러그인 문서 참고)</p>
 </section>
 
-<section id="s11">
-<h2><span class="n">11</span>AWS 작업에 응용하기</h2>
-<p>앞 문서(<a href="aws-ai-guide.html">AI와 함께 AWS 구축·운영하기</a>)와 연결해, 각 기능을 AWS 작업에 어떻게 쓰는지 정리합니다.</p>
-<div class="tblwrap"><table>
-<tr><th>기능</th><th>AWS 활용 예</th></tr>
-<tr><td><b>CLAUDE.md</b></td><td>"리전은 ap-northeast-2, 태그 규칙 필수, apply 금지"</td></tr>
-<tr><td><b>플랜 모드</b></td><td>인프라 변경 전 구조·영향 범위를 먼저 설계</td></tr>
-<tr><td><b>권한 deny</b></td><td><code>Bash(terraform destroy:*)</code>, <code>Read(./.env)</code> 차단</td></tr>
-<tr><td><b>스킬</b></td><td>plan 리뷰, 비용 점검, 장애 보고서 작성 절차</td></tr>
-<tr><td><b>서브에이전트</b></td><td>보안 리뷰어(읽기 전용), 비용 분석가</td></tr>
-<tr><td><b>훅</b></td><td>파일 수정 후 <code>terraform fmt</code>/<code>validate</code> 자동 실행, 위험 명령 차단</td></tr>
-<tr><td><b>MCP</b></td><td>AWS 문서·비용·리소스 조회 서버 연결 (읽기 전용 권한 권장)</td></tr>
-<tr><td><b><code>claude -p</code></b></td><td>CI에서 PR의 Terraform 변경을 요약·검토</td></tr>
-</table></div>
-<h3>AWS용 CLAUDE.md 예시</h3>
-<pre data-t="CLAUDE.md"><code># AWS 인프라 규칙
+<section id="aws">
+  <h2>11. AWS 작업에 응용하기</h2>
+  <p>이전 문서(<a href="aws-ai-guide.html">AI와 함께 AWS 구축·운영하기</a>)와 연결해, 각 기능을 AWS 작업에 어떻게 쓰는지 정리합니다.</p>
+  <table>
+    <tr><th>기능</th><th>AWS 활용 예</th></tr>
+    <tr><td><b>CLAUDE.md</b></td><td>"리전은 ap-northeast-2, 태그 규칙 필수, apply 금지"</td></tr>
+    <tr><td><b>플랜 모드</b></td><td>인프라 변경 전 구조·영향 범위를 먼저 설계</td></tr>
+    <tr><td><b>권한 deny</b></td><td><code>Bash(terraform destroy:*)</code>, <code>Read(./.env)</code> 차단</td></tr>
+    <tr><td><b>스킬</b></td><td>plan 리뷰, 비용 점검, 장애 보고서 작성 절차</td></tr>
+    <tr><td><b>서브에이전트</b></td><td>보안 리뷰어(읽기 전용), 비용 분석가</td></tr>
+    <tr><td><b>훅</b></td><td>파일 수정 후 <code>terraform fmt</code>/<code>validate</code> 자동 실행, 위험 명령 차단</td></tr>
+    <tr><td><b>MCP</b></td><td>AWS 문서·비용·리소스 조회 서버 연결 (읽기 전용 권한 권장)</td></tr>
+    <tr><td><b><code>claude -p</code></b></td><td>CI에서 PR의 Terraform 변경을 요약·검토</td></tr>
+  </table>
+<pre><code><span class="c"># AWS 인프라용 CLAUDE.md 예시</span>
 - IaC는 Terraform. 리전은 ap-northeast-2.
 - 모든 리소스에 태그: Project, Env, Owner
 - `terraform apply`/`destroy` 는 직접 실행하지 말고 plan 결과만 제시한다
 - AWS CLI는 `--profile ai-readonly` 로 조회 명령만 실행한다
 - 비밀번호·키는 코드에 쓰지 않고 Secrets Manager/SSM을 사용한다
 - 보안 그룹에 0.0.0.0/0 을 쓰려면 이유를 주석으로 남기고 나에게 먼저 물어본다</code></pre>
-<div class="box tip"><div class="i">🪝</div><div><b>안전 훅 아이디어:</b> 실행 직전(PreToolUse)에 명령에 <code>terraform destroy</code> 또는 <code>aws ... delete</code>가 있으면 → 실행을 차단하고 "사람 승인 필요" 메시지를 돌려줍니다.</div></div>
+  <figure class="fig">
+  <svg viewBox="0 0 860 170" width="860">
+    <rect x="20" y="40" width="170" height="70" rx="10" fill="#fbe6dc" stroke="#d97757"/><text x="105" y="68" text-anchor="middle" class="b">✳ Claude</text><text x="105" y="90" text-anchor="middle" class="s m">Bash: terraform destroy</text>
+    <path class="arr" d="M192 75 H268"/><text x="230" y="65" text-anchor="middle" class="s">실행 직전</text>
+    <rect x="270" y="30" width="230" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="385" y="58" text-anchor="middle" class="b">🪝 PreToolUse 훅</text><text x="385" y="80" text-anchor="middle" class="s">명령에 destroy / delete 포함?</text><text x="385" y="100" text-anchor="middle" class="s">검사 스크립트 실행</text>
+    <path class="arr-r" d="M502 55 H598"/><text x="550" y="45" text-anchor="middle" class="s" style="fill:#dc2626">예 → 차단</text>
+    <rect x="600" y="25" width="250" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="725" y="50" text-anchor="middle" class="b">🚫 실행 차단</text><text x="725" y="70" text-anchor="middle" class="s">"사람 승인 필요" 메시지 반환</text>
+    <path class="arr-g" d="M502 100 H598"/><text x="550" y="118" text-anchor="middle" class="s" style="fill:#16a34a">아니오 → 통과</text>
+    <rect x="600" y="95" width="250" height="50" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="725" y="125" text-anchor="middle" class="b">✅ 정상 실행</text>
+  </svg>
+  <figcaption>안전 훅 아이디어: 위험한 인프라 명령은 실행 직전에 걸러냅니다. (구현 방식은 공식 훅 문서 참고)</figcaption>
+  </figure>
 </section>
 
-<section id="s12">
-<h2><span class="n">12</span>자주 겪는 문제</h2>
-<div class="tblwrap"><table>
-<tr><th>증상</th><th>원인</th><th>해결</th></tr>
-<tr><td>답이 점점 엉뚱해진다</td><td>맥락이 가득 참</td><td><code>/compact</code> 또는 <code>/clear</code></td></tr>
-<tr><td>같은 실수를 반복한다</td><td>규칙이 기록되지 않음</td><td>CLAUDE.md에 규칙 추가</td></tr>
-<tr><td>매번 승인 요청이 번거롭다</td><td>안전한 명령도 허용 안 됨</td><td><code>/permissions</code>로 읽기 명령만 허용</td></tr>
-<tr><td>엉뚱한 파일을 수정했다</td><td>범위가 모호했음</td><td><kbd>Esc</kbd><kbd>Esc</kbd>로 되감기, <code>git restore</code>로 복구, <code>@파일</code>로 범위 지정</td></tr>
-<tr><td>스킬이 자동으로 안 쓰인다</td><td><code>description</code>이 모호함</td><td>무엇을 + 언제 쓰는지 구체적으로 다시 작성</td></tr>
-<tr><td>MCP 도구가 안 보인다</td><td>연결·인증 실패</td><td><code>/mcp</code>로 상태 확인, 재인증/재시작</td></tr>
-<tr><td>환경이 이상하다</td><td>설치·설정 문제</td><td><code>/doctor</code> 실행</td></tr>
-</table></div>
+<section id="cheat">
+  <h2>12. 문제 해결 · 마음가짐</h2>
+  <table>
+    <tr><th>증상</th><th>원인 &amp; 해결</th></tr>
+    <tr><td>답이 점점 엉뚱해진다</td><td>컨텍스트가 가득 참 → <code>/compact</code> 또는 <code>/clear</code></td></tr>
+    <tr><td>같은 실수를 반복한다</td><td>규칙이 기록되지 않음 → CLAUDE.md에 규칙 추가. 꼭 막아야 하면 훅/deny 규칙</td></tr>
+    <tr><td>매번 승인 요청이 번거롭다</td><td>안전한 명령도 허용 안 됨 → <code>/permissions</code> 로 읽기 명령만 허용</td></tr>
+    <tr><td>엉뚱한 파일을 수정했다</td><td><kbd>Esc</kbd><kbd>Esc</kbd> 로 되감기, <code>git restore</code> 로 복구. <b>작업 전 커밋</b>해 두기, <code>@파일</code>로 범위 지정</td></tr>
+    <tr><td>스킬이 자동으로 안 쓰인다</td><td><code>description</code> 이 모호함 → 무엇을 + 언제 쓰는지 구체적으로. 경로와 frontmatter 확인 후 재시작</td></tr>
+    <tr><td>MCP 도구가 안 보인다</td><td>연결·인증 실패 → <code>/mcp</code> 로 상태 확인, 재인증/재시작</td></tr>
+    <tr><td><code>claude</code> 명령을 찾을 수 없음</td><td>설치 후 <b>새 터미널</b>을 열기. <code>claude doctor</code> 또는 <code>/doctor</code> 로 점검</td></tr>
+  </table>
+  <h3>안전하게 쓰는 습관</h3>
+  <ol class="steps" style="padding-left:1.2em">
+    <li><b>Git 커밋을 자주</b> — 언제든 돌아갈 수 있는 안전망</li>
+    <li>처음 보는 작업은 <b>플랜 모드</b>로 계획부터 확인</li>
+    <li>권한 승인 창은 <b>읽고 나서</b> 허용 (<code>rm</code>, <code>git push</code>, 배포 명령은 특히)</li>
+    <li><code>.env</code>, 키 파일은 <b>deny 규칙</b>으로 읽기 차단</li>
+    <li>요청에는 <b>목표 + 범위 + 검증 방법</b>을 함께</li>
+    <li>주제가 바뀌면 <code>/clear</code>, 반복되는 규칙은 <b>CLAUDE.md</b>에</li>
+    <li>결과는 <b>항상 검토</b> — Claude도 틀릴 수 있습니다. diff 와 테스트로 확인</li>
+  </ol>
+  <div class="story">🌱 <b>처음엔 이렇게 시작하세요.</b> ① 작은 프로젝트에서 <code>claude</code> 실행 → ② "이 프로젝트를 설명해줘" → ③ <code>/init</code> 으로 CLAUDE.md 만들기 → ④ 작은 버그나 기능 하나를 플랜 모드로 시켜 보기. 이것만 해봐도 흐름이 손에 익습니다!</div>
+</section>
 
-<h3>마무리 요약</h3>
-<ol class="steps">
-<li><b>CLAUDE.md</b>로 프로젝트 규칙을 알려주고</li>
-<li><b>플랜 모드</b>로 방향을 맞춘 뒤</li>
-<li><b>작게 쪼개서</b> 시키고, <code>git diff</code>로 직접 확인하고</li>
-<li>반복되는 일은 <b>스킬·훅·플러그인</b>으로 자동화하되</li>
-<li>권한은 최소로, 위험한 명령은 막아둔다</li>
-</ol>
-<footer>참고: Claude Code 공식 문서(docs.claude.com) · 대화 중 <code>/help</code>, <code>/config</code> · 이전 문서 → <a href="aws-ai-guide.html">AI와 함께 AWS 구축·운영하기</a></footer>
+<section id="refs">
+  <h2>13. 참고 자료</h2>
+  <p>Claude Code는 변화가 빨라서 <b>공식 문서가 가장 정확하고 최신</b>입니다. 주소는 작성 시점 기준이니, 열리지 않으면 검색으로 찾아 주세요.</p>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Claude Code 공식 문서</span><span class="d">설치, 명령어, 설정, 훅, MCP, 스킬, 플러그인 등 모든 기능의 기준 문서.</span><a href="https://docs.claude.com" target="_blank" rel="noopener">docs.claude.com</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>대화 중 도움말</span><span class="d"><code>/help</code>, <code>/config</code>, <code>claude --help</code> 가 내 버전에 맞는 가장 정확한 안내입니다.</span></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Model Context Protocol</span><span class="d">MCP 규격 설명과 서버 목록. 나만의 MCP 서버를 만들 때 참고.</span><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>이전 문서</span><span class="d">Claude Code로 AWS를 구축·운영하는 방법.</span><a href="aws-ai-guide.html">AI와 함께 AWS 구축·운영하기</a></div>
+  </div>
+  <div class="warn">⚠ 개인이 만든 블로그나 영상의 설정·명령어는 버전이 달라 동작하지 않을 수 있습니다. 따라 하기 전에 <code>claude --version</code> 과 공식 문서로 확인하세요.</div>
 </section>
 
 </main>
 </div>
+
 <script>
-document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='cp';b.textContent='복사';
-b.onclick=()=>{navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='완료';setTimeout(()=>b.textContent='복사',1200)})};p.appendChild(b)});
-const links=[...document.querySelectorAll('nav.toc a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-10% 0px -80% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
 </script>
 </body>
 </html>
