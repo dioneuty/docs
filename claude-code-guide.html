@@ -12,11 +12,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding-left:250px;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
 header{background:linear-gradient(135deg,#3b2a22,#b85a3c 60%,#d97757);color:#fff;padding:56px 24px;text-align:center}
 header h1{margin:0 0 8px;font-size:2.2rem}
 header p{margin:0;opacity:.9}
-nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:20px 12px}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
 nav::before{content:"✳ Claude Code 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
 nav a{display:block;padding:9px 12px;margin:2px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
 nav a:hover{background:#fbefe9;color:var(--main-d)}
@@ -44,13 +44,18 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 th{background:#f7efe9}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+#navMask{display:none}
 @media(max-width:900px){
   body{padding-left:0}
-  nav{position:sticky;width:auto;bottom:auto;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 12px}
-  nav::before{display:none}
-  nav a{display:inline-block;border-left:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
-  nav a.active{background:none;border-bottom-color:var(--main)}
-  section{scroll-margin-top:60px}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
 }
 svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#26211e}
 svg .s{font-size:11px}
@@ -100,10 +105,13 @@ svg .dash{stroke-dasharray:6 5}
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-document.documentElement.setAttribute('data-theme',t);})();
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
 </script>
 </head>
 <body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
 <button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
 <script>
 (function(){
@@ -113,6 +121,18 @@ document.documentElement.setAttribute('data-theme',t);})();
     var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
     r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
   });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.getElementById('navMask').addEventListener('click',close);
+  document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
 })();
 </script>
 
@@ -125,6 +145,7 @@ document.documentElement.setAttribute('data-theme',t);})();
   </defs>
 </svg>
 
+<div id="navMask"></div>
 <nav>
   <a href="#what">1. Claude Code란?</a>
   <a href="#install">2. 설치와 시작</a>

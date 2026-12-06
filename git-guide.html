@@ -18,19 +18,24 @@ header p{margin:0;opacity:.85}
 html{scroll-behavior:smooth}
 section{scroll-margin-top:16px}
 /* 사이드바 네비게이션 */
-body{padding-left:250px}
-nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:20px 12px}
+body{padding-left:250px;transition:padding-left .2s}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
 nav::before{content:"🌳 Git 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
 nav a{display:block;padding:9px 12px;margin:2px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
 nav a:hover{background:#f1f5f9;color:var(--main)}
 nav a.active{background:#e8f0fe;color:var(--main);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+#navMask{display:none}
 @media(max-width:900px){
   body{padding-left:0}
-  nav{position:sticky;width:auto;bottom:auto;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 12px}
-  nav::before{display:none}
-  nav a{display:inline-block;border-left:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
-  nav a.active{background:none;border-bottom-color:var(--main)}
-  section{scroll-margin-top:60px}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
 }
 main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
@@ -101,10 +106,13 @@ svg .ghost{opacity:.35}
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-document.documentElement.setAttribute('data-theme',t);})();
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
 </script>
 </head>
 <body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
 <button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
 <script>
 (function(){
@@ -114,6 +122,18 @@ document.documentElement.setAttribute('data-theme',t);})();
     var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
     r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
   });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.getElementById('navMask').addEventListener('click',close);
+  document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
 })();
 </script>
 
@@ -129,22 +149,28 @@ document.documentElement.setAttribute('data-theme',t);})();
 
 <header>
   <h1>🌳 그림으로 배우는 Git</h1>
-  <p>브랜치 · 병합 · 리베이스 · 되돌리기 · 복구까지, 한 페이지로 정리</p>
+  <p>설치·설정 · 브랜치 · 병합 · 리베이스 · 되돌리기 · 복구 · worktree · 협업까지, 한 페이지로 정리</p>
 </header>
 
+<div id="navMask"></div>
 <nav>
   <a href="#concept">1. 핵심 개념</a>
-  <a href="#basic">2. 기본 흐름</a>
-  <a href="#branch">3. 브랜치</a>
-  <a href="#merge">4. 병합(Merge)</a>
-  <a href="#conflict">5. 충돌</a>
-  <a href="#rebase">6. 리베이스</a>
-  <a href="#undo">7. 되돌리기</a>
-  <a href="#reflog">8. 복구(reflog)</a>
-  <a href="#stash">9. stash / cherry-pick</a>
-  <a href="#remote">10. 원격 저장소</a>
-  <a href="#cheat">11. 치트시트</a>
-  <a href="#refs">12. 참고 자료</a>
+  <a href="#setup">2. 설치·설정</a>
+  <a href="#basic">3. 기본 흐름</a>
+  <a href="#branch">4. 브랜치</a>
+  <a href="#merge">5. 병합(Merge)</a>
+  <a href="#conflict">6. 충돌</a>
+  <a href="#rebase">7. 리베이스</a>
+  <a href="#undo">8. 되돌리기</a>
+  <a href="#reflog">9. 복구(reflog)</a>
+  <a href="#stash">10. stash / cherry-pick</a>
+  <a href="#remote">11. 원격 저장소</a>
+  <a href="#worktree">12. worktree</a>
+  <a href="#inspect">13. 히스토리 조사</a>
+  <a href="#collab">14. 협업·태그·전략</a>
+  <a href="#advanced">15. 고급 도구</a>
+  <a href="#cheat">16. 치트시트</a>
+  <a href="#refs">17. 참고 자료</a>
 </nav>
 
 <main>
@@ -209,9 +235,62 @@ document.documentElement.setAttribute('data-theme',t);})();
   <div class="tip">💡 <b>HEAD</b> = "지금 내가 서 있는 위치". 보통 현재 브랜치를 가리키고, 브랜치는 그 브랜치의 최신 커밋을 가리킵니다.</div>
 </section>
 
+<!-- setup -->
+<section id="setup">
+  <h2>2. 설치와 첫 설정</h2>
+  <p>Git 은 <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com</a> 에서 받거나 패키지 관리자(Windows 는 <code>winget</code>, macOS 는 <code>brew</code>, Linux 는 <code>apt</code> 등)로 설치합니다. 설치 후 <b>딱 한 번</b> "나는 누구인가"를 알려 주면 됩니다.</p>
+<pre><code>git --version
+git config --global user.name  "홍길동"
+git config --global user.email "me@example.com"   <span class="c"># 커밋에 찍힐 이름·메일</span>
+git config --global init.defaultBranch main        <span class="c"># 새 저장소의 첫 브랜치 이름</span>
+git config --global pull.rebase true               <span class="c"># pull 할 때 merge 커밋 대신 rebase (취향)</span>
+git config --global core.autocrlf true             <span class="c"># Windows. macOS/Linux 는 input</span>
+git config --list --show-origin                    <span class="c"># 지금 설정이 어느 파일에서 왔는지 확인</span></code></pre>
+
+  <h3>설정은 3겹으로 쌓인다</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 800 190" width="800">
+    <rect x="20" y="40" width="220" height="90" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="130" y="68" text-anchor="middle" font-weight="700">system</text>
+    <text x="130" y="90" text-anchor="middle" class="t-s t-m">--system</text>
+    <text x="130" y="110" text-anchor="middle" class="t-s">PC 의 모든 사용자</text>
+    <rect x="290" y="40" width="220" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="400" y="68" text-anchor="middle" font-weight="700">global</text>
+    <text x="400" y="90" text-anchor="middle" class="t-s t-m">--global (~/.gitconfig)</text>
+    <text x="400" y="110" text-anchor="middle" class="t-s">내 계정 전체 (가장 많이 씀)</text>
+    <rect x="560" y="40" width="220" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="670" y="68" text-anchor="middle" font-weight="700">local</text>
+    <text x="670" y="90" text-anchor="middle" class="t-s t-m">.git/config</text>
+    <text x="670" y="110" text-anchor="middle" class="t-s">이 저장소에서만</text>
+    <path class="arr" d="M242 85 H288"/><path class="arr" d="M512 85 H558"/>
+    <text x="400" y="170" text-anchor="middle" class="t-s">오른쪽이 왼쪽을 덮어씁니다. 회사 저장소만 다른 메일을 쓰고 싶다면 그 저장소 안에서 <tspan class="t-m">git config user.email ...</tspan></text>
+  </svg>
+  <figcaption>같은 키가 여러 겹에 있으면 더 좁은 범위(local)가 이깁니다.</figcaption>
+  </figure>
+
+  <h3>저장소 시작하기: init vs clone</h3>
+<pre><code>git init                          <span class="c"># 지금 폴더를 새 저장소로 (.git 폴더 생성)</span>
+git clone &lt;URL&gt;                   <span class="c"># 원격 저장소를 통째로 복제 (origin 자동 연결)</span>
+git clone &lt;URL&gt; myfolder          <span class="c"># 폴더 이름 지정</span>
+git clone --depth 1 &lt;URL&gt;         <span class="c"># 최신 커밋만 (얕은 복제, 빠름)</span></code></pre>
+
+  <h3>GitHub 인증: SSH 키 (권장)</h3>
+<pre><code>ssh-keygen -t ed25519 -C "me@example.com"   <span class="c"># 엔터를 눌러 기본값으로 생성</span>
+cat ~/.ssh/id_ed25519.pub                    <span class="c"># 출력된 공개키를 GitHub &gt; Settings &gt; SSH keys 에 등록</span>
+ssh -T git@github.com                        <span class="c"># "Hi 사용자명!" 이 나오면 성공</span>
+git clone git@github.com:사용자/저장소.git</code></pre>
+  <div class="tip">💡 HTTPS 주소를 쓴다면 비밀번호 대신 <b>Personal Access Token</b> 이나 Git Credential Manager 를 사용합니다. 개인 키(<code>id_ed25519</code>, .pub 없는 쪽)는 누구에게도 보내지 마세요.</div>
+
+  <h3>자주 쓰는 별칭(alias)</h3>
+<pre><code>git config --global alias.st "status -sb"
+git config --global alias.lg "log --oneline --graph --all --decorate"
+git config --global alias.co "switch"
+<span class="c"># 이제 git lg, git st 처럼 짧게 사용</span></code></pre>
+</section>
+
 <!-- 2 -->
 <section id="basic">
-  <h2>2. 기본 흐름: 수정 → add → commit → push</h2>
+  <h2>3. 기본 흐름: 수정 → add → commit → push</h2>
 <pre><code><span class="c"># 처음 시작</span>
 git init                      <span class="c"># 현재 폴더를 git 저장소로 만들기</span>
 git clone https://github.com/user/repo.git   <span class="c"># 원격 저장소 복제</span>
@@ -254,7 +333,7 @@ git diff --staged             <span class="c"># add 한 변경 보기</span></co
 
 <!-- 3 -->
 <section id="branch">
-  <h2>3. 브랜치(Branch) — 평행 세계 만들기</h2>
+  <h2>4. 브랜치(Branch) — 평행 세계 만들기</h2>
   <p>브랜치는 <b>독립된 작업 라인</b>입니다. main을 건드리지 않고 새 기능을 마음껏 실험할 수 있습니다. 실제로는 "커밋을 가리키는 가벼운 이름표"라서 만들기도 지우기도 순식간입니다.</p>
 
   <figure class="fig">
@@ -318,7 +397,7 @@ git branch -m 새이름           <span class="c"># 현재 브랜치 이름 변�
 
 <!-- 4 -->
 <section id="merge">
-  <h2>4. 병합(Merge) — 두 갈래를 하나로</h2>
+  <h2>5. 병합(Merge) — 두 갈래를 하나로</h2>
   <p>작업이 끝난 브랜치를 main에 합칩니다. <b>받는 쪽(main)으로 이동한 뒤</b> 가져올 브랜치를 지정합니다.</p>
 <pre><code>git switch main
 git merge feature/login</code></pre>
@@ -384,7 +463,7 @@ git merge --abort           <span class="c"># 병합 도중 취소</span></code>
 
 <!-- 5 -->
 <section id="conflict">
-  <h2>5. 충돌(Conflict) 해결하기</h2>
+  <h2>6. 충돌(Conflict) 해결하기</h2>
   <p>같은 파일의 <b>같은 줄</b>을 두 브랜치가 다르게 고쳤다면 Git이 자동으로 판단할 수 없어 사람에게 물어봅니다.</p>
 
   <figure class="fig">
@@ -424,7 +503,7 @@ git merge --abort           <span class="c"># 병합 도중 취소</span></code>
 
 <!-- 6 -->
 <section id="rebase">
-  <h2>6. 리베이스(Rebase) — 히스토리를 일직선으로</h2>
+  <h2>7. 리베이스(Rebase) — 히스토리를 일직선으로</h2>
   <p>merge가 "두 길을 이어붙이기"라면, rebase는 <b>내 커밋들을 떼어서 최신 main 끝에 다시 붙이기</b>입니다. 결과는 갈라짐 없는 한 줄 히스토리.</p>
 
 <pre><code>git switch feature
@@ -518,7 +597,7 @@ git rebase --abort      <span class="c"># 리베이스 취소하고 원래대로
 
 <!-- 7 -->
 <section id="undo">
-  <h2>7. 되돌리기 — 상황별 도구 고르기</h2>
+  <h2>8. 되돌리기 — 상황별 도구 고르기</h2>
 
   <figure class="fig">
   <svg viewBox="0 0 820 330" width="820">
@@ -561,16 +640,16 @@ git rebase --abort      <span class="c"># 리베이스 취소하고 원래대로
   </svg>
   </figure>
 
-  <h3>7-1. 작업 폴더/스테이징 되돌리기</h3>
+  <h3>8-1. 작업 폴더/스테이징 되돌리기</h3>
 <pre><code>git restore a.txt             <span class="c"># a.txt 수정 내용을 버리고 마지막 커밋 상태로 (⚠ 복구 불가)</span>
 git restore --staged a.txt    <span class="c"># git add 취소 (수정 내용은 유지)</span>
 git clean -fd                 <span class="c"># 추적 안 되는 새 파일/폴더 삭제 (⚠)</span></code></pre>
 
-  <h3>7-2. 마지막 커밋 고치기 (amend)</h3>
+  <h3>8-2. 마지막 커밋 고치기 (amend)</h3>
 <pre><code>git commit --amend -m "올바른 메시지"   <span class="c"># 메시지 수정</span>
 git add 빠뜨린파일 &amp;&amp; git commit --amend --no-edit   <span class="c"># 파일 추가해서 마지막 커밋에 합치기</span></code></pre>
 
-  <h3>7-3. reset — 3가지 모드 이해하기 ⭐</h3>
+  <h3>8-3. reset — 3가지 모드 이해하기 ⭐</h3>
   <p><code>git reset &lt;커밋&gt;</code>은 <b>브랜치 포인터를 과거로 되돌립니다</b>. 그때 "작업 내용을 어디까지 남기느냐"가 모드별로 다릅니다.</p>
 
   <figure class="fig">
@@ -635,7 +714,7 @@ git reset HEAD~1           <span class="c"># 커밋+add 취소, 수정은 남김
 git reset --hard HEAD~1    <span class="c"># 전부 폐기 ⚠</span>
 git reset --hard origin/main   <span class="c"># 내 로컬을 원격과 똑같이 강제로 맞추기</span></code></pre>
 
-  <h3>7-4. revert — 안전하게 "취소 커밋" 추가</h3>
+  <h3>8-4. revert — 안전하게 "취소 커밋" 추가</h3>
   <p>이미 push한 커밋을 지울 때는 히스토리를 고치는 대신, <b>반대로 적용하는 새 커밋</b>을 만듭니다.</p>
   <figure class="fig">
   <svg viewBox="0 0 800 150" width="800">
@@ -667,7 +746,7 @@ git revert -m 1 &lt;병합커밋&gt;  <span class="c"># 병합 커밋 취소 (ma
 
 <!-- 8 -->
 <section id="reflog">
-  <h2>8. 복구 — "실수로 날려버렸어요!"</h2>
+  <h2>9. 복구 — "실수로 날려버렸어요!"</h2>
   <p>Git은 생각보다 훨씬 잘 안 잃어버립니다. <b>HEAD가 움직인 모든 기록은 <code>reflog</code>에 약 90일간 보관</b>됩니다. reset --hard, 브랜치 삭제, 잘못된 rebase 모두 여기서 되살릴 수 있습니다.</p>
 
   <figure class="fig">
@@ -722,7 +801,7 @@ git switch -c rescue &lt;해시&gt;          <span class="c"># 찾은 커밋에 
 
 <!-- 9 -->
 <section id="stash">
-  <h2>9. stash &amp; cherry-pick — 편리한 보조 도구</h2>
+  <h2>10. stash &amp; cherry-pick — 편리한 보조 도구</h2>
 
   <h3>stash: 작업 중인 내용을 서랍에 임시 보관</h3>
   <p>급하게 다른 브랜치로 가야 하는데 커밋하기엔 애매할 때 사용합니다.</p>
@@ -743,6 +822,7 @@ git switch -c rescue &lt;해시&gt;          <span class="c"># 찾은 커밋에 
     <text x="400" y="150" text-anchor="middle" class="t-s">(그 사이에 다른 브랜치에서 긴급 수정 가능)</text>
   </svg>
   </figure>
+<div class="tip">💡 서랍에 넣고 꺼내는 과정이 번거롭다면 <b>폴더를 하나 더 여는 worktree</b> 방식도 있습니다 (12장).</div>
 <pre><code>git stash                  <span class="c"># 현재 수정사항을 서랍에 넣고 폴더를 깨끗하게</span>
 git stash -u               <span class="c"># 새 파일(untracked)까지 포함</span>
 git stash list             <span class="c"># 서랍 목록</span>
@@ -780,7 +860,7 @@ git cherry-pick --abort            <span class="c"># 충돌 시 취소</span></c
 
 <!-- 10 -->
 <section id="remote">
-  <h2>10. 원격 저장소 다루기</h2>
+  <h2>11. 원격 저장소 다루기</h2>
 
   <figure class="fig">
   <svg viewBox="0 0 840 260" width="840">
@@ -831,9 +911,224 @@ git push origin --delete feature    <span class="c"># 원격 브랜치 삭제</s
   <div class="danger">🚫 <code>git push --force</code> 는 원격 히스토리를 덮어씁니다. 꼭 필요하면 더 안전한 <code>git push --force-with-lease</code> 를 쓰고, main 에는 절대 쓰지 마세요.</div>
 </section>
 
+<!-- worktree -->
+<section id="worktree">
+  <h2>12. worktree — 브랜치마다 폴더를 따로 쓰기</h2>
+  <p>브랜치를 바꾸려면 작업 폴더의 파일이 통째로 바뀌므로, 수정 중이던 내용은 커밋하거나 stash 해야 했습니다. <code>git worktree</code> 는 <b>같은 저장소(.git)를 공유하면서 폴더를 여러 개</b> 만들어, 폴더마다 다른 브랜치를 동시에 열어 둘 수 있게 해 줍니다. 저장소를 또 clone 하는 것과 달리 히스토리를 중복 저장하지 않고, 한쪽에서 만든 커밋·브랜치가 다른 폴더에서도 바로 보입니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 840 290" width="840">
+    <rect x="20" y="30" width="300" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="170" y="56" text-anchor="middle" class="t-m" font-weight="700">~/proj</text>
+    <text x="170" y="78" text-anchor="middle" class="t-s">main 브랜치 (원래 작업 폴더)</text>
+    <rect x="20" y="115" width="300" height="70" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="170" y="141" text-anchor="middle" class="t-m" font-weight="700">~/proj-hotfix</text>
+    <text x="170" y="163" text-anchor="middle" class="t-s">hotfix 브랜치 (긴급 수정)</text>
+    <rect x="20" y="200" width="300" height="70" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="170" y="226" text-anchor="middle" class="t-m" font-weight="700">~/proj-review</text>
+    <text x="170" y="248" text-anchor="middle" class="t-s">동료 PR 브랜치 (리뷰·테스트)</text>
+    <rect x="520" y="30" width="300" height="240" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <text x="670" y="62" text-anchor="middle" font-weight="700">🗄 .git (저장소 본체) — 단 하나</text>
+    <text x="670" y="100" text-anchor="middle" class="t-s">모든 커밋 · 브랜치 · 태그 · 원격 설정</text>
+    <text x="670" y="130" text-anchor="middle" class="t-s">폴더마다 따로 가지는 것</text>
+    <text x="670" y="152" text-anchor="middle" class="t-s t-m">HEAD · index(스테이징) · 작업 파일</text>
+    <text x="670" y="200" text-anchor="middle" class="t-s">한 브랜치는 한 폴더에서만</text>
+    <text x="670" y="218" text-anchor="middle" class="t-s">열 수 있습니다 (충돌 방지)</text>
+    <path class="arr dash" d="M322 65 H518"/><path class="arr dash" d="M322 150 H518"/><path class="arr dash" d="M322 235 H518"/>
+  </svg>
+  <figcaption>폴더는 여러 개, 역사는 하나. stash 도 clone 도 없이 "브랜치 갈아타기" 없이 동시에 작업합니다.</figcaption>
+  </figure>
+
+<pre><code>git worktree add ../proj-hotfix hotfix             <span class="c"># 기존 브랜치 hotfix 를 새 폴더에 열기</span>
+git worktree add -b fix/login ../proj-login main   <span class="c"># main 에서 새 브랜치를 만들며 새 폴더에 열기</span>
+git worktree add --detach ../proj-tmp v1.2.0       <span class="c"># 브랜치 없이 특정 시점만 열어 보기</span>
+git worktree list                                   <span class="c"># 현재 연결된 폴더 목록</span>
+git worktree remove ../proj-hotfix                  <span class="c"># 다 쓴 폴더 정리 (수정이 남아 있으면 거부됨)</span>
+git worktree prune                                  <span class="c"># 폴더를 직접 지워 남은 흔적 정리</span></code></pre>
+
+  <h3>언제 쓰면 좋을까?</h3>
+  <table>
+    <tr><th>상황</th><th>stash / 브랜치 전환</th><th>worktree</th></tr>
+    <tr><td>작업 중 긴급 hotfix 요청</td><td>stash → 전환 → 수정 → 복귀 → pop</td><td>새 폴더에서 수정, 원래 폴더는 그대로</td></tr>
+    <tr><td>동료 PR 을 직접 돌려 보기</td><td>내 작업을 치워야 함</td><td>PR 전용 폴더를 열고 끝나면 remove</td></tr>
+    <tr><td>오래 걸리는 빌드·테스트 중에 다른 작업</td><td>빌드 중엔 전환 불가</td><td>빌드는 한 폴더, 코딩은 다른 폴더</td></tr>
+    <tr><td>AI 에이전트 여러 개를 동시에 돌리기</td><td>같은 폴더를 서로 덮어씀</td><td>에이전트마다 별도 폴더·브랜치로 격리</td></tr>
+  </table>
+  <div class="warn">⚠ 주의: ① <code>node_modules</code>, <code>.env</code> 같은 <b>추적되지 않는 파일은 새 폴더에 없습니다</b> (의존성 설치·환경 파일 복사 필요). ② 같은 브랜치를 두 폴더에서 열 수 없습니다. ③ 폴더를 탐색기로 그냥 지우지 말고 <code>git worktree remove</code> 를 쓰세요. 이미 지웠다면 <code>prune</code>. ④ 서브모듈이 있는 저장소에서는 동작에 제약이 있으니 공식 문서를 확인하세요.</div>
+  <div class="tip">💡 폴더를 저장소 <b>바깥</b>(<code>../</code>)에 만들면 안전합니다. 저장소 안에 만들면 git 이 그 폴더를 새 파일로 인식해 번거로워질 수 있습니다.</div>
+</section>
+
+<!-- inspect -->
+<section id="inspect">
+  <h2>13. 히스토리 조사 — log · diff · blame · bisect</h2>
+  <p>"이 코드는 누가, 언제, 왜 바꿨지?", "어느 커밋부터 버그가 생겼지?" 같은 질문에 답하는 도구들입니다.</p>
+
+  <h3>log: 이력 보기</h3>
+<pre><code>git log --oneline --graph --all     <span class="c"># 한 줄 + 브랜치 그래프</span>
+git log -p -n 3                     <span class="c"># 최근 3개 커밋의 실제 변경 내용까지</span>
+git log --stat                      <span class="c"># 파일별 변경량 요약</span>
+git log --author="홍길동" --since="2 weeks ago"
+git log --grep="login"              <span class="c"># 커밋 메시지 검색</span>
+git log -S"calcTotal"               <span class="c"># 이 문자열이 추가/삭제된 커밋 찾기</span>
+git log --follow -- src/app.js      <span class="c"># 이름이 바뀐 파일까지 따라가며 이력 보기</span>
+git log main..feature               <span class="c"># feature 에만 있는 커밋</span></code></pre>
+
+  <h3>diff: 차이 보기</h3>
+<pre><code>git diff                    <span class="c"># 작업 폴더 vs 스테이징 (아직 add 안 한 변경)</span>
+git diff --staged           <span class="c"># 스테이징 vs 마지막 커밋 (commit 하면 들어갈 내용)</span>
+git diff main feature       <span class="c"># 두 브랜치(또는 커밋) 사이</span>
+git diff main...feature     <span class="c"># 갈라진 지점 이후 feature 가 바꾼 것만 (PR 에서 보이는 모습)</span>
+git diff --stat             <span class="c"># 요약만</span>
+git show a1b2c3d            <span class="c"># 커밋 하나의 메시지 + 변경</span></code></pre>
+
+  <h3>blame: 이 줄은 누가?</h3>
+<pre><code>git blame src/app.js            <span class="c"># 줄마다 마지막으로 바꾼 커밋·사람</span>
+git blame -L 40,60 src/app.js   <span class="c"># 40~60번째 줄만</span></code></pre>
+  <div class="tip">💡 blame 은 책임 추궁용이 아니라 "<b>그 커밋의 메시지와 PR 을 찾아 이유를 읽기</b>" 위한 도구입니다. 찾은 해시를 <code>git show</code> 로 열어 보세요.</div>
+
+  <h3>bisect: 버그를 만든 커밋을 이진 탐색으로 찾기</h3>
+  <figure class="fig">
+  <svg viewBox="0 0 800 160" width="800">
+    <path class="ln" d="M40 55 H710"/>
+    <circle cx="60" cy="55" r="16" fill="#16a34a"/><circle cx="130" cy="55" r="16" fill="#16a34a"/><circle cx="200" cy="55" r="16" fill="#16a34a"/><circle cx="270" cy="55" r="16" fill="#16a34a"/><circle cx="340" cy="55" r="16" fill="#16a34a"/>
+    <circle cx="410" cy="55" r="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><circle cx="480" cy="55" r="16" fill="#dc2626"/><circle cx="550" cy="55" r="16" fill="#dc2626"/><circle cx="620" cy="55" r="16" fill="#dc2626"/><circle cx="690" cy="55" r="16" fill="#dc2626"/>
+    <g class="t-w" text-anchor="middle"><text x="60" y="60">1</text><text x="130" y="60">2</text><text x="200" y="60">3</text><text x="270" y="60">4</text><text x="340" y="60">5</text><text x="410" y="60">6</text><text x="480" y="60">7</text><text x="550" y="60">8</text><text x="620" y="60">9</text><text x="690" y="60">10</text></g>
+    <g class="t-s" text-anchor="middle">
+      <text x="60" y="100">good (정상 확인)</text>
+      <text x="690" y="100">bad (지금 버그)</text>
+      <text x="340" y="100">① 가운데 검사: good</text>
+      <text x="550" y="100">② 검사: bad</text>
+      <text x="410" y="132" style="fill:#dc2626">③ 6번 검사: bad → 첫 bad = 범인!</text>
+    </g>
+  </svg>
+  <figcaption>커밋 10개를 모두 확인하지 않고, 절반씩 줄여 3~4번 검사로 범인을 찾습니다.</figcaption>
+  </figure>
+<pre><code>git bisect start
+git bisect bad                  <span class="c"># 지금(HEAD)은 버그 있음</span>
+git bisect good v1.0.0          <span class="c"># 이 시점은 정상이었음</span>
+<span class="c"># Git 이 중간 커밋으로 체크아웃해 줌 → 실행해 보고 결과를 알려 주기를 반복</span>
+git bisect good                 <span class="c"># 또는 git bisect bad</span>
+git bisect run npm test         <span class="c"># 테스트가 있으면 자동으로 끝까지 (종료코드 0=good)</span>
+git bisect reset                <span class="c"># 끝나면 원래 브랜치로 복귀 (꼭!)</span></code></pre>
+
+  <h3>그 밖의 조회</h3>
+<pre><code>git shortlog -sn                 <span class="c"># 기여자별 커밋 수</span>
+git grep "TODO"                  <span class="c"># 추적 중인 파일에서만 빠르게 검색</span>
+git branch --merged              <span class="c"># 이미 main 에 합쳐진(정리해도 되는) 브랜치</span>
+git status -sb                   <span class="c"># 짧게 보는 상태</span></code></pre>
+</section>
+
+<!-- collab -->
+<section id="collab">
+  <h2>14. 협업 — Fork · Pull Request · 태그 · 브랜치 전략</h2>
+
+  <h3>오픈소스 / 외부 저장소 기여 흐름 (Fork &amp; PR)</h3>
+  <p>내게 쓰기 권한이 없는 저장소에는 먼저 <b>fork</b>(내 계정으로 복사)한 뒤, 거기에 push 하고 원본에 PR 을 보냅니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 840 215" width="840">
+    <rect x="20" y="55" width="220" height="70" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="130" y="82" text-anchor="middle" font-weight="700">원본 (upstream)</text><text x="130" y="102" text-anchor="middle" class="t-s">남의 저장소</text>
+    <rect x="310" y="55" width="220" height="70" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="420" y="82" text-anchor="middle" font-weight="700">내 포크 (origin)</text><text x="420" y="102" text-anchor="middle" class="t-s">내 GitHub 계정</text>
+    <rect x="600" y="55" width="220" height="70" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="710" y="82" text-anchor="middle" font-weight="700">내 PC</text><text x="710" y="102" text-anchor="middle" class="t-s">작업은 여기서</text>
+    <path class="arr" d="M242 80 H308"/><text x="275" y="72" text-anchor="middle" class="t-s">① Fork</text>
+    <path class="arr" d="M532 72 H598"/><text x="565" y="64" text-anchor="middle" class="t-s">② clone</text>
+    <path class="arr" d="M598 108 H532"/><text x="565" y="124" text-anchor="middle" class="t-s">③ push</text>
+    <path class="arr-g" d="M420 127 V180 H130 V127"/><text x="275" y="172" text-anchor="middle" class="t-s">④ Pull Request</text>
+    <path class="arr dash" d="M130 53 V22 H710 V53"/><text x="420" y="16" text-anchor="middle" class="t-s t-m">git fetch upstream (원본 최신 소식 받기)</text>
+  </svg>
+  </figure>
+<pre><code>git clone git@github.com:내계정/repo.git
+git remote add upstream git@github.com:원본계정/repo.git   <span class="c"># 원본을 upstream 이름으로 추가</span>
+git switch -c fix/typo
+<span class="c"># ... 수정, 커밋 ...</span>
+git push -u origin fix/typo           <span class="c"># 내 포크로 push → GitHub 에서 PR 생성</span>
+
+<span class="c"># 원본이 앞서 나갔을 때 내 main 최신화</span>
+git fetch upstream
+git switch main &amp;&amp; git merge upstream/main</code></pre>
+  <div class="tip">💡 GitHub CLI(<code>gh</code>)를 설치하면 <code>gh pr create</code>, <code>gh pr checkout 42</code> 처럼 터미널에서 PR 을 만들고 받아볼 수 있습니다.</div>
+
+  <h3>PR 병합 방식 3가지</h3>
+  <table>
+    <tr><th>방식</th><th>결과 히스토리</th><th>언제</th></tr>
+    <tr><td>Merge commit</td><td>브랜치 모양이 그대로 남고 병합 커밋 생성</td><td>작업 과정 전체를 보존하고 싶을 때</td></tr>
+    <tr><td>Squash and merge</td><td>PR 전체가 커밋 1개로 압축</td><td>잔커밋이 많은 PR, 가장 깔끔 (많은 팀의 기본)</td></tr>
+    <tr><td>Rebase and merge</td><td>커밋들이 일직선으로 얹힘</td><td>커밋 단위를 살리면서 선형 이력 원할 때</td></tr>
+  </table>
+
+  <h3>태그(tag) — 릴리스에 이름표 붙이기</h3>
+  <p>브랜치는 계속 앞으로 움직이지만, 태그는 <b>특정 커밋에 고정된 이름표</b>입니다. 배포 버전(<code>v1.2.0</code>)을 표시할 때 씁니다. 버전은 보통 <b>MAJOR.MINOR.PATCH</b>(호환 깨짐 . 기능 추가 . 버그 수정)로 매깁니다.</p>
+<pre><code>git tag v1.0.0                          <span class="c"># 가벼운 태그 (이름만)</span>
+git tag -a v1.0.0 -m "첫 정식 릴리스"   <span class="c"># 주석 태그 (작성자·날짜·메시지 포함, 릴리스에 권장)</span>
+git tag                                 <span class="c"># 목록</span>
+git push origin v1.0.0                  <span class="c"># 태그는 push 를 따로 해야 올라감 (또는 git push --tags)</span>
+git switch --detach v1.0.0              <span class="c"># 그 시점을 열어 보기</span>
+git tag -d v1.0.0                       <span class="c"># 로컬 삭제</span>
+git push origin --delete v1.0.0         <span class="c"># 원격 삭제</span></code></pre>
+
+  <h3>브랜치 전략 비교</h3>
+  <table>
+    <tr><th>전략</th><th>모양</th><th>잘 맞는 곳</th></tr>
+    <tr><td><b>GitHub Flow</b></td><td>main + 짧은 feature 브랜치 → PR → 병합 → 배포</td><td>웹서비스, 지속 배포 (가장 단순, 이 가이드의 기본)</td></tr>
+    <tr><td><b>Trunk-based</b></td><td>거의 main 하나, 아주 짧은 브랜치·feature flag</td><td>CI/CD 가 탄탄한 숙련된 팀</td></tr>
+    <tr><td><b>Git Flow</b></td><td>main / develop / feature / release / hotfix</td><td>버전을 정해 출시하는 패키지·앱 (절차가 무거움)</td></tr>
+  </table>
+
+  <h3>커밋 메시지 습관 (Conventional Commits)</h3>
+<pre><code>feat: 로그인 화면에 소셜 로그인 추가
+fix: 빈 장바구니에서 결제가 눌리는 문제 수정
+docs: README 설치 방법 보강
+refactor: 가격 계산 함수 분리
+<span class="c"># 형식:  타입(범위): 한 줄 요약 (50자 안팎, 명령형)  + 빈 줄 + 이유를 적은 본문</span></code></pre>
+  <div class="tip">💡 main 브랜치에는 <b>브랜치 보호 규칙</b>(직접 push 금지, 리뷰 1명 이상, CI 통과 필수)을 GitHub 설정에서 걸어 두면 실수로 망가지는 일이 크게 줄어듭니다.</div>
+</section>
+
+<!-- advanced -->
+<section id="advanced">
+  <h2>15. 고급 도구 모음 — 필요할 때 꺼내 쓰기</h2>
+
+  <h3>더 정밀한 스테이징/되돌리기</h3>
+<pre><code>git add -p                          <span class="c"># 변경을 덩어리(hunk)별로 골라 add — 커밋을 깔끔하게 쪼갤 때</span>
+git restore --staged &lt;파일&gt;         <span class="c"># add 취소</span>
+git restore --source=HEAD~2 &lt;파일&gt;  <span class="c"># 파일 하나만 2커밋 전 상태로</span>
+git commit --amend --no-edit        <span class="c"># 방금 커밋에 빠뜨린 파일을 조용히 합치기</span>
+git commit --fixup &lt;해시&gt;           <span class="c"># 특정 커밋을 고치는 커밋 → 나중에 rebase -i --autosquash 로 자동 합침</span>
+git switch -                        <span class="c"># 직전 브랜치로 돌아가기</span>
+git clean -nd                       <span class="c"># 추적 안 되는 파일 삭제 "미리보기" (-n)</span>
+git clean -fd                       <span class="c"># 실제 삭제 (되돌릴 수 없으니 -n 먼저!)</span></code></pre>
+
+  <h3>submodule — 저장소 안에 다른 저장소 넣기</h3>
+<pre><code>git submodule add &lt;URL&gt; libs/foo      <span class="c"># 외부 저장소를 특정 커밋 기준으로 포함</span>
+git clone --recurse-submodules &lt;URL&gt;   <span class="c"># 서브모듈까지 한 번에 받기</span>
+git submodule update --init --recursive <span class="c"># 이미 clone 했다면 이걸로 채우기</span></code></pre>
+  <div class="warn">⚠ 서브모듈은 "특정 커밋을 가리키는 포인터"라 초보자가 자주 헷갈립니다. 꼭 필요한 경우가 아니면 패키지 매니저(npm, pip 등)로 대체하는 편이 편합니다.</div>
+
+  <h3>큰 저장소 다루기</h3>
+<pre><code>git clone --depth 1 &lt;URL&gt;                      <span class="c"># 최신 커밋만 (CI 에서 흔함)</span>
+git clone --filter=blob:none &lt;URL&gt;             <span class="c"># 파일 내용은 필요할 때만 내려받기 (partial clone)</span>
+git sparse-checkout set apps/web docs          <span class="c"># 모노레포에서 일부 폴더만 작업 폴더에 펼치기</span>
+git lfs install &amp;&amp; git lfs track "*.psd"       <span class="c"># 큰 바이너리는 Git LFS (별도 설치 필요)</span></code></pre>
+
+  <h3>hooks — 커밋·푸시 전에 자동 검사</h3>
+  <p><code>.git/hooks/</code> 안의 스크립트(<code>pre-commit</code>, <code>commit-msg</code>, <code>pre-push</code>)는 해당 시점에 자동 실행되어 린트·테스트를 돌리고, 실패하면 커밋을 막습니다. <code>.git</code> 은 공유되지 않으므로 팀 공통으로 쓰려면 <code>git config core.hooksPath .githooks</code> 로 저장소 안의 폴더를 지정하거나 husky·pre-commit 같은 도구를 사용합니다.</p>
+
+  <h3>충돌을 덜 겪는 설정</h3>
+<pre><code>git config --global rerere.enabled true    <span class="c"># 한 번 해결한 충돌 해법을 기억해 재사용 (rebase 반복 시 유용)</span>
+git config --global merge.conflictstyle zdiff3   <span class="c"># 충돌 표시에 "원래 내용"까지 보여 줌</span>
+git config --global fetch.prune true       <span class="c"># fetch 때 삭제된 원격 브랜치 자동 정리</span></code></pre>
+
+  <h3>민감 정보를 실수로 커밋했을 때</h3>
+  <div class="danger">🚫 먼저 <b>키를 폐기·재발급</b>하세요. 그다음에 히스토리에서 지우려면 <code>git filter-repo</code> (별도 설치 도구) 등으로 다시 쓰고 force push 해야 하며, 이미 공개된 적이 있다면 유출된 것으로 봐야 합니다.</div>
+
+  <h3>.gitattributes · 전역 ignore</h3>
+<pre><code>git config --global core.excludesFile ~/.gitignore_global   <span class="c"># 모든 저장소에 적용할 ignore (.DS_Store, .idea/ 등)</span>
+<span class="c"># .gitattributes 예:  * text=auto   → 줄바꿈(CRLF/LF) 차이로 인한 가짜 변경 방지</span></code></pre>
+</section>
+
 <!-- 11 -->
 <section id="cheat">
-  <h2>11. 치트시트 &amp; 추천 워크플로우</h2>
+  <h2>16. 치트시트 &amp; 추천 워크플로우</h2>
 
   <h3>팀 개발 표준 흐름 (Feature Branch Workflow)</h3>
   <figure class="fig">
@@ -860,6 +1155,10 @@ git push origin --delete feature    <span class="c"># 원격 브랜치 삭제</s
     <tr><td>되돌리기</td><td><code>git restore</code> · <code>git reset --soft/--mixed/--hard</code> · <code>git revert</code></td></tr>
     <tr><td>복구</td><td><code>git reflog</code> · <code>git reset --hard ORIG_HEAD</code> · <code>git switch -c rescue &lt;해시&gt;</code></td></tr>
     <tr><td>임시 보관</td><td><code>git stash</code> · <code>git stash pop</code> · <code>git cherry-pick &lt;해시&gt;</code></td></tr>
+    <tr><td>설정·시작</td><td><code>git config --global user.name/email</code> · <code>git init</code> · <code>git clone &lt;URL&gt;</code></td></tr>
+    <tr><td>폴더 여러 개</td><td><code>git worktree add &lt;경로&gt; &lt;브랜치&gt;</code> · <code>git worktree list</code> · <code>git worktree remove &lt;경로&gt;</code></td></tr>
+    <tr><td>조사</td><td><code>git blame</code> · <code>git log -S"문자열"</code> · <code>git bisect start/good/bad/reset</code> · <code>git diff main...feature</code></td></tr>
+    <tr><td>릴리스·협업</td><td><code>git tag -a v1.0.0 -m ".."</code> · <code>git remote add upstream &lt;URL&gt;</code> · <code>git push origin v1.0.0</code></td></tr>
     <tr><td>원격</td><td><code>git fetch</code> · <code>git pull --rebase</code> · <code>git push -u origin 이름</code></td></tr>
   </table>
 
@@ -883,20 +1182,22 @@ dist/
 </section>
 
 <section id="refs">
-  <h2>12. 참고하면 좋은 사이트와 책</h2>
+  <h2>17. 참고하면 좋은 사이트와 책</h2>
   <p>주소와 출판 정보는 작성 시점 기준입니다. 열리지 않거나 달라졌다면 제목으로 검색해 보세요.</p>
 
   <h3>🎮 직접 해보며 배우기</h3>
   <div class="refs">
-    <div class="ref"><span class="t"><span class="badge free">무료</span><span class="badge kr">한국어</span>Learn Git Branching</span><span class="d">브라우저에서 그림으로 브랜치·머지·리베이스를 직접 조작해 보는 게임형 튜토리얼. 이 가이드의 3~6장과 함께 하면 최고입니다.</span><a href="https://learngitbranching.js.org/?locale=ko" target="_blank" rel="noopener">learngitbranching.js.org</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span><span class="badge kr">한국어</span>Learn Git Branching</span><span class="d">브라우저에서 그림으로 브랜치·머지·리베이스를 직접 조작해 보는 게임형 튜토리얼. 이 가이드의 4~7장과 함께 하면 최고입니다.</span><a href="https://learngitbranching.js.org/?locale=ko" target="_blank" rel="noopener">learngitbranching.js.org</a></div>
     <div class="ref"><span class="t"><span class="badge free">무료</span>GitHub Skills</span><span class="d">GitHub 에서 실제 저장소를 만들며 단계별로 익히는 공식 실습 코스 (PR, 브랜치, 충돌 해결 등).</span><a href="https://skills.github.com" target="_blank" rel="noopener">skills.github.com</a></div>
-    <div class="ref"><span class="t"><span class="badge free">무료</span>Oh Shit, Git!?!</span><span class="d">"실수했다!" 상황별 복구 방법을 쉬운 영어로 모아 둔 사이트. 8장 복구 파트의 보충 자료로 좋습니다.</span><a href="https://ohshitgit.com" target="_blank" rel="noopener">ohshitgit.com</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Oh Shit, Git!?!</span><span class="d">"실수했다!" 상황별 복구 방법을 쉬운 영어로 모아 둔 사이트. 9장 복구 파트의 보충 자료로 좋습니다.</span><a href="https://ohshitgit.com" target="_blank" rel="noopener">ohshitgit.com</a></div>
   </div>
 
   <h3>📘 문서와 책</h3>
   <div class="refs">
     <div class="ref"><span class="t"><span class="badge book">책</span><span class="badge free">무료</span><span class="badge kr">한국어</span>Pro Git</span><span class="d">Scott Chacon, Ben Straub 저. Git 의 사실상 표준 교재. 온라인에서 전문을 무료로 볼 수 있고 한국어 번역이 있습니다.</span><a href="https://git-scm.com/book/ko/v2" target="_blank" rel="noopener">git-scm.com/book/ko/v2</a></div>
     <div class="ref"><span class="t"><span class="badge free">무료</span>Git 공식 문서 (레퍼런스)</span><span class="d">모든 명령어와 옵션의 정확한 설명. 터미널에서는 <code>git help &lt;명령&gt;</code> 으로도 볼 수 있습니다.</span><a href="https://git-scm.com/docs" target="_blank" rel="noopener">git-scm.com/docs</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>git worktree 공식 문서</span><span class="d">worktree 의 모든 옵션(add/list/lock/move/remove/repair)과 제약 사항.</span><a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git-scm.com/docs/git-worktree</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Conventional Commits · SemVer</span><span class="d">커밋 메시지 규칙과 MAJOR.MINOR.PATCH 버전 규칙 명세.</span><a href="https://www.conventionalcommits.org" target="_blank" rel="noopener">conventionalcommits.org</a> · <a href="https://semver.org/lang/ko/" target="_blank" rel="noopener">semver.org</a></div>
     <div class="ref"><span class="t"><span class="badge free">무료</span>Atlassian Git Tutorial</span><span class="d">워크플로우(Feature Branch, Gitflow 등)와 명령어를 그림으로 설명하는 튜토리얼 모음.</span><a href="https://www.atlassian.com/git/tutorials" target="_blank" rel="noopener">atlassian.com/git/tutorials</a></div>
     <div class="ref"><span class="t"><span class="badge free">무료</span>GitHub Docs</span><span class="d">Pull Request, Actions, 브랜치 보호 규칙 등 GitHub 기능 전반의 공식 안내서.</span><a href="https://docs.github.com" target="_blank" rel="noopener">docs.github.com</a></div>
   </div>
