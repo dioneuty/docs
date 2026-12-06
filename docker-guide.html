@@ -103,6 +103,22 @@ svg .dash{stroke-dasharray:6 5}
 /* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
 [data-theme=dark] .fig figcaption{color:#6b7280}
 [data-theme=dark] .fig{border-color:#3a4150}
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -224,6 +240,14 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   <p>배에 실을 때 화물이 뭔지 상관없이 <b>규격화된 컨테이너 박스</b>에 넣으면 어떤 배·트럭·기차든 똑같이 운반할 수 있죠. Docker도 같습니다. <b>앱과 필요한 모든 것을 규격화된 상자에 넣으면</b> 어떤 컴퓨터에서든 똑같이 실행됩니다.</p>
 
   <div class="tip">💡 한 줄 요약: <b>Docker = 프로그램을 "실행 환경째로" 포장해서 어디서나 똑같이 실행하게 해 주는 도구</b></div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>내 환경 조사</b><span>이 프로젝트 폴더를 읽기 전용으로 살펴보고, 앱이 쓰는 언어 버전·DB·필요한 설정을 표로 정리해줘. 파일은 수정하지 말고, 컨테이너로 묶으면 어떤 환경 차이 문제가 줄어들지 3줄로 알려줘.</span></li>
+      <li data-copy><b>도입 타당성 판단</b><span>우리 프로젝트 README와 의존성 파일만 읽고 Docker 도입이 도움이 될지 판단해줘. 설치나 파일 생성은 하지 말고, 장점 2개와 주의할 점 2개를 근거 파일 이름과 함께 알려줘.</span></li>
+      <li data-copy><b>문제 상황 재현 점검</b><span>팀원 PC에서만 에러가 난다고 가정하고, 이 프로젝트에서 환경 차이로 생길 만한 원인 후보(버전, 환경변수, OS 경로)를 코드에서 찾아 목록으로 보여줘. 코드는 고치지 말고 확인한 파일 위치를 같이 적어줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 2 -->
@@ -286,6 +310,14 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <tr><td>한 PC에서 띄울 수 있는 수</td><td>몇 개</td><td>수십~수백 개</td></tr>
   </table>
   <div class="tip">💡 "아파트 건물"로 비유하면: VM은 <b>단독주택을 여러 채 짓기</b>(집마다 기초공사, 배관 따로), 컨테이너는 <b>한 건물 안의 여러 호실</b>(배관·전기는 공유, 방만 분리).</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>내 PC 구성 확인</b><span>내 PC에서 Docker 가 어떤 방식(WSL2 또는 Hyper-V 등)으로 동작 중인지 읽기 전용 명령으로만 확인해서 알려줘. 설정 변경이나 재시작은 하지 마.</span></li>
+      <li data-copy><b>VM 대 컨테이너 비교</b><span>우리 서비스(웹 서버 1개 + DB 1개)를 VM 으로 나눌 때와 컨테이너로 나눌 때를 크기, 시작 시간, 격리 수준 기준으로 비교표로 만들어줘. 실제 설치나 실행은 하지 말고 일반적인 수치임을 표시해줘.</span></li>
+      <li data-copy><b>현재 자원 사용 확인</b><span>지금 실행 중인 컨테이너가 있다면 docker ps 와 docker stats 로 CPU·메모리 사용량을 한 번만 보여주고 요약해줘. 컨테이너를 멈추거나 지우지는 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 3 -->
@@ -352,6 +384,14 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <tr><td><b>볼륨 (Volume)</b></td><td>외장 하드</td><td>컨테이너가 삭제돼도 데이터를 남기기 위한 저장 공간</td></tr>
     <tr><td><b>네트워크</b></td><td>사내 전화망</td><td>컨테이너들이 서로 이름으로 통신하게 해 주는 가상 네트워크</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>용어를 내 환경에서</b><span>내 PC 의 docker images, docker ps -a, docker volume ls, docker network ls 결과를 읽기 전용으로 확인해서 이미지, 컨테이너, 볼륨, 네트워크가 각각 몇 개인지 용어별로 정리해줘. 삭제나 변경은 하지 마.</span></li>
+      <li data-copy><b>Dockerfile 해부</b><span>이 프로젝트의 Dockerfile 을 한 줄씩 읽고 각 줄이 이미지의 어느 부분을 만드는지 초보자용 주석 표로 풀어줘. 파일은 수정하지 말고 모르는 줄은 추측하지 말고 모른다고 표시해줘.</span></li>
+      <li data-copy><b>용어 퀴즈</b><span>이미지, 컨테이너, 레지스트리, 볼륨, 네트워크 개념을 비유 없이 실제 명령 예와 함께 5문제 퀴즈로 내줘. 한 문제씩 내고, 내가 답한 뒤에 채점해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 4 -->
@@ -398,6 +438,15 @@ docker run hello-world</code></pre>
   <p>브라우저에서 <code>http://localhost:8080</code> 에 접속하면 nginx 환영 페이지가 보입니다. 아무것도 설치하지 않았는데 웹서버가 돌아가는 것! 지우는 것도 쉽습니다.</p>
 <pre><code>docker stop my-web      <span class="c"># 멈추기</span>
 docker rm my-web        <span class="c"># 삭제 (흔적 없이 깔끔)</span></code></pre>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>설치 상태 점검</b><span>docker version 과 docker info 결과를 읽기 전용으로 확인해서 Docker 가 정상 설치되었는지, 엔진이 실행 중인지 알려줘. 설정은 바꾸지 말고 문제가 있으면 원인 후보만 알려줘.</span></li>
+      <li data-copy><b>첫 컨테이너 실행</b><span>hello-world 이미지를 한 번 실행해서 설치가 잘 됐는지 확인하고, 출력 메시지가 무슨 뜻인지 설명해줘. 실행이 끝나면 만들어진 컨테이너 목록을 보여주고, 정리는 내가 OK 한 뒤에만 해줘.</span></li>
+      <li data-copy><b>설치 오류 진단</b><span>Docker Desktop 에서 아래 오류가 나는데 원인 후보를 가능성 순으로 3개 알려주고, 각각 확인하는 읽기 전용 명령을 알려줘. 내가 OK 하기 전에는 설치 제거나 설정 변경은 하지 마. 오류 메시지는 여기에 붙여넣을게: (오류 메시지)</span></li>
+      <li data-copy><b>권한 문제 점검</b><span>일반 사용자로 docker 명령이 권한 오류가 날 때 현재 사용자·그룹 상태를 읽기 전용으로 확인해줘. 그룹 추가나 sudo 사용은 계획만 설명하고 내가 OK 하기 전에는 실행하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 5 -->
@@ -446,6 +495,15 @@ docker images              <span class="c"># 내 PC의 이미지 목록</span>
 docker rmi nginx:1.25      <span class="c"># 이미지 삭제</span>
 docker image prune         <span class="c"># 쓰지 않는 이미지 정리</span></code></pre>
   <div class="tip">💡 이미지 이름은 <code>이름:태그</code> 형식입니다. 태그를 생략하면 <code>latest</code>가 되는데, 버전이 바뀔 수 있으니 실무에서는 <code>node:18-alpine</code> 처럼 <b>버전을 명시</b>하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>이미지 목록 정리 보기</b><span>docker images 로 내 PC 의 이미지를 크기 큰 순서로 정리해서 보여줘. 어떤 이미지가 쓰이지 않는 것 같은지 후보만 표시하고, 삭제는 하지 마.</span></li>
+      <li data-copy><b>레이어 구조 확인</b><span>우리 프로젝트 이미지에 docker history 를 실행해서 레이어별 크기와 만든 명령을 보여주고, 가장 큰 레이어 3개가 왜 큰지 설명해줘. 이미지를 새로 빌드하거나 삭제하지는 마.</span></li>
+      <li data-copy><b>이미지 태그 이해</b><span>node 이미지의 latest 태그와 특정 버전 태그를 쓸 때의 차이를 우리 프로젝트 기준으로 설명하고, 지금 Dockerfile 의 FROM 이 안전한 쪽인지 평가해줘. 파일 수정은 제안만 하고 직접 하지는 마.</span></li>
+      <li data-copy><b>이미지 받기 전 확인</b><span>공식 nginx 이미지를 pull 하기 전에 예상 크기와 태그 종류를 설명해줘. 내가 OK 하면 가벼운 태그 하나만 받고, 끝나면 docker images 로 확인해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 6 -->
@@ -505,6 +563,15 @@ docker container prune           <span class="c"># 멈춘 컨테이너 한 번�
   </table>
 
   <div class="tip">💡 컨테이너 안에서 실행하는 <b>메인 프로세스가 끝나면 컨테이너도 종료</b>됩니다. 그래서 <code>hello-world</code>는 메시지 출력 후 바로 Exited가 되고, 웹서버(nginx)는 계속 떠 있는 것이에요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>컨테이너 상태 진단</b><span>docker ps -a 결과를 읽고 실행 중, 멈춤, 종료 코드가 0 이 아닌 컨테이너를 구분해서 표로 보여줘. 컨테이너를 시작·중지·삭제하지는 말고 의심스러운 것은 이유만 적어줘.</span></li>
+      <li data-copy><b>연습용 컨테이너 수명 체험</b><span>nginx 컨테이너를 이름 practice-nginx 로 만들어서 run, stop, start, rm 의 생명주기를 한 단계씩 체험시켜줘. 각 단계 전에 무엇을 할지 말하고 내가 OK 하면 진행하되, 내가 만든 practice-nginx 외의 컨테이너는 절대 건드리지 마.</span></li>
+      <li data-copy><b>종료된 컨테이너 정리 후보</b><span>멈춰 있는 컨테이너 중 오래된 것들의 이름·이미지·종료 시각을 목록으로 먼저 보여줘. 삭제 대상 목록을 내가 확인하고 OK 하기 전에는 docker rm 을 실행하지 마.</span></li>
+      <li data-copy><b>컨테이너 안에서 확인</b><span>실행 중인 컨테이너 하나(이름은 내가 알려줄게: 컨테이너이름) 안에 들어가서 현재 디렉터리와 프로세스 목록만 확인하고 나와줘. 파일 수정이나 패키지 설치는 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 7 -->
@@ -548,6 +615,15 @@ docker container prune           <span class="c"># 멈춘 컨테이너 한 번�
 docker run -d -p 8081:80 nginx          <span class="c"># 같은 이미지를 다른 포트로 하나 더</span>
 docker run -d -p 127.0.0.1:3000:3000 app  <span class="c"># 내 PC에서만 접근 가능하게 제한</span></code></pre>
   <div class="warn">⚠ 같은 호스트 포트(예: 8080)를 두 컨테이너가 동시에 쓸 수 없습니다. <code>port is already allocated</code> 오류가 나면 포트 번호를 바꿔 보세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>포트 매핑 점검</b><span>실행 중인 컨테이너들의 포트 매핑을 docker ps 로 표로 정리하고, 어떤 포트가 내 PC 의 어느 포트로 열려 있는지 알려줘. 포트 설정은 바꾸지 마.</span></li>
+      <li data-copy><b>접속 안 될 때 진단</b><span>컨테이너를 띄웠는데 localhost:8080 으로 접속이 안 돼. 포트 매핑, 컨테이너 내부 앱의 바인딩 주소, 방화벽 순서로 원인 후보를 확인할 읽기 전용 명령을 제안하고 하나씩 실행해줘. 컨테이너 재생성은 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>안전한 포트 공개</b><span>웹 컨테이너를 내 PC 안에서만 접속 가능하도록 127.0.0.1 에만 바인딩해서 띄우는 명령을 만들어줘. 0.0.0.0 으로 외부에 공개하는 설정은 쓰지 말고, 실행 전에 명령을 먼저 보여주고 내가 OK 하면 실행해줘.</span></li>
+      <li data-copy><b>포트 충돌 해결</b><span>호스트의 8080 포트가 이미 사용 중이라는 오류가 나. 어떤 프로세스나 컨테이너가 쓰는지 읽기 전용으로 찾아서 알려주고, 프로세스 종료 대신 다른 포트로 매핑하는 방법을 먼저 제안해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 8 -->
@@ -640,6 +716,15 @@ node_modules
 .env
 *.log</code></pre>
   <div class="warn">⚠ 비밀번호·API 키가 든 <code>.env</code> 파일을 이미지에 넣지 마세요. 이미지를 공유하면 키도 함께 유출됩니다. 키는 <code>-e</code> 옵션이나 <code>--env-file</code> 로 <b>실행할 때</b> 전달하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Dockerfile 작성 대행</b><span>이 프로젝트(언어와 실행 명령은 파일에서 확인해줘)에 맞는 Dockerfile 을 새로 작성해줘. 베이스 이미지는 버전을 고정하고, 비밀 값이나 .env 는 이미지에 복사하지 마. 작성한 뒤 줄별 설명과 빌드 명령만 보여주고 아직 빌드는 하지 마.</span></li>
+      <li data-copy><b>빌드와 실행 확인</b><span>현재 폴더의 Dockerfile 로 myapp:test 이미지를 빌드하고 컨테이너를 실행해서 정상 응답하는지 확인해줘. 레지스트리에 push 는 하지 말고, 끝나면 이미지·컨테이너 이름을 알려줘.</span></li>
+      <li data-copy><b>dockerignore 점검</b><span>프로젝트 폴더를 읽고 이미지에 들어가면 안 되는 파일(.git, node_modules, .env, 로그 등)을 찾아 .dockerignore 초안을 만들어줘. 기존 파일이 있으면 덮어쓰지 말고 차이만 보여줘.</span></li>
+      <li data-copy><b>빌드 캐시 개선</b><span>이 Dockerfile 에서 코드 한 줄만 바꿔도 의존성 설치가 매번 다시 도는 이유를 분석해줘. 의존성 파일을 먼저 COPY 하는 식의 개선안을 diff 로만 보여주고, 내가 OK 하기 전에는 파일을 수정하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 9 -->
@@ -699,6 +784,15 @@ docker run -d --name db \
 <pre><code>docker volume ls              <span class="c"># 볼륨 목록</span>
 docker volume rm mydata       <span class="c"># 볼륨 삭제 (이때는 진짜 데이터가 사라짐)</span></code></pre>
   <div class="tip">💡 <code>-v 이름:/경로</code> 처럼 앞이 "이름"이면 볼륨, 앞이 <code>/home/..</code> 같은 "경로"이면 바인드 마운트입니다. (PowerShell에서는 <code>${PWD}</code>, cmd에서는 <code>%cd%</code>)</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>볼륨 현황 조사</b><span>docker volume ls 와 각 볼륨을 쓰는 컨테이너를 읽기 전용으로 조사해서 볼륨 이름, 용도 추정, 사용 중 여부를 표로 보여줘. 어떤 볼륨도 삭제하지 마.</span></li>
+      <li data-copy><b>DB 데이터 보존 설계</b><span>PostgreSQL 컨테이너의 데이터가 컨테이너를 지워도 남도록 이름 있는 볼륨을 붙이는 실행 명령을 만들어줘. 비밀번호는 dummy-password 같은 더미 값으로만 쓰고, 실행 전에 명령을 보여준 뒤 내가 OK 하면 실행해줘.</span></li>
+      <li data-copy><b>바인드 마운트 점검</b><span>개발 중 소스를 컨테이너에 바인드 마운트하려고 해. 마운트할 폴더 범위를 프로젝트 src 폴더로만 제한한 명령을 제안하고, 홈 디렉터리나 루트 전체를 마운트하는 설정은 쓰지 마.</span></li>
+      <li data-copy><b>볼륨 백업 먼저</b><span>볼륨 mydata 를 삭제하기 전에 안의 내용을 tar 파일로 백업하는 방법을 단계별로 안내해줘. 백업이 확인되고 내가 OK 하기 전에는 docker volume rm 을 실행하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 10 -->
@@ -739,6 +833,14 @@ docker run -d --name web --network my-net -p 3000:3000 -e DB_HOST=db my-app
 docker network ls              <span class="c"># 네트워크 목록</span>
 docker network inspect my-net  <span class="c"># 어떤 컨테이너가 붙어 있는지 확인</span></code></pre>
   <div class="warn">⚠ 컨테이너 안에서 <code>localhost</code> 는 <b>자기 자신</b>입니다. web 컨테이너에서 <code>localhost:3306</code> 으로 DB를 찾으면 연결되지 않아요. 반드시 <code>db</code> 같은 컨테이너 이름을 쓰세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>네트워크 구조 조사</b><span>docker network ls 와 docker network inspect 로 내 컨테이너들이 어떤 네트워크에 붙어 있는지 읽기 전용으로 조사해서 그림 대신 텍스트 표로 보여줘. 네트워크를 만들거나 지우지는 마.</span></li>
+      <li data-copy><b>이름으로 연결 실습</b><span>사용자 정의 네트워크 practice-net 을 만들고 nginx 와 busybox 컨테이너를 붙여 컨테이너 이름으로 통신되는지 확인해줘. 각 단계 전에 명령을 보여주고, 끝나면 내가 만든 practice 리소스만 정리 목록으로 보여줘. 삭제는 OK 후에만.</span></li>
+      <li data-copy><b>컨테이너 간 통신 진단</b><span>app 컨테이너가 db 컨테이너에 연결하지 못해. 같은 네트워크인지, 접속 주소가 localhost 로 되어 있지 않은지, 포트가 맞는지 순서대로 확인해줘. 설정 변경은 제안만 하고 직접 수정하지는 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 11 -->
@@ -796,6 +898,15 @@ docker compose down           <span class="c"># 컨테이너·네트워크 삭�
 docker compose down -v        <span class="c"># 볼륨까지 삭제 ⚠ 데이터 사라짐</span>
 docker compose up -d --build  <span class="c"># 코드 수정 후 이미지 다시 빌드해서 실행</span></code></pre>
   <div class="tip">💡 Compose 파일만 공유하면 팀원은 <code>docker compose up</code> 한 줄로 <b>똑같은 개발 환경</b>(앱+DB+캐시 등)을 즉시 만들 수 있습니다. 이것이 Docker의 가장 큰 매력이에요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>compose 파일 읽기</b><span>이 프로젝트의 compose.yaml 을 읽고 서비스별 이미지, 포트, 볼륨, 의존 관계를 표로 요약해줘. 파일은 수정하지 말고 docker compose config 로 문법 오류만 확인해줘.</span></li>
+      <li data-copy><b>compose 작성 대행</b><span>웹 앱과 PostgreSQL 이 함께 동작하는 compose.yaml 초안을 만들어줘. DB 비밀번호는 .env 파일에서 읽게 하고 값은 dummy-password 처럼 더미로만 쓰며, 포트는 127.0.0.1 로만 공개해줘. 파일 생성 전에 내용을 먼저 보여줘.</span></li>
+      <li data-copy><b>실행과 상태 확인</b><span>docker compose up -d 로 서비스를 띄우고 docker compose ps 와 최근 로그 30줄로 정상 여부를 확인해줘. docker compose down 이나 볼륨 삭제 옵션은 내가 요청하기 전에는 쓰지 마.</span></li>
+      <li data-copy><b>안전한 내리기</b><span>이 프로젝트의 compose 환경을 내리려고 해. down 을 실행하면 어떤 컨테이너와 네트워크가 지워지고 어떤 볼륨이 남는지 먼저 설명해줘. 볼륨 삭제 옵션은 쓰지 말고, 내가 OK 하기 전에는 실행하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 12 -->
@@ -856,6 +967,14 @@ docker compose up -d --build  <span class="c"># 코드 수정 후 이미지 다�
   <div class="grid2">
     <div class="warn">⚠ <b>컨테이너 ≠ 완전한 보안 경계.</b> 커널을 공유하므로 VM 보다 격리가 약합니다. 신뢰할 수 없는 코드는 추가 격리(gVisor, Kata Containers, VM)를 고려하세요.</div>
     <div class="tip">💡 <b>대안 도구:</b> Docker Desktop 은 기업 규모에 따라 유료 라이선스 조건이 있으니 확인하세요. Podman, Rancher Desktop, Colima 같은 대안도 있고, 대부분 같은 OCI 이미지를 사용합니다.</div>
+  </div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>데몬 상태 조사</b><span>docker info 로 스토리지 드라이버, 런타임, 컨테이너·이미지 개수를 읽기 전용으로 확인해서 클라이언트-데몬 구조와 연결지어 설명해줘. 설정 변경은 하지 마.</span></li>
+      <li data-copy><b>컨테이너 격리 확인</b><span>실행 중인 컨테이너 하나의 docker inspect 결과에서 PID, 네임스페이스·cgroup 과 관련된 항목을 찾아 보여주고 각각이 무슨 격리를 뜻하는지 설명해줘. 컨테이너는 건드리지 마.</span></li>
+      <li data-copy><b>명령이 거치는 길 추적</b><span>docker run 한 줄을 실행했을 때 클라이언트, 데몬, 이미지 확인, 컨테이너 생성 순서로 무슨 일이 일어나는지 단계별로 설명해줘. 실제 실행은 하지 말고 확실하지 않은 내부 동작은 모른다고 말해줘.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -963,6 +1082,15 @@ docker run --platform linux/amd64 myrepo/app:1.0     <span class="c"># 특정 �
     <tr><td><code>SHELL</code></td><td>RUN 에서 쓸 셸 변경 (Windows 컨테이너 등)</td></tr>
     <tr><td><code>ONBUILD</code></td><td>이 이미지를 베이스로 삼는 빌드에서 실행될 트리거 (잘 쓰지 않음)</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>멀티 스테이지 전환</b><span>현재 Dockerfile 을 멀티 스테이지 빌드로 바꾸는 개선안을 만들어줘. 빌드 도구는 첫 단계에만 두고 결과물만 최종 이미지로 복사해줘. 원본은 수정하지 말고 Dockerfile.new 로 저장한 뒤, 빌드 후 이미지 크기를 전후 비교해서 보여줘. push 는 하지 마.</span></li>
+      <li data-copy><b>이미지 다이어트 분석</b><span>우리 이미지가 왜 큰지 docker history 로 분석하고, 더 가벼운 베이스 이미지(slim 등) 후보를 호환성 위험과 함께 비교해줘. 파일 수정과 push 는 하지 말고 제안만 해줘.</span></li>
+      <li data-copy><b>CMD 와 ENTRYPOINT 점검</b><span>이 Dockerfile 의 CMD, ENTRYPOINT, ENV, ARG 사용이 올바른지 검토해줘. 비밀 값이 ARG 나 ENV 로 이미지에 남는 부분이 있으면 값은 출력하지 말고 위치만 알려줘. 수정은 제안만 해줘.</span></li>
+      <li data-copy><b>멀티 플랫폼 계획</b><span>이 이미지를 amd64 와 arm64 둘 다 지원하게 buildx 로 빌드하는 절차를 계획해줘. 실행 가능한 명령은 보여주되 --push 옵션은 넣지 말고, 내가 OK 하기 전에는 빌드도 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 14 -->
@@ -1019,6 +1147,15 @@ docker commit web myrepo/app:hotfix            <span class="c"># 컨테이너 �
     <tr><td>다이제스트 고정</td><td><code>app@sha256:…</code></td><td>가장 안전한 불변 참조 (재현성·보안 최고)</td></tr>
   </table>
   <div class="warn">⚠ <code>latest</code> 는 "가장 최신"이 아니라 <b>"태그를 안 붙였을 때의 기본 이름"</b>일 뿐입니다. 운영에서 <code>latest</code> 에 의존하면 어떤 버전이 떠 있는지 알 수 없습니다. 또 Docker Hub 는 익명 사용자의 이미지 pull 횟수를 제한할 수 있으니 CI 에서는 로그인해서 사용하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>태그 전략 제안</b><span>우리 프로젝트의 이미지에 붙일 태그 규칙(버전, git 커밋 해시, latest 의존 피하기)을 제안해줘. 실제 docker tag 나 push 는 하지 말고 예시 명령 목록만 보여줘.</span></li>
+      <li data-copy><b>push 전 점검</b><span>myapp:1.0 을 레지스트리에 올리기 전에 이미지 안에 .env, 키 파일, 비밀 값이 들어 있지 않은지 읽기 전용으로 점검해줘. 값은 출력하지 말고 파일 경로만 알려줘. push 는 내가 OK 하기 전에는 절대 실행하지 마.</span></li>
+      <li data-copy><b>pull 한 이미지 신뢰 점검</b><span>공식 이미지 하나를 pull 하려고 해. 이미지 이름이 공식(library)인지, 태그가 고정되어 있는지, 다운로드 크기가 얼마인지 먼저 알려줘. 내가 OK 하면 pull 만 하고 실행은 하지 마.</span></li>
+      <li data-copy><b>오프라인 이미지 옮기기</b><span>인터넷이 없는 PC 로 이미지를 옮기려고 해. docker save 와 docker load 를 쓰는 절차를 안내하고, 현재 폴더에 tar 파일을 만들기 전에 파일 크기 예상과 저장 위치를 먼저 보여줘. 기존 파일은 덮어쓰지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 15 -->
@@ -1091,6 +1228,15 @@ docker run --rm -v mydata:/data -v "$(pwd)":/backup alpine tar xzf /backup/mydat
 docker volume inspect mydata                   <span class="c"># 실제 저장 위치 등 확인</span>
 docker volume prune                            <span class="c"># 어떤 컨테이너도 쓰지 않는 볼륨 삭제 ⚠</span></code></pre>
   <div class="warn">⚠ 바인드 마운트 시 컨테이너 안의 사용자와 호스트 파일 소유자(UID)가 달라서 <b>권한 오류</b>가 나는 일이 흔합니다. <code>--user</code> 로 UID 를 맞추거나 Dockerfile 의 <code>USER</code> 를 점검하세요. 또한 빈 볼륨을 이미지의 데이터가 있는 경로에 마운트하면 처음에는 이미지의 내용이 볼륨으로 복사되지만, 바인드 마운트는 호스트 폴더가 이미지 내용을 <b>가려버립니다</b>.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>네트워크 드라이버 선택</b><span>우리 구성(웹 1개, DB 1개, 같은 PC)에서 bridge, host, none 중 무엇이 적합한지 이유와 함께 알려줘. 설정은 바꾸지 말고 현재 compose 파일이 이미 어떻게 쓰는지만 읽어서 확인해줘.</span></li>
+      <li data-copy><b>스토리지 3종 점검</b><span>현재 실행 중인 컨테이너의 마운트 정보를 docker inspect 로 읽어서 볼륨, 바인드 마운트, tmpfs 중 무엇을 쓰는지 분류해줘. 데이터 삭제나 마운트 변경은 하지 마.</span></li>
+      <li data-copy><b>공유 데이터 설계</b><span>두 컨테이너가 같은 업로드 폴더를 읽고 써야 해. 이름 있는 볼륨 공유 방식의 compose 설정 초안을 만들어서 보여줘. 파일에 쓰기 전에 내가 OK 해야 하고, 읽기만 필요한 쪽은 읽기 전용으로 마운트해줘.</span></li>
+      <li data-copy><b>네트워크 노출 점검</b><span>내 컨테이너 중 외부에서 접근 가능한 포트(0.0.0.0 바인딩)가 있는지 확인해서 목록으로 보여줘. 닫을 필요가 있는 것은 방법만 제안하고 내가 OK 하기 전에는 컨테이너를 재생성하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 16 -->
@@ -1140,6 +1286,15 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 docker ps                                       <span class="c"># STATUS 에 (healthy) / (unhealthy) 표시</span>
 docker inspect --format '{{json .State.Health}}' web</code></pre>
   <div class="warn">⚠ 일반 Docker 만으로는 <b>unhealthy 라고 해서 자동으로 재시작되지는 않습니다</b>(상태 표시와 Compose 의존성 제어용). 자동 조치까지 원하면 Swarm/쿠버네티스 같은 오케스트레이터나 별도 도구가 필요합니다. 이미지에 <code>curl</code> 이 없다면 <code>wget</code> 이나 앱 자체 명령으로 검사하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>자원 제한 설계</b><span>이 웹 컨테이너에 메모리 512MB, CPU 1개 제한을 거는 docker run 옵션과 compose 설정을 각각 만들어줘. 파일 수정과 실행은 하지 말고, 제한이 너무 낮을 때 생기는 증상도 알려줘.</span></li>
+      <li data-copy><b>재시작 정책 선택</b><span>서비스별(웹, DB, 일회성 작업)로 어떤 restart 정책이 어울리는지 근거와 함께 표로 만들어줘. compose 파일은 수정하지 말고 변경안을 diff 로만 보여줘.</span></li>
+      <li data-copy><b>헬스체크 추가</b><span>이 앱의 compose 서비스에 HEALTHCHECK 설정을 추가하는 안을 만들어줘. 앱의 실제 상태 확인 주소는 코드에서 찾아서 쓰고, 없으면 추측하지 말고 알려줘. 적용 전 diff 를 보여주고 OK 후에만 수정해줘.</span></li>
+      <li data-copy><b>재시작 반복 진단</b><span>컨테이너가 계속 재시작돼. docker ps, 종료 코드, 최근 로그 50줄, 메모리 제한을 읽기 전용으로 확인해서 OOM 인지 앱 오류인지 구분해줘. 컨테이너 삭제나 설정 변경은 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 17 -->
@@ -1197,6 +1352,15 @@ docker builder prune               <span class="c"># 빌드 캐시 삭제</span>
 docker volume prune                <span class="c"># 안 쓰는 볼륨 삭제 ⚠ 데이터 손실 주의</span>
 docker system prune                <span class="c"># 위 항목(볼륨 제외)을 한 번에</span></code></pre>
   <div class="tip">💡 운영 환경의 컨테이너 모니터링은 <b>cAdvisor + Prometheus + Grafana</b> 조합이나 Datadog 같은 SaaS 를 많이 씁니다. 컨테이너 수가 많아지면 쿠버네티스의 관측 도구(<a href="kubernetes-guide.html#debug">쿠버네티스 가이드 19장</a>)를 참고하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>로그로 원인 찾기</b><span>컨테이너 app 의 최근 로그 100줄을 읽고 에러가 처음 발생한 시점과 원인 후보를 요약해줘. 로그에 비밀번호나 토큰처럼 보이는 값이 있으면 가려서 출력하고, 컨테이너는 재시작하지 마.</span></li>
+      <li data-copy><b>문제 해결 순서 따라가기</b><span>컨테이너가 바로 종료돼. docker ps -a, 종료 코드, 로그, docker inspect 순서로 읽기 전용 확인을 하고 단계마다 무엇을 알아냈는지 알려줘. 원인이 정해지면 수정안만 제안하고 내가 OK 하기 전에는 실행하지 마.</span></li>
+      <li data-copy><b>디스크 사용량 점검</b><span>docker system df 로 이미지, 컨테이너, 볼륨, 빌드 캐시가 차지하는 용량을 보여주고, 정리 가능한 후보를 종류별로 표로 만들어줘. prune 은 실행하지 말고 삭제 대상 목록을 먼저 보여준 뒤 내가 OK 할 때만 진행해줘.</span></li>
+      <li data-copy><b>정리 대행(안전판)</b><span>사용하지 않는 dangling 이미지와 멈춘 컨테이너만 정리하려고 해. 먼저 삭제 대상 목록을 보여주고, 볼륨은 어떤 경우에도 삭제 대상에서 제외해줘. 내가 목록을 확인하고 OK 하기 전에는 prune 이나 rm 을 실행하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 18 -->
@@ -1245,6 +1409,15 @@ docker run -d --name api \
 trivy image myrepo/api:1.0                 <span class="c"># 오픈소스 스캐너 Trivy</span>
 docker history --no-trunc myrepo/api:1.0   <span class="c"># 레이어에 비밀이 노출됐는지 점검</span></code></pre>
   <div class="tip">💡 <b>Rootless Docker</b>(데몬 자체를 일반 사용자 권한으로 실행)와 <b>Docker Content Trust / 이미지 서명</b>(Cosign 등)도 운영 보안을 높이는 선택지입니다. 조직의 요구 수준에 맞춰 검토하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>보안 점검 읽기</b><span>이 프로젝트의 Dockerfile 과 compose 파일을 읽고 root 실행, latest 태그, 비밀 값 하드코딩, 불필요하게 공개된 포트가 있는지 점검표로 만들어줘. 비밀 값은 출력하지 말고 위치만 알려주며 파일은 수정하지 마.</span></li>
+      <li data-copy><b>비루트 사용자 전환</b><span>Dockerfile 이 root 로 앱을 실행하고 있다면 일반 사용자로 실행하도록 바꾸는 수정안을 diff 로 보여줘. 파일 권한 문제가 생길 수 있는 부분도 같이 알려주고, 내가 OK 하기 전에는 수정하지 마.</span></li>
+      <li data-copy><b>위험 옵션 탐지</b><span>내 compose 파일과 실행 중인 컨테이너에서 privileged, docker.sock 마운트, 호스트 루트 마운트 같은 위험 설정이 있는지 찾아줘. 발견하면 이유와 대안만 제안하고 컨테이너는 건드리지 마.</span></li>
+      <li data-copy><b>비밀 값 분리</b><span>코드와 Dockerfile 에 박혀 있는 비밀번호나 API 키 후보를 찾아 환경변수나 .env 로 분리하는 계획을 세워줘. 실제 값은 출력하지 말고 파일명과 줄 번호만 알려주며, .env 는 git 에 올라가지 않게 .gitignore 확인도 해줘. 수정은 OK 후에.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 19 -->
@@ -1363,6 +1536,15 @@ jobs:
   </svg>
   </figure>
   <div class="tip">💡 다음 단계: <a href="kubernetes-guide.html"><b>쿠버네티스 가이드</b></a> — 이 문서에서 만든 이미지를 수십~수백 개의 컨테이너로 운영하는 방법을 그림으로 설명합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>개발용 compose 분리</b><span>운영용 compose.yaml 은 그대로 두고 개발용 override 파일(소스 바인드 마운트, 디버그 포트)을 만드는 안을 제안해줘. 새 파일 내용을 먼저 보여주고, 포트는 127.0.0.1 로만 열며 내가 OK 하기 전에는 저장하지 마.</span></li>
+      <li data-copy><b>CI 파이프라인 초안</b><span>우리 저장소에서 push 하면 이미지를 빌드하고 테스트하는 GitHub Actions 워크플로 초안을 만들어줘. 레지스트리 로그인 정보는 secrets 이름만 참조하고 실제 값은 쓰지 말며, 이미지 push 단계는 주석 처리해서 내가 직접 켜게 해줘.</span></li>
+      <li data-copy><b>서비스 의존성 점검</b><span>compose 에서 depends_on 만으로는 DB 준비 완료까지 보장하지 못한다는 점을 우리 파일에 적용해서 점검해줘. 헬스체크 조건을 쓰는 개선안을 diff 로 보여주고, 수정과 재시작은 OK 후에만 해줘.</span></li>
+      <li data-copy><b>규모 확장 판단</b><span>우리 서비스 규모(컨테이너 수, 서버 대수)를 내가 알려주면 compose 로 충분한지 Swarm 이나 Kubernetes 가 필요한지 판단 기준과 함께 알려줘. 도구 설치는 하지 말고 비교만 해줘. 우리 규모는: (서버 수와 서비스 수)</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 12 -->
@@ -1425,6 +1607,15 @@ jobs:
   </svg>
   </figure>
   <div class="tip">💡 처음에는 <code>docker run</code> 으로 nginx, mysql, redis 같은 공식 이미지를 이것저것 띄워 보며 손에 익히는 것이 가장 빠른 길입니다. 망가뜨려도 <code>docker rm -f</code> 한 번이면 처음으로 돌아가니 부담 없이 실험해 보세요!</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>프로젝트용 명령 문서</b><span>이 프로젝트에서 자주 쓰는 Docker 명령(빌드, 실행, 로그, 정리)을 실제 이미지·서비스 이름에 맞춰 DOCKER.md 초안으로 만들어줘. 위험한 명령(prune, rm, down -v)에는 경고 표시를 넣고, 파일 저장 전에 내용을 먼저 보여줘.</span></li>
+      <li data-copy><b>팀 점검 체크리스트</b><span>배포 전에 확인할 Docker 체크리스트(태그 고정, 비밀 값 제외, 포트 공개 범위, 헬스체크, 볼륨 백업)를 우리 프로젝트에 맞게 만들어줘. 각 항목마다 읽기 전용으로 확인하는 방법도 적어주고, 아직 실제 점검은 하지 마.</span></li>
+      <li data-copy><b>내 습관 점검</b><span>내가 최근 터미널에서 쓴 Docker 명령 기록(history)이 접근 가능하면 읽기 전용으로 보고, 위험한 습관(latest 태그, 확인 없는 prune, root 실행)이 있는지 알려줘. 명령을 다시 실행하거나 기록을 지우지 마. 접근이 안 되면 그렇다고 말해줘.</span></li>
+      <li data-copy><b>문제 해결 표 작성</b><span>자주 만나는 Docker 문제(포트 충돌, 권한 오류, 컨테이너 즉시 종료, 디스크 부족)별로 확인 명령과 해결 순서를 표로 만들어줘. 실행은 하지 말고, 데이터를 지울 수 있는 해결책에는 반드시 백업 먼저라고 표시해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="refs">
@@ -1454,6 +1645,15 @@ jobs:
     <div class="ref"><span class="t">컨테이너 보안</span><span class="d">비루트 사용자 실행, 이미지 취약점 스캔, 시크릿 관리 같은 운영 필수 주제.</span></div>
   </div>
   <div class="tip">💡 추천 순서: <b>이 가이드로 개념 → Play with Docker 에서 따라 하기 → 내 프로젝트를 Dockerfile + Compose 로 컨테이너화 → Dockerfile 모범 사례로 개선</b></div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>실력 점검 퀴즈</b><span>Docker 입문 수준에서 이미지, 컨테이너, 볼륨, 포트, compose 를 아우르는 10문제 퀴즈를 한 문제씩 내줘. 내가 답하면 채점하고 틀린 개념은 짧은 실습으로 복습시켜줘. 정답은 내가 답하기 전에는 알려주지 마.</span></li>
+      <li data-copy><b>안전한 연습장 만들기</b><span>내 PC 의 기존 컨테이너와 볼륨을 건드리지 않도록 이름에 practice- 접두사를 붙인 연습 환경 계획을 세워줘. 단계별로 실행할 명령을 먼저 보여주고 내가 OK 한 것만 실행하며, 연습이 끝나면 practice- 로 시작하는 리소스만 목록으로 보여준 뒤 삭제는 OK 후에 해줘.</span></li>
+      <li data-copy><b>막혔을 때 진단 요청</b><span>Docker 에서 막혔어. 내가 한 명령과 오류 메시지를 붙여줄 테니 원인 후보를 가능성 순으로 알려주고 각각 확인할 읽기 전용 명령을 제안해줘. 비밀 값이 보이면 가려서 다루고, 내가 OK 하기 전에는 삭제나 재설치 명령을 실행하지 마. 상황: (명령과 오류 메시지)</span></li>
+      <li data-copy><b>다음 학습 계획</b><span>내가 지금 Docker 에서 할 수 있는 것을 몇 가지 말해줄 테니 부족한 부분을 진단하고, 2주짜리 학습 계획을 날짜별 작은 실습으로 만들어줘. 실습은 모두 로컬에서 안전하게 할 수 있는 것만 넣고 외부 서버 공개는 포함하지 마. 내 현재 수준: (할 수 있는 것)</span></li>
+    </ul>
+  </div>
 </section>
 
 </main>
@@ -1471,6 +1671,16 @@ jobs:
   }
   window.addEventListener('scroll',update,{passive:true});update();
 })();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}
+});
 </script>
 </body>
 </html>

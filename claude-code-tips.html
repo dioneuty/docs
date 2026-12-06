@@ -106,6 +106,23 @@ svg .dash{stroke-dasharray:6 5}
 /* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
 [data-theme=dark] .fig figcaption{color:#6b7280}
 [data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -229,6 +246,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <path class="arr2" d="M430 278 V212"/>
   </svg>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>프로젝트 구조 파악</b><span>이 프로젝트의 폴더 구조와 주요 파일의 역할을 초보자 눈높이로 설명해줘. 파일은 읽기만 하고 수정이나 명령 실행은 하지 마. 끝나면 가장 먼저 읽어야 할 파일 3개를 알려줘.</span></li>
+      <li data-copy><b>확장 기능 추천</b><span>내 프로젝트를 보고 CLAUDE.md, 스킬, 서브에이전트, 훅, MCP 중 지금 도입하면 도움이 될 것을 우선순위로 추천해줘. 파일 생성이나 설치는 하지 말고 이유와 위험 요소만 표로 정리해줘.</span></li>
+      <li data-copy><b>기능 위치 찾기</b><span>결제 로직이 어느 파일의 어느 함수에서 처리되는지 찾아줘. 코드는 읽기만 하고 고치지 마. 근거가 된 파일 경로와 줄 번호를 함께 보여줘.</span></li>
+      <li data-copy><b>일반 채팅과 비교</b><span>지금 내 작업 중에서 일반 채팅 AI보다 Claude Code가 더 잘 맞는 작업과 그렇지 않은 작업을 이 프로젝트 기준으로 3개씩 예로 들어줘. 아무것도 변경하지 말고 설명만 해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="install">
@@ -272,6 +298,15 @@ claude            <span class="c"># 실행 → 처음에는 로그인 안내가 
   </svg>
   </figure>
   <div class="tip">💡 <b>첫 5분 따라하기:</b> ① <code>claude</code> 실행 → ② "이 프로젝트 구조를 설명해줘" → ③ <code>/init</code> 으로 CLAUDE.md 생성 → ④ "README에 설치 방법 섹션을 추가해줘" → ⑤ 변경 내용을 보고 승인/거절</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>설치 상태 점검</b><span>내 환경에서 Claude Code 설치와 로그인 상태에 문제가 없는지 점검하는 방법을 단계별로 안내해줘. 설정을 바꾸거나 재설치하는 명령은 내가 OK 하기 전에는 실행하지 말고, 확인용 명령만 제안해줘.</span></li>
+      <li data-copy><b>명령어 못 찾음 진단</b><span>터미널에서 claude 명령을 찾을 수 없다는 오류가 나. 아래에 붙여넣는 오류 메시지와 내 OS를 기준으로 원인을 추정하고 가능성 높은 순서로 확인 방법을 알려줘. 시스템 설정 변경은 하지 말고 진단부터 해줘.</span></li>
+      <li data-copy><b>첫 5분 연습</b><span>이 프로젝트에서 첫 5분 연습을 안내해줘. 구조 설명, CLAUDE.md 초안 확인, README 설치 방법 추가 순서로 한 단계씩 진행하고, 파일을 수정하기 전에는 변경 내용을 보여준 뒤 내 승인을 받아줘.</span></li>
+      <li data-copy><b>실행 위치 점검</b><span>지금 내가 Claude Code를 실행한 폴더가 작업 범위로 적절한지 확인해줘. 홈 폴더나 드라이브 루트처럼 너무 넓은 곳이면 경고하고, 파일은 읽거나 수정하지 말고 현재 경로와 프로젝트 루트만 알려줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="slash">
@@ -319,6 +354,15 @@ claude            <span class="c"># 실행 → 처음에는 로그인 안내가 
     <rect x="550" y="115" width="230" height="85" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="665" y="142" text-anchor="middle" class="b">/resume · claude -c</text><text x="665" y="164" text-anchor="middle" class="s">과거 대화 다시 열기</text><text x="665" y="182" text-anchor="middle" class="s">터미널을 껐다 켜도 OK</text>
   </svg>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>컨텍스트 상태 진단</b><span>지금 대화의 컨텍스트가 얼마나 찼는지 확인하는 방법을 알려주고, 계속 이어가는 게 좋은지 정리하는 게 좋은지 판단해줘. 판단 근거를 말해주고 내가 OK 하기 전에는 대화를 비우거나 압축하지 마.</span></li>
+      <li data-copy><b>압축 방향 지정</b><span>지금까지 한 작업을 요약해서 압축하려고 해. 남겨야 할 것(현재 목표, 수정한 파일, 남은 할 일)과 버려도 되는 것(긴 로그 출력)을 먼저 제안해줘. 내가 확인한 뒤에만 압축을 진행해줘.</span></li>
+      <li data-copy><b>명령어 가이드 만들기</b><span>현재 내 버전에서 쓸 수 있는 슬래시 명령어를 대화 관리, 설정, 확장, 작업 보조로 나눠 한 줄씩 정리해줘. 확실하지 않은 명령은 포함하지 말고 확인이 필요하다고 표시해줘.</span></li>
+      <li data-copy><b>주제 전환 판단</b><span>방금 끝난 작업의 결과를 3줄로 요약하고 CLAUDE.md에 남겨야 할 규칙이 있는지 알려줘. 새 주제로 넘어가도 되는지 판단해주되, 파일 수정은 하지 말고 제안만 해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="keys">
@@ -356,6 +400,15 @@ claude --model &lt;모델명&gt;          <span class="c"># 모델 지정</span>
 <span class="c"># 파이프로 활용</span>
 cat error.log | claude -p "이 로그의 원인을 3줄로 요약해줘"
 git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</code></pre>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>@파일로 범위 지정</b><span>@src/login.js 파일만 읽고 로그인 실패 시 에러 처리 흐름을 설명해줘. 다른 파일은 열지 말고 코드는 수정하지 마. 개선할 점이 있으면 목록으로만 제안해줘.</span></li>
+      <li data-copy><b>셸 출력 해석</b><span>방금 ! 로 실행한 명령의 출력을 해석해줘. 무슨 뜻인지와 다음에 확인할 것을 알려주고, 추가 명령은 읽기 전용만 제안해줘. 파일을 바꾸는 명령은 내 승인 전에는 실행하지 마.</span></li>
+      <li data-copy><b>파이프 요약 명령</b><span>git diff --staged 결과를 claude -p 로 파이프해서 한국어 커밋 메시지를 제안받는 명령을 만들어줘. 커밋은 실행하지 말고 명령어와 동작 방식 설명만 보여줘.</span></li>
+      <li data-copy><b>단축키 연습 퀴즈</b><span>중단, 되감기, 권한 모드 전환, 줄바꿈 단축키를 외울 수 있게 퀴즈 5문제를 내줘. 한 문제씩 내고 내가 답한 뒤 정답을 알려줘. 파일은 건드리지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="claudemd">
@@ -397,6 +450,15 @@ git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</c
     <div class="warn">❌ <b>피할 것</b><br>너무 긴 문서, 코드만 봐도 아는 내용, 자주 바뀌는 정보, 비밀번호·API 키(절대 금지!)</div>
   </div>
   <div class="tip">💡 <code>/init</code> 한 번으로 초안이 만들어집니다. "깔끔하게 짜줘"보다 "함수는 30줄 이하"처럼 구체적으로 쓰세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>CLAUDE.md 초안 작성</b><span>이 저장소를 읽고 CLAUDE.md 초안을 만들어줘. 개요, 자주 쓰는 명령어, 작성 규칙, 주의사항만 간결하게 넣고 비밀 값은 읽거나 쓰지 마. 이미 CLAUDE.md가 있으면 덮어쓰지 말고, 저장 전에 내용을 보여준 뒤 내가 OK 하면 저장해줘.</span></li>
+      <li data-copy><b>기존 CLAUDE.md 점검</b><span>현재 CLAUDE.md를 읽고 너무 길거나 모호한 규칙, 코드만 봐도 아는 내용, 비밀이 섞인 부분을 찾아줘. 수정은 하지 말고 항목별 개선안을 제안해줘.</span></li>
+      <li data-copy><b>반복 실수를 규칙으로</b><span>오늘 대화에서 네가 반복한 실수를 정리하고 CLAUDE.md에 추가할 구체적인 규칙 후보를 3개 제안해줘. 파일에는 쓰지 말고, 내가 고른 것만 병합해서 저장해줘.</span></li>
+      <li data-copy><b>폴더별 규칙 설계</b><span>src 폴더에만 적용할 규칙과 프로젝트 전체 규칙, 내 모든 프로젝트에 공통인 규칙을 구분해서 어느 CLAUDE.md에 둘지 제안해줘. 아직 파일은 만들지 말고 내가 승인하면 그때 만들어줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="perm">
@@ -434,6 +496,15 @@ git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</c
   }
 }</code></pre>
   <div class="danger">🚫 위험한 명령(<code>rm -rf</code>, <code>terraform destroy</code>, <code>aws ... delete-*</code>)은 허용 목록에 넣지 마세요. 권한 규칙의 정확한 문법은 버전에 따라 다를 수 있으니 <code>/permissions</code> 와 공식 문서를 확인하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>현재 권한 점검</b><span>현재 적용된 허용과 거부 규칙을 정리하고 위험해 보이는 허용 규칙이나 빠진 거부 규칙이 있는지 점검해줘. 설정 파일은 수정하지 말고 개선안만 제안해줘.</span></li>
+      <li data-copy><b>안전한 규칙 제안</b><span>읽기 전용으로 안전한 명령(git status, git diff, 테스트 실행)은 허용하고 .env 읽기와 삭제 명령은 거부하는 규칙을 제안해줘. 설정 파일에 쓰기 전에 변경 내용을 보여주고, 기존 설정은 덮어쓰지 말고 병합한 뒤 내가 OK 하면 저장해줘.</span></li>
+      <li data-copy><b>플랜 모드로 설계</b><span>플랜 모드로 이 작업의 계획만 세워줘. 수정할 파일, 단계, 위험 요소, 되돌리는 방법을 알려주고 내가 승인하기 전에는 파일 수정이나 명령 실행은 하지 마.</span></li>
+      <li data-copy><b>자동 승인 위험 검토</b><span>편집 자동 승인 모드를 켜도 괜찮은 상황인지 지금 작업 기준으로 판단해줘. 되돌릴 수 있는지(git 상태), 영향 범위, 켜지 말아야 할 이유를 알려주고 모든 확인 생략 모드는 권하지 마. 권한 설정은 직접 바꾸지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="tips">
@@ -501,6 +572,15 @@ git diff --staged | claude -p "커밋 메시지를 한국어로 제안해줘"</c
     <tr><td>"리팩토링해줘"</td><td>"<code>utils.js</code>의 중복 함수 3개를 하나로 합쳐줘. 외부 이름은 유지하고 테스트가 통과해야 해."</td></tr>
     <tr><td>"문서 만들어줘"</td><td>"초보자용 Docker 가이드를 만들어줘. 그림 2개 이상, 예제 명령어 포함."</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>약한 요청 다듬기</b><span>내가 쓴 요청 '로그인 버그 고쳐줘'를 목표, 범위, 금지, 확인의 4요소를 갖춘 강한 요청으로 바꿔줘. 부족한 정보는 나에게 질문하고, 요청을 다듬는 동안에는 코드를 수정하지 마.</span></li>
+      <li data-copy><b>작게 쪼개 진행</b><span>이 큰 작업을 1단계씩 검증 가능한 작은 단계로 쪼개 계획만 보여줘. 각 단계마다 성공 기준(테스트 통과 등)을 붙이고, 내가 1단계를 승인하기 전에는 아무것도 수정하지 마.</span></li>
+      <li data-copy><b>작업 전 안전망</b><span>작업을 시작하기 전에 git 상태를 확인하고 되돌릴 지점을 만들 방법을 알려줘. 커밋이나 브랜치 생성은 내가 OK 하기 전에는 하지 말고 현재 변경 사항만 읽기 전용으로 보여줘.</span></li>
+      <li data-copy><b>결과 검증 요청</b><span>방금 한 변경의 근거를 파일 경로와 줄 번호로 설명하고, 테스트를 실행해서 결과를 보여줘. 실패하면 원인을 먼저 설명하고 고치기 전에 내 확인을 받아줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="skills">
@@ -553,6 +633,15 @@ description: Terraform plan 출력을 검토해 삭제·보안·비용 위험을
     <tr><td>배포 전 점검 절차</td><td>실수 방지</td></tr>
     <tr><td>문서 작성 스타일 가이드</td><td>초보자용 문서 톤·구조 유지</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>반복 작업을 스킬로</b><span>내가 자주 하는 PR 리뷰 작업을 스킬(SKILL.md)로 만들고 싶어. 먼저 절차와 description 초안을 보여줘. 저장은 내가 OK 한 뒤에만 .claude/skills 아래에 하고, 같은 이름의 스킬이 있으면 덮어쓰지 말고 알려줘.</span></li>
+      <li data-copy><b>description 개선</b><span>기존 스킬의 description이 모호해서 자동으로 안 쓰여. 무엇을 하는지와 언제 쓰는지가 드러나게 고친 안을 3가지 제안해줘. 파일 수정 전에 비교해서 보여주고, 원본은 백업한 뒤 내가 OK 하면 반영해줘.</span></li>
+      <li data-copy><b>스킬 후보 발굴</b><span>이 저장소와 내 작업 방식을 보고 스킬로 만들면 좋은 반복 작업 후보를 5개 찾아줘. 각 후보의 효과와 포함할 절차를 한 줄로 정리하고 파일은 만들지 마.</span></li>
+      <li data-copy><b>CLAUDE.md와 구분</b><span>내가 정리한 규칙 목록을 CLAUDE.md에 둘 것, 스킬로 둘 것, 슬래시 명령으로 둘 것으로 분류해줘. 분류 이유를 적어주고 파일은 수정하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="ext">
@@ -624,6 +713,15 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
     <tr><td>"외부 서비스와 연결하고 싶어"</td><td>MCP</td></tr>
     <tr><td>"어떤 경우에도 반드시 실행/차단되어야 해"</td><td>훅 · 권한 규칙</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>서브에이전트 제안</b><span>이 작업에 맞는 서브에이전트를 제안해줘. 이름, description, 필요한 최소 도구(읽기 전용 위주), 하지 말아야 할 일을 정리해서 보여줘. .claude/agents 에 저장하기 전에 내용을 보여주고 내가 OK 하면 저장하되 기존 파일은 덮어쓰지 마.</span></li>
+      <li data-copy><b>위험 명령 차단 훅</b><span>rm -rf 나 terraform destroy 같은 위험한 명령을 도구 실행 직전에 막는 훅을 설계해줘. 설정에 쓰기 전에 훅 내용과 동작 방식을 먼저 보여주고, 기존 settings.json은 덮어쓰지 말고 병합하되 백업을 만들어줘. 내가 OK 하기 전에는 저장하지 마.</span></li>
+      <li data-copy><b>MCP 연결 전 점검</b><span>연결하려는 MCP 서버를 설치하기 전에 출처, 요청하는 권한, 접근하는 데이터를 요약해줘. 최소 권한(읽기 전용)으로 쓰는 방법을 알려주고 내가 OK 하기 전에는 설치 명령을 실행하지 마. 비밀 값은 읽거나 출력하지 마.</span></li>
+      <li data-copy><b>무엇을 쓸지 판단</b><span>내가 설명하는 상황을 듣고 CLAUDE.md, 스킬, 서브에이전트, MCP, 훅·권한 규칙 중 무엇이 맞는지 이유와 함께 골라줘. 지금은 추천만 하고 아무것도 만들거나 설치하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="plugin">
@@ -666,6 +764,15 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
 ├─ agents/             <span class="c"># 서브에이전트 (.md)</span>
 └─ hooks/              <span class="c"># 훅 설정</span></code></pre>
   <p>Git 저장소에 올리고 마켓플레이스로 등록하면, 팀원은 설치 명령 한 줄로 같은 환경을 갖게 됩니다. (세부 형식은 공식 플러그인 문서 참고)</p>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>설치 전 안전 검토</b><span>설치하려는 플러그인의 작성자, 저장소, 포함된 훅·MCP·스크립트와 요청 권한을 먼저 요약해줘. 위험해 보이는 부분이 있으면 표시하고 내가 OK 하기 전에는 설치하지 마.</span></li>
+      <li data-copy><b>필요 플러그인 탐색</b><span>내 작업(코드 리뷰, Git 워크플로, 문서 작업 중)에 도움이 될 플러그인 카테고리를 고르고 찾는 방법을 안내해줘. 목록만 조사하고 마켓플레이스 등록이나 설치는 하지 마.</span></li>
+      <li data-copy><b>팀 플러그인 설계</b><span>우리 팀 규칙을 담은 플러그인 구조(plugin.json, 명령어, 스킬, 서브에이전트, 훅)를 설계해줘. 먼저 폴더 구조와 각 파일의 역할만 보여주고, 파일 생성은 내가 OK 한 뒤에만 해줘.</span></li>
+      <li data-copy><b>설치된 것 점검</b><span>지금 설치된 플러그인이 어떤 훅·스킬·MCP를 추가했는지 정리하고 출처가 불분명하거나 필요 없는 것을 골라줘. 읽기 전용으로 조사만 하고 삭제나 비활성화는 내 승인 후에만 해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="aws">
@@ -701,6 +808,15 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
   </svg>
   <figcaption>안전 훅 아이디어: 위험한 인프라 명령은 실행 직전에 걸러냅니다. (구현 방식은 공식 훅 문서 참고)</figcaption>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>AWS 규칙 CLAUDE.md</b><span>AWS 인프라용 CLAUDE.md 초안을 만들어줘. 리전 ap-northeast-2, 필수 태그, terraform apply 와 destroy 직접 실행 금지, 조회는 읽기 전용 프로필만 사용, 비밀은 코드에 쓰지 않기를 포함해줘. 저장 전에 보여주고 내가 OK 하면 저장하되 기존 파일은 덮어쓰지 말고 병합해줘.</span></li>
+      <li data-copy><b>plan 먼저 리뷰</b><span>이 Terraform 변경에서 terraform plan 결과만 확인해서 destroy, replace, 0.0.0.0/0 보안 그룹, 과도한 IAM 권한, 비용 영향을 표로 정리해줘. apply 는 절대 하지 말고 진행 또는 보류 의견만 한 줄로 알려줘.</span></li>
+      <li data-copy><b>읽기 전용 조회</b><span>읽기 전용 프로필로 조회 명령만 사용해서 현재 리소스 상태와 월 비용 증가 요인을 점검해줘. 생성, 수정, 삭제 명령은 실행하지 말고 쓸 명령은 실행 전에 목록으로 보여줘. 키나 자격 증명은 읽거나 출력하지 마.</span></li>
+      <li data-copy><b>AWS 안전 훅 설계</b><span>delete, destroy 가 포함된 AWS 명령과 Terraform 명령을 실행 직전에 차단하고 사람 승인을 요구하는 훅을 설계해줘. 설정 쓰기 전에 내용을 보여주고, 기존 settings.json은 백업과 병합으로 다루며 내가 OK 하기 전에는 저장하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="cheat">
@@ -726,6 +842,15 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
     <li>결과는 <b>항상 검토</b> — Claude도 틀릴 수 있습니다. diff 와 테스트로 확인</li>
   </ol>
   <div class="story">🌱 <b>처음엔 이렇게 시작하세요.</b> ① 작은 프로젝트에서 <code>claude</code> 실행 → ② "이 프로젝트를 설명해줘" → ③ <code>/init</code> 으로 CLAUDE.md 만들기 → ④ 작은 버그나 기능 하나를 플랜 모드로 시켜 보기. 이것만 해봐도 흐름이 손에 익습니다!</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>팀 사용 규칙 문서</b><span>우리 팀이 Claude Code를 안전하게 쓰기 위한 한 장짜리 사용 규칙을 만들어줘. 커밋 자주 하기, 플랜 모드, 권한 승인 읽기, 비밀 파일 차단, 결과 검토를 포함해줘. 파일로 저장하기 전에 내용을 먼저 보여주고 기존 문서는 덮어쓰지 마.</span></li>
+      <li data-copy><b>막혔을 때 진단</b><span>Claude 답이 엉뚱해지거나 같은 실수를 반복해. 컨텍스트, 규칙 기록, 권한, 스킬 설명 순서로 원인을 점검하는 체크리스트를 만들어주고 내 상황에 맞는 해결책을 제안해줘. 설정 변경은 하지 말고 진단만 해줘.</span></li>
+      <li data-copy><b>작업 전 체크리스트</b><span>큰 작업을 시작하기 전에 확인할 체크리스트를 만들어줘. 커밋 상태, 작업 범위(@파일), 성공 기준, 되돌리는 방법, 금지 사항을 항목으로 넣고 지금 프로젝트에서 각 항목이 충족됐는지 읽기 전용으로 확인해줘.</span></li>
+      <li data-copy><b>내 사용 습관 점검</b><span>최근 내가 한 요청들을 보고 목표, 범위, 검증 방법이 빠진 요청이 있었는지 점검해줘. 개선 습관 3가지를 제안하고 CLAUDE.md에 넣을 만한 규칙은 후보로만 알려줘. 파일은 수정하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="refs">
@@ -738,6 +863,15 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
     <div class="ref"><span class="t"><span class="badge free">무료</span>이전 문서</span><span class="d">Claude Code로 AWS를 구축·운영하는 방법.</span><a href="aws-ai-guide.html">AI와 함께 AWS 구축·운영하기</a></div>
   </div>
   <div class="warn">⚠ 개인이 만든 블로그나 영상의 설정·명령어는 버전이 달라 동작하지 않을 수 있습니다. 따라 하기 전에 <code>claude --version</code> 과 공식 문서로 확인하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>이해도 퀴즈</b><span>CLAUDE.md, 스킬, 서브에이전트, 훅, MCP, 플러그인의 차이를 묻는 퀴즈 6문제를 한 문제씩 내줘. 내가 답하면 정오를 알려주고 틀린 부분을 설명해줘. 파일은 건드리지 마.</span></li>
+      <li data-copy><b>안전한 연습장</b><span>연습용 임시 폴더에 작은 샘플 프로젝트를 만들어 CLAUDE.md 작성과 플랜 모드를 연습하게 해줘. 현재 프로젝트나 홈 폴더는 건드리지 말고, 만들 폴더 경로와 파일 목록을 먼저 보여준 뒤 내가 OK 하면 만들어줘.</span></li>
+      <li data-copy><b>막힘 진단 요청</b><span>내가 따라 하던 설정이 동작하지 않아. 아래 붙여넣을 명령어와 오류를 보고 버전 차이일 가능성을 먼저 확인하는 방법과 공식 문서에서 찾을 키워드를 알려줘. 비밀 값은 가린 채로 설명하고 설정 변경은 하지 마.</span></li>
+      <li data-copy><b>공식 문서 길잡이</b><span>내가 하려는 일(예: 훅 만들기)에 대해 공식 문서에서 어느 항목을 읽어야 하는지 읽기 순서를 제안하고, 블로그나 영상 내용을 따라 하기 전에 확인할 체크리스트를 만들어줘. 아무것도 설치하거나 수정하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 </main>
@@ -757,6 +891,16 @@ claude mcp list                         <span class="c"># 등록된 서버 목�
   }
   window.addEventListener('scroll',update,{passive:true});update();
 })();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}
+});
 </script>
 </body>
 </html>

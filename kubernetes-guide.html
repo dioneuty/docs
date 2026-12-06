@@ -98,6 +98,22 @@ svg .dash{stroke-dasharray:6 5}
 [data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
 [data-theme=dark] .fig figcaption{color:#6b7280}
 [data-theme=dark] .fig{border-color:#3a4150}
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -237,6 +253,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <tr><td>🧩 확장성</td><td>CRD·Operator 로 DB 운영 같은 도메인 지식까지 자동화</td></tr>
   </table>
   <div class="tip">💡 <b>꼭 알아야 할 전제:</b> 쿠버네티스는 컨테이너를 만드는 도구가 아니라 <b>컨테이너(이미지)를 운영하는 플랫폼</b>입니다. 먼저 <a href="docker-guide.html">Docker 가이드</a>의 이미지·컨테이너 개념을 익히면 훨씬 쉽습니다. 작은 서비스 한두 개라면 쿠버네티스가 과할 수 있다는 점도 기억하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>내 환경 현황 파악</b><span>현재 kubectl 컨텍스트와 네임스페이스를 먼저 알려주고, 그 클러스터에서 돌고 있는 워크로드(Deployment, Service 등)를 읽기 전용 명령(get, describe)으로 조사해서 쿠버네티스가 해 주는 일(자동 복구, 확장, 배포) 관점으로 요약해줘. 아무것도 생성·수정·삭제하지 마.</span></li>
+      <li data-copy><b>우리 앱에 필요한지</b><span>아래 상황에서 쿠버네티스가 정말 필요한지 도커 컴포즈나 단일 서버와 비교해서 장단점을 표로 정리해줘: 서비스 3개, 트래픽 변동 적음, 운영 인원 2명. 결론은 내가 판단하니 선택지만 제시하고 도구 설치는 하지 마.</span></li>
+      <li data-copy><b>컨테이너 한계 체험</b><span>컨테이너가 죽으면 누가 다시 살려주는지, 직접 docker 로만 운영하면 어떤 일을 사람이 해야 하는지 예시 3가지를 들어 초보자 눈높이로 설명해줘. 실제 명령은 실행하지 말고 설명만 해.</span></li>
+      <li data-copy><b>용어 지도 만들기</b><span>이 프로젝트의 docker-compose 또는 Dockerfile 을 읽고, 각 요소가 쿠버네티스의 어떤 오브젝트(Pod, Deployment, Service, ConfigMap 등)에 대응되는지 매핑 표를 만들어줘. 파일은 수정하지 말고 표만 보여줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 2 -->
@@ -321,6 +346,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <text x="440" y="214" text-anchor="middle" class="s" style="fill:#7c3aed">→ 이 구조 덕분에 일부 컴포넌트가 잠시 죽어도 시스템이 스스로 복구합니다.</text>
   </svg>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>클러스터 구성 확인</b><span>현재 컨텍스트가 어디인지 먼저 알려주고, kubectl get nodes -o wide 와 kube-system 네임스페이스의 Pod 목록으로 이 클러스터의 컨트롤 플레인 구성 요소(API 서버, etcd, 스케줄러 등)와 노드를 찾아 역할과 함께 설명해줘. 읽기 전용 명령만 써.</span></li>
+      <li data-copy><b>apply 한 번의 흐름</b><span>내가 kubectl apply 를 실행하면 API 서버, etcd, 컨트롤러, 스케줄러, kubelet 순서로 무슨 일이 일어나는지 현재 클러스터의 실제 구성 요소 이름을 예로 들어 단계별로 설명해줘. 실제 apply 는 하지 마.</span></li>
+      <li data-copy><b>노드 상태 진단</b><span>kubectl get nodes 와 kubectl describe node 로 각 노드의 Ready 여부, 할당 가능한 CPU·메모리, 조건(Conditions)을 점검해서 이상한 노드가 있으면 알려줘. 노드를 cordon·drain 하는 등 변경은 하지 말고 보고만 해.</span></li>
+      <li data-copy><b>컴포넌트 장애 시나리오</b><span>컨트롤 플레인의 etcd 가 멈추면, 스케줄러가 멈추면, 노드의 kubelet 이 멈추면 각각 이미 떠 있는 서비스와 새 배포에 어떤 영향이 있는지 표로 정리해줘. 실제로 무언가를 멈추지는 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 3 -->
@@ -372,6 +406,15 @@ spec:                        <span class="c"># ④ 원하는 상태 (종류마�
   </svg>
   </figure>
   <div class="tip">💡 YAML 의 필드가 기억나지 않을 땐 <code>kubectl explain deployment.spec</code> 처럼 터미널에서 바로 설명을 볼 수 있습니다. YAML 은 <b>들여쓰기(공백 2칸)</b>가 문법이므로 탭을 쓰면 안 됩니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>YAML 4필드 점검</b><span>이 폴더의 쿠버네티스 YAML 파일들이 apiVersion, kind, metadata, spec 4가지 기본 필드를 갖췄는지 검토하고, 빠졌거나 잘못된 곳을 줄 번호와 함께 알려줘. 파일은 수정하지 말고 제안만 해.</span></li>
+      <li data-copy><b>현재 상태와 차이 보기</b><span>deployment.yaml 을 클러스터에 적용했을 때 무엇이 바뀌는지 kubectl diff -f deployment.yaml 로 먼저 보여줘. 현재 컨텍스트와 네임스페이스를 먼저 알려주고, 내가 OK 하기 전에는 apply 하지 마.</span></li>
+      <li data-copy><b>필드 의미 찾기</b><span>kubectl explain 으로 Deployment 의 spec.strategy 와 spec.template.spec.containers 필드가 각각 무엇인지 찾아서 초보자 눈높이로 설명해줘. 클러스터를 변경하는 명령은 쓰지 마.</span></li>
+      <li data-copy><b>명령형을 YAML 로</b><span>nginx 이미지로 replicas 3 인 Deployment 를 만들 YAML 을 kubectl create deployment 에 --dry-run=client -o yaml 을 붙여 생성해서 보여주고, 각 줄의 의미를 주석으로 달아줘. 클러스터에는 적용하지 말고 파일로 저장만 해.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 4 -->
@@ -435,6 +478,15 @@ kubectl config use-context 이름          <span class="c"># 클러스터 전환
 kubectl config set-context --current --namespace=dev   <span class="c"># 기본 네임스페이스 변경</span></code></pre>
   <div class="tip">💡 <b>YAML 템플릿 뽑기:</b> <code>kubectl create deployment web --image=nginx --dry-run=client -o yaml &gt; web.yaml</code> — 실제로 만들지 않고 YAML 만 생성해서 편집하면 처음부터 쓰는 것보다 훨씬 빠릅니다. 자주 쓰는 별칭: <code>alias k=kubectl</code>. 자동완성 설정도 강력 추천!</div>
   <div class="warn">⚠ 운영(prod)과 개발(dev) 클러스터를 같이 쓸 때는 <b>현재 context 를 꼭 확인</b>하세요(<code>kubectl config current-context</code>). 잘못된 클러스터에 <code>delete</code> 를 실행하는 사고가 흔합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>로컬 클러스터 만들기</b><span>내 PC 에 학습용 로컬 클러스터(kind 또는 minikube)를 만들고 싶어. 이미 설치된 도구와 도커 실행 여부를 먼저 확인하고, 설치가 필요하면 명령을 알려주기만 해. 운영·원격 클러스터가 아닌 로컬에서만 작업하고, 내가 OK 하기 전에는 설치나 생성을 하지 마.</span></li>
+      <li data-copy><b>컨텍스트 점검</b><span>kubectl config get-contexts 와 kubectl config current-context 로 지금 어떤 클러스터를 보고 있는지, 기본 네임스페이스가 무엇인지 알려줘. 운영 클러스터로 보이는 컨텍스트가 있으면 표시해줘. 컨텍스트는 바꾸지 마.</span></li>
+      <li data-copy><b>kubectl 명령 번역</b><span>내가 하고 싶은 일을 말하면 kubectl 명령으로 바꿔서 보여줘. 첫 번째는 default 네임스페이스의 Pod 중 Running 이 아닌 것만 보기야. 읽기 전용 명령만 제안하고 실행은 내가 OK 한 뒤에 해.</span></li>
+      <li data-copy><b>자동완성과 별칭</b><span>내 셸(bash, zsh, PowerShell 중 현재 사용 중인 것)을 확인하고 kubectl 자동완성과 짧은 별칭(k) 설정 방법을 단계별로 알려줘. 설정 파일은 수정하기 전에 어떤 줄을 추가할지 먼저 보여주고 내가 OK 하면 해.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 5 -->
@@ -500,6 +552,15 @@ kubectl delete pod hello                  <span class="c"># 지우면 그대로 
     <li><b>Init 컨테이너:</b> 메인 컨테이너 시작 <b>전에</b> 순서대로 실행되고 끝나야 하는 준비 작업(DB 준비 대기, 설정 파일 생성 등). <code>spec.initContainers</code></li>
     <li><b>사이드카:</b> 메인 앱 옆에서 함께 도는 보조 컨테이너(로그 수집, 서비스 메시 프록시). 최신 버전에서는 Init 컨테이너에 <code>restartPolicy: Always</code> 를 주는 "네이티브 사이드카" 방식도 지원합니다(버전 확인 필요).</li>
   </ul>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Pod YAML 작성</b><span>nginx:1.27 이미지를 쓰고 포트 80, 라벨 app=web, 메모리 128Mi 요청을 가진 Pod YAML 을 작성해줘. 먼저 kubectl apply --dry-run=client -f 로 검증만 하고, 실제 생성은 개발용 로컬 클러스터에서 내가 OK 한 뒤에 해.</span></li>
+      <li data-copy><b>Pod 상태 조사</b><span>default 네임스페이스의 Pod 를 kubectl get pods -o wide 로 나열하고 각 Pod 의 Phase, 재시작 횟수, 배정된 노드를 표로 요약해줘. 이상한 Pod 는 describe 로 이유를 찾아 알려주되 삭제하거나 재시작하지는 마.</span></li>
+      <li data-copy><b>사이드카 구성 검토</b><span>이 Pod YAML 에 initContainer 와 사이드카 컨테이너가 올바르게 구성됐는지 검토해줘. 실행 순서, 볼륨 공유, 종료 시 동작에서 문제 될 만한 곳을 지적하고 수정안은 diff 형태로만 보여줘.</span></li>
+      <li data-copy><b>Pod 안 들여다보기</b><span>web-0 Pod 의 로그를 최근 50줄만 보고, 컨테이너 안에서 환경변수가 제대로 들어갔는지 확인하는 방법을 알려줘. 환경변수 중 비밀번호나 토큰처럼 보이는 값은 출력하지 말고 이름만 보여줘. Pod 내부에서 파일을 수정하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 6 -->
@@ -612,6 +673,15 @@ kubectl rollout undo deployment/web --to-revision=2
 kubectl rollout pause deployment/web            <span class="c"># 업데이트 일시 정지 (카나리 느낌으로 확인)</span>
 kubectl rollout restart deployment/web          <span class="c"># 같은 설정으로 Pod 순차 재시작</span></code></pre>
   <div class="warn">⚠ 이미지 태그를 <code>latest</code> 로 쓰면 어떤 버전이 떠 있는지 알 수 없고 롤백도 어렵습니다. <b>구체적인 버전 태그(또는 다이제스트)</b>를 사용하세요. 운영에서는 YAML 을 수정해 <code>apply</code> 하고 Git 에 기록하는 방식을 권장합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>안전한 이미지 교체</b><span>현재 컨텍스트와 네임스페이스를 먼저 알려주고, web Deployment 의 이미지를 nginx:1.27 로 바꾸는 명령을 만들어 --dry-run=server 로 먼저 검증해서 보여줘. 개발 클러스터에서만 작업하고, 내가 OK 하기 전에는 실제로 바꾸지 마.</span></li>
+      <li data-copy><b>롤아웃 상태 점검</b><span>web Deployment 의 kubectl rollout status 와 rollout history 를 확인해서 지금 배포가 정상 진행 중인지, 이전 리비전은 무엇인지 알려줘. 읽기 전용으로만 조사하고 undo 는 하지 마.</span></li>
+      <li data-copy><b>배포 실패 후 롤백 판단</b><span>방금 배포한 web Deployment 의 새 Pod 가 계속 실패해. 원인을 describe 와 로그로 먼저 진단하고, rollout undo 로 직전 버전으로 돌릴지 추천해줘. 롤백은 내가 OK 한 뒤에만 실행하고 대상 리비전 번호도 먼저 보여줘.</span></li>
+      <li data-copy><b>Deployment YAML 리뷰</b><span>이 Deployment YAML 에 replicas, selector 와 template 라벨 일치, 리소스 요청, 롤링 업데이트 전략(maxSurge, maxUnavailable)이 적절한지 리뷰해줘. 문제가 있으면 수정안을 diff 로 보여주고 파일은 내가 OK 하기 전에 고치지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 7 -->
@@ -659,6 +729,15 @@ kubectl rollout restart deployment/web          <span class="c"># 같은 설정�
     <text x="430" y="130" text-anchor="middle" class="s">대기 시간은 <tspan class="m b">terminationGracePeriodSeconds</tspan> (기본 30초). 앱은 SIGTERM 을 받으면 진행 중 요청을 마치고 종료하도록 구현해야 합니다.</text>
   </svg>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Probe 추가 설계</b><span>이 Deployment 에 readinessProbe 와 livenessProbe 를 추가하는 YAML 수정안을 만들어줘. HTTP 경로는 /healthz 로 가정하고, 시작이 느린 앱을 위한 startupProbe 필요 여부도 판단해줘. 파일은 diff 로만 보여주고 apply 는 하지 마.</span></li>
+      <li data-copy><b>Probe 실패 진단</b><span>Pod 가 Ready 가 안 되거나 계속 재시작해. kubectl describe pod 의 Events 와 logs --previous 를 보고 readiness 와 liveness 중 어느 Probe 가 왜 실패하는지 진단해줘. 원인 설명까지만 하고 설정 변경은 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>안전한 종료 점검</b><span>이 Deployment 가 graceful shutdown 을 제대로 하는지 terminationGracePeriodSeconds, preStop 훅, 앱의 SIGTERM 처리 관점에서 점검해줘. 부족한 부분은 제안만 하고 파일과 클러스터는 수정하지 마.</span></li>
+      <li data-copy><b>Probe 값 튜닝</b><span>initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold 값을 어떻게 잡아야 하는지 시작에 30초 걸리는 앱 기준으로 계산 근거와 함께 제안해줘. 실제 적용은 하지 말고 값 표만 보여줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 8 -->
@@ -729,6 +808,15 @@ spec:
     <tr><td><b>CronJob</b></td><td>주기적 반복 작업</td><td>cron 문법, <code>concurrencyPolicy</code>, 이력 보존 개수 설정</td></tr>
   </table>
   <div class="tip">💡 DB 는 StatefulSet 으로 직접 운영하기보다 <b>클라우드 관리형 DB</b>나 검증된 <b>Operator</b> 를 쓰는 편이 안전한 경우가 많습니다. (복제·백업·장애 조치가 까다롭기 때문)</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>워크로드 종류 선택</b><span>내 상황별로 Deployment, StatefulSet, DaemonSet, Job, CronJob 중 무엇을 써야 하는지 골라줘. 상황은 로그 수집 에이전트, 데이터베이스, 하루 한 번 백업, 일회성 데이터 마이그레이션이야. 선택 이유를 표로 정리하고 리소스는 만들지 마.</span></li>
+      <li data-copy><b>CronJob YAML 작성</b><span>매일 새벽 2시에 백업 스크립트 컨테이너를 실행하는 CronJob YAML 을 작성해줘. concurrencyPolicy 와 이력 보관 개수도 정하고, 실제 데이터에 접근하는 부분은 더미 값으로 두고, kubectl apply --dry-run=client 로 검증만 해줘.</span></li>
+      <li data-copy><b>CronJob 실행 점검</b><span>default 네임스페이스의 CronJob 과 Job 목록을 읽기 전용으로 조회해서 최근 실행이 성공했는지, 실패한 Job 이 쌓여 있는지 요약해줘. Job 이나 CronJob 을 삭제하거나 수동 실행하지는 마.</span></li>
+      <li data-copy><b>StatefulSet 주의점</b><span>이 StatefulSet YAML 을 보고 serviceName, volumeClaimTemplates, 파드 이름 규칙이 올바른지 검토해줘. 삭제하거나 scale 을 줄이면 데이터에 어떤 위험이 있는지도 알려주되, 클러스터는 변경하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 9 -->
@@ -807,6 +895,15 @@ spec:
 kubectl get svc
 kubectl get endpoints web-svc        <span class="c"># 실제로 연결된 Pod IP 확인 (비어 있으면 selector 점검!)</span></code></pre>
   <div class="warn">⚠ Service 에 연결이 안 될 때 가장 흔한 원인: <b>selector 라벨 오타</b>, 또는 Pod 가 <b>Ready 가 아님</b>. <code>kubectl get endpoints</code> 가 비어 있으면 둘 중 하나입니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Service 연결 진단</b><span>web Service 로 접속이 안 돼. Service 의 selector 와 Pod 라벨이 일치하는지, kubectl get endpoints 에 Pod IP 가 잡히는지, targetPort 가 맞는지 차례로 확인해서 원인을 알려줘. 읽기 전용 조사만 하고 수정은 내가 OK 한 뒤에 해.</span></li>
+      <li data-copy><b>Service 타입 고르기</b><span>내 앱을 클러스터 안에서만 쓸지, 노드 포트로 열지, 클라우드 로드밸런서로 열지 ClusterIP, NodePort, LoadBalancer 중 선택 기준을 설명해줘. 로컬 개발 환경이라고 가정하고 YAML 예시는 만들되 apply 는 하지 마.</span></li>
+      <li data-copy><b>port-forward 로 확인</b><span>개발 클러스터의 web Service 에 로컬 8080 포트로 접속해 확인하는 kubectl port-forward 명령을 알려주고 실행해줘. 현재 컨텍스트와 네임스페이스를 먼저 확인하고, 운영 클러스터라면 멈추고 알려줘. 확인이 끝나면 프로세스를 종료해.</span></li>
+      <li data-copy><b>클러스터 DNS 점검</b><span>Service 이름으로 다른 Pod 에서 접속할 때 web.default.svc.cluster.local 같은 DNS 이름이 어떻게 풀리는지 설명하고, 임시 Pod 로 nslookup 하는 방법을 알려줘. 임시 Pod 는 개발 클러스터에서만 만들고 끝나면 삭제해서 흔적을 남기지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 10 -->
@@ -855,6 +952,15 @@ spec:
 
   <h3>Gateway API — Ingress 의 후속 표준</h3>
   <p>Ingress 는 기능이 단순하고 컨트롤러마다 어노테이션이 제각각이라는 한계가 있어, 더 표현력이 풍부하고 역할 분리가 되는 <b>Gateway API</b>(<code>GatewayClass</code> / <code>Gateway</code> / <code>HTTPRoute</code>)가 표준 후속으로 자리 잡고 있습니다. 인프라 담당자는 Gateway 를, 앱 개발자는 HTTPRoute 를 관리하는 식으로 책임을 나눌 수 있습니다. 신규 구축이라면 Gateway API 지원 여부를 함께 검토하세요. (또한 널리 쓰이던 ingress-nginx 컨트롤러는 유지보수 종료가 공지된 바 있으니 사용 중이라면 공식 공지를 확인하세요.)</p>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Ingress YAML 작성</b><span>example.local 호스트의 /api 는 api Service 80 포트로, / 는 web Service 80 포트로 보내는 Ingress YAML 을 작성해줘. ingressClassName 은 나에게 먼저 물어보고, 검증은 --dry-run=client 로만 하고 apply 는 하지 마.</span></li>
+      <li data-copy><b>라우팅 안 될 때</b><span>Ingress 로 접속하면 404 나 502 가 나와. Ingress 컨트롤러 설치 여부, Ingress 의 backend Service 이름과 포트, 해당 Service 의 endpoints 를 차례로 읽기 전용으로 점검해서 원인 후보를 우선순위로 알려줘.</span></li>
+      <li data-copy><b>Gateway API 비교</b><span>현재 클러스터에 Gateway API CRD 가 설치돼 있는지 확인하고, 내 Ingress 설정을 Gateway 와 HTTPRoute 로 옮긴다면 어떻게 달라지는지 예시로 보여줘. 변환 결과는 파일로만 저장하고 apply 는 하지 마.</span></li>
+      <li data-copy><b>TLS 설정 안내</b><span>Ingress 에 HTTPS 를 붙이는 방법을 단계별로 안내해줘. 인증서와 개인키는 더미 값으로만 예시를 들고, 실제 Secret 값은 출력하거나 파일에 쓰지 마. 클러스터 변경은 내가 OK 하기 전에는 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 11 -->
@@ -898,6 +1004,15 @@ volumes:
   - name: cfg
     configMap: { name: app-config }</code></pre>
   <div class="danger">🚫 <b>Secret 은 암호화가 아닙니다!</b> 기본적으로는 base64 로 <b>인코딩</b>만 되어 있어 누구나 디코딩할 수 있습니다. ① RBAC 으로 Secret 읽기 권한을 최소화 ② etcd 저장 시 <b>암호화(encryption at rest)</b> 활성화 ③ 외부 시크릿 관리(Vault, 클라우드 Secret Manager + External Secrets) 사용 ④ Secret YAML 을 Git 에 평문으로 커밋하지 않기(Sealed Secrets 등 활용)를 권장합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>설정 분리하기</b><span>이 Deployment 의 env 에 하드코딩된 값을 ConfigMap 과 Secret 으로 분리하는 YAML 을 만들어줘. 비밀번호 같은 값은 PLACEHOLDER 더미로 두고 실제 값은 묻지도 쓰지도 마. 결과는 diff 로만 보여주고 apply 는 하지 마.</span></li>
+      <li data-copy><b>Secret 안전 점검</b><span>이 저장소의 YAML 과 스크립트에 Secret 값이나 base64 인코딩된 비밀번호가 평문으로 커밋돼 있는지 찾아줘. 발견한 값은 출력하지 말고 파일 경로와 줄 번호만 알려줘. 파일은 수정하지 마.</span></li>
+      <li data-copy><b>설정 변경이 안 반영될 때</b><span>ConfigMap 을 고쳤는데 Pod 에 반영이 안 돼. 환경변수로 주입했는지 볼륨 마운트인지 확인해서 재시작이 필요한지 설명해줘. kubectl get secret 의 값이나 data 는 출력하지 말고, 재시작은 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>참조 누락 찾기</b><span>default 네임스페이스의 Pod 중 존재하지 않는 ConfigMap 이나 Secret 을 참조해서 CreateContainerConfigError 가 난 것이 있는지 조사해줘. describe 의 Events 만 근거로 이름만 알려주고 Secret 내용은 보지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 12 -->
@@ -956,6 +1071,15 @@ spec:
     <tr><td><code>persistentVolumeClaim</code></td><td>영구 저장소 (위 그림)</td></tr>
   </table>
   <div class="tip">💡 StatefulSet 의 <code>volumeClaimTemplates</code> 는 복제본마다 PVC 를 자동으로 하나씩 만들어 줍니다(<code>data-db-0</code>, <code>data-db-1</code>…). 중요한 데이터는 스냅샷/백업 전략도 반드시 함께 마련하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>PVC 가 Pending 일 때</b><span>PVC 가 Pending 에서 안 넘어가. kubectl describe pvc 와 StorageClass, PV 목록을 읽기 전용으로 조사해서 원인(StorageClass 없음, 용량·accessMode 불일치 등)을 알려줘. PVC 나 PV 는 삭제하거나 수정하지 마.</span></li>
+      <li data-copy><b>PVC YAML 작성</b><span>1Gi 용량에 ReadWriteOnce 를 쓰는 PVC 와 이를 /data 에 마운트하는 Pod 예시 YAML 을 작성해줘. StorageClass 이름은 현재 클러스터에서 확인해서 쓰고, --dry-run=client 로 검증만 하고 apply 는 내가 OK 한 뒤에 해.</span></li>
+      <li data-copy><b>삭제 전 영향 확인</b><span>test 네임스페이스의 PVC 를 지우려는데 reclaimPolicy 가 Delete 인지 Retain 인지, 지우면 데이터가 어떻게 되는지 먼저 알려줘. PVC, PV, 네임스페이스는 내가 명시적으로 OK 하기 전에는 절대 삭제하지 마.</span></li>
+      <li data-copy><b>스토리지 현황 정리</b><span>클러스터의 PV, PVC, StorageClass 를 모두 조회해서 어떤 PVC 가 어떤 PV 와 어느 Pod 에 연결돼 있는지 표로 만들어줘. 사용되지 않는 PV 후보는 알려만 주고 정리는 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 13 -->
@@ -1001,6 +1125,15 @@ kubectl get pods -A                     <span class="c"># 전체</span></code></
   </svg>
   </figure>
   <div class="tip">💡 권장 라벨 예: <code>app.kubernetes.io/name</code>, <code>app.kubernetes.io/version</code>, <code>app.kubernetes.io/component</code>. 일관된 라벨 규칙은 나중에 모니터링·비용 분석·정책 적용에서 큰 도움이 됩니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>네임스페이스 현황</b><span>현재 클러스터의 네임스페이스 목록과 각 네임스페이스의 Pod 수, 라벨을 읽기 전용으로 조사해서 용도별로 정리해줘. 현재 컨텍스트와 기본 네임스페이스도 먼저 알려줘. 아무것도 만들거나 지우지 마.</span></li>
+      <li data-copy><b>환경 분리 설계</b><span>dev, staging, prod 환경을 네임스페이스로 나누는 구성과 ResourceQuota, 라벨 규칙을 제안해줘. YAML 초안은 파일로만 저장하고, 개발 클러스터에서도 내가 OK 하기 전에는 apply 하지 마.</span></li>
+      <li data-copy><b>라벨 선택자 점검</b><span>app=web 라벨을 가진 Pod 를 kubectl get pods -l 로 조회하고, Service 와 Deployment 의 selector 가 같은 라벨로 일치하는지 확인해줘. 라벨 수정은 제안만 하고 실행하지 마.</span></li>
+      <li data-copy><b>네임스페이스 삭제 영향</b><span>dev-test 네임스페이스를 삭제하면 안에 있는 어떤 리소스(Pod, PVC, Secret 등)가 함께 사라지는지 목록으로 먼저 보여줘. 삭제 명령은 만들어도 실행하지 말고, 내가 이름을 다시 확인해 OK 하기 전에는 delete 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 14 -->
@@ -1062,6 +1195,15 @@ kubectl cordon worker1          <span class="c"># 새 Pod 배치만 막기 (기�
 kubectl drain worker1 --ignore-daemonsets --delete-emptydir-data   <span class="c"># 점검 전 Pod 를 안전하게 비우기</span>
 kubectl uncordon worker1        <span class="c"># 다시 배치 허용</span></code></pre>
   <div class="tip">💡 <b>PodDisruptionBudget(PDB)</b> 로 "점검(drain) 중에도 최소 N개는 항상 살아 있어야 한다"를 선언할 수 있습니다. 고가용성 서비스에는 필수예요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>requests·limits 점검</b><span>이 Deployment 들에 CPU 와 메모리 requests, limits 가 설정돼 있는지 검토하고, 빠졌거나 limits 가 requests 보다 터무니없이 큰 곳을 알려줘. 값은 제안만 하고 파일은 내가 OK 하기 전에 수정하지 마.</span></li>
+      <li data-copy><b>Pending 원인 진단</b><span>Pod 가 Pending 상태야. kubectl describe pod 의 Events 에서 FailedScheduling 이유(자원 부족, taint, nodeSelector 불일치 등)를 찾아 해결 방법을 우선순위로 제안해줘. 노드나 Pod 를 변경하는 명령은 쓰지 마.</span></li>
+      <li data-copy><b>OOMKilled 조사</b><span>재시작이 잦은 Pod 의 마지막 종료 상태가 OOMKilled 인지 describe 로 확인하고, 현재 메모리 limit 과 kubectl top 사용량을 비교해서 적정 값을 제안해줘. 적용은 하지 말고 근거만 보여줘.</span></li>
+      <li data-copy><b>배치 규칙 작성</b><span>web Pod 가 서로 다른 노드에 퍼지도록 podAntiAffinity 또는 topologySpreadConstraints 를 추가하는 YAML 수정안을 만들어줘. 노드가 몇 개인지 먼저 확인하고, 수정안은 diff 로만 보여주고 apply 는 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 15 -->
@@ -1115,6 +1257,15 @@ spec:
 kubectl get hpa -w                                                   <span class="c"># 변화 지켜보기</span>
 kubectl top pods ; kubectl top nodes                                 <span class="c"># 사용량 (metrics-server 필요)</span></code></pre>
   <div class="tip">💡 HPA 의 사용률(%)은 컨테이너의 <b>requests 대비</b> 비율이라서, requests 를 설정하지 않으면 동작하지 않습니다. CPU 외에 메모리·커스텀 지표(요청 수, 큐 길이)로 확장하려면 Prometheus Adapter 나 <b>KEDA</b>(이벤트 기반 오토스케일러)를 함께 쓰기도 합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>HPA 설계</b><span>web Deployment 에 CPU 사용률 70% 기준으로 최소 2개 최대 5개까지 늘어나는 HorizontalPodAutoscaler YAML 을 작성해줘. metrics-server 설치 여부를 먼저 확인하고, requests 가 없으면 알려줘. 검증만 하고 apply 는 하지 마.</span></li>
+      <li data-copy><b>HPA 가 안 움직일 때</b><span>HPA 의 TARGETS 가 unknown 으로 나와. kubectl describe hpa 와 metrics-server, 대상 Pod 의 resources.requests 설정을 읽기 전용으로 점검해서 원인을 알려줘. 설정 변경은 제안만 해.</span></li>
+      <li data-copy><b>수동 스케일 영향 분석</b><span>web Deployment 를 replicas 3 에서 10 으로 늘리면 노드 자원이 충분한지 현재 노드 할당량과 requests 합계로 계산해줘. 현재 컨텍스트와 네임스페이스를 먼저 알려주고, kubectl scale 은 내가 OK 하기 전에는 실행하지 마.</span></li>
+      <li data-copy><b>스케일러 종류 비교</b><span>HPA, VPA, Cluster Autoscaler 가 각각 무엇을 늘리고 줄이는지, 우리 클러스터에 어떤 것이 설치돼 있는지 조사해서 표로 정리해줘. 읽기 전용 조사만 하고 설치는 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 16 -->
@@ -1168,6 +1319,15 @@ spec:
     <tr><td>StatefulSet 의 특정 Pod (Headless)</td><td><code>db-0.db-headless.default.svc.cluster.local</code></td></tr>
     <tr><td>환경변수</td><td><code>API_SVC_SERVICE_HOST</code> 등이 자동 주입됨(DNS 를 더 권장)</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>통신 허용 정책 작성</b><span>db Pod 는 app=api 라벨의 Pod 에서 오는 5432 포트만 받도록 하는 NetworkPolicy YAML 을 작성해줘. CNI 가 NetworkPolicy 를 지원하는지 먼저 확인하고, 개발 네임스페이스에서 --dry-run 검증만 한 뒤 내가 OK 하기 전에는 apply 하지 마.</span></li>
+      <li data-copy><b>정책 영향 분석</b><span>이 NetworkPolicy 를 적용하면 어떤 Pod 간 통신이 막히고 허용되는지 podSelector 와 ingress, egress 규칙을 근거로 표로 설명해줘. 특히 default deny 와 DNS(53 포트) egress 누락 위험을 점검해줘. 클러스터는 변경하지 마.</span></li>
+      <li data-copy><b>접속 불가 원인 찾기</b><span>Pod A 에서 Pod B 로 접속이 안 돼. Service, endpoints, NetworkPolicy, DNS 순서로 읽기 전용 조사를 해서 어느 단계에서 막히는지 알려줘. 임시 테스트 Pod 가 필요하면 개발 네임스페이스에서만 만들고 끝나면 지워줘.</span></li>
+      <li data-copy><b>현재 정책 목록 정리</b><span>전체 네임스페이스의 NetworkPolicy 를 조회해서 정책이 없는 네임스페이스와 모든 트래픽을 허용하는 정책을 찾아 알려줘. 수정은 하지 말고 개선 제안만 해.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 17 -->
@@ -1246,6 +1406,15 @@ kubectl create serviceaccount app-sa -n dev                 <span class="c"># Po
     <tr><td><b>API 서버·노드</b></td><td>API 서버 접근 제한, kubelet 인증, 노드 OS 최신 패치, 감사 로그(audit log)</td></tr>
     <tr><td><b>정책 엔진</b></td><td>OPA Gatekeeper / Kyverno 로 "latest 태그 금지", "limits 필수" 같은 규칙 자동 검사</td></tr>
   </table>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>권한 읽기 전용 점검</b><span>내 현재 계정과 default 네임스페이스에서 kubectl auth can-i --list 로 가능한 동작을 보여주고, 과하게 넓은 권한이 있으면 알려줘. 권한을 바꾸거나 새로 부여하는 명령은 쓰지 마.</span></li>
+      <li data-copy><b>최소 권한 Role 초안</b><span>dev 네임스페이스의 Pod 와 로그만 읽을 수 있는 Role 과 RoleBinding YAML 을 작성해줘. cluster-admin 이나 와일드카드(*) 권한은 쓰지 말고, 대상 ServiceAccount 는 더미 이름으로 두고, 파일로만 저장하고 내가 OK 하기 전에는 apply 하지 마.</span></li>
+      <li data-copy><b>위험 바인딩 찾기</b><span>클러스터의 ClusterRoleBinding 중 cluster-admin 에 연결된 주체를 조회해서 목록을 만들고, 불필요해 보이는 것을 알려줘. 바인딩은 삭제하거나 수정하지 말고 보고만 해.</span></li>
+      <li data-copy><b>Pod 보안 점검</b><span>이 Deployment 의 securityContext 를 검토해서 root 실행, privileged, 쓰기 가능한 루트 파일시스템, 불필요한 capability 등 위험 요소를 체크리스트로 알려줘. 수정안은 diff 로만 제안하고 Secret 값은 열어보지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 18 -->
@@ -1306,6 +1475,15 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
     <path class="arr" d="M132 60 H148"/><path class="arr" d="M282 60 H298"/><path class="arr" d="M432 60 H448"/><path class="arr" d="M592 60 H608"/><path class="arr" d="M722 60 H738"/>
   </svg>
   </figure>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Helm 차트 미리보기</b><span>이 Helm 차트를 helm template 으로 렌더링해서 생성될 리소스 목록과 주요 값(이미지, replicas, 리소스)을 요약해줘. 클러스터에는 install 이나 upgrade 하지 말고, values 파일에 비밀번호가 있으면 값은 가리고 알려줘.</span></li>
+      <li data-copy><b>Kustomize 오버레이</b><span>base 와 dev, prod 오버레이로 나뉜 Kustomize 구조를 만들어 replicas 와 이미지 태그만 환경별로 다르게 해줘. kubectl kustomize 로 결과만 확인하고 apply 는 하지 마. 특히 prod 는 내가 OK 하기 전에는 어떤 클러스터에도 적용하지 마.</span></li>
+      <li data-copy><b>배포 전 diff 확인</b><span>overlays/dev 를 적용하면 현재 클러스터 대비 무엇이 바뀌는지 kubectl diff -k 로 보여줘. 현재 컨텍스트와 네임스페이스를 먼저 알려주고, 운영 클러스터라면 멈춰서 알려줘. diff 결과를 요약만 하고 apply 는 하지 마.</span></li>
+      <li data-copy><b>GitOps 흐름 설계</b><span>우리 저장소를 Git 푸시 후 CI 가 이미지를 빌드하고 매니페스트의 태그를 바꾸면 Argo CD 나 Flux 가 동기화하는 GitOps 구조로 바꾼다면 필요한 단계와 폴더 구조를 제안해줘. 설계 문서만 만들고 도구 설치나 클러스터 변경은 하지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 19 -->
@@ -1356,6 +1534,15 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
     <tr><td>노드 <code>NotReady</code></td><td>노드 이상</td><td>kubelet·CNI·디스크/메모리 압박 확인 (<code>describe node</code>)</td></tr>
   </table>
   <div class="tip">💡 <b>디버깅의 황금률:</b> ① <code>describe</code> 의 Events → ② <code>logs</code> → ③ 설정(YAML) 순으로 보면 대부분 5분 안에 원인이 나옵니다. 문제가 생긴 직후 <b>"무엇을 바꿨는지"</b>부터 떠올리세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>CrashLoopBackOff 진단</b><span>web Pod 가 CrashLoopBackOff 야. 현재 컨텍스트와 네임스페이스를 먼저 알려주고, describe pod, logs --previous, 최근 이벤트를 차례로 보고 원인 가설을 근거와 함께 우선순위로 정리해줘. 읽기 전용으로만 하고 Pod 삭제나 재시작은 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>ImagePullBackOff 진단</b><span>Pod 가 ImagePullBackOff 나 ErrImagePull 상태야. 이미지 이름과 태그 오타, 레지스트리 접근, imagePullSecrets 설정을 순서대로 점검해서 원인을 알려줘. Secret 의 값은 출력하지 말고 이름만 확인해. 수정은 제안만 해.</span></li>
+      <li data-copy><b>이벤트 타임라인</b><span>default 네임스페이스에서 최근 30분간 일어난 Warning 이벤트를 kubectl get events 를 시간순으로 정렬해 모아서 어떤 리소스에 어떤 문제가 있었는지 타임라인으로 요약해줘. 읽기 전용 조사만 해.</span></li>
+      <li data-copy><b>디버깅 순서 체크</b><span>Pod 가 이상할 때 get, describe, logs, exec, events 순서로 무엇을 보면 되는지 내 상황 기준으로 단계별 체크리스트를 만들어줘. exec 는 개발 환경에서만 쓰고 컨테이너 안의 파일을 수정하지 않는 조건으로 안내해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 20 -->
@@ -1402,6 +1589,15 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
     <tr><td><b>Windows 노드, GPU, 엣지</b></td><td>특수 워크로드용 노드풀을 taint/label 로 분리해 운영</td></tr>
   </table>
   <div class="warn">⚠ 쿠버네티스는 강력하지만 <b>학습·운영 비용이 큽니다</b>. 트래픽이 작고 팀이 작다면 Docker Compose, PaaS(Cloud Run, App Service 등), 서버리스가 더 적합할 수 있습니다. "필요해서 도입"하는 것이 좋습니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>운영 투입 전 점검</b><span>이 매니페스트들이 운영 투입 체크리스트(replicas 2 이상, requests·limits, probe, PodDisruptionBudget, 이미지 태그 고정, Secret 분리)를 만족하는지 항목별로 O/X 표로 알려줘. 파일은 수정하지 말고 부족한 항목의 수정안만 제안해.</span></li>
+      <li data-copy><b>노드 유지보수 계획</b><span>노드 하나를 점검하려고 해. kubectl drain 을 하면 어떤 Pod 가 옮겨지고 PodDisruptionBudget 때문에 막힐 곳이 있는지 --dry-run 가능한 범위에서 먼저 분석해줘. 현재 컨텍스트를 알려주고, cordon 과 drain 은 내가 OK 하기 전에는 실행하지 마.</span></li>
+      <li data-copy><b>비용·자원 낭비 찾기</b><span>클러스터에서 requests 대비 실제 사용량이 낮은 Deployment 와 replicas 가 0 이거나 오래 안 쓴 리소스를 kubectl top 과 get 으로 찾아서 정리 후보 목록을 만들어줘. 목록만 보여주고 삭제나 스케일 변경은 하지 마.</span></li>
+      <li data-copy><b>매니지드 서비스 비교</b><span>EKS, GKE, AKS 중에서 우리처럼 작은 팀이 쓸 때의 장단점을 관리 부담, 비용 구조, 업그레이드 방식 관점으로 비교표로 만들어줘. 계정이나 비용 정보는 묻지 말고 일반적인 정보만 써줘. 클라우드 리소스는 만들지 마.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 21 -->
@@ -1461,6 +1657,15 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
   </svg>
   </figure>
   <div class="story">🌱 <b>첫 실습 미션:</b> ① kind 로 클러스터 만들기 → ② nginx Deployment(replicas 3) 배포 → ③ Pod 하나를 <code>kubectl delete</code> 해서 자가 치유 확인 → ④ Service 만들고 <code>port-forward</code> 로 접속 → ⑤ <code>set image</code> 로 롤링 업데이트 후 <code>rollout undo</code> 로 롤백 → ⑥ ConfigMap 으로 설정 주입. 여기까지 해 보면 쿠버네티스의 80%가 손에 익습니다!</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>프로젝트 K8s 문서</b><span>이 프로젝트의 매니페스트와 배포 구조를 읽고 팀용 쿠버네티스 운영 문서(리소스 목록, 배포 순서, 자주 쓰는 kubectl 명령, 롤백 방법)를 K8S.md 로 만들어줘. Secret 값이나 실제 도메인·IP 는 넣지 말고, 기존 파일은 수정하지 마.</span></li>
+      <li data-copy><b>배포 전 체크리스트</b><span>우리 팀이 매번 확인할 배포 전 체크리스트를 현재 컨텍스트 확인, dry-run 과 diff, 롤백 계획, 모니터링 확인 순으로 만들어 CHECKLIST.md 에 저장해줘. 클러스터 명령은 실행하지 말고 문서만 작성해.</span></li>
+      <li data-copy><b>내 습관 점검</b><span>내가 최근에 쓴 kubectl 명령과 셸 히스토리가 있다면 읽어서 위험한 습관(컨텍스트 확인 없이 delete, apply 전에 diff 생략, -n 누락 등)이 있는지 점검해줘. 히스토리에 있는 비밀번호나 토큰처럼 보이는 값은 출력하지 말고, 명령은 실행하지 마.</span></li>
+      <li data-copy><b>명령어 치트시트</b><span>내가 자주 하는 작업(상태 확인, 로그 보기, 롤아웃, 포트 포워딩, 이벤트 조회)별로 읽기 전용 명령과 변경 명령을 두 칸 표로 나눈 한 장짜리 치트시트를 만들어줘. 존재 확실한 명령만 쓰고 불확실하면 표시해줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 22 -->
@@ -1493,6 +1698,15 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
   </div>
   <div class="tip">💡 이 가이드 시리즈: <a href="docker-guide.html">Docker</a> → <b>Kubernetes</b>. 컨테이너를 만들고(Docker), 대규모로 운영하는(Kubernetes) 순서로 학습하면 가장 자연스럽습니다.</div>
   <div class="warn">⚠ 서적의 출판 정보(번역판 제목·개정판)와 자격증 정책은 바뀔 수 있으니 서점·공식 사이트에서 직접 확인해 주세요. 위 주소들은 접속 확인을 거치지 않은 것이므로 열리지 않을 수 있습니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>이해도 퀴즈</b><span>쿠버네티스 입문자 기준으로 Pod, Deployment, Service, ConfigMap, Probe 에 대한 객관식 퀴즈 10문제를 내줘. 한 문제씩 내고 내가 답하면 채점과 해설을 해줘. 정답은 내가 답하기 전에는 알려주지 마.</span></li>
+      <li data-copy><b>안전한 연습장 만들기</b><span>내 PC 에 학습용 로컬 쿠버네티스(kind 또는 minikube)를 만드는 방법을 단계별로 안내해줘. 먼저 현재 kubectl 컨텍스트가 운영 클러스터가 아닌지 확인하고, 연습용 네임스페이스 playground 에서만 실습하게 하며, 내가 OK 하기 전에는 설치나 생성을 하지 마.</span></li>
+      <li data-copy><b>막혔을 때 진단</b><span>아래에 에러 메시지와 내가 실행한 명령을 붙일게. 원인 후보를 가능성 순으로 3개 이하로 말하고, 각 후보를 확인할 읽기 전용 명령을 먼저 알려줘. 고치는 명령은 내가 OK 하기 전에는 실행하지 마.</span></li>
+      <li data-copy><b>학습 계획 짜기</b><span>내가 쿠버네티스를 일주일에 5시간씩 공부할 수 있다면 8주 학습 계획을 주차별 목표와 실습 과제로 만들어줘. 이 가이드의 섹션 순서를 기준으로 하고, 공식 문서 어느 부분을 읽을지도 이름만 적어줘.</span></li>
+    </ul>
+  </div>
 </section>
 
 </main>
@@ -1511,6 +1725,16 @@ helm template my-web ./mychart         <span class="c"># 클러스터에 적용�
   }
   window.addEventListener('scroll',update,{passive:true});update();
 })();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}
+});
 </script>
 </body>
 </html>

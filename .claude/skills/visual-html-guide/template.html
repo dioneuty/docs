@@ -106,6 +106,23 @@ svg .dash{stroke-dasharray:6 5}
 /* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
 [data-theme=dark] .fig figcaption{color:#6b7280}
 [data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -180,6 +197,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </figure>
 
   <div class="tip">💡 한 줄 요약: <b>{{주제}} = …</b></div>
+  <!-- 모든 섹션의 끝(</section> 바로 위)에 AI 프롬프트 박스 1개. 3~4개, 그 섹션 내용에 맞는 상황형 프롬프트 -->
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>상황 이름(짧게)</b><span>목표 + 범위 + 금지사항 + 확인 방법이 들어간 구체적 프롬프트</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="concept">
@@ -188,6 +214,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <tr><th>용어</th><th>쉬운 비유</th><th>설명</th></tr>
     <tr><td><b>용어</b></td><td>비유</td><td>설명</td></tr>
   </table>
+  <!-- 모든 섹션의 끝(</section> 바로 위)에 AI 프롬프트 박스 1개. 3~4개, 그 섹션 내용에 맞는 상황형 프롬프트 -->
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>상황 이름(짧게)</b><span>목표 + 범위 + 금지사항 + 확인 방법이 들어간 구체적 프롬프트</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="install">
@@ -195,6 +230,15 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 <pre><code><span class="c"># 주석은 이렇게</span>
 command --option</code></pre>
   <div class="warn">⚠ 자주 하는 실수</div>
+  <!-- 모든 섹션의 끝(</section> 바로 위)에 AI 프롬프트 박스 1개. 3~4개, 그 섹션 내용에 맞는 상황형 프롬프트 -->
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>상황 이름(짧게)</b><span>목표 + 범위 + 금지사항 + 확인 방법이 들어간 구체적 프롬프트</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="cheat">
@@ -211,6 +255,15 @@ command --option</code></pre>
   </table>
   <h3>마음 편한 습관</h3>
   <ol><li>…</li></ol>
+  <!-- 모든 섹션의 끝(</section> 바로 위)에 AI 프롬프트 박스 1개. 3~4개, 그 섹션 내용에 맞는 상황형 프롬프트 -->
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>상황 이름(짧게)</b><span>목표 + 범위 + 금지사항 + 확인 방법이 들어간 구체적 프롬프트</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="refs">
@@ -219,6 +272,15 @@ command --option</code></pre>
   <div class="refs">
     <div class="ref"><span class="t"><span class="badge free">무료</span><span class="badge kr">한국어</span>자료 이름</span><span class="d">한두 문장 설명</span><a href="https://example.com" target="_blank" rel="noopener">example.com</a></div>
     <div class="ref"><span class="t"><span class="badge book">책</span>책 제목</span><span class="d">저자와 한 줄 설명</span></div>
+  </div>
+  <!-- 모든 섹션의 끝(</section> 바로 위)에 AI 프롬프트 박스 1개. 3~4개, 그 섹션 내용에 맞는 상황형 프롬프트 -->
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>상황 이름(짧게)</b><span>목표 + 범위 + 금지사항 + 확인 방법이 들어간 구체적 프롬프트</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+      <li data-copy><b>상황 이름</b><span>…</span></li>
+    </ul>
   </div>
 </section>
 
@@ -239,6 +301,16 @@ command --option</code></pre>
   }
   window.addEventListener('scroll',update,{passive:true});update();
 })();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}
+});
 </script>
 </body>
 </html>
