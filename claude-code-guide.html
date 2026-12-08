@@ -46,6 +46,8 @@ th{background:#f7efe9}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
 #navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
 .nav-hidden body{padding-left:0}
 .nav-hidden nav{transform:translateX(-100%)}
 #navMask{display:none}
@@ -128,6 +130,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 </head>
 <body>
 <button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
 <button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
 <script>
 (function(){
