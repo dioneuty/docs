@@ -58,6 +58,10 @@ th{background:#f1f4fa}
   body{padding-left:0}
   nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
   html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
   header{padding:56px 16px 40px}
   header h1{font-size:1.7rem}
 }
@@ -153,8 +157,10 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
   });sync();
   function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
-  document.getElementById('navMask').addEventListener('click',close);
-  document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
   mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
@@ -721,8 +727,8 @@ document.addEventListener('click',function(e){
   var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
   var t=li.querySelector('span').textContent;
   function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
-  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(a)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 });
 </script>
 </body>
