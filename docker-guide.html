@@ -42,7 +42,6 @@ nav a.active{background:#e8f0fe;color:var(--docker);font-weight:700;border-left-
   header{padding:56px 16px 40px}
   header h1{font-size:1.7rem}
 }
-}
 main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--docker);padding-left:12px}
@@ -1254,10 +1253,12 @@ docker volume prune                            <span class="c"># 어떤 컨테�
 
   <h3>⚖ 자원 제한 (cgroups)</h3>
   <p>제한이 없으면 컨테이너 하나가 호스트의 CPU·메모리를 독차지해 다른 서비스까지 멈출 수 있습니다.</p>
-<pre><code>docker run -d --name api \
-  --memory 512m --memory-swap 512m \   <span class="c"># 메모리 상한 (초과하면 OOM 으로 종료)</span>
-  --cpus 1.5 \                         <span class="c"># CPU 최대 1.5 코어</span>
-  --pids-limit 200 \                   <span class="c"># 프로세스 수 제한 (fork 폭탄 방어)</span>
+<pre><code><span class="c"># --memory: 메모리 상한 (초과하면 OOM 으로 종료) / --cpus: CPU 최대 1.5 코어</span>
+<span class="c"># --pids-limit: 프로세스 수 제한 (fork 폭탄 방어)</span>
+docker run -d --name api \
+  --memory 512m --memory-swap 512m \
+  --cpus 1.5 \
+  --pids-limit 200 \
   myrepo/api:1.0
 
 docker stats                           <span class="c"># 실시간 사용량 (CPU%, MEM, NET, IO)</span>

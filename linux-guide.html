@@ -65,7 +65,6 @@ th{background:#f1f4fa}
   header{padding:56px 16px 40px}
   header h1{font-size:1.7rem}
 }
-}
 
 /* ---- SVG 공통 클래스 ---- */
 svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
@@ -538,7 +537,7 @@ cat app.log | grep ERROR | sort | uniq -c | head -3</code></pre>
   <div class="ai">
     <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
     <ul>
-      <li data-copy><b>로그에서 에러 요약</b><span>app.log 파일에서 ERROR 줄만 grep 으로 뽑아 sort | uniq -c | sort -rn | head 로 자주 나온 에러 상위 5개를 보여줘. 파일은 읽기만 하고 수정하지 마. 개인정보나 토큰처럼 보이는 문자열이 있으면 마스킹해서 보여줘.</span></li>
+      <li data-copy><b>로그에서 에러 요약</b><span>app.log 파일에서 ERROR 줄만 grep 으로 뽑아 sort | uniq -c | sort -rn | head -n 5 로 자주 나온 에러 상위 5개를 보여줘. 파일은 읽기만 하고 수정하지 마. 개인정보나 토큰처럼 보이는 문자열이 있으면 마스킹해서 보여줘.</span></li>
       <li data-copy><b>오래된 큰 파일 찾기</b><span>~/practice 폴더에서 10MB 넘고 30일 넘게 수정되지 않은 파일을 find 로 찾아 크기·경로를 표로 보여줘. -delete 나 rm 은 쓰지 말고 목록만 보여준 뒤, 내가 정리할 파일을 고르면 그다음에 안전하게 지우는 방법을 알려줘.</span></li>
       <li data-copy><b>파이프 한 줄 해설</b><span>내가 아래 파이프 명령을 이해하도록 단계마다 입력과 출력이 어떻게 바뀌는지 작은 예시 데이터로 보여줘. 명령은 임시 샘플 파일(~/practice/sample.txt)만 대상으로 하고 다른 파일은 읽지 마. (명령: cat sample.txt | sort | uniq -c | sort -rn)</span></li>
       <li data-copy><b>덮어쓰기 사고 방지</b><span>내가 쓴 명령에서 > 로 덮어쓰게 되는 파일이 있는지 점검해줘. 대상 파일이 이미 있는지 ls 로 확인하고, 있으면 내용 앞 5줄과 함께 알려준 뒤 >> 또는 새 파일 이름 중 무엇이 나은지 제안해줘. 내가 OK 하기 전에는 실행하지 마.</span></li>

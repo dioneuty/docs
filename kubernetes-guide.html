@@ -62,7 +62,6 @@ th{background:#edf2fb}
   header{padding:56px 16px 40px}
   header h1{font-size:1.7rem}
 }
-}
 svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
 svg .s{font-size:11px}
 svg .w{fill:#fff;font-weight:700}
@@ -900,7 +899,7 @@ spec:
 
   <h3>서비스 이름으로 접속하기 (클러스터 DNS)</h3>
   <p>클러스터에는 CoreDNS 가 있어서 Service 이름이 곧 주소입니다. 같은 네임스페이스에서는 짧게 <code>web-svc</code>, 다른 네임스페이스에서는 <code>web-svc.prod</code>, 전체 이름은 <code>web-svc.prod.svc.cluster.local</code> 입니다.</p>
-<pre><code>kubectl expose deployment web --port=80 --target-port=8080   <span class="c"># 명령으로 Service 만들기</span>
+<pre><code>kubectl expose deployment web --name=web-svc --port=80 --target-port=8080<span class="c"># 명령으로 Service 만들기</span>
 kubectl get svc
 kubectl get endpoints web-svc        <span class="c"># 실제로 연결된 Pod IP 확인 (비어 있으면 selector 점검!)</span></code></pre>
   <div class="warn">⚠ Service 에 연결이 안 될 때 가장 흔한 원인: <b>selector 라벨 오타</b>, 또는 Pod 가 <b>Ready 가 아님</b>. <code>kubectl get endpoints</code> 가 비어 있으면 둘 중 하나입니다.</div>
@@ -1130,7 +1129,7 @@ kubectl get pods -A                     <span class="c"># 전체</span></code></
     <rect x="600" y="40" width="250" height="150" rx="12" fill="#fffdfb" stroke="#d6dbe8"/>
     <text x="725" y="64" text-anchor="middle" class="b">명령으로 라벨 활용</text>
     <text x="615" y="92" class="s m">kubectl get pods -l app=web</text><text x="615" y="112" class="s m">kubectl get pods -l 'env in (prod,stg)'</text><text x="615" y="132" class="s m">kubectl label pod A tier=front</text><text x="615" y="152" class="s m">kubectl get pods --show-labels</text>
-    <text x="725" y="176" text-anchor="middle" class="s">Annotation: 선택에 안 쓰이는 메타데이터(설명, 도구 설정)</text>
+    <text x="725" y="168" text-anchor="middle" class="s">Annotation: 선택에 안 쓰이는</text><text x="725" y="183" text-anchor="middle" class="s">메타데이터(설명, 도구 설정)</text>
   </svg>
   </figure>
   <div class="tip">💡 권장 라벨 예: <code>app.kubernetes.io/name</code>, <code>app.kubernetes.io/version</code>, <code>app.kubernetes.io/component</code>. 일관된 라벨 규칙은 나중에 모니터링·비용 분석·정책 적용에서 큰 도움이 됩니다.</div>
@@ -1363,7 +1362,7 @@ spec:
     <path class="arr2" d="M222 95 H318"/>
     <rect x="320" y="45" width="210" height="100" rx="12" fill="#326ce5"/><text x="425" y="76" text-anchor="middle" class="w">RoleBinding</text><text x="425" y="98" text-anchor="middle" class="s" style="fill:#dbeafe">"이 주체에게 이 역할을 부여"</text><text x="425" y="118" text-anchor="middle" class="s" style="fill:#fff">(ClusterRoleBinding = 전체 범위)</text>
     <path class="arr2" d="M532 95 H628"/>
-    <rect x="630" y="30" width="220" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="740" y="56" text-anchor="middle" class="b">📜 Role / ClusterRole</text><text x="740" y="80" text-anchor="middle" class="s">"무엇을 할 수 있는가"</text><text x="740" y="100" text-anchor="middle" class="s m">resources: [pods, logs]</text><text x="740" y="118" text-anchor="middle" class="s m">verbs: [get, list, watch]</text><text x="740" y="142" text-anchor="middle" class="s">Role=네임스페이스 / Cluster=전역</text>
+    <rect x="630" y="30" width="220" height="130" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="740" y="56" text-anchor="middle" class="b">📜 Role / ClusterRole</text><text x="740" y="80" text-anchor="middle" class="s">"무엇을 할 수 있는가"</text><text x="740" y="100" text-anchor="middle" class="s m">resources: [pods, pods/log]</text><text x="740" y="118" text-anchor="middle" class="s m">verbs: [get, list, watch]</text><text x="740" y="142" text-anchor="middle" class="s">Role=네임스페이스 / Cluster=전역</text>
     <text x="430" y="200" text-anchor="middle" class="s">예) "dev 팀원(Group)은 dev 네임스페이스에서 pods 를 읽을 수 있다(Role)"</text>
     <text x="430" y="222" text-anchor="middle" class="s" style="fill:#dc2626">최소 권한 원칙: 필요한 권한만, 가능하면 Role(네임스페이스 범위)로</text>
     <text x="430" y="244" text-anchor="middle" class="s">cluster-admin 은 최후의 수단!</text>

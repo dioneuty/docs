@@ -42,7 +42,6 @@ nav a.active{background:#e8f0fe;color:var(--main);font-weight:700;border-left-co
   header{padding:56px 16px 40px}
   header h1{font-size:1.7rem}
 }
-}
 main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
@@ -802,7 +801,7 @@ git add 빠뜨린파일 &amp;&amp; git commit --amend --no-edit   <span class="c
 <pre><code>git reset --soft HEAD~1    <span class="c"># 커밋만 취소, 파일은 staged 상태 → 커밋 합치기에 유용</span>
 git reset HEAD~1           <span class="c"># 커밋+add 취소, 수정은 남김 (기본)</span>
 git reset --hard HEAD~1    <span class="c"># 전부 폐기 ⚠</span>
-git reset --hard origin/main   <span class="c"># 내 로컬을 원격과 똑같이 강제로 맞추기</span></code></pre>
+git reset --hard origin/main   <span class="c"># 내 로컬을 원격과 똑같이 강제로 맞추기 (⚠ 로컬 변경·커밋 폐기)</span></code></pre>
 
   <h3>8-4. revert — 안전하게 "취소 커밋" 추가</h3>
   <p>이미 push한 커밋을 지울 때는 히스토리를 고치는 대신, <b>반대로 적용하는 새 커밋</b>을 만듭니다.</p>
@@ -936,7 +935,7 @@ git stash -u               <span class="c"># 새 파일(untracked)까지 포함<
 git stash list             <span class="c"># 서랍 목록</span>
 git stash pop              <span class="c"># 꺼내서 적용 + 서랍에서 삭제</span>
 git stash apply            <span class="c"># 꺼내서 적용 (서랍엔 유지)</span>
-git stash drop             <span class="c"># 서랍 비우기</span></code></pre>
+git stash drop             <span class="c"># 가장 최근 항목 하나 삭제 (전부 비우기: stash clear)</span></code></pre>
 
   <h3>cherry-pick: 원하는 커밋만 쏙 골라 가져오기</h3>
   <figure class="fig">
