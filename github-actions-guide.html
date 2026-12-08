@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 GitHub Actions CI/CD</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#0891b2;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#0e7490;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#67e8f9);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"⚙️ GitHub Actions CI/CD 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#e6f7fb;color:var(--main-d)}
+nav a.active{background:#cdeff6;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <a href="#why">1. 왜 필요한가</a>
+  <a href="#concept">2. 핵심 개념 지도</a>
+  <a href="#first">3. 첫 워크플로</a>
+  <a href="#triggers">4. 트리거 (on)</a>
+  <a href="#jobs">5. 잡과 스텝</a>
+  <a href="#actions">6. 액션 쓰기 (uses)</a>
+  <a href="#vars">7. env·secrets·컨텍스트</a>
+  <a href="#speed">8. 캐시·아티팩트·매트릭스</a>
+  <a href="#docker">9. 도커 이미지·GHCR</a>
+  <a href="#deploy">10. 환경과 승인 배포</a>
+  <a href="#reuse">11. 재사용 워크플로</a>
+  <a href="#security">12. 보안</a>
+  <a href="#cheat">13. 디버깅·치트시트</a>
+  <a href="#refs">14. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>⚙️ 그림으로 배우는 GitHub Actions CI/CD</h1>
+  <p>push 한 번이면 테스트·빌드·배포가 자동으로 흐르는 컨베이어 벨트를 그림으로 배워요</p>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>1. CI/CD 가 왜 필요한가</h2>
+  <div class="story">📖 <b>금요일 오후 6시, 배포 담당자의 하루</b><br>
+  코드를 합칠 때마다 "테스트 돌렸나?" "빌드는?" "서버에 파일은 누가 올리지?"를 <b>사람이 손으로</b> 합니다. 순서를 하나 빼먹으면 장애가 나고, 담당자가 휴가면 배포가 멈춥니다.<br>
+  <b>CI/CD</b>는 이 반복 작업을 <b>"공장 컨베이어 벨트"</b>로 바꿉니다. 코드를 올리면 검사 → 포장 → 출하가 자동으로 흘러갑니다. GitHub 안에서 이 벨트를 만드는 기능이 <b>GitHub Actions</b> 입니다.</div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 860 270" width="860">
+    <text x="215" y="22" text-anchor="middle" class="b" style="font-size:15px">😵 수동 배포</text>
+    <rect x="20" y="35" width="390" height="215" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="40" y="68" class="s">• 내 PC 에서만 테스트 → "내 컴퓨터에선 되는데요"</text>
+    <text x="40" y="92" class="s">• 빌드·업로드 명령을 기억에 의존해서 입력</text>
+    <text x="40" y="116" class="s">• 담당자 한 명에게 지식이 몰림</text>
+    <text x="40" y="140" class="s">• 배포가 무서워서 모아서 가끔 한꺼번에</text>
+    <text x="40" y="164" class="s">• 문제가 나면 어느 단계 실수인지 추적 어려움</text>
+    <text x="40" y="206" class="s" style="fill:#dc2626">느리고 · 실수하기 쉽고 · 사람에 의존</text>
+
+    <line x1="430" y1="20" x2="430" y2="255" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+
+    <text x="645" y="22" text-anchor="middle" class="b" style="font-size:15px">😄 GitHub Actions</text>
+    <rect x="450" y="35" width="390" height="215" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="470" y="68" class="s">• push / PR 마다 같은 테스트가 자동 실행</text>
+    <text x="470" y="92" class="s">• 절차가 YAML 파일로 기록되어 누구나 읽음</text>
+    <text x="470" y="116" class="s">• 실패하면 PR 에 빨간 ✗ 로 바로 알림</text>
+    <text x="470" y="140" class="s">• 작은 변경을 자주, 안전하게 배포</text>
+    <text x="470" y="164" class="s">• 로그가 남아 어디서 실패했는지 바로 확인</text>
+    <text x="470" y="206" class="s" style="fill:#16a34a">빠르고 · 같은 결과 · 기록이 남음</text>
+  </svg>
+  <figcaption>왼쪽은 사람이 매번 하는 일, 오른쪽은 파일 한 장(워크플로)이 대신하는 일입니다.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>용어</th><th>뜻</th><th>비유</th></tr>
+    <tr><td><b>CI</b> (지속적 통합)</td><td>코드를 합칠 때마다 자동으로 빌드·테스트</td><td>입고 검수</td></tr>
+    <tr><td><b>CD</b> (지속적 배포/전달)</td><td>검증된 결과물을 자동으로 서버에 내보냄</td><td>출하·배송</td></tr>
+  </table>
+
+  <div class="tip">💡 한 줄 요약: <b>CI/CD = 코드를 올리면 검사하고 내보내는 자동 컨베이어 벨트, GitHub Actions = 저장소 안에 파일로 만드는 그 벨트.</b></div>
+  <div class="tip">🔗 먼저 보면 좋은 가이드: <a href="git-guide.html">Git 가이드</a> (push·PR 개념), <a href="docker-guide.html">Docker 가이드</a> (이미지 빌드).</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>우리 프로젝트의 수동 작업 찾기</b><span>이 저장소의 README, package.json 의 scripts, Makefile 등을 읽고 지금 사람이 손으로 하는 것으로 보이는 빌드·테스트·배포 절차를 순서대로 정리해줘. 그중 자동화하기 좋은 것 3가지를 이유와 함께 골라줘. 파일은 수정하거나 만들지 말고 화면에만 보여줘.</span></li>
+      <li data-copy><b>CI/CD 도입 효과 설명</b><span>소규모 팀(개발자 3명)이 CI/CD 를 도입할 때의 장점과 비용(설정 시간, 실행 시간 제한)을 표로 비교해줘. 확실하지 않은 숫자는 추정이라고 표시하고, 실제 저장소에는 아무것도 변경하지 마.</span></li>
+      <li data-copy><b>이미 있는 워크플로 조사</b><span>이 저장소에 .github/workflows 폴더가 있는지 확인하고, 있다면 각 파일이 언제 실행되고 무엇을 하는지 한 줄씩 요약해줘. 읽기만 하고 수정·커밋·push 는 하지 마.</span></li>
+      <li data-copy><b>자동화 우선순위 정하기</b><span>지금 우리 팀의 배포 과정에서 실수가 가장 자주 나는 단계가 무엇일지 질문 5개를 먼저 내게 물어보고, 내 답을 듣고 나서 자동화 우선순위를 제안해줘. 아직 워크플로 파일은 만들지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="concept">
+  <h2>2. 핵심 개념 지도</h2>
+  <p>용어는 많아 보여도 <b>"언제(이벤트) → 어디서(러너) → 무엇을(잡·스텝)"</b> 한 줄로 정리됩니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 300" width="860">
+    <rect x="10" y="10" width="840" height="280" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="30" y="34" class="b" style="fill:#1e4db7">📄 워크플로 (Workflow) — .github/workflows/ci.yml 파일 1개</text>
+
+    <rect x="30" y="60" width="150" height="70" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="105" y="88" text-anchor="middle" class="b">⚡ 이벤트</text>
+    <text x="105" y="108" text-anchor="middle" class="s">push, PR, 예약 …</text>
+
+    <rect x="230" y="55" width="590" height="225" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="250" y="78" class="b">🧩 잡 (Job) — 서로 독립된 작업 묶음</text>
+
+    <rect x="250" y="95" width="170" height="40" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="335" y="120" text-anchor="middle" class="s">🖥 러너 (runs-on)</text>
+
+    <rect x="250" y="150" width="130" height="50" rx="8" fill="#fff" stroke="#475569"/>
+    <text x="315" y="172" text-anchor="middle" class="b" style="font-size:12.5px">스텝 ①</text>
+    <text x="315" y="190" text-anchor="middle" class="s">uses (액션)</text>
+    <rect x="400" y="150" width="130" height="50" rx="8" fill="#fff" stroke="#475569"/>
+    <text x="465" y="172" text-anchor="middle" class="b" style="font-size:12.5px">스텝 ②</text>
+    <text x="465" y="190" text-anchor="middle" class="s">run (명령)</text>
+    <rect x="550" y="150" width="130" height="50" rx="8" fill="#fff" stroke="#475569"/>
+    <text x="615" y="172" text-anchor="middle" class="b" style="font-size:12.5px">스텝 ③</text>
+    <text x="615" y="190" text-anchor="middle" class="s">run (명령)</text>
+    <path class="arr" d="M382 175 H398"/><path class="arr" d="M532 175 H548"/>
+
+    <rect x="250" y="220" width="560" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="530" y="247" text-anchor="middle" class="s">📦 액션(Action) = 남이 만들어 둔 재사용 스텝 (예: 코드 내려받기)</text>
+    <path class="arr" d="M182 95 H228"/>
+  </svg>
+  <figcaption>이벤트가 워크플로를 깨우면, 잡이 러너(가상 컴퓨터) 위에서 스텝을 위에서 아래로 실행합니다.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>용어</th><th>쉬운 비유</th><th>설명</th></tr>
+    <tr><td><b>워크플로</b></td><td>작업 지시서 한 장</td><td><code>.github/workflows/</code> 안의 YAML 파일. 저장소에 여러 개 둘 수 있음</td></tr>
+    <tr><td><b>이벤트</b></td><td>초인종</td><td>워크플로를 시작시키는 사건(push, PR, 예약 시간, 수동 버튼 등)</td></tr>
+    <tr><td><b>잡 (Job)</b></td><td>작업 반</td><td>같은 러너에서 도는 스텝 묶음. 잡끼리는 기본적으로 병렬</td></tr>
+    <tr><td><b>스텝 (Step)</b></td><td>체크리스트 한 줄</td><td>명령(<code>run</code>) 또는 액션(<code>uses</code>) 하나</td></tr>
+    <tr><td><b>러너 (Runner)</b></td><td>일하는 컴퓨터</td><td>잡을 실행하는 가상 머신. GitHub 가 제공(<code>ubuntu-latest</code> 등)하거나 직접 준비</td></tr>
+    <tr><td><b>액션 (Action)</b></td><td>시판 부품</td><td>다른 사람이 만든 재사용 가능한 스텝. 마켓플레이스에서 검색</td></tr>
+  </table>
+  <div class="warn">⚠ 잡마다 <b>새 러너</b>가 배정됩니다. 잡 A 에서 만든 파일은 잡 B 에 자동으로 넘어가지 않아요(아티팩트 섹션 참고).</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>용어를 내 프로젝트에 대입</b><span>이 저장소를 기준으로 GitHub Actions 의 워크플로, 이벤트, 잡, 스텝, 러너, 액션이 각각 무엇에 해당할지 예를 들어 표로 설명해줘. 아직 워크플로 파일은 만들지 말고 설명만 해줘.</span></li>
+      <li data-copy><b>기존 워크플로 구조 그리기</b><span>.github/workflows 안의 YAML 하나를 골라 이벤트, 잡, 스텝 구조를 텍스트 트리로 그려줘. 어떤 잡이 병렬이고 어떤 잡이 순서대로인지 표시해줘. 파일은 읽기만 하고 수정하지 마.</span></li>
+      <li data-copy><b>개념 퀴즈</b><span>방금 배운 워크플로, 잡, 스텝, 러너, 액션의 차이를 객관식 퀴즈 5개로 내줘. 한 문제씩 내고 내 답을 본 뒤 해설해줘. 저장소에는 접근하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="first">
+  <h2>3. 첫 워크플로 만들기</h2>
+  <p>워크플로는 저장소의 <code>.github/workflows/</code> 폴더에 <code>.yml</code> 파일로 둡니다. 파일을 push 하면 곧바로 동작합니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 130" width="860">
+    <g class="s">
+      <rect x="10" y="25" width="190" height="80" rx="10" fill="#fff" stroke="#475569"/>
+      <text x="105" y="52" text-anchor="middle" class="b" style="font-size:12.5px">① 파일 만들기</text>
+      <text x="105" y="74" text-anchor="middle" class="m">.github/workflows/</text>
+      <text x="105" y="90" text-anchor="middle" class="m">ci.yml</text>
+      <rect x="235" y="25" width="190" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="330" y="52" text-anchor="middle" class="b" style="font-size:12.5px">② 커밋 + push</text>
+      <text x="330" y="78" text-anchor="middle">git push</text>
+      <rect x="460" y="25" width="190" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/>
+      <text x="555" y="52" text-anchor="middle" class="b" style="font-size:12.5px">③ Actions 탭 열기</text>
+      <text x="555" y="78" text-anchor="middle">실행 중(노란 점)</text>
+      <rect x="685" y="25" width="165" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="767" y="52" text-anchor="middle" class="b" style="font-size:12.5px">④ 결과 확인</text>
+      <text x="767" y="78" text-anchor="middle">✔ 초록 / ✗ 빨강</text>
+    </g>
+    <path class="arr" d="M202 65 H233"/><path class="arr" d="M427 65 H458"/><path class="arr" d="M652 65 H683"/>
+  </svg>
+  <figcaption>파일 하나 만들고 push 하면, 저장소의 Actions 탭에서 실행 결과를 볼 수 있습니다.</figcaption>
+  </figure>
+
+<pre><code><span class="c"># .github/workflows/hello.yml</span>
+name: Hello CI              <span class="c"># Actions 탭에 보이는 이름</span>
+
+on: [push]                  <span class="c"># 언제: push 할 때마다</span>
+
+jobs:
+  hello:                    <span class="c"># 잡 이름(아무 이름)</span>
+    runs-on: ubuntu-latest  <span class="c"># 어디서: GitHub 가 빌려주는 리눅스 러너</span>
+    steps:
+      - name: 인사하기
+        run: echo "Hello, Actions!"
+      - name: 현재 위치 보기
+        run: pwd</code></pre>
+
+  <h3>조금 더 현실적인 예: Node.js 프로젝트 테스트</h3>
+<pre><code>name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4        <span class="c"># 저장소 코드를 러너로 내려받기</span>
+      - uses: actions/setup-node@v4      <span class="c"># Node.js 설치</span>
+        with:
+          node-version: 20
+      - run: npm ci                      <span class="c"># 의존성 설치</span>
+      - run: npm test                    <span class="c"># 테스트 실행</span></code></pre>
+
+  <div class="warn">⚠ <b>YAML 은 들여쓰기가 문법</b>입니다. 탭이 아닌 공백(보통 2칸)을 쓰고, 같은 단계의 줄은 맞춰 주세요. 리스트 항목은 <code>- </code> 로 시작합니다.</div>
+  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v4</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 사용법은 각 액션의 GitHub 저장소(또는 마켓플레이스 페이지)에서 확인하세요.</div>
+  <div class="tip">💡 <code>actions/checkout</code> 을 빼먹으면 러너에 내 코드가 없어서 <code>npm ci</code> 같은 명령이 실패합니다. 러너는 매번 "빈 컴퓨터"이기 때문입니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>첫 CI 워크플로 초안</b><span>이 저장소의 언어와 테스트 명령을 먼저 확인하고, push 와 pull_request 때 테스트만 돌리는 최소한의 GitHub Actions 워크플로를 .github/workflows/ci.yml 로 제안해줘. 파일을 만들기 전에 내용을 먼저 보여주고 내가 OK 하면 저장해줘. 배포 단계와 시크릿 사용은 넣지 말고, git push 는 하지 마.</span></li>
+      <li data-copy><b>YAML 문법 점검</b><span>.github/workflows 안의 YAML 파일들에서 들여쓰기·키 이름 오타·존재하지 않는 키가 없는지 읽기만 하고 점검해줘. 문제는 줄 번호와 함께 목록으로 보여주고, 파일은 내가 OK 하기 전에는 수정하지 마.</span></li>
+      <li data-copy><b>한 줄씩 해설</b><span>이 저장소의 .github/workflows/ci.yml 을 초보자 눈높이로 한 줄씩 주석 달듯 설명해줘. 설명만 하고 파일은 수정하지 마.</span></li>
+      <li data-copy><b>로컬 명령 먼저 확인</b><span>워크플로에 넣기 전에, 이 프로젝트의 설치·테스트 명령이 내 PC 에서 실제로 성공하는지 한 번만 실행해서 결과를 알려줘. 의존성 설치 외에 파일 삭제나 설정 변경은 하지 말고, 실패하면 원인만 설명해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="triggers">
+  <h2>4. 언제 실행할까: 트리거 (on)</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="20" width="170" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="47" class="m">push</text>
+      <rect x="10" y="74" width="170" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="101" class="m">pull_request</text>
+      <rect x="10" y="128" width="170" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="95" y="155" class="m">schedule (cron)</text>
+      <rect x="10" y="182" width="170" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="95" y="209" class="m">workflow_dispatch</text>
+    </g>
+    <path class="arr" d="M182 42 L318 100"/><path class="arr" d="M182 96 L318 110"/><path class="arr" d="M182 150 L318 125"/><path class="arr" d="M182 204 L318 135"/>
+    <path d="M320 80 H520 L450 120 V175 L390 195 V120 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="420" y="104" text-anchor="middle" class="b" style="font-size:12.5px">필터</text>
+    <text x="420" y="145" text-anchor="middle" class="s">branches</text>
+    <text x="420" y="162" text-anchor="middle" class="s">paths</text>
+    <path class="arr-g" d="M420 197 V215"/>
+    <rect x="320" y="216" width="200" height="28" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="420" y="235" text-anchor="middle" class="s">조건에 맞을 때만 워크플로 시작</text>
+    <rect x="590" y="40" width="260" height="170" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="720" y="66" text-anchor="middle" class="b">언제 쓰나요?</text>
+    <text x="606" y="94" class="s">push : 브랜치에 올릴 때 (배포)</text>
+    <text x="606" y="116" class="s">pull_request : 합치기 전 검사</text>
+    <text x="606" y="138" class="s">schedule : 매일 밤 점검</text>
+    <text x="606" y="160" class="s">workflow_dispatch : 수동 실행 버튼</text>
+    <text x="606" y="190" class="s" style="fill:#dc2626">cron 시간은 UTC 기준!</text>
+  </svg>
+  <figcaption>여러 이벤트 중 하나가 일어나도, 필터(브랜치·경로)에 맞아야 실제로 시작됩니다.</figcaption>
+  </figure>
+
+<pre><code>on:
+  push:
+    branches: [main]            <span class="c"># main 에 push 될 때만</span>
+    paths:
+      - "src/**"                <span class="c"># src 아래 파일이 바뀐 경우만</span>
+      - "package.json"
+  pull_request:
+    branches: [main]            <span class="c"># main 을 향한 PR 일 때</span>
+  schedule:
+    - cron: "0 0 * * 1"         <span class="c"># 매주 월요일 00:00 (UTC)</span>
+  workflow_dispatch:            <span class="c"># Actions 탭의 "Run workflow" 버튼</span>
+    inputs:
+      env_name:
+        description: "대상 환경"
+        required: true
+        default: "staging"</code></pre>
+
+  <table>
+    <tr><th>이벤트</th><th>시점</th><th>메모</th></tr>
+    <tr><td><code>push</code></td><td>커밋이 push 될 때</td><td><code>branches</code>, <code>tags</code>, <code>paths</code> 로 좁힘</td></tr>
+    <tr><td><code>pull_request</code></td><td>PR 열림·갱신 등</td><td>기본은 opened, synchronize, reopened</td></tr>
+    <tr><td><code>schedule</code></td><td>정해진 시간</td><td>UTC 기준, 기본 브랜치에서만 동작. 정확한 정각 보장은 아님</td></tr>
+    <tr><td><code>workflow_dispatch</code></td><td>사람이 수동 실행</td><td>입력값(<code>inputs</code>)을 받을 수 있음. 워크플로 파일이 기본 브랜치에 있어야 버튼이 보임</td></tr>
+    <tr><td><code>workflow_call</code></td><td>다른 워크플로가 호출</td><td>재사용 워크플로 섹션 참고</td></tr>
+  </table>
+  <div class="tip">💡 서울 오전 9시는 UTC 로 전날 24시(= 00:00)입니다. cron 을 쓸 때는 항상 <b>9시간 차이</b>를 계산하세요. 입력값은 <code>${{ inputs.env_name }}</code> 로 읽습니다.</div>
+  <div class="warn">⚠ <code>on: push</code> 와 <code>on: pull_request</code> 를 둘 다 필터 없이 쓰면, 같은 브랜치의 PR 에서 <b>같은 테스트가 두 번</b> 돕니다. push 는 <code>branches: [main]</code> 으로 좁히는 것이 흔한 방법입니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>트리거 설계 상담</b><span>우리 저장소에서 PR 때는 테스트만, main 에 합쳐질 때는 테스트+배포 준비를 하고 싶어. 이 요구에 맞는 on 설정을 YAML 로 제안해줘. 중복 실행이 생기지 않는지도 설명하고, 파일을 만들기 전에 내용을 보여준 뒤 내가 OK 하면 저장해줘. push 는 하지 마.</span></li>
+      <li data-copy><b>cron 시간 변환</b><span>한국 시간 매일 오전 3시에 도는 schedule 의 cron 식을 UTC 로 변환해서 알려줘. 계산 과정도 적고, 워크플로 파일은 수정하지 마.</span></li>
+      <li data-copy><b>경로 필터 점검</b><span>.github/workflows 의 워크플로에 paths 필터가 있는지 확인하고, 문서(.md)만 바뀌었을 때 불필요하게 CI 가 도는지 알려줘. 개선안은 diff 형태로 보여만 주고 파일은 내가 OK 하기 전에는 수정하지 마.</span></li>
+      <li data-copy><b>수동 실행 버튼 추가안</b><span>기존 워크플로에 workflow_dispatch 를 추가하고 환경 이름(staging/production 중 선택)을 입력받는 안을 제안해줘. 어떤 값이 어디서 쓰이는지 설명하고, 운영 배포는 이 입력만으로 실행되지 않게 수동 승인 단계를 포함해줘. 파일 저장 전 내 확인을 받아줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="jobs">
+  <h2>5. 잡과 스텝: 순서와 병렬</h2>
+  <p>잡은 <b>기본적으로 동시에(병렬)</b> 실행됩니다. 순서를 정하고 싶으면 <code>needs</code> 로 "이 잡이 끝나야 시작"을 지정합니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 240" width="860">
+    <g text-anchor="middle">
+      <rect x="20" y="30" width="150" height="56" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="55" class="b">lint</text><text x="95" y="73" class="s">코드 스타일 검사</text>
+      <rect x="20" y="110" width="150" height="56" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="135" class="b">test</text><text x="95" y="153" class="s">테스트</text>
+      <rect x="290" y="70" width="150" height="56" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="365" y="95" class="b">build</text><text x="365" y="113" class="s">needs: [lint, test]</text>
+      <rect x="560" y="70" width="150" height="56" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="635" y="95" class="b">deploy</text><text x="635" y="113" class="s">needs: build</text>
+    </g>
+    <path class="arr" d="M172 62 L288 90"/><path class="arr" d="M172 138 L288 108"/><path class="arr" d="M442 98 H558"/>
+    <text x="95" y="20" text-anchor="middle" class="s" style="fill:#2563eb">동시에 실행 (병렬)</text>
+    <rect x="740" y="60" width="110" height="76" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="795" y="86" text-anchor="middle" class="s">lint 나 test 가</text><text x="795" y="104" text-anchor="middle" class="s">실패하면</text><text x="795" y="122" text-anchor="middle" class="s">뒤는 건너뜀</text>
+    <text x="30" y="215" class="s">각 잡은 서로 다른 러너에서 실행 → 파일은 아티팩트로 전달</text>
+  </svg>
+  <figcaption>lint 와 test 는 동시에, build 는 둘이 성공한 뒤에, deploy 는 build 뒤에 실행됩니다.</figcaption>
+  </figure>
+
+<pre><code>jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10             <span class="c"># 무한 대기 방지</span>
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci &amp;&amp; npm test
+
+  build:
+    needs: [lint, test]             <span class="c"># 둘 다 성공해야 시작</span>
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci &amp;&amp; npm run build
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'   <span class="c"># main 일 때만</span>
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "배포 단계 (예시)"</code></pre>
+
+  <table>
+    <tr><th>키</th><th>역할</th></tr>
+    <tr><td><code>runs-on</code></td><td>실행할 러너. 예: <code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code></td></tr>
+    <tr><td><code>needs</code></td><td>먼저 끝나야 하는 잡 지정(순서 결정)</td></tr>
+    <tr><td><code>if</code></td><td>조건이 참일 때만 잡/스텝 실행. 예: <code>if: failure()</code> 는 앞이 실패했을 때</td></tr>
+    <tr><td><code>timeout-minutes</code></td><td>제한 시간 초과 시 취소</td></tr>
+    <tr><td><code>continue-on-error</code></td><td>이 스텝/잡이 실패해도 전체를 실패로 보지 않음</td></tr>
+    <tr><td><code>concurrency</code></td><td>같은 그룹의 실행을 하나로 제한. <code>cancel-in-progress: true</code> 로 이전 실행 취소</td></tr>
+  </table>
+  <div class="tip">💡 스텝의 <code>run</code> 이 여러 줄이면 <code>run: |</code> 뒤에 줄을 이어 쓰고, 스텝 하나가 실패하면 그 잡의 나머지 스텝은 (조건을 달지 않는 한) 건너뜁니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>잡 순서 설계</b><span>우리 프로젝트의 lint, 테스트, 빌드, 배포를 needs 로 연결한 잡 구조를 그림(텍스트 트리)과 YAML 로 제안해줘. 병렬로 돌릴 수 있는 것은 병렬로 하고, 배포 잡은 main 브랜치일 때만 실행되도록 해줘. 파일은 보여주기만 하고 내가 OK 하면 저장해줘. 실제 배포 명령은 넣지 마.</span></li>
+      <li data-copy><b>느린 파이프라인 진단</b><span>.github/workflows 의 워크플로를 읽고 잡을 병렬로 바꿀 수 있는 곳이나 불필요하게 순서가 묶인 needs 가 있는지 찾아줘. 개선안은 diff 로만 보여주고 파일은 수정하지 마.</span></li>
+      <li data-copy><b>중복 실행 취소 설정</b><span>같은 브랜치에 연속으로 push 했을 때 이전 실행이 자동 취소되도록 concurrency 설정을 추가하는 안을 보여줘. 배포 워크플로에는 취소 대신 순서대로 기다리는 쪽이 안전한지도 설명해줘. 저장 전 내 확인을 받아줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="actions">
+  <h2>6. 액션 가져다 쓰기 (uses)</h2>
+  <p>"코드 내려받기", "Node 설치" 같은 반복 작업은 남이 만든 <b>액션</b>을 <code>uses</code> 로 불러 씁니다. 부품 조립처럼요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 190" width="860">
+    <text x="30" y="40" class="m" style="font-size:15px">uses: actions/setup-node@v4</text>
+    <rect x="30" y="58" width="60" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="60" y="80" text-anchor="middle" class="s">uses</text>
+    <rect x="110" y="58" width="130" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="175" y="80" text-anchor="middle" class="s">소유자 (actions)</text>
+    <rect x="260" y="58" width="160" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="80" text-anchor="middle" class="s">저장소 (setup-node)</text>
+    <rect x="440" y="58" width="130" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="505" y="80" text-anchor="middle" class="s">버전 (@v4)</text>
+    <rect x="590" y="58" width="250" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="715" y="80" text-anchor="middle" class="s">with: 입력값 (node-version)</text>
+    <text x="30" y="130" class="s">• 버전 자리: 태그(@v4) 또는 커밋 SHA(@a1b2…). SHA 가 가장 안전하게 고정</text>
+    <text x="30" y="152" class="s">• 내 저장소 안의 액션은 ./.github/actions/이름 처럼 경로로 부름</text>
+    <text x="30" y="174" class="s">• 마켓플레이스(github.com/marketplace?type=actions)에서 검색</text>
+  </svg>
+  <figcaption>"누가 만든 · 무슨 액션 · 어느 버전 · 어떤 입력"을 한 줄로 지정합니다.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>자주 쓰는 액션</th><th>하는 일</th></tr>
+    <tr><td><code>actions/checkout</code></td><td>저장소 코드를 러너로 내려받기 (거의 모든 잡의 첫 스텝)</td></tr>
+    <tr><td><code>actions/setup-node</code>, <code>setup-python</code>, <code>setup-java</code></td><td>언어 런타임 설치 (캐시 옵션 제공)</td></tr>
+    <tr><td><code>actions/cache</code></td><td>의존성 같은 파일을 실행 사이에 보관</td></tr>
+    <tr><td><code>actions/upload-artifact</code>, <code>download-artifact</code></td><td>결과 파일 저장·잡 간 전달</td></tr>
+    <tr><td><code>docker/login-action</code>, <code>docker/build-push-action</code></td><td>레지스트리 로그인, 이미지 빌드·푸시</td></tr>
+  </table>
+
+<pre><code>steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-node@v4
+    with:
+      node-version: 20
+      cache: npm                 <span class="c"># 의존성 캐시를 자동 처리하는 옵션</span></code></pre>
+
+  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v4</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 입력값(<code>with</code>)은 반드시 각 액션 저장소의 README 에서 확인하세요.</div>
+  <div class="tip">💡 <code>actions/</code> 와 <code>docker/</code> 처럼 GitHub·Docker 가 직접 관리하는 액션은 비교적 믿을 만하지만, <b>모르는 개인이 만든 액션</b>은 코드를 한 번 읽어 보고 쓰세요. 자세한 내용은 보안 섹션에서 다룹니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>액션 사용처 목록</b><span>.github/workflows 안의 모든 uses 항목을 표로 모아줘. 액션 이름, 현재 버전 표기(태그/SHA), 어느 파일 몇 번째 줄인지 포함해줘. 읽기만 하고 파일은 수정하지 마.</span></li>
+      <li data-copy><b>필요한 액션 찾기</b><span>Python 프로젝트에서 의존성 설치와 pytest 실행에 필요한 액션과 스텝 구성을 제안해줘. 각 액션이 공식(actions/)인지 서드파티인지 구분하고, 버전은 내가 저장소에서 최신을 확인할 수 있도록 확인 필요라고 표시해줘. 파일은 만들지 말고 화면에만 보여줘.</span></li>
+      <li data-copy><b>액션 입력값 해설</b><span>이 워크플로의 with: 블록에 쓰인 각 입력값이 무슨 뜻인지 설명해줘. 확실하지 않은 입력값은 추측하지 말고 해당 액션의 README 확인이 필요하다고 알려줘. 파일은 수정하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="vars">
+  <h2>7. 값 다루기: env, vars, secrets, 컨텍스트</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 260" width="860">
+    <g text-anchor="middle">
+      <rect x="20" y="20" width="200" height="50" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="120" y="42" class="b" style="font-size:12.5px">env</text><text x="120" y="60" class="s">워크플로·잡·스텝 환경변수</text>
+      <rect x="20" y="82" width="200" height="50" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="120" y="104" class="b" style="font-size:12.5px">vars</text><text x="120" y="122" class="s">설정에 저장한 일반 변수</text>
+      <rect x="20" y="144" width="200" height="50" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="120" y="166" class="b" style="font-size:12.5px">secrets</text><text x="120" y="184" class="s">비밀 값 (로그에서 가려짐)</text>
+      <rect x="20" y="206" width="200" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="120" y="226" class="b" style="font-size:12.5px">github</text><text x="120" y="242" class="s">실행 정보 (브랜치, 작성자…)</text>
+    </g>
+    <path class="arr" d="M222 45 L338 115"/><path class="arr" d="M222 107 L338 125"/><path class="arr" d="M222 169 L338 135"/><path class="arr" d="M222 228 L338 145"/>
+    <rect x="340" y="95" width="200" height="70" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>
+    <text x="440" y="122" text-anchor="middle" class="m">${{ ... }}</text>
+    <text x="440" y="144" text-anchor="middle" class="s">표현식으로 꺼내 쓰기</text>
+    <path class="arr" d="M542 130 H618"/>
+    <rect x="620" y="95" width="220" height="70" rx="12" fill="#fef3c7" stroke="#d97706"/>
+    <text x="730" y="122" text-anchor="middle" class="b">스텝 실행</text>
+    <text x="730" y="144" text-anchor="middle" class="s">with / env / run 에서 사용</text>
+    <text x="620" y="205" class="s" style="fill:#dc2626">secrets 는 echo 로 출력하지 않기</text>
+    <text x="620" y="225" class="s" style="fill:#dc2626">(가려지긴 하지만 가공하면 새어 나갈 수 있음)</text>
+  </svg>
+  <figcaption>값이 어디 저장되어 있든 <code>${{ }}</code> 표현식으로 꺼내 스텝에 전달합니다.</figcaption>
+  </figure>
+
+<pre><code>env:
+  APP_ENV: staging                       <span class="c"># 워크플로 전체에서 쓰는 환경변수</span>
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 실행 정보 보기
+        run: |
+          echo "브랜치: ${{ github.ref_name }}"
+          echo "작성자: ${{ github.actor }}"
+          echo "환경: $APP_ENV"
+      - name: 설정에 저장한 변수 사용
+        run: echo "리전: ${{ vars.DEPLOY_REGION }}"
+      - name: 비밀 값 전달 (출력은 하지 않음)
+        env:
+          API_TOKEN: ${{ secrets.MY_API_TOKEN }}   <span class="c"># 더미 이름 예시</span>
+        run: ./call-api.sh                          <span class="c"># 스크립트 안에서 $API_TOKEN 사용</span></code></pre>
+
+  <table>
+    <tr><th>저장 위치</th><th>어디서 설정?</th><th>용도</th></tr>
+    <tr><td><code>vars.이름</code></td><td>저장소 Settings → Secrets and variables → Actions → Variables</td><td>리전, 앱 이름처럼 숨길 필요 없는 설정</td></tr>
+    <tr><td><code>secrets.이름</code></td><td>같은 메뉴의 Secrets (저장 후에는 값을 다시 볼 수 없음)</td><td>토큰, 비밀번호, 키</td></tr>
+    <tr><td><code>secrets.GITHUB_TOKEN</code></td><td>실행마다 GitHub 가 자동 발급</td><td>저장소 API 호출, GHCR 로그인. 권한은 <code>permissions</code> 로 조절</td></tr>
+  </table>
+  <h3>스텝 결과를 다음 스텝으로 넘기기</h3>
+<pre><code>- id: ver
+  run: echo "version=1.2.3" &gt;&gt; "$GITHUB_OUTPUT"
+- run: echo "버전은 ${{ steps.ver.outputs.version }}"</code></pre>
+  <div class="danger">🚫 비밀 값을 YAML 에 직접 쓰거나 <code>echo ${{ secrets.X }}</code> 로 출력하지 마세요. 저장소가 공개라면 누구나 읽습니다. 실수로 올렸다면 <b>그 키는 즉시 폐기하고 새로 발급</b>해야 합니다.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>하드코딩된 비밀 탐지</b><span>.github/workflows 안에 토큰·비밀번호·키처럼 보이는 문자열이 직접 적혀 있는지 읽기만 하고 찾아줘. 발견해도 값을 그대로 출력하지 말고 파일명, 줄 번호, 앞 4글자만 알려줘. 파일은 수정하지 마.</span></li>
+      <li data-copy><b>시크릿 목록 설계</b><span>우리 배포에 필요한 값들을 secrets 로 둘지 vars 로 둘지 표로 분류해줘. 이름은 대문자 스네이크 케이스 더미로만 제안하고, 실제 값은 묻거나 만들지 마. 저장소 설정은 내가 직접 할 테니 변경하지 마.</span></li>
+      <li data-copy><b>컨텍스트 값 확인용 스텝</b><span>github 컨텍스트의 ref_name, actor, event_name, sha 를 출력하는 디버깅용 스텝을 제안해줘. secrets 는 절대 출력하지 않게 하고, 파일은 보여주기만 한 뒤 내가 OK 하면 저장해줘.</span></li>
+      <li data-copy><b>스텝 간 값 전달</b><span>빌드 스텝에서 만든 버전 문자열을 다음 스텝에서 쓰도록 GITHUB_OUTPUT 을 이용한 예를 이 워크플로에 맞게 제안해줘. 변경안을 diff 로 먼저 보여주고 내가 OK 하기 전에는 수정하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="speed">
+  <h2>8. 빠르게: 캐시, 아티팩트, 매트릭스</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <text x="215" y="20" text-anchor="middle" class="b">캐시 (같은 파일 재사용)</text>
+    <g text-anchor="middle">
+      <rect x="10" y="35" width="130" height="50" rx="10" fill="#fff" stroke="#475569"/><text x="75" y="58" class="b" style="font-size:12.5px">키 계산</text><text x="75" y="75" class="s">lock 파일 해시</text>
+      <rect x="190" y="35" width="110" height="50" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="245" y="58" class="b" style="font-size:12.5px">hit</text><text x="245" y="75" class="s">복원 → 빠름</text>
+      <rect x="190" y="100" width="110" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="245" y="123" class="b" style="font-size:12.5px">miss</text><text x="245" y="140" class="s">설치 후 저장</text>
+    </g>
+    <path class="arr-g" d="M142 52 H188"/><path class="arr" d="M142 72 L188 118"/>
+    <line x1="430" y1="15" x2="430" y2="265" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <text x="645" y="20" text-anchor="middle" class="b">매트릭스 (조합마다 잡 자동 생성)</text>
+    <g text-anchor="middle">
+      <rect x="450" y="35" width="120" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="510" y="62" class="s">ubuntu / node 18</text>
+      <rect x="580" y="35" width="120" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="640" y="62" class="s">ubuntu / node 20</text>
+      <rect x="710" y="35" width="130" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="775" y="62" class="s">ubuntu / node 22</text>
+      <rect x="450" y="89" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="510" y="116" class="s">windows / node 18</text>
+      <rect x="580" y="89" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="640" y="116" class="s">windows / node 20</text>
+      <rect x="710" y="89" width="130" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="775" y="116" class="s">windows / node 22</text>
+    </g>
+    <text x="645" y="160" text-anchor="middle" class="s">2 OS × 3 버전 = 6개 잡이 병렬 실행</text>
+    <line x1="10" y1="185" x2="850" y2="185" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <text x="430" y="205" text-anchor="middle" class="b">아티팩트 (잡 사이 파일 전달)</text>
+    <g text-anchor="middle">
+      <rect x="120" y="220" width="170" height="44" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="205" y="247" class="s">build 잡: upload-artifact</text>
+      <rect x="360" y="220" width="140" height="44" rx="10" fill="#fff" stroke="#475569"/><text x="430" y="247" class="s">📦 dist/ 보관</text>
+      <rect x="570" y="220" width="190" height="44" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="665" y="247" class="s">deploy 잡: download-artifact</text>
+    </g>
+    <path class="arr" d="M292 242 H358"/><path class="arr" d="M502 242 H568"/>
+  </svg>
+  <figcaption>캐시는 "같은 잡을 다시 빨리", 매트릭스는 "여러 조합을 한 번에", 아티팩트는 "잡 사이에 파일 전달"입니다.</figcaption>
+  </figure>
+
+<pre><code>jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false                  <span class="c"># 하나 실패해도 나머지는 계속</span>
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: actions/upload-artifact@v4   <span class="c"># 결과물 보관</span>
+        with:
+          name: test-report-${{ matrix.os }}-${{ matrix.node }}
+          path: reports/</code></pre>
+  <div class="warn">⚠ 매트릭스는 조합 수만큼 <b>실행 시간(분)</b>을 씁니다. 비공개 저장소에서는 계정의 무료 사용량·요금 정책(버전·플랜에 따라 다름)을 확인하세요. 특히 Windows·macOS 러너는 더 많이 계산될 수 있습니다.</div>
+  <div class="tip">💡 캐시 키는 보통 <code>package-lock.json</code> 같은 잠금 파일 해시로 만듭니다. 파일이 바뀌면 키가 달라져 자동으로 새 캐시가 만들어집니다. 아티팩트 이름은 잡마다 겹치지 않게 지으세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>캐시 적용 제안</b><span>이 프로젝트의 의존성 설치 스텝에 캐시를 적용하는 가장 간단한 방법을 제안해줘. 액션 옵션(cache)을 쓸 수 있으면 그 방법을 먼저 알려주고, 변경은 diff 로만 보여줘. 내가 OK 하기 전에는 파일을 수정하지 마.</span></li>
+      <li data-copy><b>매트릭스 범위 정하기</b><span>우리 라이브러리가 지원하는 런타임 버전을 package.json 등에서 확인해서 matrix 조합안을 만들어줘. 조합 수와 대략적인 실행 시간 증가를 함께 알려주고, 불필요한 조합은 빼도 되는지 의견을 줘. 파일 저장은 내 확인 후에만 해줘.</span></li>
+      <li data-copy><b>아티팩트로 전달할 파일 고르기</b><span>build 잡에서 만든 결과물을 deploy 잡에 넘기려면 어떤 폴더를 upload-artifact 해야 하는지 이 저장소의 빌드 설정을 읽고 알려줘. 비밀이 들어갈 수 있는 파일(.env 등)은 제외하도록 path 를 정해줘. 수정은 하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="docker">
+  <h2>9. 도커 이미지 빌드하고 GHCR 에 올리기</h2>
+  <p>GHCR(GitHub Container Registry, <code>ghcr.io</code>)은 GitHub 가 제공하는 이미지 보관소입니다. 개념은 <a href="docker-guide.html">Docker 가이드</a>를 먼저 보면 쉽습니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 150" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="30" width="140" height="80" rx="10" fill="#fff" stroke="#475569"/><text x="80" y="58" class="b" style="font-size:12.5px">① checkout</text><text x="80" y="80" class="s">Dockerfile 확보</text>
+      <rect x="180" y="30" width="140" height="80" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="250" y="58" class="b" style="font-size:12.5px">② 로그인</text><text x="250" y="80" class="s">ghcr.io</text>
+      <rect x="350" y="30" width="140" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="420" y="58" class="b" style="font-size:12.5px">③ 빌드</text><text x="420" y="80" class="s">docker build</text>
+      <rect x="520" y="30" width="140" height="80" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="590" y="58" class="b" style="font-size:12.5px">④ 테스트</text><text x="590" y="80" class="s">컨테이너 확인</text>
+      <rect x="690" y="30" width="160" height="80" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="770" y="58" class="b" style="font-size:12.5px">⑤ push</text><text x="770" y="80" class="s">main 일 때만</text>
+    </g>
+    <path class="arr" d="M152 70 H178"/><path class="arr" d="M322 70 H348"/><path class="arr" d="M492 70 H518"/><path class="arr" d="M662 70 H688"/>
+  </svg>
+  <figcaption>빌드와 테스트는 PR 에서도 하고, 레지스트리에 올리는 push 는 main 에서만 하는 것이 흔한 구성입니다.</figcaption>
+  </figure>
+
+<pre><code>name: Docker
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write                       <span class="c"># GHCR 에 올리려면 필요</span>
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'     <span class="c"># PR 에선 로그인·push 안 함</span>
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ghcr.io/my-org/my-app:${{ github.sha }}   <span class="c"># 소문자로 쓸 것</span></code></pre>
+  <table>
+    <tr><th>항목</th><th>설명</th></tr>
+    <tr><td>이미지 이름</td><td><code>ghcr.io/소유자/이름:태그</code>. 소유자·이름은 <b>소문자</b>여야 함</td></tr>
+    <tr><td>태그</td><td><code>latest</code> 대신 커밋 SHA 나 버전을 함께 붙이면 "어느 코드로 만든 이미지인지" 추적 가능</td></tr>
+    <tr><td>인증</td><td>따로 비밀번호를 만들 필요 없이 자동 발급되는 <code>GITHUB_TOKEN</code> 사용(권한 <code>packages: write</code> 필요)</td></tr>
+  </table>
+  <div class="warn">⚠ 액션 버전(<code>@v3</code>, <code>@v6</code>)은 작성 시점 예시입니다. 최신 버전과 입력값은 각 액션 저장소에서 확인하세요. 패키지의 공개/비공개 및 저장소 연결 설정은 GHCR 패키지 설정에서 따로 관리됩니다.</div>
+  <div class="tip">💡 이미지 안에 비밀 값을 굽지 마세요(<code>COPY .env</code> 금지). 비밀은 실행할 때 환경변수로 주입합니다. 관련 개념: <a href="docker-guide.html">Docker 가이드</a>.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>이미지 빌드 워크플로 초안</b><span>이 저장소의 Dockerfile 을 읽고, PR 에서는 빌드만 하고 main 에서만 GHCR 에 push 하는 워크플로를 제안해줘. permissions 는 필요한 최소만 쓰고, 이미지 이름은 소문자로 해줘. 파일을 만들기 전에 내용을 보여주고 내가 OK 하면 저장해줘. 실제 push 나 배포는 하지 마.</span></li>
+      <li data-copy><b>Dockerfile 비밀 점검</b><span>Dockerfile 과 .dockerignore 를 읽고 .env, 키 파일, 토큰이 이미지에 들어갈 위험이 있는지 점검해줘. 값 자체는 출력하지 말고 파일명과 줄 번호만 알려줘. 수정은 제안만 하고 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>태그 전략 상담</b><span>우리 팀에 맞는 이미지 태그 규칙(커밋 SHA, 버전 태그, latest 사용 여부)을 장단점과 함께 제안해줘. 어떤 태그를 언제 붙일지 표로 보여주고 워크플로 수정은 하지 마.</span></li>
+      <li data-copy><b>빌드 실패 원인 분석</b><span>GHCR push 단계에서 denied 또는 권한 오류가 나는 경우의 대표 원인(permissions, 패키지 권한, 대문자 이름, 포크 PR)을 점검 순서대로 정리해줘. 실제 로그를 붙여 줄 테니 그것을 보고 원인 후보를 좁혀줘. 토큰 값은 요구하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="deploy">
+  <h2>10. 배포: environments 와 수동 승인</h2>
+  <p>테스트와 달리 <b>운영 배포는 되돌리기 어렵습니다.</b> GitHub 의 <b>환경(environment)</b> 기능으로 "승인자가 OK 해야 진행" 같은 안전문을 둘 수 있습니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 220" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="60" width="120" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="70" y="90" class="b" style="font-size:12.5px">PR 합침</text><text x="70" y="110" class="s">main 에 push</text>
+      <rect x="160" y="60" width="120" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="220" y="90" class="b" style="font-size:12.5px">CI</text><text x="220" y="110" class="s">테스트·빌드</text>
+      <rect x="310" y="60" width="130" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="375" y="90" class="b" style="font-size:12.5px">staging</text><text x="375" y="110" class="s">자동 배포</text>
+      <rect x="470" y="40" width="130" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="535" y="72" class="b" style="font-size:12.5px">🔒 승인 대기</text><text x="535" y="94" class="s">Required</text><text x="535" y="110" class="s">reviewers 가</text><text x="535" y="126" class="s">Approve 클릭</text>
+      <rect x="630" y="60" width="130" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="695" y="90" class="b" style="font-size:12.5px">production</text><text x="695" y="110" class="s">배포 실행</text>
+      <rect x="780" y="60" width="70" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="815" y="100" class="b" style="font-size:12.5px">✔ 완료</text>
+    </g>
+    <path class="arr" d="M132 95 H158"/><path class="arr" d="M282 95 H308"/><path class="arr" d="M442 95 H468"/><path class="arr" d="M602 95 H628"/><path class="arr" d="M762 95 H778"/>
+    <text x="30" y="190" class="s">승인자·대기 시간·허용 브랜치는 저장소 Settings → Environments 에서 설정 (코드가 아니라 저장소 설정)</text>
+  </svg>
+  <figcaption>staging 은 자동, production 은 지정한 사람이 승인해야 이어집니다.</figcaption>
+  </figure>
+
+<pre><code>jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "staging 에 배포 (예시)"
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production         <span class="c"># 이 환경에 승인 규칙이 있으면 여기서 멈춰 대기</span>
+    concurrency: production-deploy  <span class="c"># 동시에 두 번 배포되지 않게</span>
+    steps:
+      - run: echo "production 에 배포 (예시)"</code></pre>
+
+  <table>
+    <tr><th>환경 기능</th><th>효과</th></tr>
+    <tr><td>Required reviewers</td><td>지정한 사람이 승인해야 잡이 시작</td></tr>
+    <tr><td>환경별 secrets / vars</td><td>같은 이름(예: <code>API_URL</code>)에 환경마다 다른 값을 둘 수 있음</td></tr>
+    <tr><td>배포 브랜치 제한</td><td>main 에서만 production 배포 허용 등</td></tr>
+  </table>
+  <div class="warn">⚠ 환경 보호 규칙(승인자 등)을 쓸 수 있는 범위는 저장소 공개 여부와 요금제에 따라 다를 수 있습니다. 사용 가능 여부는 공식 문서(docs.github.com/actions)에서 확인하세요.</div>
+  <div class="danger">🚫 <b>운영 배포는 반드시 사람의 승인 뒤에.</b> "main 에 합치면 자동으로 운영까지" 는 테스트가 충분히 탄탄해지기 전에는 위험합니다. AI 가 만든 배포 워크플로도 실제 배포 전에 사람이 읽고 확인하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>배포 파이프라인 초안</b><span>CI 통과 후 staging 은 자동, production 은 environment 승인을 거치는 배포 워크플로 구조를 제안해줘. 실제 배포 명령은 echo 자리표시자로만 쓰고, 어떤 값이 secrets 로 필요한지 이름만(더미) 알려줘. 파일은 만들기 전에 내용을 보여주고 내가 OK 하면 저장해줘. 배포 실행과 git push 는 하지 마.</span></li>
+      <li data-copy><b>승인 설정 체크리스트</b><span>GitHub 저장소 Settings 에서 production 환경에 승인자, 브랜치 제한, 환경 secrets 를 설정하는 순서를 체크리스트로 만들어줘. 설정은 내가 직접 할 것이므로 저장소를 변경하는 명령은 실행하지 마.</span></li>
+      <li data-copy><b>배포 안전성 리뷰</b><span>.github/workflows 의 배포 워크플로를 읽고, 승인 없이 운영에 나갈 수 있는 경로가 있는지, 동시에 두 번 배포될 수 있는지, 롤백 방법이 있는지 점검해줘. 지적 사항만 목록으로 주고 파일은 수정하지 마.</span></li>
+      <li data-copy><b>롤백 절차 문서화</b><span>배포가 잘못됐을 때 이전 버전(이미지 태그 또는 이전 커밋)으로 되돌리는 절차를 우리 워크플로 기준으로 단계별 문서로 정리해줘. 문서는 화면에만 보여주고, 실제 되돌리기 명령은 실행하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="reuse">
+  <h2>11. 재사용: 재사용 워크플로와 컴포지트 액션</h2>
+  <p>같은 단계를 여러 저장소·워크플로에 복사해 붙이면 고칠 때 전부 따로 고쳐야 합니다. 한 번 만들어 <b>불러 쓰는</b> 방법이 두 가지 있습니다.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 250" width="860">
+    <text x="215" y="20" text-anchor="middle" class="b">재사용 워크플로 (잡 단위)</text>
+    <g text-anchor="middle">
+      <rect x="20" y="40" width="160" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="100" y="66" class="b" style="font-size:12.5px">호출하는 쪽</text><text x="100" y="86" class="s">jobs.x.uses</text>
+      <rect x="250" y="40" width="170" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="335" y="66" class="b" style="font-size:12.5px">호출되는 쪽</text><text x="335" y="86" class="s">on: workflow_call</text>
+    </g>
+    <path class="arr" d="M182 62 H248"/><path class="arr-g dash" d="M248 82 H182"/>
+    <text x="215" y="125" text-anchor="middle" class="s">with 로 입력 전달 / outputs 로 결과 반환</text>
+    <line x1="440" y1="15" x2="440" y2="235" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <text x="650" y="20" text-anchor="middle" class="b">컴포지트 액션 (스텝 단위)</text>
+    <g text-anchor="middle">
+      <rect x="470" y="40" width="160" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="550" y="66" class="b" style="font-size:12.5px">호출하는 쪽</text><text x="550" y="86" class="s">steps: - uses</text>
+      <rect x="680" y="40" width="165" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="762" y="66" class="b" style="font-size:12.5px">action.yml</text><text x="762" y="86" class="s">runs: composite</text>
+    </g>
+    <path class="arr" d="M632 70 H678"/>
+    <text x="650" y="125" text-anchor="middle" class="s">여러 스텝을 하나의 스텝처럼 묶어서 사용</text>
+    <rect x="20" y="160" width="810" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="40" y="188" class="s">고르는 기준: "잡 전체(러너 포함)를 재사용" → 재사용 워크플로 / "스텝 몇 개를 한 줄로" → 컴포지트 액션</text>
+    <text x="40" y="210" class="s">둘 다 같은 저장소 안(./경로)에서 시작하고, 필요하면 다른 저장소로 옮길 수 있어요</text>
+  </svg>
+  <figcaption>재사용 워크플로는 "잡 단위", 컴포지트 액션은 "스텝 단위" 부품입니다.</figcaption>
+  </figure>
+
+  <div class="grid2">
+<div>
+<pre><code><span class="c"># .github/workflows/test-reusable.yml</span>
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: "20"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - run: npm ci &amp;&amp; npm test</code></pre>
+</div>
+<div>
+<pre><code><span class="c"># .github/workflows/ci.yml (호출하는 쪽)</span>
+on: [pull_request]
+
+jobs:
+  call-test:
+    uses: ./.github/workflows/test-reusable.yml
+    with:
+      node-version: "22"
+    <span class="c"># 비밀이 필요하면 secrets: 로 전달하거나</span>
+    <span class="c"># 같은 조직 안에서 secrets: inherit</span></code></pre>
+</div>
+  </div>
+
+<pre><code><span class="c"># .github/actions/setup-app/action.yml  (컴포지트 액션)</span>
+name: Setup app
+description: Node 설치와 의존성 설치
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - run: npm ci
+      shell: bash                 <span class="c"># 컴포지트의 run 스텝에는 shell 이 필수</span>
+
+<span class="c"># 호출: (checkout 이후에) steps 안에서</span>
+<span class="c">#   - uses: ./.github/actions/setup-app</span></code></pre>
+  <div class="warn">⚠ 로컬 경로(<code>./.github/actions/...</code>)로 액션을 쓰려면 <b>먼저 <code>actions/checkout</code> 으로 코드를 내려받아야</b> 합니다. 액션 버전 숫자는 작성 시점 예시이니 최신 버전은 각 저장소에서 확인하세요.</div>
+  <div class="tip">💡 재사용 워크플로를 다른 저장소에서 쓸 때는 <code>owner/repo/.github/workflows/파일.yml@main</code> 형식으로 부릅니다. 접근 권한·공개 범위 조건이 있으니 공식 문서를 확인하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>중복 찾기</b><span>.github/workflows 의 여러 파일에서 거의 똑같이 반복되는 스텝이나 잡을 찾아서 표로 정리해줘. 각각 재사용 워크플로로 묶을지 컴포지트 액션으로 묶을지 추천 이유와 함께 알려줘. 파일은 읽기만 하고 수정하지 마.</span></li>
+      <li data-copy><b>재사용 워크플로 분리안</b><span>중복된 테스트 잡을 workflow_call 기반 재사용 워크플로로 분리하는 변경안을 diff 로 보여줘. inputs 와 secrets 가 무엇이 필요한지 설명하고, 파일은 내가 OK 하기 전에는 만들거나 수정하지 마. push 도 하지 마.</span></li>
+      <li data-copy><b>컴포지트 액션 만들기</b><span>반복되는 환경 준비 스텝(런타임 설치 + 의존성 설치)을 .github/actions 아래 컴포지트 액션으로 만드는 안을 보여줘. run 스텝의 shell 지정과 checkout 순서 주의점도 설명해줘. 저장 전 내 확인을 받아줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="security">
+  <h2>12. 보안: 최소 권한과 서드파티 주의</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 280" width="860">
+    <text x="215" y="20" text-anchor="middle" class="b">① 권한은 필요한 만큼만</text>
+    <rect x="20" y="35" width="390" height="95" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="40" y="62" class="m">permissions:</text>
+    <text x="60" y="82" class="m">contents: read</text>
+    <text x="60" y="102" class="m">packages: write   # 필요한 것만 추가</text>
+    <text x="40" y="122" class="s" style="fill:#16a34a">GITHUB_TOKEN 이 탈취돼도 피해 범위가 작아요</text>
+
+    <line x1="430" y1="15" x2="430" y2="265" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <text x="645" y="20" text-anchor="middle" class="b">② 포크에서 온 PR 은 낯선 사람의 코드</text>
+    <g text-anchor="middle">
+      <rect x="450" y="40" width="130" height="50" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="515" y="63" class="b" style="font-size:12.5px">외부 포크 PR</text><text x="515" y="80" class="s">낯선 코드</text>
+      <rect x="640" y="40" width="200" height="50" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="740" y="63" class="b" style="font-size:12.5px">pull_request</text><text x="740" y="80" class="s">secrets 없음 · 읽기 전용</text>
+    </g>
+    <path class="arr-g" d="M582 65 H638"/>
+    <g text-anchor="middle">
+      <rect x="450" y="110" width="130" height="50" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="515" y="133" class="b" style="font-size:12.5px">외부 포크 PR</text><text x="515" y="150" class="s">낯선 코드</text>
+      <rect x="640" y="110" width="200" height="50" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="740" y="133" class="b" style="font-size:12.5px">pull_request_target</text><text x="740" y="150" class="s">secrets · 쓰기 권한 있음</text>
+    </g>
+    <path class="arr-r" d="M582 135 H638"/>
+    <text x="645" y="188" text-anchor="middle" class="s" style="fill:#dc2626">여기서 PR 코드를 checkout 해 실행하면 위험!</text>
+    <rect x="20" y="170" width="390" height="95" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="40" y="196" class="b">③ 서드파티 액션 = 내 시크릿을 만지는 남의 코드</text>
+    <text x="40" y="220" class="s">• 태그(@v1)는 나중에 다른 코드로 바뀔 수 있음</text>
+    <text x="40" y="240" class="s">• 신뢰하는 액션은 커밋 SHA 로 고정</text>
+    <text x="40" y="258" class="s">• 공식·검증된 제작자 위주로, 코드 한 번 읽기</text>
+  </svg>
+  <figcaption>권한은 좁게, 외부 코드와 시크릿은 분리하고, 가져다 쓰는 액션은 신뢰할 수 있는 것만 고정해 씁니다.</figcaption>
+  </figure>
+
+<pre><code><span class="c"># 워크플로 맨 위에 두면 모든 잡의 기본 권한이 이것으로 제한됨</span>
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:               <span class="c"># 이 잡만 더 필요하면 잡 단위로 추가</span>
+      contents: read
+      packages: write
+    steps:
+      <span class="c"># 커밋 SHA 로 고정 (아래 SHA 는 더미 예시)</span>
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567  <span class="c"># v4</span></code></pre>
+
+  <table>
+    <tr><th>위험</th><th>대응</th></tr>
+    <tr><td>토큰 권한 과다</td><td>최상단 <code>permissions</code> 로 최소화(저장소 기본 설정도 읽기 전용으로 낮출 수 있음)</td></tr>
+    <tr><td>서드파티 액션 변조</td><td>신뢰하는 액션은 SHA 고정, 업데이트는 PR 로 검토 (Dependabot 으로 액션 업데이트 알림 가능)</td></tr>
+    <tr><td>포크 PR 과 secrets</td><td><code>pull_request</code> 는 포크에게 secrets 를 주지 않음. 이 보호를 우회하지 말 것</td></tr>
+    <tr><td><code>pull_request_target</code></td><td>기본 브랜치 컨텍스트에서 secrets 와 함께 실행됨. PR 의 코드를 checkout·실행하는 구성은 피하기</td></tr>
+    <tr><td>스크립트 주입</td><td>PR 제목·브랜치명 같은 외부 입력을 <code>run</code> 에 <code>${{ }}</code> 로 직접 끼워 넣지 말고 환경변수로 받아 쓰기</td></tr>
+  </table>
+  <div class="danger">🚫 <code>pull_request_target</code> 이나 <code>workflow_run</code> 으로 <b>외부 PR 코드를 checkout 하여 빌드·테스트까지 돌리면</b> 외부인이 시크릿을 훔칠 수 있습니다. 꼭 써야 한다면 공식 문서의 보안 강화(Security hardening) 안내를 먼저 읽으세요.</div>
+  <div class="warn">⚠ 작성 시점 기준 설명입니다. 기본 권한·포크 PR 승인 정책 등은 GitHub 정책 변경에 따라 달라질 수 있으니 공식 문서(docs.github.com/actions)에서 확인하세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>워크플로 보안 점검</b><span>.github/workflows 의 모든 파일에서 permissions 가 없는 곳, pull_request_target 사용, 외부 입력(github.event.* 의 제목·브랜치명)을 run 에 직접 넣는 곳, SHA 로 고정되지 않은 서드파티 액션을 찾아 위험도 순으로 표로 정리해줘. 읽기만 하고 수정하지 마. 시크릿 값은 출력하지 마.</span></li>
+      <li data-copy><b>최소 권한 적용안</b><span>각 워크플로가 실제로 필요한 permissions 를 분석해서 최소 권한 설정을 diff 로 제안해줘. 어떤 스텝이 어떤 권한을 쓰는지 이유도 적어줘. 파일은 내가 OK 하기 전에는 수정하지 말고, push 도 하지 마.</span></li>
+      <li data-copy><b>포크 PR 정책 상담</b><span>우리 저장소가 공개이고 외부 기여자의 PR 이 올 수 있다고 가정하고, 안전한 CI 구성 원칙을 체크리스트로 만들어줘. 어떤 이벤트를 쓰면 안 되는지 이유와 함께 설명하고, 저장소 설정은 변경하지 마.</span></li>
+      <li data-copy><b>SHA 고정 계획</b><span>우리가 쓰는 서드파티 액션 목록을 만들고, 각각 SHA 고정이 필요한지 판단 기준과 함께 정리해줘. SHA 값은 지어내지 말고 내가 각 저장소에서 확인해 알려줄 자리표시자로 남겨줘. 파일 수정은 하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="cheat">
+  <h2>13. 디버깅 · 치트시트 · 문제 해결</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 200" width="860">
+    <rect x="300" y="10" width="260" height="40" rx="20" fill="#1f2430"/>
+    <text x="430" y="36" text-anchor="middle" class="w">워크플로가 이상해요</text>
+    <path class="arr" d="M360 50 L150 90"/><path class="arr" d="M430 50 V90"/><path class="arr" d="M500 50 L710 90"/>
+    <g text-anchor="middle">
+      <rect x="40" y="92" width="220" height="44" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="150" y="119" class="s">아예 시작 안 함</text>
+      <rect x="320" y="92" width="220" height="44" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="430" y="119" class="s">중간에 빨간 ✗</text>
+      <rect x="600" y="92" width="220" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="710" y="119" class="s">로컬은 되는데 여기서만 실패</text>
+      <rect x="40" y="148" width="220" height="44" rx="10" fill="#fff" stroke="#d97706"/><text x="150" y="167" class="s">on·필터·파일 위치·YAML</text><text x="150" y="183" class="s">문법 확인</text>
+      <rect x="320" y="148" width="220" height="44" rx="10" fill="#fff" stroke="#dc2626"/><text x="430" y="167" class="s">실패 스텝을 펼쳐</text><text x="430" y="183" class="s">로그 읽기</text>
+      <rect x="600" y="148" width="220" height="44" rx="10" fill="#fff" stroke="#7c3aed"/><text x="710" y="167" class="s">러너 환경 차이(버전·경로·</text><text x="710" y="183" class="s">시크릿·checkout)</text>
+    </g>
+    <path class="arr" d="M150 138 V146"/><path class="arr" d="M430 138 V146"/><path class="arr" d="M710 138 V146"/>
+  </svg>
+  <figcaption>증상을 세 갈래로 나누면 어디부터 볼지 정해집니다.</figcaption>
+  </figure>
+
+  <h3>디버깅 방법</h3>
+  <table>
+    <tr><th>방법</th><th>설명</th></tr>
+    <tr><td>로그 읽기</td><td>저장소 Actions 탭 → 실행 선택 → 잡 → 빨간 스텝을 펼침. 맨 아래 에러 메시지부터 읽기</td></tr>
+    <tr><td>다시 실행</td><td>실행 화면의 Re-run jobs (실패한 잡만 또는 전체). 디버그 로깅 체크 옵션이 있으면 켜서 자세한 로그 확인</td></tr>
+    <tr><td>디버그 로그</td><td>저장소 Secrets/Variables 에 <code>ACTIONS_STEP_DEBUG</code> = <code>true</code> 를 두면 더 자세한 로그를 출력</td></tr>
+    <tr><td>요약 남기기</td><td>스텝에서 <code>$GITHUB_STEP_SUMMARY</code> 파일에 마크다운을 쓰면 실행 요약 화면에 표시</td></tr>
+    <tr><td>로컬 검증 (선택)</td><td><code>act</code> 같은 서드파티 도구로 워크플로를 내 PC 의 도커에서 흉내 낼 수 있음. 완전히 같지는 않으니 참고용으로만</td></tr>
+  </table>
+
+  <h3>자주 쓰는 키 치트시트</h3>
+  <table>
+    <tr><th>키</th><th>용도</th><th>예</th></tr>
+    <tr><td><code>on</code></td><td>트리거</td><td><code>on: [push]</code></td></tr>
+    <tr><td><code>jobs.&lt;id&gt;.runs-on</code></td><td>러너 선택</td><td><code>ubuntu-latest</code></td></tr>
+    <tr><td><code>needs</code></td><td>잡 순서</td><td><code>needs: [lint, test]</code></td></tr>
+    <tr><td><code>if</code></td><td>조건</td><td><code>if: github.ref == 'refs/heads/main'</code></td></tr>
+    <tr><td><code>uses</code> / <code>with</code></td><td>액션 호출 / 입력</td><td><code>uses: actions/checkout@v4</code></td></tr>
+    <tr><td><code>run</code></td><td>명령 실행</td><td><code>run: npm test</code></td></tr>
+    <tr><td><code>env</code></td><td>환경변수</td><td><code>env: { A: "1" }</code></td></tr>
+    <tr><td><code>strategy.matrix</code></td><td>조합 반복</td><td><code>node: [18, 20]</code></td></tr>
+    <tr><td><code>permissions</code></td><td>토큰 권한</td><td><code>contents: read</code></td></tr>
+    <tr><td><code>concurrency</code></td><td>동시 실행 제어</td><td><code>group: deploy</code></td></tr>
+    <tr><td><code>environment</code></td><td>환경·승인</td><td><code>environment: production</code></td></tr>
+  </table>
+
+  <h3>증상 → 원인 → 해결</h3>
+  <table>
+    <tr><th>증상</th><th>흔한 원인</th><th>해결</th></tr>
+    <tr><td>Actions 탭에 안 나옴</td><td>파일 위치가 <code>.github/workflows/</code> 가 아님, 확장자 오류, YAML 문법 오류</td><td>경로·들여쓰기 확인. 문법 오류는 Actions 탭에 표시되기도 함</td></tr>
+    <tr><td>push 했는데 안 돎</td><td><code>branches</code>/<code>paths</code> 필터에 안 맞음</td><td>필터 조건과 실제 브랜치·변경 파일 대조</td></tr>
+    <tr><td>수동 실행 버튼이 없음</td><td><code>workflow_dispatch</code> 누락 또는 기본 브랜치에 파일 없음</td><td>기본 브랜치에 반영 후 확인</td></tr>
+    <tr><td><code>npm: command not found</code> 류</td><td>러너에 도구가 없음(setup 액션 누락)</td><td><code>setup-node</code> 등으로 설치</td></tr>
+    <tr><td>파일을 못 찾음</td><td><code>actions/checkout</code> 누락, 또는 잡 간 파일 미전달</td><td>checkout 추가, 아티팩트 사용</td></tr>
+    <tr><td>Permission denied / 403</td><td><code>permissions</code> 부족, 포크 PR 의 읽기 전용 토큰</td><td>필요한 권한만 추가, 포크 PR 은 정책대로 처리</td></tr>
+    <tr><td>시크릿이 비어 있음</td><td>이름 오타, 환경 secrets 인데 <code>environment</code> 미지정, 포크 PR</td><td>이름·위치 확인(값은 출력하지 않기)</td></tr>
+    <tr><td>cron 이 기대한 시간에 안 돎</td><td>UTC 착오, 지연, 기본 브랜치 아님</td><td>UTC 변환 확인, 정각 보장은 아님을 감안</td></tr>
+  </table>
+
+  <h3>습관 6가지</h3>
+  <ol>
+    <li>워크플로 변경은 PR 로 올려 리뷰받기</li>
+    <li>최상단에 <code>permissions</code> 로 최소 권한 선언</li>
+    <li>시크릿은 설정 메뉴에만 두고 코드·로그에 남기지 않기</li>
+    <li>운영 배포는 environment 승인 + <code>concurrency</code></li>
+    <li>서드파티 액션은 신뢰할 수 있는 것만, 가능하면 SHA 고정</li>
+    <li>실패하면 먼저 로그의 첫 에러부터 읽기</li>
+  </ol>
+  <div class="tip">💡 학습 순서: 첫 워크플로(CI 테스트) → 캐시·매트릭스 → 이미지 빌드 → 환경·승인 배포 → 재사용·보안 강화. 관련 가이드: <a href="git-guide.html">Git</a>, <a href="docker-guide.html">Docker</a>, <a href="aws-ai-guide.html">AWS + AI</a> (배포 대상 클라우드).</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>실패 로그 진단</b><span>아래에 GitHub Actions 실패 로그를 붙일 테니 첫 번째 진짜 에러가 무엇인지, 가능한 원인 3가지를 확률 순으로, 확인 방법과 함께 알려줘. 로그에 토큰이 보이면 가리고 이야기해줘. 파일 수정이나 재실행은 내가 OK 하기 전에는 하지 마.</span></li>
+      <li data-copy><b>팀 CI 체크리스트</b><span>우리 팀용 GitHub Actions 운영 체크리스트(권한, 시크릿, 배포 승인, 액션 업데이트, 실패 대응)를 한 장짜리 마크다운으로 만들어 화면에 보여줘. 파일 저장은 내가 OK 한 뒤에만 해줘.</span></li>
+      <li data-copy><b>안 도는 워크플로 원인 찾기</b><span>.github/workflows/ci.yml 이 push 해도 실행되지 않아. 파일 위치, on 필터, YAML 들여쓰기, 기본 브랜치 조건을 순서대로 점검하고 의심 지점을 알려줘. 읽기만 하고 수정하지 마.</span></li>
+      <li data-copy><b>로컬 검증 안내</b><span>act 같은 로컬 실행 도구를 우리 프로젝트에서 써 볼 때의 장점과 한계를 설명해줘. 설치나 실행은 하지 말고, 쓰게 된다면 어떤 순서로 시도할지만 단계별로 안내해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>14. 참고 자료</h2>
+  <div class="warn">⚠ 주소와 출판 정보는 작성 시점 기준입니다. 페이지가 이동·개편되었을 수 있으니 열리지 않으면 사이트 안에서 검색하세요.</div>
+  <figure class="fig">
+  <svg viewBox="0 0 860 120" width="860">
+    <g class="s" text-anchor="middle">
+      <rect x="10" y="30" width="150" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="85" y="56" class="b" style="font-size:12.5px">① hello 워크플로</text><text x="85" y="76" class="s">첫 push</text>
+      <rect x="185" y="30" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="260" y="56" class="b" style="font-size:12.5px">② CI 테스트</text><text x="260" y="76" class="s">캐시·매트릭스</text>
+      <rect x="360" y="30" width="150" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="435" y="56" class="b" style="font-size:12.5px">③ 이미지 빌드</text><text x="435" y="76" class="s">GHCR</text>
+      <rect x="535" y="30" width="150" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="610" y="56" class="b" style="font-size:12.5px">④ 승인 배포</text><text x="610" y="76" class="s">environments</text>
+      <rect x="710" y="30" width="140" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="780" y="56" class="b" style="font-size:12.5px">⑤ 재사용·보안</text><text x="780" y="76" class="s">다듬기</text>
+    </g>
+    <path class="arr" d="M162 60 H183"/><path class="arr" d="M337 60 H358"/><path class="arr" d="M512 60 H533"/><path class="arr" d="M687 60 H708"/>
+  </svg>
+  <figcaption>학습 순서: 작게 시작해서 하나씩 자동화 범위를 넓혀 갑니다.</figcaption>
+  </figure>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>GitHub Actions 공식 문서</span><span class="d">워크플로 문법, 이벤트, 컨텍스트, 보안 강화 가이드까지 가장 정확한 기준. 영어 원문이 가장 최신이며 한국어 번역 제공 여부는 페이지에 따라 다름</span><a href="https://docs.github.com/actions" target="_blank" rel="noopener">docs.github.com/actions</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>GitHub Marketplace (Actions)</span><span class="d">재사용 가능한 액션 검색. 쓰기 전에 제작자·스타 수·README·최근 업데이트 확인</span><a href="https://github.com/marketplace?type=actions" target="_blank" rel="noopener">github.com/marketplace?type=actions</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>GitHub Skills</span><span class="d">저장소에서 직접 따라 하는 실습형 코스. Actions 입문 과정 포함</span><a href="https://skills.github.com" target="_blank" rel="noopener">skills.github.com</a></div>
+    <div class="ref"><span class="t"><span class="badge kr">관련</span>이 시리즈의 다른 가이드</span><span class="d">Git(push·PR), Docker(이미지), AWS + AI(배포 대상)를 함께 보면 이해가 빨라집니다</span><a href="git-guide.html">git-guide.html</a> · <a href="docker-guide.html">docker-guide.html</a> · <a href="aws-ai-guide.html">aws-ai-guide.html</a></div>
+  </div>
+  <div class="tip">💡 가장 좋은 연습은 <b>연습용 저장소</b>를 하나 만들어 hello 워크플로부터 키우는 것입니다. 실패해도 괜찮은 곳에서 로그 읽는 연습을 많이 해 보세요.</div>
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>실력 점검 퀴즈</b><span>GitHub Actions 의 이벤트, 잡 순서(needs), 시크릿, 권한, 환경 승인에 대해 초급-중급 퀴즈 8개를 한 문제씩 내줘. 내가 답하면 채점하고 틀린 부분을 해설해줘. 저장소에는 접근하지 마.</span></li>
+      <li data-copy><b>연습 계획 세우기</b><span>일주일 동안 하루 30분씩 GitHub Actions 를 연습하는 계획을 만들어줘. 연습용 새 저장소에서만 한다는 전제로, 각 날의 목표와 확인 방법을 적어줘. 내 실제 저장소나 시크릿은 건드리지 않는 내용으로만 구성해줘.</span></li>
+      <li data-copy><b>막혔을 때 질문 정리</b><span>내가 겪는 Actions 문제를 질문하기 좋게 정리해줘. 필요한 정보(워크플로 YAML, 실패 로그의 에러 부분, 이벤트 종류)를 먼저 물어보고, 토큰이나 비밀 값은 가린 뒤 붙이라고 안내해줘. 원인 분석 전에 파일을 수정하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+</body>
+</html>
