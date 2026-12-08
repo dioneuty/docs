@@ -1,22 +1,90 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
-    <title>Local ja ↔ ko (G2)</title>
-    <style>
-      html, body {
-        margin: 0;
-        height: 100%;
-        /* Kill WebView zoom + iOS auto-sizing + rubber-band scroll. */
-        touch-action: manipulation;
-        -webkit-text-size-adjust: 100%;
-        overscroll-behavior: none;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 개발 가이드 모음</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e3e6ee}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,#2563eb 65%,#60a5fa);color:#fff;padding:64px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:32px 16px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.04);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.ic{font-size:2rem;line-height:1}
+.t{font-weight:700;font-size:1.15rem;margin-top:6px}
+.d{color:var(--mute);font-size:.92rem;flex:1}
+.m{color:var(--c);font-size:.85rem;font-weight:600;margin-top:8px}
+.note{margin-top:32px;background:var(--card);border:1px solid var(--line);border-left:5px solid #2563eb;border-radius:10px;padding:12px 16px;font-size:.93rem;color:var(--mute)}
+#themeBtn{position:fixed;top:14px;right:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+</head>
+<body>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<header>
+  <h1>📚 그림으로 배우는 개발 가이드</h1>
+  <p>그림과 비유로 쉽게 배우고, AI 에게 시키는 프롬프트까지 — 초보자를 위한 가이드 모음</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="git-guide.html" style="--c:#2563eb">
+      <span class="ic">🌳</span>
+      <span class="t">Git</span>
+      <span class="d">브랜치·병합·리베이스·되돌리기·복구·worktree·협업</span>
+      <span class="m">18개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+    <a class="card" href="docker-guide.html" style="--c:#0ea5e9">
+      <span class="ic">🐳</span>
+      <span class="t">Docker</span>
+      <span class="d">컨테이너·이미지·Dockerfile·Compose·보안</span>
+      <span class="m">21개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+    <a class="card" href="kubernetes-guide.html" style="--c:#326ce5">
+      <span class="ic">☸️</span>
+      <span class="t">Kubernetes</span>
+      <span class="d">Pod·Deployment·Service·Ingress·RBAC·운영</span>
+      <span class="m">22개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+    <a class="card" href="claude-code-guide.html" style="--c:#d97757">
+      <span class="ic">✳️</span>
+      <span class="t">Claude Code 가이드</span>
+      <span class="d">에이전트 루프·권한·CLAUDE.md·훅·MCP·팀 도입</span>
+      <span class="m">16개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+    <a class="card" href="claude-code-tips.html" style="--c:#b85a3c">
+      <span class="ic">💡</span>
+      <span class="t">Claude Code 활용법</span>
+      <span class="d">명령어·단축키·스킬·플러그인 한 페이지 정리</span>
+      <span class="m">13개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+    <a class="card" href="aws-ai-guide.html" style="--c:#ea580c">
+      <span class="ic">☁️</span>
+      <span class="t">AI와 함께 AWS</span>
+      <span class="d">Claude 같은 AI로 안전하게 AWS 만들고 운영하기</span>
+      <span class="m">11개 섹션 · AI 프롬프트 포함 →</span>
+    </a>
+  </div>
+  <div class="note">💡 모든 가이드는 왼쪽 사이드바(☰ 버튼으로 접기/펴기)와 다크모드를 지원하며, 각 장 끝에 클릭해서 복사할 수 있는 AI 프롬프트가 있습니다.</div>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+})();
+</script>
+</body>
 </html>
