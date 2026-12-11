@@ -1,0 +1,35 @@
+/* ===== 단어장(체크박스 뜻 가리기) ===== */
+.vtool{position:sticky;top:60px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
+.vtool button:hover{border-color:var(--main)}
+.vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.vtool .vcount{margin-left:auto;font-size:.9rem;color:var(--mute)}
+.vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.vocab .w.on{border-color:var(--main)}
+.vocab .w.on.mem{border-color:#16a34a}
+.vocab label{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
+.vocab input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);flex:none}
+.vocab .jp{font-size:1.25rem;font-weight:700}
+.vocab .rd{color:var(--mute);font-size:.9rem}
+.vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vocab .mean{font-weight:600}
+.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}
+.vocab .w.mem{border-left:4px solid #16a34a}
+.vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
+.vocab input.memcb{accent-color:#16a34a}
+.hidemem .vocab .w.mem{display:none}
+.vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
+.vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
+.vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
+/* 가림 상태 (기본): 뜻은 회색 막대, 예문 원문은 보이고 한글 번역만 숨김 */
+.vocab .w:not(.on) .mean{color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
+.vocab .w:not(.on) .ex .ko{display:none}
+.vocab.noread .rd{visibility:hidden}
+/* 역방향 모드: 한국어 뜻을 보고 외국어를 떠올림 */
+.vrev .vocab .w:not(.on) .mean{color:inherit;background:none;user-select:auto}
+.vrev .vocab .w:not(.on) .jp,.vrev .vocab .w:not(.on) .rd{color:transparent;background:var(--line);border-radius:6px;user-select:none}
+/* 역방향 모드: 가려진 단어의 예문 원문은 숨기고 한글 번역은 보여줌 */
+.vrev .vocab .w:not(.on) .ex .ja{display:none}
+.vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
+@media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}

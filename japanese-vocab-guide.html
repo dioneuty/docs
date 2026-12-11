@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 일본어 어휘</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#e11d48;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#be123c;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#fda4af);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"🎌 일본어 어휘 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#fff1f2;color:var(--main-d)}
+nav a.active{background:#ffe4e6;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <a href="#why">1. 왜 어휘부터</a>
+  <a href="#map">2. 문자와 단어 종류</a>
+  <a href="#kana">3. 가나 읽기·발음</a>
+  <a href="#kanji">4. 한자 읽기</a>
+  <a href="#pos">5. 품사 지도</a>
+  <a href="#verbs">6. 동사와 활용</a>
+  <a href="#adj">7. 형용사</a>
+  <a href="#count">8. 숫자와 조수사</a>
+  <a href="#daily">9. 일상 어휘</a>
+  <a href="#loan">10. 외래어(가타카나)</a>
+  <a href="#oto">11. 의성어·의태어·부사</a>
+  <a href="#jlpt">12. JLPT 레벨별 목표</a>
+  <a href="#memo">13. 암기와 복습 전략</a>
+  <a href="#ai">14. AI로 어휘 학습하기</a>
+  <a href="#cheat">15. 치트시트·문제 해결</a>
+  <a href="#refs">16. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>🎌 그림으로 배우는 일본어 어휘</h1>
+  <p>문자·한자 읽기·품사·활용·조수사·외래어·암기 전략까지 — 일본어 어휘를 그림으로 익히는 입문 가이드</p>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>1. 일본어 공부, 왜 어휘부터 챙겨야 할까?</h2>
+  <div class="story">📖 <b>이런 경험 있으시죠?</b><br>단어장을 1페이지씩 외웠는데 일주일 뒤에는 절반이 사라지고, 일본어 문장을 만나면 아는 단어도 못 알아봅니다.<br>어휘는 <b>한 번에 많이 외우는 것</b>보다 <b>읽는 법·쓰임·복습 시점</b>을 같이 챙길 때 오래 남아요.</div>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="413" height="132" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="216" y="36" text-anchor="middle" class="b" style="font-size:14px">😵 단어장 목록만 외우기</text>
+    <text x="22" y="62" class="s">• 일본어-한국어 뜻을 위에서 아래로 암기</text>
+    <text x="22" y="86" class="s">• 읽는 법과 쓰임 없이 뜻만 외움</text>
+    <text x="22" y="110" class="s">• 며칠 뒤 대부분 잊어버림</text>
+    <text x="22" y="134" class="s">• 문장에서 만나면 알아보지 못함</text>
+    <rect x="437" y="10" width="413" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="644" y="36" text-anchor="middle" class="b" style="font-size:14px">😄 읽기·예문·복습을 함께</text>
+    <text x="449" y="62" class="s">• 단어마다 읽는 법(가나)과 예문을 같이</text>
+    <text x="449" y="86" class="s">• 같은 주제·같은 한자끼리 묶어서 학습</text>
+    <text x="449" y="110" class="s">• 잊을 만할 때 복습 (간격 반복)</text>
+    <text x="449" y="134" class="s">• 문장 속에서 다시 만나며 굳어짐</text>
+
+  </svg>
+  <figcaption>단어는 "뜻 한 줄"이 아니라 "읽기 + 예문 + 복습 시점"의 묶음으로 외우면 훨씬 오래 갑니다.</figcaption>
+  </figure>
+  <div class="tip">💡 한 줄 요약: <b>어휘 = 뜻 + 읽는 법 + 쓰임(예문) + 복습 주기</b>. 이 문서는 이 네 가지를 한 장씩 그림으로 짚어 갑니다.</div>
+  <div class="warn">⚠ 이 문서는 입문~초중급(JLPT N5~N3 수준) 어휘 학습 방법을 다룹니다. 아주 많은 단어를 나열하는 단어장이 아니라, <b>단어를 효율적으로 익히는 지도</b>입니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>내 학습 목표 정리</b><span>나는 (여행 / 취업 / JLPT / 애니·드라마 시청 중 택1) 이 목표인 일본어 학습자야. 목표에 맞는 어휘 우선순위를 주제 5가지로 정리하고, 각 주제의 핵심 단어 5개씩 읽는 법(히라가나)과 한국어 뜻을 표로 보여줘. 확실하지 않은 단어는 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>지금 습관 진단</b><span>내 현재 어휘 학습 방식은 (예: 단어장 앱으로 하루 30개 외우기) 야. 이 방식의 약점을 3가지 짚고, 읽기·예문·복습 관점에서 바꿀 점을 하나씩 제안해줘. 새 앱을 사라고 권하지 말고 지금 방식을 고치는 방향으로만 말해줘.</span></li>
+      <li data-copy><b>일주일 시작 계획</b><span>일본어 어휘를 처음부터 시작하는 사람이 일주일 동안 하루 20분씩 할 계획을 표로 만들어줘. 하루 새 단어는 10개 이하, 복습 시간을 반드시 포함하고, 매일 마지막에 오늘 배운 단어로 스스로 점검하는 질문 2개를 넣어줘.</span></li>
+      <li data-copy><b>잊어버리는 이유 설명</b><span>일본어 단어를 외워도 금방 잊어버리는 이유를 인지과학적으로 쉬운 말로 설명하고, 오늘 바로 해볼 수 있는 방법 3가지를 알려줘. 과학적으로 근거가 약한 속설은 속설이라고 표시해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="map">
+  <h2>2. 일본어 단어의 구성: 문자 3종 + 단어 3종</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="271" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="145" y="36" text-anchor="middle" class="b" style="font-size:14px">ひらがな (히라가나)</text>
+    <text x="22" y="62" class="s">• 둥근 모양, 46자 기본</text>
+    <text x="22" y="86" class="s">• 우리말 조사·어미 역할</text>
+    <text x="22" y="110" class="s">• 예: ありがとう</text>
+    <text x="22" y="134" class="s">• 한자를 모르면 이걸로 표기</text>
+    <rect x="295" y="10" width="271" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="430" y="36" text-anchor="middle" class="b" style="font-size:14px">カタカナ (가타카나)</text>
+    <text x="307" y="62" class="s">• 각진 모양, 46자 기본</text>
+    <text x="307" y="86" class="s">• 외래어·의성어·강조</text>
+    <text x="307" y="110" class="s">• 예: コーヒー</text>
+    <text x="307" y="134" class="s">• 외국 이름도 여기에 적음</text>
+    <rect x="579" y="10" width="271" height="132" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="715" y="36" text-anchor="middle" class="b" style="font-size:14px">漢字 (간지)</text>
+    <text x="591" y="62" class="s">• 뜻을 나타내는 글자</text>
+    <text x="591" y="86" class="s">• 명사·동사 어간에 주로 사용</text>
+    <text x="591" y="110" class="s">• 예: 学校, 食べる</text>
+    <text x="591" y="134" class="s">• 읽는 법이 여러 가지</text>
+
+  </svg>
+  <figcaption>일본어 문장은 세 가지 문자를 섞어서 씁니다. 한 단어 안에서도 섞일 수 있어요 (예: 食べる = 한자 + 히라가나).</figcaption>
+  </figure>
+  <table>
+    <tr><th>단어 종류</th><th>일본어</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>和語</b></td><td>わご</td><td>원래 일본 고유어 (주로 훈독)</td><td>やま(山), 食べる, 大きい</td></tr>
+<tr><td><b>漢語</b></td><td>かんご</td><td>한자어 (주로 음독, 한국어 한자어와 닮음)</td><td>学校, 電話, 勉強</td></tr>
+<tr><td><b>外来語</b></td><td>がいらいご</td><td>외국에서 온 말 (가타카나)</td><td>コーヒー, テレビ, パソコン</td></tr>
+  </table>
+  <div class="tip">💡 한국어 한자어를 많이 알수록 <b>漢語(한자어)</b> 어휘는 유리합니다. 다음 장들에서 읽는 법과 한국어와의 차이를 다룹니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>문자 구분 연습</b><span>다음 문장을 단어 단위로 나누고, 각 단어가 히라가나·가타카나·한자 중 무엇으로 쓰였는지 표로 보여줘: 私は毎日コーヒーを飲みます。 각 단어의 읽는 법(히라가나)과 뜻도 같이 적어줘. 틀릴 수 있는 읽기는 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>단어 종류 분류 퀴즈</b><span>和語·漢語·外来語를 구분하는 연습 퀴즈를 10문제 내줘. 한 문제씩 단어를 보여주고 내 답을 기다렸다가 채점해줘. 단어는 초급 수준(N5~N4)에서만 고르고, 불확실한 어원은 단정하지 말고 그렇다고 말해줘.</span></li>
+      <li data-copy><b>문자별 학습 순서</b><span>히라가나, 가타카나, 한자를 어떤 순서·비율로 공부하면 좋을지 초보자 기준으로 4주 계획을 표로 만들어줘. 하루 학습 시간은 30분이고 어휘 학습은 첫 주부터 조금씩 병행해줘.</span></li>
+      <li data-copy><b>내 교재 문자 점검</b><span>내가 쓰는 교재의 아래 문장들을 가져왔어. 각 문장에서 내가 모를 법한 한자를 골라 읽는 법과 뜻을 알려주고, 후리가나가 없는 부분도 가능한 한 달아줘. 교재 원문을 길게 인용하지는 말고 필요한 부분만 다뤄줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kana">
+  <h2>3. 가나(히라가나·가타카나) 읽기와 발음 규칙</h2>
+  <div class="story">📖 <b>왜 가나부터?</b><br>모든 단어의 읽는 법은 가나로 적혀 있어요. 사전·단어장·후리가나(한자 위에 작게 단 읽기) 모두 가나를 읽을 수 있어야 쓸 수 있습니다. 가나는 한 번 익히면 평생 쓰는 밑천이에요.</div>
+  <p>아래 표는 기본 46자입니다. 각 칸은 <b>히라가나 가타카나</b> 순서이고 아래가 로마자 표기입니다.</p>
+  <table>
+    <tr><th>a</th><th>i</th><th>u</th><th>e</th><th>o</th></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">あ ア</span><br><small>a</small></td><td style="text-align:center"><span style="font-size:1.2rem">い イ</span><br><small>i</small></td><td style="text-align:center"><span style="font-size:1.2rem">う ウ</span><br><small>u</small></td><td style="text-align:center"><span style="font-size:1.2rem">え エ</span><br><small>e</small></td><td style="text-align:center"><span style="font-size:1.2rem">お オ</span><br><small>o</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">か カ</span><br><small>ka</small></td><td style="text-align:center"><span style="font-size:1.2rem">き キ</span><br><small>ki</small></td><td style="text-align:center"><span style="font-size:1.2rem">く ク</span><br><small>ku</small></td><td style="text-align:center"><span style="font-size:1.2rem">け ケ</span><br><small>ke</small></td><td style="text-align:center"><span style="font-size:1.2rem">こ コ</span><br><small>ko</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">さ サ</span><br><small>sa</small></td><td style="text-align:center"><span style="font-size:1.2rem">し シ</span><br><small>shi</small></td><td style="text-align:center"><span style="font-size:1.2rem">す ス</span><br><small>su</small></td><td style="text-align:center"><span style="font-size:1.2rem">せ セ</span><br><small>se</small></td><td style="text-align:center"><span style="font-size:1.2rem">そ ソ</span><br><small>so</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">た タ</span><br><small>ta</small></td><td style="text-align:center"><span style="font-size:1.2rem">ち チ</span><br><small>chi</small></td><td style="text-align:center"><span style="font-size:1.2rem">つ ツ</span><br><small>tsu</small></td><td style="text-align:center"><span style="font-size:1.2rem">て テ</span><br><small>te</small></td><td style="text-align:center"><span style="font-size:1.2rem">と ト</span><br><small>to</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">な ナ</span><br><small>na</small></td><td style="text-align:center"><span style="font-size:1.2rem">に ニ</span><br><small>ni</small></td><td style="text-align:center"><span style="font-size:1.2rem">ぬ ヌ</span><br><small>nu</small></td><td style="text-align:center"><span style="font-size:1.2rem">ね ネ</span><br><small>ne</small></td><td style="text-align:center"><span style="font-size:1.2rem">の ノ</span><br><small>no</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">は ハ</span><br><small>ha</small></td><td style="text-align:center"><span style="font-size:1.2rem">ひ ヒ</span><br><small>hi</small></td><td style="text-align:center"><span style="font-size:1.2rem">ふ フ</span><br><small>fu</small></td><td style="text-align:center"><span style="font-size:1.2rem">へ ヘ</span><br><small>he</small></td><td style="text-align:center"><span style="font-size:1.2rem">ほ ホ</span><br><small>ho</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">ま マ</span><br><small>ma</small></td><td style="text-align:center"><span style="font-size:1.2rem">み ミ</span><br><small>mi</small></td><td style="text-align:center"><span style="font-size:1.2rem">む ム</span><br><small>mu</small></td><td style="text-align:center"><span style="font-size:1.2rem">め メ</span><br><small>me</small></td><td style="text-align:center"><span style="font-size:1.2rem">も モ</span><br><small>mo</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">や ヤ</span><br><small>ya</small></td><td></td><td style="text-align:center"><span style="font-size:1.2rem">ゆ ユ</span><br><small>yu</small></td><td></td><td style="text-align:center"><span style="font-size:1.2rem">よ ヨ</span><br><small>yo</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">ら ラ</span><br><small>ra</small></td><td style="text-align:center"><span style="font-size:1.2rem">り リ</span><br><small>ri</small></td><td style="text-align:center"><span style="font-size:1.2rem">る ル</span><br><small>ru</small></td><td style="text-align:center"><span style="font-size:1.2rem">れ レ</span><br><small>re</small></td><td style="text-align:center"><span style="font-size:1.2rem">ろ ロ</span><br><small>ro</small></td></tr>
+    <tr><td style="text-align:center"><span style="font-size:1.2rem">わ ワ</span><br><small>wa</small></td><td></td><td style="text-align:center"><span style="font-size:1.2rem">を ヲ</span><br><small>o</small></td><td></td><td style="text-align:center"><span style="font-size:1.2rem">ん ン</span><br><small>n</small></td></tr>
+  </table>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="200" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="110" y="36" text-anchor="middle" class="b" style="font-size:14px">탁음·반탁음</text>
+    <text x="22" y="62" class="s">• か→が, さ→ざ, た→だ</text>
+    <text x="22" y="86" class="s">• は→ば (점 두 개)</text>
+    <text x="22" y="110" class="s">• は→ぱ (동그라미)</text>
+    <text x="22" y="134" class="s">• 例) てがみ (편지)</text>
+    <rect x="224" y="10" width="200" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="323" y="36" text-anchor="middle" class="b" style="font-size:14px">요음 (작은 や·ゆ·よ)</text>
+    <text x="236" y="62" class="s">• き + ゃ = きゃ (kya)</text>
+    <text x="236" y="86" class="s">• し + ゅ = しゅ (shu)</text>
+    <text x="236" y="110" class="s">• ち + ょ = ちょ (cho)</text>
+    <text x="236" y="134" class="s">• 한 박자로 읽음</text>
+    <rect x="437" y="10" width="200" height="132" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="537" y="36" text-anchor="middle" class="b" style="font-size:14px">촉음 っ (작은 つ)</text>
+    <text x="449" y="62" class="s">• 뒤 자음을 한 박자 쉬며 겹침</text>
+    <text x="449" y="86" class="s">• きって (우표)</text>
+    <text x="449" y="110" class="s">• きて (와서)</text>
+    <text x="449" y="134" class="s">• がっこう (학교)</text>
+    <rect x="650" y="10" width="200" height="132" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="750" y="36" text-anchor="middle" class="b" style="font-size:14px">장음 (길게 읽기)</text>
+    <text x="662" y="62" class="s">• あ단+あ, い단+い …</text>
+    <text x="662" y="86" class="s">• おばさん (아주머니)</text>
+    <text x="662" y="110" class="s">• おばあさん (할머니)</text>
+    <text x="662" y="134" class="s">• カタカナ는 ー 로 표시</text>
+
+  </svg>
+  <figcaption>소리를 바꾸는 규칙 4가지. 길이(장음·촉음)가 달라지면 단어가 달라집니다.</figcaption>
+  </figure>
+  <div class="warn">⚠ 가나만 봐서는 뜻을 알 수 없는 <b>동음이의어</b>가 많아요 (예: はし = 다리·젓가락·끝). 어휘는 한자·문맥과 함께 외워야 합니다.</div>
+  <div class="tip">💡 장음(おばさん/おばあさん)과 촉음(きて/きって)은 <b>듣기로 반복 연습</b>하세요. 소리 내어 읽고 녹음해 비교하면 효과가 큽니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>가나 읽기 퀴즈</b><span>히라가나와 가타카나 읽기 퀴즈를 한 문제씩 내줘. 처음엔 기본 46자를 섞어서 10문제, 내가 답하면 채점하고 틀린 글자는 뒤에서 다시 내줘. 탁음·요음·촉음·장음은 그다음 단계로 나눠서 내줘.</span></li>
+      <li data-copy><b>헷갈리는 글자 정리</b><span>히라가나·가타카나 중 모양이 비슷해서 초보자가 자주 헷갈리는 쌍(예: シ와 ツ, ソ와 ン)을 표로 정리하고, 각각 구분하는 요령을 한 줄씩 알려줘. 확실하지 않은 쌍은 넣지 마.</span></li>
+      <li data-copy><b>장음·촉음 구분 연습</b><span>장음과 촉음 때문에 뜻이 달라지는 단어 쌍 8개를 표로 만들어줘. 가나 표기, 읽는 법, 뜻을 함께 적고 N5~N4 수준 단어만 골라줘. 확실하지 않은 쌍은 제외해줘.</span></li>
+      <li data-copy><b>내 이름 가타카나 변환</b><span>내 영어 이름 (이름 입력) 을 일본어 가타카나로 어떻게 쓰는지 알려줘. 가능한 표기 후보를 2~3개 보여주고 각각 읽는 법의 차이를 설명해줘. 정답이 하나로 정해져 있지 않다는 점도 같이 알려줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kanji">
+  <h2>4. 한자 읽기: 음독 vs 훈독</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="413" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="216" y="36" text-anchor="middle" class="b" style="font-size:14px">음독 (音読み)</text>
+    <text x="22" y="62" class="s">• 중국에서 온 소리 기반</text>
+    <text x="22" y="86" class="s">• 두 글자 이상 한자어에 많음</text>
+    <text x="22" y="110" class="s">• 例) 学校 がっこう</text>
+    <text x="22" y="134" class="s">• 例) 山脈 さんみゃく</text>
+    <rect x="437" y="10" width="413" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="644" y="36" text-anchor="middle" class="b" style="font-size:14px">훈독 (訓読み)</text>
+    <text x="449" y="62" class="s">• 일본 고유어의 뜻에 맞춘 읽기</text>
+    <text x="449" y="86" class="s">• 한 글자 단독·동사에 많음</text>
+    <text x="449" y="110" class="s">• 例) 山 やま</text>
+    <text x="449" y="134" class="s">• 例) 食べる たべる</text>
+
+  </svg>
+  <figcaption>같은 한자도 단어에 따라 음독으로도 훈독으로도 읽습니다. 규칙은 "경향"일 뿐 예외도 많아요.</figcaption>
+  </figure>
+  <table>
+    <tr><th>한자</th><th>뜻</th><th>훈독</th><th>음독</th><th>예</th></tr>
+<tr><td>山</td><td>산</td><td>やま</td><td>サン</td><td>山(やま), 富士山(ふじさん)</td></tr>
+<tr><td>水</td><td>물</td><td>みず</td><td>スイ</td><td>水(みず), 水曜日(すいようび)</td></tr>
+<tr><td>火</td><td>불</td><td>ひ</td><td>カ</td><td>火(ひ), 火曜日(かようび)</td></tr>
+<tr><td>人</td><td>사람</td><td>ひと</td><td>ジン・ニン</td><td>人(ひと), 日本人(にほんじん), 三人(さんにん)</td></tr>
+<tr><td>日</td><td>해·날</td><td>ひ・か</td><td>ニチ・ジツ</td><td>日曜日(にちようび), 毎日(まいにち)</td></tr>
+<tr><td>大</td><td>크다</td><td>おお(きい)</td><td>ダイ・タイ</td><td>大きい(おおきい), 大学(だいがく)</td></tr>
+<tr><td>学</td><td>배우다</td><td>まな(ぶ)</td><td>ガク</td><td>学ぶ(まなぶ), 学校(がっこう)</td></tr>
+  </table>
+  <h4>단어 전체로 읽는 한자 (熟字訓)</h4>
+  <table>
+    <tr><th>단어</th><th>읽기</th><th>뜻</th></tr>
+<tr><td>今日</td><td>きょう</td><td>오늘</td></tr>
+<tr><td>明日</td><td>あした</td><td>내일</td></tr>
+<tr><td>昨日</td><td>きのう</td><td>어제</td></tr>
+<tr><td>大人</td><td>おとな</td><td>어른</td></tr>
+<tr><td>果物</td><td>くだもの</td><td>과일</td></tr>
+<tr><td>一人</td><td>ひとり</td><td>한 사람</td></tr>
+<tr><td>時計</td><td>とけい</td><td>시계</td></tr>
+  </table>
+  <h4>한국 한자어와 비교</h4>
+  <table>
+    <tr><th>일본어</th><th>읽기</th><th>한국어</th><th>비고</th></tr>
+<tr><td>電話</td><td>でんわ</td><td>전화</td><td>뜻이 같음</td></tr>
+<tr><td>銀行</td><td>ぎんこう</td><td>은행</td><td>뜻이 같음</td></tr>
+<tr><td>図書館</td><td>としょかん</td><td>도서관</td><td>뜻이 같음</td></tr>
+<tr><td>大丈夫</td><td>だいじょうぶ</td><td>괜찮다</td><td>한국어 "대장부"와 뜻이 다름</td></tr>
+<tr><td>愛人</td><td>あいじん</td><td>애인(X)</td><td>일본어에서는 내연 관계의 상대라는 뉘앙스가 있음</td></tr>
+  </table>
+  <div class="warn">⚠ 한자의 <b>한국식 발음과 일본어 음독이 비슷한 경우</b>가 많지만(예: 학→がく, 전→でん), 같은 글자라도 뜻이 달라진 단어가 있으니 사전으로 확인하세요.</div>
+  <div class="tip">💡 한자는 <b>글자 하나가 아니라 단어 단위로</b> 읽는 법을 외우세요. 이렇게 하면 음독/훈독 고민이 크게 줄어요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>한자 읽기 연습</b><span>다음 한자어 5개를 읽는 법(히라가나)과 음독인지 훈독인지, 뜻을 표로 알려줘: 学校, 水曜日, 日本人, 食べ物, 大きい. 확신이 없는 항목은 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>같은 한자 묶어 외우기</b><span>한자 学을 포함하는 초급 단어 6개(학교, 학생, 공부 등)를 읽는 법과 뜻, 한국어 한자어와 비교한 메모를 같이 표로 만들어줘. 뜻이 한국어와 다른 단어가 있으면 따로 표시해줘.</span></li>
+      <li data-copy><b>한자어 차이 점검</b><span>한국어 한자어와 소리·모양은 닮았지만 뜻이나 뉘앙스가 다른 일본어 단어를 초급~중급 수준으로 6개 찾아 표로 정리해줘. 뉘앙스가 논란이 될 만한 단어는 단정하지 말고 그렇다고 표시해줘.</span></li>
+      <li data-copy><b>熟字訓 암기 카드</b><span>今日, 明日, 昨日, 大人, 果物, 時計처럼 단어 전체로 읽는 한자를 N5~N4 수준에서 12개 골라 카드 형식(앞면 한자, 뒷면 읽기+뜻+예문)으로 만들어줘. 파일은 만들지 말고 텍스트로만 보여줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pos">
+  <h2>5. 품사 지도: 단어가 문장에서 하는 일</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 168" width="860">
+    <rect x="10" y="20" width="111" height="96" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="66" y="52" text-anchor="middle" class="b" style="font-size:16px">私</text>
+    <text x="66" y="76" text-anchor="middle" class="s">わたし</text>
+    <text x="66" y="98" text-anchor="middle" class="s">나</text>
+    <rect x="131" y="20" width="111" height="96" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="187" y="52" text-anchor="middle" class="b" style="font-size:16px">は</text>
+    <text x="187" y="76" text-anchor="middle" class="s">(조사)</text>
+    <text x="187" y="98" text-anchor="middle" class="s">주제</text>
+    <rect x="253" y="20" width="111" height="96" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="309" y="52" text-anchor="middle" class="b" style="font-size:16px">毎日</text>
+    <text x="309" y="76" text-anchor="middle" class="s">まいにち</text>
+    <text x="309" y="98" text-anchor="middle" class="s">매일</text>
+    <rect x="374" y="20" width="111" height="96" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="430" y="52" text-anchor="middle" class="b" style="font-size:16px">新しい</text>
+    <text x="430" y="76" text-anchor="middle" class="s">あたらしい</text>
+    <text x="430" y="98" text-anchor="middle" class="s">새로운</text>
+    <rect x="496" y="20" width="111" height="96" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="551" y="52" text-anchor="middle" class="b" style="font-size:16px">本</text>
+    <text x="551" y="76" text-anchor="middle" class="s">ほん</text>
+    <text x="551" y="98" text-anchor="middle" class="s">책</text>
+    <rect x="617" y="20" width="111" height="96" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="673" y="52" text-anchor="middle" class="b" style="font-size:16px">を</text>
+    <text x="673" y="76" text-anchor="middle" class="s">(조사)</text>
+    <text x="673" y="98" text-anchor="middle" class="s">목적어</text>
+    <rect x="739" y="20" width="111" height="96" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="794" y="52" text-anchor="middle" class="b" style="font-size:16px">読みます</text>
+    <text x="794" y="76" text-anchor="middle" class="s">よみます</text>
+    <text x="794" y="98" text-anchor="middle" class="s">읽습니다</text>
+    <text x="430" y="148" text-anchor="middle" class="s">私は毎日新しい本を読みます = 나는 매일 새 책을 읽습니다</text>
+
+  </svg>
+  <figcaption>한 문장을 단어로 나눠 보면 명사·형용사·조사·동사가 각각 제 역할을 합니다. 단어를 외울 때 품사를 같이 적어 두면 문장이 보여요.</figcaption>
+  </figure>
+  <table>
+    <tr><th>품사</th><th>일본어</th><th>특징</th><th>예</th></tr>
+<tr><td>명사</td><td>名詞(めいし)</td><td>사물·사람·장소 이름</td><td>本(ほん), 学校(がっこう)</td></tr>
+<tr><td>동사</td><td>動詞(どうし)</td><td>동작·상태, 끝이 う단으로 끝남</td><td>読む(よむ), 食べる(たべる)</td></tr>
+<tr><td>い형용사</td><td>イ形容詞</td><td>-い 로 끝나고 스스로 활용</td><td>大きい, 新しい, おいしい</td></tr>
+<tr><td>な형용사</td><td>ナ形容詞</td><td>명사 앞에서 な 가 붙음</td><td>静か(しずか), きれい</td></tr>
+<tr><td>부사</td><td>副詞(ふくし)</td><td>동사·형용사를 꾸밈</td><td>ゆっくり, とても</td></tr>
+<tr><td>접속사</td><td>接続詞(せつぞくし)</td><td>문장·말을 이어줌</td><td>でも, そして</td></tr>
+<tr><td>조사</td><td>助詞(じょし)</td><td>단어 뒤에 붙어 역할 표시</td><td>は, が, を, に, で, の</td></tr>
+  </table>
+  <h4>자주 쓰는 조사</h4>
+  <table>
+    <tr><th>조사</th><th>주 역할</th><th>예</th></tr>
+<tr><td>は</td><td>주제 (…은/는)</td><td>私は学生です</td></tr>
+<tr><td>が</td><td>주어 (…이/가)</td><td>雨が降る</td></tr>
+<tr><td>を</td><td>목적어 (…을/를)</td><td>水を飲む</td></tr>
+<tr><td>に</td><td>시간·도착점·대상</td><td>7時に起きる</td></tr>
+<tr><td>で</td><td>장소(행위)·수단</td><td>学校で勉強する</td></tr>
+<tr><td>の</td><td>소유·연결 (…의)</td><td>私の本</td></tr>
+<tr><td>と</td><td>…와/과</td><td>友達と行く</td></tr>
+<tr><td>も</td><td>…도</td><td>私も行く</td></tr>
+  </table>
+  <div class="tip">💡 <b>は</b>는 소리가 "와"로 납니다 (私は→わたしわ). 조사로 쓰일 때만 예외적으로 이렇게 읽어요. <b>を</b>는 "오"로 읽어요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>품사 나누기 연습</b><span>다음 문장을 단어 단위로 나누고 각 단어의 품사, 읽는 법, 뜻을 표로 정리해줘: 昨日、友達と新しい店でご飯を食べました。 조사 역할도 한 줄씩 설명해줘. 모르는 표현은 지어내지 말고 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>품사별 단어 카드</b><span>내가 지금 공부 중인 단어 목록을 줄게 (단어 목록 붙여넣기). 각 단어의 품사, 읽는 법, 뜻, 간단한 예문을 표로 정리해줘. 한자가 있는 단어는 한자 읽기도 같이 적고 확신 없는 항목은 표시해줘.</span></li>
+      <li data-copy><b>조사 헷갈림 해결</b><span>は와 が 의 차이를 초보자가 이해할 수 있게 예문 3쌍으로 보여줘. 각 예문은 일본어 문장, 읽는 법, 한국어 뜻, 뉘앙스 차이 한 줄로 정리해줘. 복잡한 예외는 다루지 말고 기본 개념만 설명해줘.</span></li>
+      <li data-copy><b>내 문장 첨삭</b><span>내가 쓴 일본어 문장을 고쳐줘 (문장 붙여넣기). 틀린 곳만 표시해서 먼저 보여주고, 왜 틀렸는지 한 줄씩 설명한 다음 고친 문장을 알려줘. 문장을 완전히 새로 쓰지 말고 내 표현을 최대한 살려줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="verbs">
+  <h2>6. 동사 3그룹과 기본 활용</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 176" width="860">
+    <rect x="10" y="10" width="271" height="156" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="145" y="36" text-anchor="middle" class="b" style="font-size:14px">1그룹 (5단 동사)</text>
+    <text x="22" y="62" class="s">• 끝이 う단인 동사 대부분</text>
+    <text x="22" y="86" class="s">• 書く → 書きます</text>
+    <text x="22" y="110" class="s">• 飲む → 飲みます</text>
+    <text x="22" y="134" class="s">• 話す → 話します</text>
+    <text x="22" y="158" class="s">• 帰る · 入る · 走る 도 여기</text>
+    <rect x="295" y="10" width="271" height="156" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="430" y="36" text-anchor="middle" class="b" style="font-size:14px">2그룹 (1단 동사)</text>
+    <text x="307" y="62" class="s">• -iる / -eる 로 끝나는 동사</text>
+    <text x="307" y="86" class="s">• 食べる → 食べます</text>
+    <text x="307" y="110" class="s">• 見る → 見ます</text>
+    <text x="307" y="134" class="s">• 寝る → 寝ます</text>
+    <text x="307" y="158" class="s">• る를 떼고 ます</text>
+    <rect x="579" y="10" width="271" height="156" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="715" y="36" text-anchor="middle" class="b" style="font-size:14px">3그룹 (불규칙)</text>
+    <text x="591" y="62" class="s">• する (하다)</text>
+    <text x="591" y="86" class="s">• 来る (오다)</text>
+    <text x="591" y="110" class="s">• します / 来ます</text>
+    <text x="591" y="134" class="s">• 두 개뿐이라 통째로 외움</text>
+    <text x="591" y="158" class="s">• 勉強する 처럼 명사+する</text>
+
+  </svg>
+  <figcaption>동사는 먼저 "몇 그룹인가"를 알아야 활용이 가능합니다. 3그룹은 두 개뿐이에요.</figcaption>
+  </figure>
+  <table>
+    <tr><th>사전형</th><th>ます형</th><th>ない형</th><th>て형</th><th>た형</th></tr>
+<tr><td>書く (かく) 쓰다</td><td>書きます</td><td>書かない</td><td>書いて</td><td>書いた</td></tr>
+<tr><td>飲む (のむ) 마시다</td><td>飲みます</td><td>飲まない</td><td>飲んで</td><td>飲んだ</td></tr>
+<tr><td>話す (はなす) 이야기하다</td><td>話します</td><td>話さない</td><td>話して</td><td>話した</td></tr>
+<tr><td>買う (かう) 사다</td><td>買います</td><td>買わない</td><td>買って</td><td>買った</td></tr>
+<tr><td>食べる (たべる) 먹다</td><td>食べます</td><td>食べない</td><td>食べて</td><td>食べた</td></tr>
+<tr><td>見る (みる) 보다</td><td>見ます</td><td>見ない</td><td>見て</td><td>見た</td></tr>
+<tr><td>する 하다</td><td>します</td><td>しない</td><td>して</td><td>した</td></tr>
+<tr><td>来る (くる) 오다</td><td>来ます (きます)</td><td>来ない (こない)</td><td>来て (きて)</td><td>来た (きた)</td></tr>
+  </table>
+  <div class="warn">⚠ <b>예외</b>: 行く(いく)의 て형은 <b>行って</b>(×行いて), た형은 行った 입니다. 또 <b>帰る · 入る · 走る · 切る · 知る</b> 는 る로 끝나지만 1그룹이에요.</div>
+  <div class="tip">💡 다음 4가지 형태만 알아도 대부분의 문장을 만들 수 있어요: <b>ます형(공손)</b>, <b>ない형(부정)</b>, <b>て형(연결·요청)</b>, <b>た형(과거)</b>.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>동사 그룹 판별</b><span>다음 동사를 1그룹·2그룹·3그룹으로 분류하고 ます형·ない형·て형·た형을 표로 만들어줘: 起きる, 帰る, 泳ぐ, 待つ, 遊ぶ, 来る. 예외 동사는 별도 표시해줘. 확신이 없는 활용은 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>て형 규칙 암기</b><span>て형을 만드는 규칙을 어미(く, ぐ, む·ぶ·ぬ, る·う·つ, す)별로 표로 정리하고, 각각 대표 동사 2개와 예외(行く)를 함께 적어줘. 외우기 쉬운 노래·암기 요령 같은 건 지어내지 말고 규칙 중심으로 부탁해.</span></li>
+      <li data-copy><b>활용 퀴즈</b><span>내가 동사 활용을 연습할 수 있게 퀴즈를 10문제 내줘. 한 번에 한 문제씩 "食べる의 て형은?" 처럼 내고, 내 답을 기다렸다가 채점해줘. 틀리면 그룹과 규칙을 한 줄로 설명해줘. N5~N4 수준 동사만 써줘.</span></li>
+      <li data-copy><b>일상 동사 20개 카드</b><span>일상에서 가장 자주 쓰는 동사 20개를 그룹별로 나눠 사전형, 읽기, 뜻, ます형을 표로 만들어줘. 같은 그룹끼리 묶어 서로 연상되게 하고, 예외 동사는 표시해줘. 파일 저장은 하지 마.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="adj">
+  <h2>7. 형용사: い형 vs な형</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 176" width="860">
+    <rect x="10" y="10" width="413" height="156" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="216" y="36" text-anchor="middle" class="b" style="font-size:14px">い형용사 (イ形容詞)</text>
+    <text x="22" y="62" class="s">• 끝이 い: 大きい (크다)</text>
+    <text x="22" y="86" class="s">• 부정: 大きくない</text>
+    <text x="22" y="110" class="s">• 과거: 大きかった</text>
+    <text x="22" y="134" class="s">• 명사 앞: 大きい家</text>
+    <text x="22" y="158" class="s">• て형: 大きくて</text>
+    <rect x="437" y="10" width="413" height="156" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="644" y="36" text-anchor="middle" class="b" style="font-size:14px">な형용사 (ナ形容詞)</text>
+    <text x="449" y="62" class="s">• 어간+だ: 静かだ (조용하다)</text>
+    <text x="449" y="86" class="s">• 부정: 静かではない</text>
+    <text x="449" y="110" class="s">• 과거: 静かだった</text>
+    <text x="449" y="134" class="s">• 명사 앞: 静かな町</text>
+    <text x="449" y="158" class="s">• て형: 静かで</text>
+
+  </svg>
+  <figcaption>형용사는 두 종류. い형은 스스로 활용하고, な형은 "명사처럼" だ/です 가 활용합니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>단어</th><th>읽기</th><th>뜻</th><th>종류</th></tr>
+<tr><td>高い</td><td>たかい</td><td>높다·비싸다</td><td>い</td></tr>
+<tr><td>安い</td><td>やすい</td><td>싸다</td><td>い</td></tr>
+<tr><td>新しい</td><td>あたらしい</td><td>새롭다</td><td>い</td></tr>
+<tr><td>古い</td><td>ふるい</td><td>낡다·오래되다</td><td>い</td></tr>
+<tr><td>おいしい</td><td>おいしい</td><td>맛있다</td><td>い</td></tr>
+<tr><td>静か</td><td>しずか</td><td>조용하다</td><td>な</td></tr>
+<tr><td>きれい</td><td>きれい</td><td>깨끗하다·예쁘다</td><td>な</td></tr>
+<tr><td>有名</td><td>ゆうめい</td><td>유명하다</td><td>な</td></tr>
+<tr><td>元気</td><td>げんき</td><td>건강하다·활기차다</td><td>な</td></tr>
+<tr><td>便利</td><td>べんり</td><td>편리하다</td><td>な</td></tr>
+  </table>
+  <div class="warn">⚠ <b>きれい</b>는 い로 끝나지만 <b>な형용사</b>입니다 (きれいな花). <b>いい(좋다)</b>는 활용할 때 <b>よい</b> 로 바뀌어요: いい → <b>よく</b>ない / <b>よ</b>かった.</div>
+  <div class="tip">💡 단어장에 형용사를 적을 때 반드시 <b>い / な 표시</b>를 같이 적으세요. 활용이 완전히 달라집니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>い형·な형 구분 퀴즈</b><span>다음 형용사가 い형인지 な형인지 구분하는 퀴즈를 10문제 내줘. 한 번에 한 문제씩 내고 답을 기다려줘: きれい, 嫌い, 大きい, 有名, 楽しい, 好き, 静か, 暑い 등을 섞어줘. 헷갈리는 단어(きれい, 嫌い)는 마지막에 설명을 붙여줘.</span></li>
+      <li data-copy><b>활용 표 만들기</b><span>이 형용사들의 현재·부정·과거·과거부정·て형을 표로 만들어줘: 高い, 新しい, おいしい, 静か, 元気, いい. 예외(いい→よい)는 따로 표시하고 불확실한 형태는 확인 필요라고 적어줘.</span></li>
+      <li data-copy><b>반대말 짝 만들기</b><span>초급 형용사 12쌍의 반대말 표를 만들어줘 (예: 高い↔安い, 新しい↔古い). 각 단어의 읽는 법, い/な 구분, 한국어 뜻을 함께 적고, 반대말이 상황에 따라 다른 단어는 주석을 달아줘.</span></li>
+      <li data-copy><b>묘사 연습 문장</b><span>내가 지금 보는 장면(방 / 거리 / 음식 중 하나)을 일본어 형용사 5개로 묘사하는 예문을 만들어줘. 각 문장에 읽는 법과 한국어 뜻, 사용한 형용사의 종류(い/な)를 표시해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="count">
+  <h2>8. 숫자와 세는 법(조수사)</h2>
+  <table>
+    <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>いち</td><td>に</td><td>さん</td><td>よん・し</td><td>ご</td><td>ろく</td><td>なな・しち</td><td>はち</td><td>きゅう・く</td><td>じゅう</td></tr>
+  </table>
+  <figure class="fig">
+  <svg viewBox="0 0 860 96" width="860">
+    <rect x="10" y="20" width="263" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="141" y="46" text-anchor="middle" class="b">3 + 本</text>
+    <text x="141" y="68" text-anchor="middle" class="s">연필 3자루</text>
+    <path class="arr" d="M275 52 H297"/>
+    <rect x="299" y="20" width="263" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="430" y="46" text-anchor="middle" class="b">→ 음 변화</text>
+    <text x="430" y="68" text-anchor="middle" class="s">h→b 로 바뀜</text>
+    <path class="arr" d="M563 52 H585"/>
+    <rect x="587" y="20" width="263" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="719" y="46" text-anchor="middle" class="b">さんぼん</text>
+    <text x="719" y="68" text-anchor="middle" class="s">三本</text>
+
+  </svg>
+  <figcaption>조수사는 세는 대상마다 달라지고, 숫자와 합쳐질 때 소리가 바뀌는 경우가 있습니다 (ほん→ぼん).</figcaption>
+  </figure>
+  <table>
+    <tr><th>조수사</th><th>대상</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>人</td><td>사람</td><td>ひとり</td><td>ふたり</td><td>さんにん</td><td>よにん</td></tr>
+<tr><td>本</td><td>긴 것(연필·병)</td><td>いっぽん</td><td>にほん</td><td>さんぼん</td><td>よんほん</td></tr>
+<tr><td>枚</td><td>얇고 평평한 것</td><td>いちまい</td><td>にまい</td><td>さんまい</td><td>よんまい</td></tr>
+<tr><td>個</td><td>작은 물건</td><td>いっこ</td><td>にこ</td><td>さんこ</td><td>よんこ</td></tr>
+<tr><td>匹</td><td>작은 동물</td><td>いっぴき</td><td>にひき</td><td>さんびき</td><td>よんひき</td></tr>
+<tr><td>冊</td><td>책</td><td>いっさつ</td><td>にさつ</td><td>さんさつ</td><td>よんさつ</td></tr>
+<tr><td>台</td><td>기계·차량</td><td>いちだい</td><td>にだい</td><td>さんだい</td><td>よんだい</td></tr>
+<tr><td>杯</td><td>잔</td><td>いっぱい</td><td>にはい</td><td>さんばい</td><td>よんはい</td></tr>
+  </table>
+  <div class="tip">💡 고유 수사 <b>ひとつ・ふたつ・みっつ・よっつ・いつつ・むっつ・ななつ・やっつ・ここのつ・とお</b> (1~10) 는 조수사를 모를 때 쓸 수 있는 만능 세는 법이에요.</div>
+  <div class="warn">⚠ <b>1·3·6·8·10</b> 근처에서 소리가 바뀌는 경우가 많습니다. 모든 조수사를 외우기보다 자주 쓰는 6~8개부터 외우세요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>조수사 퀴즈</b><span>조수사 퀴즈를 15문제 내줘. "연필 3자루는?" 처럼 한국어로 묻고 내가 일본어로 답하면 채점해줘. 소리가 바뀌는 항목(本, 匹, 杯)을 많이 섞고, 틀리면 규칙을 한 줄로 알려줘.</span></li>
+      <li data-copy><b>상황별 세기 표</b><span>식당·편의점·집·학교 4가지 장소에서 자주 세는 물건 6개씩을 골라, 어떤 조수사를 쓰는지와 1~3 읽기를 표로 정리해줘. 확신이 없는 항목은 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>음 변화 규칙 정리</b><span>숫자와 조수사가 합쳐질 때 소리가 바뀌는 규칙을 조수사별로 한 줄씩 정리해줘 (本, 匹, 杯, 冊 등). 규칙으로 설명이 안 되는 예외는 따로 표시하고 지어내지 마.</span></li>
+      <li data-copy><b>주문 연습 대화</b><span>일본 식당에서 사람 수와 음식 수를 말하며 주문하는 대화를 만들어줘. 각 문장에 읽는 법과 한국어 뜻을 달고, 내가 손님 역할로 한 줄씩 답하도록 한 번에 한 줄씩만 진행해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="daily">
+  <h2>9. 일상 표현과 주제별 핵심 어휘</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="200" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="110" y="36" text-anchor="middle" class="b" style="font-size:14px">🗣 인사·표현</text>
+    <text x="22" y="62" class="s">おはようございます</text>
+    <text x="22" y="86" class="s">ありがとうございます</text>
+    <text x="22" y="110" class="s">すみません</text>
+    <text x="22" y="134" class="s">お願いします</text>
+    <rect x="224" y="10" width="200" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="323" y="36" text-anchor="middle" class="b" style="font-size:14px">🍙 음식·식당</text>
+    <text x="236" y="62" class="s">水 みず / お茶 おちゃ</text>
+    <text x="236" y="86" class="s">ご飯 ごはん / 肉 にく</text>
+    <text x="236" y="110" class="s">魚 さかな / 野菜 やさい</text>
+    <text x="236" y="134" class="s">いただきます</text>
+    <rect x="437" y="10" width="200" height="132" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="537" y="36" text-anchor="middle" class="b" style="font-size:14px">🚉 교통·장소</text>
+    <text x="449" y="62" class="s">駅 えき / 切符 きっぷ</text>
+    <text x="449" y="86" class="s">店 みせ / 銀行 ぎんこう</text>
+    <text x="449" y="110" class="s">病院 びょういん</text>
+    <text x="449" y="134" class="s">トイレはどこですか</text>
+    <rect x="650" y="10" width="200" height="132" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="750" y="36" text-anchor="middle" class="b" style="font-size:14px">🕐 시간</text>
+    <text x="662" y="62" class="s">今日 きょう / 明日 あした</text>
+    <text x="662" y="86" class="s">昨日 きのう / 朝 あさ</text>
+    <text x="662" y="110" class="s">昼 ひる / 夜 よる</text>
+    <text x="662" y="134" class="s">毎日 まいにち</text>
+
+  </svg>
+  <figcaption>주제별로 묶으면 같은 상황에서 함께 쓰이는 단어를 한 번에 기억할 수 있습니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>표현</th><th>읽기</th><th>뜻</th></tr>
+<tr><td>おはようございます</td><td>おはようございます</td><td>아침 인사 (좋은 아침)</td></tr>
+<tr><td>ありがとうございます</td><td>ありがとうございます</td><td>감사합니다</td></tr>
+<tr><td>すみません</td><td>すみません</td><td>실례합니다·죄송합니다·여기요</td></tr>
+<tr><td>お願いします</td><td>おねがいします</td><td>부탁합니다</td></tr>
+<tr><td>いただきます</td><td>いただきます</td><td>잘 먹겠습니다</td></tr>
+<tr><td>ごちそうさまでした</td><td>ごちそうさまでした</td><td>잘 먹었습니다</td></tr>
+<tr><td>これをください</td><td>これをください</td><td>이것을 주세요</td></tr>
+<tr><td>いくらですか</td><td>いくらですか</td><td>얼마예요?</td></tr>
+<tr><td>わかりません</td><td>わかりません</td><td>모르겠습니다</td></tr>
+<tr><td>もう一度お願いします</td><td>もういちどおねがいします</td><td>다시 한번 부탁합니다</td></tr>
+  </table>
+  <div class="tip">💡 주제별 어휘는 <b>실제로 쓸 상황(여행 / 직장 / 식당)</b>을 정해서 그 상황의 단어부터 외우면 기억에 오래 남습니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>여행 일본어 세트</b><span>나는 일본 여행을 갈 예정이야. 공항·교통·호텔·식당·쇼핑 5가지 장면에서 꼭 필요한 표현을 장면마다 5개씩, 일본어·읽는 법·한국어 뜻으로 표로 만들어줘. 정중한 표현만 쓰고 확신이 없는 표현은 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>상황극 연습</b><span>편의점에서 점원과 대화하는 상황극을 내가 손님, 네가 점원으로 진행해줘. 한 번에 한 줄씩만 일본어로 말하고, 내 답을 기다려줘. 내 답이 어색하면 틀린 부분만 고쳐주고 계속 진행해줘.</span></li>
+      <li data-copy><b>주제별 단어 확장</b><span>음식 주제의 초급 단어를 30개 골라 (명사 위주) 일본어·읽는 법·뜻 표로 만들어줘. 같은 종류끼리 묶어서 정리하고 (고기·생선·채소·음료 등) 한국에서 자주 먹는 음식이 일본어로 뭐라고 하는지도 포함해줘.</span></li>
+      <li data-copy><b>인사 상황별 구분</b><span>일본어 인사말을 시간대·상대(친구 / 직장 / 처음 만난 사람)별로 구분해서 표로 정리해줘. 정중도 단계도 한 줄로 설명하고, 한국어 인사와 직역하면 어색한 표현은 따로 알려줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="loan">
+  <h2>10. 외래어와 일본식 영어(和製英語)</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="271" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="145" y="36" text-anchor="middle" class="b" style="font-size:14px">그대로 외래어</text>
+    <text x="22" y="62" class="s">• コーヒー (coffee)</text>
+    <text x="22" y="86" class="s">• テレビ (television, 줄임)</text>
+    <text x="22" y="110" class="s">• エアコン (air conditioner)</text>
+    <text x="22" y="134" class="s">• コンビニ (convenience store)</text>
+    <rect x="295" y="10" width="271" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="430" y="36" text-anchor="middle" class="b" style="font-size:14px">줄임말·일본식 조합</text>
+    <text x="307" y="62" class="s">• パソコン (personal computer)</text>
+    <text x="307" y="86" class="s">• スマホ (smartphone)</text>
+    <text x="307" y="110" class="s">• ガソリンスタンド (주유소)</text>
+    <text x="307" y="134" class="s">• サラリーマン (회사원)</text>
+    <rect x="579" y="10" width="271" height="132" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="715" y="36" text-anchor="middle" class="b" style="font-size:14px">뜻이 달라지는 말</text>
+    <text x="591" y="62" class="s">• マンション (공동주택)</text>
+    <text x="591" y="86" class="s">• ホチキス (스테이플러)</text>
+    <text x="591" y="110" class="s">• アルバイト (독일어 Arbeit)</text>
+    <text x="591" y="134" class="s">• コンセント (전기 콘센트)</text>
+
+  </svg>
+  <figcaption>외래어는 원어와 발음·뜻이 달라진 경우가 많아, "영어 단어 그대로"로 이해하면 오해할 수 있어요.</figcaption>
+  </figure>
+  <table>
+    <tr><th>일본어</th><th>어원</th><th>뜻</th></tr>
+<tr><td>コーヒー</td><td>coffee</td><td>커피</td></tr>
+<tr><td>テレビ</td><td>television</td><td>TV</td></tr>
+<tr><td>パソコン</td><td>personal computer</td><td>개인용 컴퓨터</td></tr>
+<tr><td>スマホ</td><td>smartphone</td><td>스마트폰</td></tr>
+<tr><td>コンビニ</td><td>convenience store</td><td>편의점</td></tr>
+<tr><td>エアコン</td><td>air conditioner</td><td>에어컨</td></tr>
+<tr><td>アルバイト</td><td>독일어 Arbeit</td><td>아르바이트</td></tr>
+<tr><td>マンション</td><td>mansion (일본식 의미)</td><td>중·고층 공동주택 (한국어 "아파트"에 가까움)</td></tr>
+<tr><td>ホチキス</td><td>Hotchkiss (제조사명에서 유래)</td><td>스테이플러</td></tr>
+<tr><td>コンセント</td><td>concent (일본식 영어)</td><td>전기 콘센트</td></tr>
+  </table>
+  <div class="warn">⚠ <b>ビル</b>(건물, building)와 <b>ビール</b>(맥주, beer)처럼 <b>장음 하나로 뜻이 달라지는</b> 외래어가 많아요. 읽을 때 길이를 꼭 확인하세요.</div>
+  <div class="tip">💡 한국어에도 같은 외래어(아르바이트, 컴퓨터 등)가 있어 먼저 외우기 쉽지만, <b>발음이 일본식으로 바뀐 것</b>(カ→카, ビール→비-루)도 함께 확인하세요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>외래어 변환 규칙</b><span>영어 단어가 일본어 가타카나로 바뀔 때의 규칙(자음 뒤에 모음 추가, 장음 사용 등)을 예시 8개와 함께 정리해줘. 영어 단어 → 가타카나 → 읽는 법 순서의 표로 만들어줘. 규칙에 맞지 않는 예외는 따로 표시해줘.</span></li>
+      <li data-copy><b>和製英語 퀴즈</b><span>일본에서만 통하는 영어식 표현(和製英語) 10개를 골라 퀴즈를 내줘. 일본어 단어를 보여주면 내가 원래 영어로 뭐라 하는지 맞히게 하고, 채점할 때 영어로 자연스러운 표현도 알려줘. 불확실한 어원은 단정하지 마.</span></li>
+      <li data-copy><b>가타카나 읽기 훈련</b><span>음식·가전·직업 주제의 가타카나 외래어 20개 읽기 연습표를 만들어줘. 가타카나만 보여주고 내가 읽는 법과 뜻을 맞히는 문제로 먼저 내고, 정답은 마지막에 표로 한 번에 보여줘.</span></li>
+      <li data-copy><b>한국어와 비교</b><span>일본어 외래어와 한국어 외래어가 서로 어떻게 다른지 (발음, 줄임말 방식, 뜻) 초급 수준 예시 8개로 비교해줘. 뜻이 같은 것과 다른 것을 구분해서 표로 보여주고, 불확실한 것은 표시해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="oto">
+  <h2>11. 의성어·의태어·자주 쓰는 부사</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 152" width="860">
+    <rect x="10" y="10" width="271" height="132" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="145" y="36" text-anchor="middle" class="b" style="font-size:14px">의성어 (소리)</text>
+    <text x="22" y="62" class="s">• ワンワン 멍멍</text>
+    <text x="22" y="86" class="s">• ザーザー 비가 세차게</text>
+    <text x="22" y="110" class="s">• ゴロゴロ 천둥·뒹굴뒹굴</text>
+    <text x="22" y="134" class="s">• ドンドン 쾅쾅·잇달아</text>
+    <rect x="295" y="10" width="271" height="132" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="430" y="36" text-anchor="middle" class="b" style="font-size:14px">의태어 (모양)</text>
+    <text x="307" y="62" class="s">• ふわふわ 폭신폭신</text>
+    <text x="307" y="86" class="s">• キラキラ 반짝반짝</text>
+    <text x="307" y="110" class="s">• ぺらぺら 유창하게</text>
+    <text x="307" y="134" class="s">• ぐっすり 푹 (잠)</text>
+    <rect x="579" y="10" width="271" height="132" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="715" y="36" text-anchor="middle" class="b" style="font-size:14px">심리·상태</text>
+    <text x="591" y="62" class="s">• ドキドキ 두근두근</text>
+    <text x="591" y="86" class="s">• ワクワク 설레는 마음</text>
+    <text x="591" y="110" class="s">• イライラ 짜증나는 마음</text>
+    <text x="591" y="134" class="s">• お腹がぺこぺこ 배고파</text>
+
+  </svg>
+  <figcaption>일본어는 소리·모양·기분을 반복 표현으로 생생하게 말해요. 만화·드라마에서 정말 자주 나옵니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>단어</th><th>읽기</th><th>뜻</th></tr>
+<tr><td>ゆっくり</td><td>ゆっくり</td><td>천천히</td></tr>
+<tr><td>だんだん</td><td>だんだん</td><td>점점</td></tr>
+<tr><td>やっと</td><td>やっと</td><td>겨우·마침내</td></tr>
+<tr><td>そろそろ</td><td>そろそろ</td><td>슬슬</td></tr>
+<tr><td>ちょうど</td><td>ちょうど</td><td>딱·마침</td></tr>
+<tr><td>とても</td><td>とても</td><td>매우</td></tr>
+<tr><td>たくさん</td><td>たくさん</td><td>많이</td></tr>
+  </table>
+  <div class="tip">💡 의태어는 <b>이미지와 함께</b> 외우면 쉬워요. 만화나 애니에서 나온 장면과 같이 기억해 두세요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>의성·의태어 설명</b><span>다음 의태어 5개의 읽는 법, 뜻, 어떤 상황에서 쓰는지 예문과 함께 알려줘: ふわふわ, キラキラ, ドキドキ, ぺこぺこ, ぐっすり. 비슷한 한국어 표현이 있으면 같이 비교해주고, 확실하지 않은 뉘앙스는 확인 필요로 표시해줘.</span></li>
+      <li data-copy><b>상황별 선택 퀴즈</b><span>상황 설명을 보여주면 내가 알맞은 의성·의태어를 고르는 퀴즈를 8문제 내줘. 보기는 3개씩 주고 한 번에 한 문제씩 진행해줘. 정답 뒤에 짧은 예문과 읽는 법을 같이 보여줘.</span></li>
+      <li data-copy><b>만화 대사 풀이</b><span>내가 보는 만화·애니의 대사 (대사 붙여넣기)에 나온 의성·의태어와 감탄사를 골라 뜻과 뉘앙스를 설명해줘. 저작물 원문을 길게 옮기지 말고 필요한 단어 단위로만 다뤄줘.</span></li>
+      <li data-copy><b>부사 정리 표</b><span>초급에서 자주 쓰는 부사 20개를 의미별(속도, 정도, 빈도, 변화)로 묶어 표로 만들어줘. 읽는 법, 뜻, 예문 한 줄을 넣고 비슷한 단어끼리 차이도 짧게 적어줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="jlpt">
+  <h2>12. JLPT 레벨로 보는 어휘 목표</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 254" width="860">
+    <rect x="20" y="150" width="150" height="50" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="95" y="176" text-anchor="middle" class="b" style="font-size:16px">N5</text>
+    <text x="95" y="196" text-anchor="middle" class="s">기초</text>
+    <rect x="186" y="122" width="150" height="78" rx="8" fill="#fef3c7" stroke="#d97706"/>
+    <text x="261" y="148" text-anchor="middle" class="b" style="font-size:16px">N4</text>
+    <text x="261" y="168" text-anchor="middle" class="s">기초 확장</text>
+    <rect x="352" y="94" width="150" height="106" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="427" y="120" text-anchor="middle" class="b" style="font-size:16px">N3</text>
+    <text x="427" y="140" text-anchor="middle" class="s">중간</text>
+    <rect x="518" y="66" width="150" height="134" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="593" y="92" text-anchor="middle" class="b" style="font-size:16px">N2</text>
+    <text x="593" y="112" text-anchor="middle" class="s">상급</text>
+    <rect x="684" y="38" width="150" height="162" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="759" y="64" text-anchor="middle" class="b" style="font-size:16px">N1</text>
+    <text x="759" y="84" text-anchor="middle" class="s">최상급</text>
+    <path class="arr" d="M20 220 H840"/>
+    <text x="430" y="244" text-anchor="middle" class="s">쉬움 → 어려움 (N5 가 가장 쉬운 단계)</text>
+
+  </svg>
+  <figcaption>JLPT(일본어능력시험)는 N5(가장 쉬움)에서 N1(가장 어려움)까지 5단계입니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>레벨</th><th>공식 설명 요약</th><th>대략적인 어휘 목표 (비공식)</th></tr>
+<tr><td>N5</td><td>기본적인 일본어를 이해할 수 있다</td><td>약 800 단어</td></tr>
+<tr><td>N4</td><td>기본적인 일본어를 이해할 수 있다</td><td>약 1,500 단어</td></tr>
+<tr><td>N3</td><td>일상적인 장면의 일본어를 어느 정도 이해할 수 있다</td><td>약 3,750 단어</td></tr>
+<tr><td>N2</td><td>일상 장면 + 폭넓은 장면의 일본어를 이해할 수 있다</td><td>약 6,000 단어</td></tr>
+<tr><td>N1</td><td>폭넓은 장면의 일본어를 이해할 수 있다</td><td>약 10,000 단어</td></tr>
+  </table>
+  <div class="warn">⚠ JLPT는 개정(2010년) 이후 <b>공식 어휘 목록과 단어 수를 공개하지 않습니다</b>. 위 숫자는 많이 인용되는 대략치일 뿐이에요. 시험 일정·접수 방법은 공식 사이트에서 확인하세요.</div>
+  <div class="tip">💡 시험 영역은 <b>언어지식(문자·어휘·문법)·독해</b>와 <b>청해</b>입니다. 어휘 문제는 한자 읽기·표기, 문맥에 맞는 단어, 비슷한 뜻 등으로 나옵니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>레벨 진단 계획</b><span>나는 현재 (히라가나만 읽음 / N5 정도 / N4 정도) 수준이야. 목표 레벨을 (N4 / N3 / N2) 로 잡고 날짜를 (개월 수) 로 정하면 하루에 몇 개 단어를 어떻게 공부해야 하는지 계산해서 표로 보여줘. 계산 근거와 가정을 같이 적고 지나치게 빡빡하면 그렇다고 말해줘.</span></li>
+      <li data-copy><b>JLPT 어휘 문제 유형</b><span>JLPT 어휘 파트 문제 유형(한자 읽기, 표기, 문맥 규정, 유의어)을 초보자가 이해하도록 유형마다 예시 문제 1개와 해설을 만들어줘. 실제 기출 문제를 옮기지 말고 직접 만든 예시로 해줘. 레벨은 N4 로 해줘.</span></li>
+      <li data-copy><b>모의 어휘 퀴즈</b><span>N4 수준 어휘 퀴즈를 15문제 내줘. 한자 읽기 5, 표기 5, 문맥 5 로 구성하고 한 번에 한 문제씩 내줘. 끝나면 틀린 단어를 표로 모아서 복습용으로 다시 정리해줘.</span></li>
+      <li data-copy><b>시험 준비 일정표</b><span>JLPT 시험이 (시험까지 남은 기간) 남았어. 어휘·문법·독해·청해를 어떻게 배분하면 좋은지 주간 일정표로 만들어줘. 어휘는 매일 최소 20분, 시험 전 2주는 복습 위주로 구성해줘. 시험 일정은 내가 공식 사이트에서 확인할게.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="memo">
+  <h2>13. 기억에 남기는 법: 간격 반복과 문맥</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 96" width="860">
+    <rect x="10" y="20" width="118" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="69" y="46" text-anchor="middle" class="b">학습</text>
+    <text x="69" y="68" text-anchor="middle" class="s">새 단어 보기</text>
+    <path class="arr" d="M130 52 H152"/>
+    <rect x="154" y="20" width="118" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="213" y="46" text-anchor="middle" class="b">1일 후</text>
+    <text x="213" y="68" text-anchor="middle" class="s">첫 복습</text>
+    <path class="arr" d="M275 52 H297"/>
+    <rect x="299" y="20" width="118" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="358" y="46" text-anchor="middle" class="b">3일 후</text>
+    <text x="358" y="68" text-anchor="middle" class="s">두 번째</text>
+    <path class="arr" d="M419 52 H441"/>
+    <rect x="443" y="20" width="118" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="502" y="46" text-anchor="middle" class="b">7일 후</text>
+    <text x="502" y="68" text-anchor="middle" class="s">세 번째</text>
+    <path class="arr" d="M563 52 H585"/>
+    <rect x="587" y="20" width="118" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="646" y="46" text-anchor="middle" class="b">14일 후</text>
+    <text x="646" y="68" text-anchor="middle" class="s">네 번째</text>
+    <path class="arr" d="M708 52 H730"/>
+    <rect x="732" y="20" width="118" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="791" y="46" text-anchor="middle" class="b">30일 후</text>
+    <text x="791" y="68" text-anchor="middle" class="s">장기 기억</text>
+
+  </svg>
+  <figcaption>복습 간격 예시. 기억이 안 나면 간격을 줄이고, 쉬우면 늘리는 것이 간격 반복의 핵심입니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>방법</th><th>어떻게</th><th>효과</th></tr>
+<tr><td>예문과 함께</td><td>단어 하나 + 짧은 예문 한 줄</td><td>쓰임까지 한 번에 기억</td></tr>
+<tr><td>주제·한자별 묶음</td><td>같은 한자 포함 단어끼리</td><td>연상으로 기억 강화</td></tr>
+<tr><td>소리 내어 읽기</td><td>읽기와 듣기를 같이</td><td>발음과 억양 확인</td></tr>
+<tr><td>직접 써 보기</td><td>한자·가나를 손으로</td><td>글자 기억 강화</td></tr>
+<tr><td>간격 반복(SRS)</td><td>Anki 등 복습 앱 사용</td><td>잊을 때쯤 복습</td></tr>
+  </table>
+  <div class="tip">💡 <b>Anki</b>는 간격 반복을 자동으로 해 주는 무료 플래시카드 앱입니다. 카드를 만들 때는 앞면에 한자, 뒷면에 읽기+뜻+예문을 넣으세요.</div>
+  <div class="warn">⚠ <b>하루에 너무 많은 새 단어</b>는 복습이 쌓여 포기하게 만듭니다. 새 단어를 하루 10~20개로 제한해 보세요 (개인차 있음).</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>Anki 카드 구성</b><span>Anki 에서 쓸 일본어 어휘 카드 구성안을 만들어줘. 앞면·뒷면에 무엇을 넣을지, 필드 구성, 하루 새 카드 수 설정 기준을 표로 정리해줘. 앱 설치나 설정 변경은 하지 말고 설명만 해줘.</span></li>
+      <li data-copy><b>오늘 학습 단어 정리</b><span>오늘 배운 단어 목록을 줄게 (단어 목록 붙여넣기). 각 단어를 앞면(일본어), 뒷면(읽기·뜻·예문)으로 정리한 표를 만들고, 복습 날짜(1, 3, 7, 14, 30일 후)를 달력 형식으로 같이 알려줘. 확신이 없는 예문은 표시해줘.</span></li>
+      <li data-copy><b>암기 방법 점검</b><span>내가 지금 쓰는 암기 방법은 (현재 방법) 이야. 효과가 약한 부분과 개선점을 3가지 알려주고, 오늘 바로 시도할 수 있는 작은 실험 하나를 제안해줘. 새로운 앱 구매를 권하지 말고 현재 방식 안에서 고쳐줘.</span></li>
+      <li data-copy><b>복습 중 막힘 해결</b><span>Anki 복습 카드가 너무 많이 쌓였어 (현재 상황 설명). 어떻게 정리하면 좋을지 단계별로 알려줘. 카드를 삭제하는 단계는 설명만 하고 실제 삭제는 내가 직접 할게. 먼저 백업 방법부터 안내해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>14. AI와 함께 어휘 공부하기</h2>
+  <figure class="fig">
+  <svg viewBox="0 0 860 96" width="860">
+    <rect x="10" y="20" width="190" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="105" y="46" text-anchor="middle" class="b">단어 목록</text>
+    <text x="105" y="68" text-anchor="middle" class="s">내가 모은 단어</text>
+    <path class="arr" d="M202 52 H224"/>
+    <rect x="226" y="20" width="190" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="322" y="46" text-anchor="middle" class="b">AI</text>
+    <text x="322" y="68" text-anchor="middle" class="s">예문·퀴즈·설명</text>
+    <path class="arr" d="M419 52 H441"/>
+    <rect x="443" y="20" width="190" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="538" y="46" text-anchor="middle" class="b">사전 확인</text>
+    <text x="538" y="68" text-anchor="middle" class="s">Jisho 등으로 교차</text>
+    <path class="arr" d="M636 52 H658"/>
+    <rect x="660" y="20" width="190" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="755" y="46" text-anchor="middle" class="b">내 복습</text>
+    <text x="755" y="68" text-anchor="middle" class="s">Anki·노트</text>
+
+  </svg>
+  <figcaption>AI 는 예문과 퀴즈를 빠르게 만들어 주지만, 최종 확인은 사전이 합니다.</figcaption>
+  </figure>
+  <table>
+    <tr><th>용도</th><th>시킬 수 있는 것</th><th>주의</th></tr>
+<tr><td>예문 생성</td><td>단어 하나로 N5~N4 수준 예문 3개</td><td>어색한 문장·존댓말 수준 확인</td></tr>
+<tr><td>퀴즈</td><td>객관식·빈칸·한자 읽기</td><td>정답 근거를 같이 요청</td></tr>
+<tr><td>첨삭</td><td>내가 쓴 문장의 오류 지적</td><td>어색함은 원어민에게 재확인</td></tr>
+<tr><td>비슷한 단어 구분</td><td>유의어 뉘앙스 차이</td><td>AI도 틀릴 수 있어 사전 교차 확인</td></tr>
+<tr><td>학습 계획</td><td>주간 계획표</td><td>내 시간에 맞게 조정</td></tr>
+  </table>
+  <div class="warn">⚠ AI 가 만든 일본어 문장과 설명은 <b>틀리거나 어색할 수 있습니다</b>. 특히 한자 읽기·존댓말·미묘한 뉘앙스는 <a href="https://jisho.org" target="_blank" rel="noopener">Jisho</a> 같은 사전이나 교재로 교차 확인하세요.</div>
+  <div class="tip">💡 프롬프트에 <b>레벨(N5 등)</b>, <b>읽는 법 포함</b>, <b>확실하지 않으면 표시</b>를 항상 넣으면 정확도가 올라갑니다.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>예문 만들기</b><span>다음 단어들로 N5~N4 수준의 짧은 예문을 단어당 2개씩 만들어줘 (단어 목록 붙여넣기). 각 문장에 읽는 법(히라가나), 한국어 뜻, 사용한 문법 한 줄을 달아줘. 존댓말(です・ます) 중심으로 하고 확신이 없는 표현은 표시해줘.</span></li>
+      <li data-copy><b>모르는 단어 질문</b><span>이 일본어 단어의 뜻을 알려줘: (단어). 읽는 법, 품사, 뜻 2개 이내, 예문 2개, 비슷한 단어와의 차이를 알려주고, 확신 없는 부분은 사전에서 확인하라고 표시해줘. 억측으로 뉘앙스를 단정하지 마.</span></li>
+      <li data-copy><b>나만의 퀴즈 만들기</b><span>내가 오늘 배운 단어(목록)로 5지선다·빈칸·한자 읽기를 섞은 퀴즈 10문제를 만들어줘. 한 번에 한 문제씩 내고 내 답을 기다려줘. 마지막에 틀린 단어를 모아 다음 복습용 목록으로 정리해줘.</span></li>
+      <li data-copy><b>AI 답변 검증하기</b><span>방금 네가 알려준 일본어 문장·읽는 법·뜻을 스스로 다시 검토해줘. 틀렸을 가능성이 있는 부분을 목록으로 뽑고, 각 항목을 확인할 사전·교재 이름(Jisho 등)도 알려줘. 같은 설명을 반복하지 말고 의심되는 부분만 보여줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="cheat">
+  <h2>15. 치트시트와 자주 틀리는 포인트</h2>
+  <h4>헷갈리는 단어 쌍</h4>
+  <table>
+    <tr><th>단어</th><th>읽기</th><th>뜻</th></tr>
+<tr><td>橋 / 箸 / 端</td><td>はし</td><td>다리 / 젓가락 / 끝 (한자로 구분)</td></tr>
+<tr><td>雨 / 飴</td><td>あめ</td><td>비 / 사탕</td></tr>
+<tr><td>柿 / 牡蠣</td><td>かき</td><td>감 / 굴</td></tr>
+<tr><td>ビル / ビール</td><td>ビル / ビール</td><td>건물 / 맥주</td></tr>
+<tr><td>おばさん / おばあさん</td><td>おばさん / おばあさん</td><td>아주머니 / 할머니</td></tr>
+<tr><td>きて / きって</td><td>来て / 切手</td><td>와서 / 우표</td></tr>
+  </table>
+  <h4>증상 → 원인 → 해결</h4>
+  <table>
+    <tr><th>증상</th><th>원인</th><th>해결</th></tr>
+<tr><td>뜻은 아는데 읽지 못한다</td><td>읽는 법 없이 뜻만 외움</td><td>카드 뒷면에 읽는 법(가나)을 필수로 적기</td></tr>
+<tr><td>외운 단어가 문장에서 안 보인다</td><td>단어를 단독으로만 외움</td><td>예문 카드와 문장 읽기를 병행</td></tr>
+<tr><td>한자 읽기 음독/훈독이 헷갈린다</td><td>한자 단위로만 외움</td><td>단어 전체로 읽는 법을 외우기</td></tr>
+<tr><td>동사 활용이 막힌다</td><td>그룹 판별을 건너뜀</td><td>먼저 1·2·3그룹을 구분하고 규칙 적용</td></tr>
+<tr><td>복습 카드가 쌓여 포기하고 싶다</td><td>새 단어를 너무 많이 추가</td><td>새 단어 수를 줄이고 복습부터 처리</td></tr>
+  </table>
+  <h4>좋은 습관 6가지</h4>
+  <ol>
+    <li>단어를 외울 때 <b>읽기·뜻·예문</b>을 같이 적기</li>
+    <li>하루 새 단어는 10~20개로 제한</li>
+    <li>복습을 새 단어보다 먼저 하기</li>
+    <li>소리 내어 읽고 가끔 녹음해 확인</li>
+    <li>한 주에 한 번 쓰는 문장(일기)으로 활용</li>
+    <li>AI 답변은 사전으로 교차 확인</li>
+  </ol>
+  <figure class="fig">
+  <svg viewBox="0 0 860 96" width="860">
+    <rect x="10" y="20" width="147" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="84" y="46" text-anchor="middle" class="b">가나</text>
+    <text x="84" y="68" text-anchor="middle" class="s">읽기·쓰기</text>
+    <path class="arr" d="M159 52 H181"/>
+    <rect x="183" y="20" width="147" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="257" y="46" text-anchor="middle" class="b">기초 500</text>
+    <text x="257" y="68" text-anchor="middle" class="s">N5 어휘</text>
+    <path class="arr" d="M332 52 H354"/>
+    <rect x="356" y="20" width="147" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="430" y="46" text-anchor="middle" class="b">활용</text>
+    <text x="430" y="68" text-anchor="middle" class="s">동사·형용사</text>
+    <path class="arr" d="M506 52 H528"/>
+    <rect x="530" y="20" width="147" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="603" y="46" text-anchor="middle" class="b">문장</text>
+    <text x="603" y="68" text-anchor="middle" class="s">예문·독해</text>
+    <path class="arr" d="M679 52 H701"/>
+    <rect x="703" y="20" width="147" height="64" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="776" y="46" text-anchor="middle" class="b">확장</text>
+    <text x="776" y="68" text-anchor="middle" class="s">주제별·JLPT</text>
+
+  </svg>
+  <figcaption>추천 학습 순서. 가나를 읽을 수 있는 상태에서 어휘를 시작하세요.</figcaption>
+  </figure>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>내 약점 진단</b><span>내가 자주 틀리는 단어와 상황은 (여기에 적기) 야. 원인을 읽기 / 쓰임 / 복습 관점으로 분류하고, 약점마다 일주일 동안 해볼 작은 개선 방법 하나씩을 알려줘. 거창한 계획은 말고 실제로 할 수 있는 크기로 부탁해.</span></li>
+      <li data-copy><b>나만의 치트시트</b><span>내가 틀린 단어 목록을 줄게 (목록 붙여넣기). 헷갈리는 쌍과 틀린 이유를 표로 정리하고, 비슷한 단어끼리 구분하는 요령을 한 줄씩 적어줘. 한 페이지 분량으로, 확신 없는 항목은 표시해줘.</span></li>
+      <li data-copy><b>복습 일정 점검</b><span>복습 카드가 현재 (카드 수) 장이고 하루에 (분) 분 쓸 수 있어. 하루 새 카드 수와 복습량을 어떻게 조정하면 좋을지 계산해서 표로 보여줘. 계산 근거와 가정을 같이 적어줘.</span></li>
+      <li data-copy><b>학습 습관 회고</b><span>지난 주 일본어 어휘 학습을 돌아본 내용이야 (회고 내용). 잘한 점·아쉬운 점을 정리하고 다음 주에 바꿀 한 가지를 정하는 질문을 나에게 3가지 해줘. 답을 기다린 뒤 계획으로 정리해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>16. 더 공부하고 싶을 때</h2>
+  <p>주소와 출판 정보는 작성 시점 기준입니다. 열리지 않거나 달라졌다면 이름으로 검색해 보세요.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 860 96" width="860">
+    <rect x="10" y="20" width="190" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="105" y="46" text-anchor="middle" class="b">사전</text>
+    <text x="105" y="68" text-anchor="middle" class="s">Jisho</text>
+    <path class="arr" d="M202 52 H224"/>
+    <rect x="226" y="20" width="190" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="322" y="46" text-anchor="middle" class="b">복습</text>
+    <text x="322" y="68" text-anchor="middle" class="s">Anki</text>
+    <path class="arr" d="M419 52 H441"/>
+    <rect x="443" y="20" width="190" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="538" y="46" text-anchor="middle" class="b">시험</text>
+    <text x="538" y="68" text-anchor="middle" class="s">JLPT</text>
+    <path class="arr" d="M636 52 H658"/>
+    <rect x="660" y="20" width="190" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="755" y="46" text-anchor="middle" class="b">읽기</text>
+    <text x="755" y="68" text-anchor="middle" class="s">NHK Easy</text>
+
+  </svg>
+  <figcaption>학습 도구 4종 세트: 모르면 사전, 외우면 Anki, 점검은 JLPT, 읽기는 쉬운 뉴스.</figcaption>
+  </figure>
+  <div class="refs">
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Jisho.org</span><span class="d">영어 기반 일본어 사전. 한자·읽기·예문 검색이 편해 사전 교차 확인용으로 좋아요.</span><a href="https://jisho.org" target="_blank" rel="noopener">jisho.org</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Anki</span><span class="d">간격 반복 플래시카드 앱. PC·안드로이드는 무료이고 iOS 앱은 유료입니다.</span><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">apps.ankiweb.net</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>JLPT 공식 사이트</span><span class="d">일본어능력시험의 레벨 설명과 시험 일정, 접수 방법을 안내하는 공식 사이트.</span><a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>Tae Kim's Guide to Japanese</span><span class="d">일본어 문법을 쉽게 풀어 설명한 온라인 가이드.</span><a href="https://guidetojapanese.org/learn/" target="_blank" rel="noopener">guidetojapanese.org/learn</a></div>
+    <div class="ref"><span class="t"><span class="badge free">무료</span>NHK NEWS WEB EASY</span><span class="d">쉬운 일본어로 쓴 뉴스에 후리가나가 달려 있어 읽기 연습에 좋아요.</span><a href="https://www3.nhk.or.jp/news/easy/" target="_blank" rel="noopener">www3.nhk.or.jp/news/easy</a></div>
+    <div class="ref"><span class="t"><span class="badge book">책</span>GENKI (げんき)</span><span class="d">초급 일본어 교재 시리즈로 어휘·문법·연습이 함께 있는 널리 쓰이는 교재.</span><span style="color:var(--mute)">서점·온라인에서 제목으로 검색</span></div>
+  </div>
+  <div class="tip">💡 앱과 사이트의 기능·가격·접속 주소는 바뀔 수 있어요. 사용 전에 공식 안내를 확인하세요.</div>
+
+  <div class="ai">
+    <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
+    <ul>
+      <li data-copy><b>실력 점검 퀴즈</b><span>이 문서의 내용(문자, 한자 읽기, 품사, 동사·형용사 활용, 조수사, 외래어)으로 객관식 퀴즈를 10문제 내줘. 한 문제씩 내고 내 답을 기다렸다가 채점과 해설을 해줘. 확신이 없는 내용은 사전에서 확인하라고 알려줘.</span></li>
+      <li data-copy><b>학습 자료 추천</b><span>내 레벨은 (N5 / N4 / N3) 이고 목표는 (목표) 야. 위 참고 자료를 어떤 순서로 쓰면 좋을지 주간 단위 사용 계획을 만들어줘. 자료의 가격·접속 주소는 지어내지 말고 내가 확인할 항목으로 표시해줘.</span></li>
+      <li data-copy><b>스터디 환경 만들기</b><span>일본어 어휘를 꾸준히 공부할 수 있는 환경을 만드는 체크리스트를 만들어줘 (사전 앱, Anki 설정, 하루 루틴 등). 내가 앱을 설치하거나 설정을 바꾸는 단계는 설명만 하고 실행은 내가 직접 할게.</span></li>
+      <li data-copy><b>막혔을 때 진단</b><span>일본어 공부가 막혔어 (상황 설명). 원인을 읽기 / 쓰임 / 복습 / 동기 중 어디에서 찾으면 좋을지 질문 3개를 먼저 하고, 내 답을 듣고 나서 해결 방법을 제안해줘.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+</body>
+</html>
