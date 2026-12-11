@@ -357,15 +357,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4        <span class="c"># 저장소 코드를 러너로 내려받기</span>
-      - uses: actions/setup-node@v4      <span class="c"># Node.js 설치</span>
+      - uses: actions/checkout@v5        <span class="c"># 저장소 코드를 러너로 내려받기</span>
+      - uses: actions/setup-node@v5      <span class="c"># Node.js 설치</span>
         with:
-          node-version: 20
+          node-version: 24
       - run: npm ci                      <span class="c"># 의존성 설치</span>
       - run: npm test                    <span class="c"># 테스트 실행</span></code></pre>
 
   <div class="warn">⚠ <b>YAML 은 들여쓰기가 문법</b>입니다. 탭이 아닌 공백(보통 2칸)을 쓰고, 같은 단계의 줄은 맞춰 주세요. 리스트 항목은 <code>- </code> 로 시작합니다.</div>
-  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v4</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 사용법은 각 액션의 GitHub 저장소(또는 마켓플레이스 페이지)에서 확인하세요.</div>
+  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v5</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 사용법은 각 액션의 GitHub 저장소(또는 마켓플레이스 페이지)에서 확인하세요.</div>
   <div class="tip">💡 <code>actions/checkout</code> 을 빼먹으면 러너에 내 코드가 없어서 <code>npm ci</code> 같은 명령이 실패합니다. 러너는 매번 "빈 컴퓨터"이기 때문입니다.</div>
   <div class="ai">
     <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
@@ -468,7 +468,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm ci
       - run: npm run lint
 
@@ -476,14 +476,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10             <span class="c"># 무한 대기 방지</span>
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm ci &amp;&amp; npm test
 
   build:
     needs: [lint, test]             <span class="c"># 둘 다 성공해야 시작</span>
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm ci &amp;&amp; npm run build
 
   deploy:
@@ -518,13 +518,13 @@ jobs:
   <p>"코드 내려받기", "Node 설치" 같은 반복 작업은 남이 만든 <b>액션</b>을 <code>uses</code> 로 불러 씁니다. 부품 조립처럼요.</p>
   <figure class="fig">
   <svg viewBox="0 0 860 190" width="860">
-    <text x="30" y="40" class="m" style="font-size:15px">uses: actions/setup-node@v4</text>
+    <text x="30" y="40" class="m" style="font-size:15px">uses: actions/setup-node@v5</text>
     <rect x="30" y="58" width="60" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="60" y="80" text-anchor="middle" class="s">uses</text>
     <rect x="110" y="58" width="130" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="175" y="80" text-anchor="middle" class="s">소유자 (actions)</text>
     <rect x="260" y="58" width="160" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="340" y="80" text-anchor="middle" class="s">저장소 (setup-node)</text>
-    <rect x="440" y="58" width="130" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="505" y="80" text-anchor="middle" class="s">버전 (@v4)</text>
+    <rect x="440" y="58" width="130" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="505" y="80" text-anchor="middle" class="s">버전 (@v5)</text>
     <rect x="590" y="58" width="250" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="715" y="80" text-anchor="middle" class="s">with: 입력값 (node-version)</text>
-    <text x="30" y="130" class="s">• 버전 자리: 태그(@v4) 또는 커밋 SHA(@a1b2…). SHA 가 가장 안전하게 고정</text>
+    <text x="30" y="130" class="s">• 버전 자리: 태그(@v5) 또는 커밋 SHA(@a1b2…). SHA 가 가장 안전하게 고정</text>
     <text x="30" y="152" class="s">• 내 저장소 안의 액션은 ./.github/actions/이름 처럼 경로로 부름</text>
     <text x="30" y="174" class="s">• 마켓플레이스(github.com/marketplace?type=actions)에서 검색</text>
   </svg>
@@ -541,13 +541,13 @@ jobs:
   </table>
 
 <pre><code>steps:
-  - uses: actions/checkout@v4
-  - uses: actions/setup-node@v4
+  - uses: actions/checkout@v5
+  - uses: actions/setup-node@v5
     with:
-      node-version: 20
+      node-version: 24
       cache: npm                 <span class="c"># 의존성 캐시를 자동 처리하는 옵션</span></code></pre>
 
-  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v4</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 입력값(<code>with</code>)은 반드시 각 액션 저장소의 README 에서 확인하세요.</div>
+  <div class="warn">⚠ <b>액션 버전 숫자(<code>@v5</code> 등)는 작성 시점의 예시</b>입니다. 최신 버전과 입력값(<code>with</code>)은 반드시 각 액션 저장소의 README 에서 확인하세요.</div>
   <div class="tip">💡 <code>actions/</code> 와 <code>docker/</code> 처럼 GitHub·Docker 가 직접 관리하는 액션은 비교적 믿을 만하지만, <b>모르는 개인이 만든 액션</b>은 코드를 한 번 읽어 보고 쓰세요. 자세한 내용은 보안 섹션에서 다룹니다.</div>
   <div class="ai">
     <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
@@ -591,9 +591,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 실행 정보 보기
+        env:
+          BRANCH: ${{ github.ref_name }}      <span class="c"># 컨텍스트 값은 env 로 받아 쓰는 것이 안전</span>
+          ACTOR: ${{ github.actor }}
         run: |
-          echo "브랜치: ${{ github.ref_name }}"
-          echo "작성자: ${{ github.actor }}"
+          echo "브랜치: $BRANCH"
+          echo "작성자: $ACTOR"
           echo "환경: $APP_ENV"
       - name: 설정에 저장한 변수 사용
         run: echo "리전: ${{ vars.DEPLOY_REGION }}"
@@ -638,10 +641,10 @@ jobs:
     <line x1="430" y1="15" x2="430" y2="265" stroke="#cbd5e1" stroke-dasharray="5 5"/>
     <text x="645" y="20" text-anchor="middle" class="b">매트릭스 (조합마다 잡 자동 생성)</text>
     <g text-anchor="middle">
-      <rect x="450" y="35" width="120" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="510" y="62" class="s">ubuntu / node 18</text>
+      <rect x="450" y="35" width="120" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="510" y="62" class="s">ubuntu / node 24</text>
       <rect x="580" y="35" width="120" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="640" y="62" class="s">ubuntu / node 20</text>
       <rect x="710" y="35" width="130" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="775" y="62" class="s">ubuntu / node 22</text>
-      <rect x="450" y="89" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="510" y="116" class="s">windows / node 18</text>
+      <rect x="450" y="89" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="510" y="116" class="s">windows / node 24</text>
       <rect x="580" y="89" width="120" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="640" y="116" class="s">windows / node 20</text>
       <rect x="710" y="89" width="130" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="775" y="116" class="s">windows / node 22</text>
     </g>
@@ -665,10 +668,10 @@ jobs:
       fail-fast: false                  <span class="c"># 하나 실패해도 나머지는 계속</span>
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node: [18, 20, 22]
+        node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -721,7 +724,7 @@ jobs:
   image:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: docker/login-action@v3
         if: github.event_name != 'pull_request'     <span class="c"># PR 에선 로그인·push 안 함</span>
@@ -848,8 +851,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ inputs.node-version }}
       - run: npm ci &amp;&amp; npm test</code></pre>
@@ -862,7 +865,7 @@ jobs:
   call-test:
     uses: ./.github/workflows/test-reusable.yml
     with:
-      node-version: "22"
+      node-version: "24"
     <span class="c"># 비밀이 필요하면 secrets: 로 전달하거나</span>
     <span class="c"># 같은 조직 안에서 secrets: inherit</span></code></pre>
 </div>
@@ -874,9 +877,9 @@ description: Node 설치와 의존성 설치
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v5
       with:
-        node-version: 20
+        node-version: 24
     - run: npm ci
       shell: bash                 <span class="c"># 컴포지트의 run 스텝에는 shell 이 필수</span>
 
@@ -999,10 +1002,10 @@ jobs:
     <tr><td><code>jobs.&lt;id&gt;.runs-on</code></td><td>러너 선택</td><td><code>ubuntu-latest</code></td></tr>
     <tr><td><code>needs</code></td><td>잡 순서</td><td><code>needs: [lint, test]</code></td></tr>
     <tr><td><code>if</code></td><td>조건</td><td><code>if: github.ref == 'refs/heads/main'</code></td></tr>
-    <tr><td><code>uses</code> / <code>with</code></td><td>액션 호출 / 입력</td><td><code>uses: actions/checkout@v4</code></td></tr>
+    <tr><td><code>uses</code> / <code>with</code></td><td>액션 호출 / 입력</td><td><code>uses: actions/checkout@v5</code></td></tr>
     <tr><td><code>run</code></td><td>명령 실행</td><td><code>run: npm test</code></td></tr>
     <tr><td><code>env</code></td><td>환경변수</td><td><code>env: { A: "1" }</code></td></tr>
-    <tr><td><code>strategy.matrix</code></td><td>조합 반복</td><td><code>node: [18, 20]</code></td></tr>
+    <tr><td><code>strategy.matrix</code></td><td>조합 반복</td><td><code>node: [22, 24]</code></td></tr>
     <tr><td><code>permissions</code></td><td>토큰 권한</td><td><code>contents: read</code></td></tr>
     <tr><td><code>concurrency</code></td><td>동시 실행 제어</td><td><code>group: deploy</code></td></tr>
     <tr><td><code>environment</code></td><td>환경·승인</td><td><code>environment: production</code></td></tr>
