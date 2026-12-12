@@ -42,6 +42,7 @@ def main(data,out):
     t=re.sub(r'<header>.*?</header>',lambda x:hdr,t,count=1,flags=re.S)
     lang=d.get('lang','ja-JP')
     tool=f'''  <div class="vtool" data-lang="{lang}">
+    <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>

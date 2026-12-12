@@ -66,9 +66,19 @@ main section{scroll-margin-top:72px}
 /* 급수·섹션 접기 */
 .vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
-main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
-main section.fold>h2[role=button]::after{content:'▸'}
-main section.fold>*:not(h2):not(.vtool){display:none}
+body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
+body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 
 /* 연상 이모지 */
 .vocab .emo{font-size:1.5rem;line-height:1;flex:none}
+
+/* 페이지 모드: 섹션 1개씩 */
+.vpage main section:not(.cur){display:none}
+.vpager,.pgnav{display:none}
+.vpage .vpager{display:inline-flex;gap:6px;align-items:center}
+.vpage .pgnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;color:var(--mute);font-size:.9rem}
+.pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
+.pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
+.vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
+.vpage .vtool .vgrp{display:contents}
