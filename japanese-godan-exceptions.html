@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본어 5단 예외동사</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#d97706;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#b45309;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#fcd34d);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"⚠️ 일본어 5단 예외동사 단어장";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#fef3c7;color:var(--main-d)}
+nav a.active{background:#fde68a;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+/* ===== 단어장(체크박스 뜻 가리기) ===== */
+.vtool{position:sticky;top:60px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
+.vtool button:hover{border-color:var(--main)}
+.vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.vtool .vcount{margin-left:auto;font-size:.9rem;color:var(--mute)}
+.vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.vocab .w.on{border-color:var(--main)}
+.vocab .w.on.mem{border-color:#16a34a}
+.vocab label{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
+.vocab input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);flex:none}
+.vocab .jp{font-size:1.25rem;font-weight:700}
+.vocab .rd{color:var(--mute);font-size:.9rem}
+.vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vocab .mean{font-weight:600}
+.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}
+.vocab .w.mem{border-left:4px solid #16a34a}
+.vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
+.vocab input.memcb{accent-color:#16a34a}
+.hidemem .vocab .w.mem{display:none}
+.vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
+.vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
+.vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
+/* 가림 상태 (기본): 뜻은 회색 막대, 예문 원문은 보이고 한글 번역만 숨김 */
+.vocab .w:not(.on) .mean{color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
+.vocab .w:not(.on) .ex .ko{display:none}
+.vocab.noread .rd{visibility:hidden}
+/* 역방향 모드: 한국어 뜻을 보고 외국어를 떠올림 */
+.vrev .vocab .w:not(.on) .mean{color:inherit;background:none;user-select:auto}
+.vrev .vocab .w:not(.on) .jp,.vrev .vocab .w:not(.on) .rd{color:transparent;background:var(--line);border-radius:6px;user-select:none}
+/* 역방향 모드: 가려진 단어의 예문 원문은 숨기고 한글 번역은 보여줌 */
+.vrev .vocab .w:not(.on) .ex .ja{display:none}
+.vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
+@media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}
+
+/* 음성 듣기 버튼 */
+.vocab .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vocab .say{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:30px;height:30px;line-height:1;font-size:14px;cursor:pointer;flex:none;padding:0}
+.vocab .say:hover{border-color:var(--main)}
+.vocab .say.playing{background:var(--main);border-color:var(--main)}
+.vocab .ex .say{width:26px;height:26px;font-size:12px;margin-left:8px;vertical-align:middle}
+.vtool .vsay-msg{font-size:.85rem;color:#b45309;flex-basis:100%;order:9}
+.vtool .vsay-msg:empty{display:none}
+.vrev .vocab .w:not(.on) .wh .say,.vrev .vocab .w:not(.on) .ex .say{display:none}
+
+/* 악센트(높은 모라 위에 선) · 어원 */
+.vocab .rd .hi{border-top:2px solid var(--main);padding-top:1px}
+.vocab .rd .lo{border-top:2px solid transparent;padding-top:1px}
+.vocab .rd .acc{font-size:.72rem;margin-left:4px;color:var(--main);font-weight:700}
+.vocab .et{grid-column:1/-1;font-size:.84rem;color:var(--mute);margin-top:2px}
+.vocab .et .kind{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;color:var(--ink)}
+.vocab .w:not(.on) .et{display:none}
+.credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
+.vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
+.vrev .vocab .w:not(.on) .rd .acc{display:none}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <div class="grp">1그룹 예외 (외워야 할 동사)</div>
+  <a href="#exc-core">1. 핵심 예외 동사</a>
+  <a href="#exc-rare">2. 덜 쓰이지만 알아 둘 예외 동사</a>
+  <div class="grp">파생·복합동사</div>
+  <a href="#exc-comp">3. 예외 동사가 들어간 복합동사</a>
+  <div class="grp">2그룹 (헷갈리는 동사)</div>
+  <a href="#exc-look">4. 예외처럼 보이는 2그룹 동사</a>
+</nav>
+
+<div>
+<header>
+  <h1>⚠️ 일본어 5단 예외동사 단어장</h1>
+  <p>る로 끝나 2그룹처럼 보이지만 1그룹(5단)으로 활용하는 동사 — 예외 동사 34개·복합동사 15개·헷갈리는 2그룹 25개</p>
+</header>
+
+<main>
+
+<section id="exc-core">
+  <h2>1. 핵심 예외 동사</h2>
+  <p>る로 끝나고 る 앞이 い단·え단이면 보통 2그룹(見る→見ます)이지만, 아래 동사는 1그룹(5단)이라 ます형이 -ります, て형이 -って, ない형이 -らない 가 됩니다.</p>
+  <div class="vtool" data-lang="ja-JP">
+    <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
+  </div>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">帰る</span><span class="rd"><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="かえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">집에 돌아가다 (1그룹 예외) · 활용: 帰ります・帰って・帰らない ※変える・換える・替える(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">毎日六時に家へ<u>帰ります</u>。</span><button type="button" class="say" data-say="毎日六時に家へ帰ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 6시에 집에 돌아갑니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">入る</span><span class="rd"><span class="hi">は</span><span class="lo">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="はいる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">들어가다·들어오다 (1그룹 예외) · 활용: 入ります・入って・入らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 入(입)</div><div class="ex"><span class="ja">靴を脱いで部屋に<u>入ります</u>。</span><button type="button" class="say" data-say="靴を脱いで部屋に入ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">신발을 벗고 방에 들어갑니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">走る</span><span class="rd"><span class="lo">は</span><span class="hi">し</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="はしる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">달리다 (1그룹 예외) · 활용: 走ります・走って・走らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 走(주)</div><div class="ex"><span class="ja">毎朝、公園を<u>走ります</u>。</span><button type="button" class="say" data-say="毎朝、公園を走ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 아침 공원을 달립니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">知る</span><span class="rd"><span class="lo">し</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="しる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">알다 (1그룹 예외) · 활용: 知ります・知って・知らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 知(지)</div><div class="ex"><span class="ja">試験の結果は明日<u>知ります</u>。</span><button type="button" class="say" data-say="試験の結果は明日知ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">시험 결과는 내일 알게 됩니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">切る</span><span class="rd"><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="きる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자르다·끊다 (1그룹 예외) · 활용: 切ります・切って・切らない ※着る(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">ナイフでパンを<u>切ります</u>。</span><button type="button" class="say" data-say="ナイフでパンを切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">칼로 빵을 자릅니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">要る</span><span class="rd"><span class="lo">い</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="いる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">필요하다 (1그룹 예외) · 활용: 要ります・要って・要らない ※居る(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 要(요)</div><div class="ex"><span class="ja">この仕事には資格が<u>要ります</u>。</span><button type="button" class="say" data-say="この仕事には資格が要ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">이 일에는 자격이 필요합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">限る</span><span class="rd"><span class="lo">か</span><span class="hi">ぎ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="かぎる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한정하다·제한하다 (1그룹 예외) · 활용: 限ります・限って・限らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 限(한)</div><div class="ex"><span class="ja">参加は十八歳以上に<u>限ります</u>。</span><button type="button" class="say" data-say="参加は十八歳以上に限ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">참가는 18세 이상으로 한정합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">蹴る</span><span class="rd"><span class="hi">け</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="ける" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">차다 (1그룹 예외) · 활용: 蹴ります・蹴って・蹴らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 蹴(축)</div><div class="ex"><span class="ja">ボールを思いきり<u>蹴ります</u>。</span><button type="button" class="say" data-say="ボールを思いきり蹴ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">공을 힘껏 찹니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">照る</span><span class="rd"><span class="hi">て</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="てる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">(해가) 내리쬐다 (1그룹 예외) · 활용: 照ります・照って・照らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 照(조)</div><div class="ex"><span class="ja">夏は太陽が強く<u>照ります</u>。</span><button type="button" class="say" data-say="夏は太陽が強く照ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">여름에는 태양이 강하게 내리쬡니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">散る</span><span class="rd"><span class="lo">ち</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="ちる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">(꽃잎이) 지다·흩어지다 (1그룹 예외) · 활용: 散ります・散って・散らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 散(산)</div><div class="ex"><span class="ja">春になると桜の花が<u>散ります</u>。</span><button type="button" class="say" data-say="春になると桜の花が散ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">봄이 되면 벚꽃이 집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">滑る</span><span class="rd"><span class="lo">す</span><span class="hi">べ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="すべる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">미끄러지다 (1그룹 예외) · 활용: 滑ります・滑って・滑らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">雪の日は道が<u>滑ります</u>。</span><button type="button" class="say" data-say="雪の日は道が滑ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">눈 오는 날은 길이 미끄럽습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">減る</span><span class="rd"><span class="lo">へ</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="へる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">줄다 (1그룹 예외) · 활용: 減ります・減って・減らない ※経る(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 減(감)</div><div class="ex"><span class="ja">人口が少しずつ<u>減ります</u>。</span><button type="button" class="say" data-say="人口が少しずつ減ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">인구가 조금씩 줄어듭니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">焦る</span><span class="rd"><span class="lo">あ</span><span class="hi">せ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="あせる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">초조해하다 (1그룹 예외) · 활용: 焦ります・焦って・焦らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 焦(초)</div><div class="ex"><span class="ja">試験の前は、つい<u>焦ります</u>。</span><button type="button" class="say" data-say="試験の前は、つい焦ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">시험 전에는 그만 초조해집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">練る</span><span class="rd"><span class="hi">ね</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="ねる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">(계획을) 다듬다·반죽하다 (1그룹 예외) · 활용: 練ります・練って・練らない ※寝る(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 練(련)</div><div class="ex"><span class="ja">新しい計画を<u>練ります</u>。</span><button type="button" class="say" data-say="新しい計画を練ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">새 계획을 다듬습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">握る</span><span class="rd"><span class="lo">に</span><span class="hi">ぎ</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="にぎる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">쥐다 (1그룹 예외) · 활용: 握ります・握って・握らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 握(악)</div><div class="ex"><span class="ja">赤ちゃんが私の指を<u>握ります</u>。</span><button type="button" class="say" data-say="赤ちゃんが私の指を握ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">아기가 내 손가락을 쥡니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">参る</span><span class="rd"><span class="hi">ま</span><span class="lo">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="まいる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가다·오다(겸양) (1그룹 예외) · 활용: 参ります・参って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">明日、そちらに<u>参ります</u>。</span><button type="button" class="say" data-say="明日、そちらに参ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">내일 그쪽으로 가겠습니다(겸양).</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">返る</span><span class="rd"><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="かえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">원래대로 돌아오다 (1그룹 예외) · 활용: 返ります・返って・返らない ※変える(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 返(반)</div><div class="ex"><span class="ja">大きな音がして、我に<u>返ります</u>。</span><button type="button" class="say" data-say="大きな音がして、我に返ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">큰 소리가 나서 정신이 듭니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">喋る</span><span class="rd"><span class="lo">しゃ</span><span class="hi">べ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="しゃべる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">수다 떨다·말하다 (1그룹 예외) · 활용: 喋ります・喋って・喋らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">友達とよく<u>喋ります</u>。</span><button type="button" class="say" data-say="友達とよく喋ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">친구와 자주 수다를 떱니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">混じる</span><span class="rd"><span class="lo">ま</span><span class="hi">じ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="まじる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">섞이다 (1그룹 예외) · 활용: 混じります・混じって・混じらない ※-じる 로 끝나 2그룹처럼 보이지만 1그룹</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">水に砂が<u>混じります</u>。</span><button type="button" class="say" data-say="水に砂が混じります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">물에 모래가 섞입니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">捻る</span><span class="rd"><span class="lo">ひ</span><span class="hi">ね</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="ひねる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">비틀다·삐다 (1그룹 예외) · 활용: 捻ります・捻って・捻らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">無理に動くと足首を<u>捻ります</u>。</span><button type="button" class="say" data-say="無理に動くと足首を捻ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">무리하게 움직이면 발목을 삡니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">弄る</span><span class="rd"><span class="lo">い</span><span class="hi">じ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="いじる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">만지작거리다 (1그룹 예외) · 활용: 弄ります・弄って・弄らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 弄(롱)</div><div class="ex"><span class="ja">髪をよく<u>弄ります</u>。</span><button type="button" class="say" data-say="髪をよく弄ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">머리를 자주 만지작거립니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">抓る</span><span class="rd"><span class="lo">つ</span><span class="hi">ね</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="つねる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꼬집다 (1그룹 예외) · 활용: 抓ります・抓って・抓らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 抓(조)</div><div class="ex"><span class="ja">痛いか確かめるために頬を<u>抓ります</u>。</span><button type="button" class="say" data-say="痛いか確かめるために頬を抓ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">아픈지 확인하려고 볼을 꼬집습니다.</span></div></li>
+  </ul>
+</section>
+
+<section id="exc-rare">
+  <h2>2. 덜 쓰이지만 알아 둘 예외 동사</h2>
+  <p>읽기·글에서 만나는 예외 동사입니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">蘇る</span><span class="rd"><span class="lo">よ</span><span class="hi">み</span><span class="hi">が</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,4]</span></span></label><button type="button" class="say" data-say="よみがえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">되살아나다 (1그룹 예외) · 활용: 蘇ります・蘇って・蘇らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 蘇(소)</div><div class="ex"><span class="ja">昔の記憶が<u>蘇ります</u>。</span><button type="button" class="say" data-say="昔の記憶が蘇ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">옛 기억이 되살아납니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">翻る</span><span class="rd"><span class="lo">ひ</span><span class="hi">る</span><span class="hi">が</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="ひるがえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">펄럭이다 (1그룹 예외) · 활용: 翻ります・翻って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 翻(번)</div><div class="ex"><span class="ja">旗が風に<u>翻ります</u>。</span><button type="button" class="say" data-say="旗が風に翻ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">깃발이 바람에 펄럭입니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">茂る</span><span class="rd"><span class="lo">し</span><span class="hi">げ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="しげる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">무성하다 (1그룹 예외) · 활용: 茂ります・茂って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 茂(무)</div><div class="ex"><span class="ja">夏になると草木が<u>茂ります</u>。</span><button type="button" class="say" data-say="夏になると草木が茂ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">여름이 되면 초목이 무성해집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">遮る</span><span class="rd"><span class="lo">さ</span><span class="hi">え</span><span class="hi">ぎ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="さえぎる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가로막다 (1그룹 예외) · 활용: 遮ります・遮って・遮らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 遮(차)</div><div class="ex"><span class="ja">彼はいつも私の話を<u>遮ります</u>。</span><button type="button" class="say" data-say="彼はいつも私の話を遮ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">그는 항상 내 말을 가로막습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">陥る</span><span class="rd"><span class="lo">お</span><span class="hi">ち</span><span class="hi">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="おちいる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빠지다 (1그룹 예외) · 활용: 陥ります・陥って・陥らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 陥(함)</div><div class="ex"><span class="ja">経営が悪いと会社は危機に<u>陥ります</u>。</span><button type="button" class="say" data-say="経営が悪いと会社は危機に陥ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">경영이 나쁘면 회사는 위기에 빠집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">罵る</span><span class="rd"><span class="lo">の</span><span class="hi">の</span><span class="hi">し</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="ののしる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">욕하다 (1그룹 예외) · 활용: 罵ります・罵って・罵らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">彼は怒ると人を<u>罵ります</u>。</span><button type="button" class="say" data-say="彼は怒ると人を罵ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">그는 화가 나면 사람에게 욕을 합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">湿る</span><span class="rd"><span class="lo">し</span><span class="hi">め</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="しめる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">눅눅해지다 (1그룹 예외) · 활용: 湿ります・湿って・湿らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 湿(습)</div><div class="ex"><span class="ja">雨の日は洗濯物が<u>湿ります</u>。</span><button type="button" class="say" data-say="雨の日は洗濯物が湿ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">비 오는 날은 빨래가 눅눅해집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">耽る</span><span class="rd"><span class="lo">ふ</span><span class="hi">け</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="ふける" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">탐닉하다·빠지다 (1그룹 예외) · 활용: 耽ります・耽って・耽らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 耽(탐)</div><div class="ex"><span class="ja">夜になると読書に<u>耽ります</u>。</span><button type="button" class="say" data-say="夜になると読書に耽ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">밤이 되면 독서에 빠집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">覆る</span><span class="rd"><span class="lo">く</span><span class="hi">つ</span><span class="hi">が</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="くつがえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뒤집히다 (1그룹 예외) · 활용: 覆ります・覆って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">判決が<u>覆ります</u>。</span><button type="button" class="say" data-say="判決が覆ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">판결이 뒤집힙니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">炒る</span><span class="rd"><span class="hi">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="いる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">볶다 (1그룹 예외) · 활용: 炒ります・炒って・炒らない ※煎る 라고도 씀</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 炒(초)</div><div class="ex"><span class="ja">フライパンで豆を<u>炒ります</u>。</span><button type="button" class="say" data-say="フライパンで豆を炒ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">프라이팬에 콩을 볶습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">嘲る</span><span class="rd"><span class="lo">あ</span><span class="hi">ざ</span><span class="hi">け</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="あざける" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">비웃다 (1그룹 예외) · 활용: 嘲ります・嘲って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 嘲(조)</div><div class="ex"><span class="ja">彼は人の失敗を<u>嘲ります</u>。</span><button type="button" class="say" data-say="彼は人の失敗を嘲ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">그는 남의 실패를 비웃습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">漲る</span><span class="rd"><span class="lo">み</span><span class="hi">な</span><span class="hi">ぎ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="みなぎる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">넘치다 (1그룹 예외) · 활용: 漲ります・漲って</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 漲(창)</div><div class="ex"><span class="ja">試合の前は体に力が<u>漲ります</u>。</span><button type="button" class="say" data-say="試合の前は体に力が漲ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">경기 전에는 몸에 힘이 넘칩니다.</span></div></li>
+  </ul>
+</section>
+
+<section id="exc-comp">
+  <h2>3. 예외 동사가 들어간 복합동사</h2>
+  <p>뒤쪽 동사가 예외 동사이면 복합동사도 똑같이 1그룹으로 활용합니다 (…帰る, …入る, …返る, …切る).</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">持ち帰る</span><span class="rd"><span class="lo">も</span><span class="hi">ち</span><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="もちかえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가지고 돌아가다 (1그룹 예외) · 활용: 持ち帰ります・持ち帰って・持ち帰らない ※帰る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">残った料理を<u>持ち帰ります</u>。</span><button type="button" class="say" data-say="残った料理を持ち帰ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">남은 요리를 가지고 돌아갑니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">立ち入る</span><span class="rd"><span class="lo">た</span><span class="hi">ち</span><span class="hi">い</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0,3]</span></span></label><button type="button" class="say" data-say="たちいる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">들어가다(출입) (1그룹 예외) · 활용: 立ち入ります・立ち入って・立ち入らない ※入る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 立(립)入(입)</div><div class="ex"><span class="ja">ここには誰も<u>立ち入りません</u>。</span><button type="button" class="say" data-say="ここには誰も立ち入りません。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">여기에는 아무도 들어가지 않습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">振り返る</span><span class="rd"><span class="lo">ふ</span><span class="hi">り</span><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="ふりかえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뒤돌아보다·되돌아보다 (1그룹 예외) · 활용: 振り返ります・振り返って・振り返らない ※返る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 振(진)返(반)</div><div class="ex"><span class="ja">時々、昔を<u>振り返ります</u>。</span><button type="button" class="say" data-say="時々、昔を振り返ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">가끔 옛날을 되돌아봅니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">裏返る</span><span class="rd"><span class="lo">う</span><span class="hi">ら</span><span class="hi">が</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="うらがえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뒤집히다 (1그룹 예외) · 활용: 裏返ります・裏返って ※返る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 裏(리)返(반)</div><div class="ex"><span class="ja">傘が強い風で<u>裏返ります</u>。</span><button type="button" class="say" data-say="傘が強い風で裏返ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">우산이 강한 바람에 뒤집힙니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">寝返る</span><span class="rd"><span class="lo">ね</span><span class="hi">が</span><span class="hi">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="ねがえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">돌아눕다·배신하다 (1그룹 예외) · 활용: 寝返ります・寝返って ※返る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 寝(침)返(반)</div><div class="ex"><span class="ja">赤ちゃんはやがて自分で<u>寝返ります</u>。</span><button type="button" class="say" data-say="赤ちゃんはやがて自分で寝返ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">아기는 곧 스스로 몸을 뒤집습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">立ち返る</span><span class="rd"><span class="lo">た</span><span class="hi">ち</span><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="たちかえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">원점으로 돌아가다 (1그룹 예외) · 활용: 立ち返ります・立ち返って ※返る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 立(립)返(반)</div><div class="ex"><span class="ja">迷ったときは初心に<u>立ち返ります</u>。</span><button type="button" class="say" data-say="迷ったときは初心に立ち返ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">망설일 때는 초심으로 돌아갑니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">見入る</span><span class="rd"><span class="lo">み</span><span class="hi">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="みいる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">넋을 잃고 보다 (1그룹 예외) · 활용: 見入ります・見入って ※入る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">花火に<u>見入ります</u>。</span><button type="button" class="say" data-say="花火に見入ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">불꽃놀이에 넋을 잃고 봅니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">思い切る</span><span class="rd"><span class="lo">お</span><span class="hi">も</span><span class="hi">い</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[4]</span></span></label><button type="button" class="say" data-say="おもいきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">단념하다·과감히 하다 (1그룹 예외) · 활용: 思い切ります・思い切って・思い切らない ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">過去のことは<u>思い切ります</u>。</span><button type="button" class="say" data-say="過去のことは思い切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">지난 일은 단념합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">打ち切る</span><span class="rd"><span class="lo">う</span><span class="hi">ち</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="うちきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">중단하다 (1그룹 예외) · 활용: 打ち切ります・打ち切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">雨が強いので試合を<u>打ち切ります</u>。</span><button type="button" class="say" data-say="雨が強いので試合を打ち切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">비가 세서 경기를 중단합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">張り切る</span><span class="rd"><span class="lo">は</span><span class="hi">り</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="はりきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">의욕에 넘치다 (1그룹 예외) · 활용: 張り切ります・張り切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">新人は毎日<u>張り切ります</u>。</span><button type="button" class="say" data-say="新人は毎日張り切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">신입은 매일 의욕에 넘칩니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">乗り切る</span><span class="rd"><span class="lo">の</span><span class="hi">り</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="のりきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">극복하다 (1그룹 예외) · 활용: 乗り切ります・乗り切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">みんなで協力して危機を<u>乗り切ります</u>。</span><button type="button" class="say" data-say="みんなで協力して危機を乗り切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">모두 협력해서 위기를 극복합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">締め切る</span><span class="rd"><span class="lo">し</span><span class="hi">め</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="しめきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마감하다 (1그룹 예외) · 활용: 締め切ります・締め切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">申し込みは今日で<u>締め切ります</u>。</span><button type="button" class="say" data-say="申し込みは今日で締め切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">신청은 오늘로 마감합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">使い切る</span><span class="rd"><span class="lo">つ</span><span class="hi">か</span><span class="hi">い</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[4]</span></span></label><button type="button" class="say" data-say="つかいきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다 써버리다 (1그룹 예외) · 활용: 使い切ります・使い切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">今月の予算を<u>使い切ります</u>。</span><button type="button" class="say" data-say="今月の予算を使い切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">이번 달 예산을 다 씁니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">言い切る</span><span class="rd"><span class="lo">い</span><span class="hi">い</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="いいきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">단언하다 (1그룹 예외) · 활용: 言い切ります・言い切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">彼はいつも自信を持って<u>言い切ります</u>。</span><button type="button" class="say" data-say="彼はいつも自信を持って言い切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">그는 항상 자신 있게 단언합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">読み切る</span><span class="rd"><span class="lo">よ</span><span class="hi">み</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3,0]</span></span></label><button type="button" class="say" data-say="よみきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다 읽다 (1그룹 예외) · 활용: 読み切ります・読み切って ※切る 계열</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">一日でこの本を<u>読み切ります</u>。</span><button type="button" class="say" data-say="一日でこの本を読み切ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">하루 만에 이 책을 다 읽습니다.</span></div></li>
+  </ul>
+</section>
+
+<section id="exc-look">
+  <h2>4. 예외처럼 보이는 2그룹 동사</h2>
+  <p>1그룹 예외 동사와 모양·읽기가 닮았지만 2그룹이라 る 를 떼고 ます 를 붙이는 동사입니다. ※ 표시된 짝과 비교해 외우세요.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">着る</span><span class="rd"><span class="lo">き</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="きる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">입다 (2그룹) · 활용: 着ます・着て・着ない ※切る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 着(착)</div><div class="ex"><span class="ja">毎朝スーツを<u>着ます</u>。</span><button type="button" class="say" data-say="毎朝スーツを着ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 아침 정장을 입습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">居る</span><span class="rd"><span class="lo">い</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="いる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">있다(사람·동물) (2그룹) · 활용: 居ます・居て・居ない ※要る(1그룹 예외)와 구별. 보통은 いる 라고 씀</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">弟は今、家に<u>居ます</u>。</span><button type="button" class="say" data-say="弟は今、家に居ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">동생은 지금 집에 있습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">寝る</span><span class="rd"><span class="lo">ね</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="ねる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자다 (2그룹) · 활용: 寝ます・寝て・寝ない ※練る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 寝(침)</div><div class="ex"><span class="ja">毎晩十一時に<u>寝ます</u>。</span><button type="button" class="say" data-say="毎晩十一時に寝ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 밤 11시에 잡니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">経る</span><span class="rd"><span class="hi">へ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="へる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">지나다·거치다 (2그룹) · 활용: 経ます・経て・経ない ※減る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 経(경)</div><div class="ex"><span class="ja">申請は三つの審査を<u>経ます</u>。</span><button type="button" class="say" data-say="申請は三つの審査を経ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">신청은 세 가지 심사를 거칩니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">変える</span><span class="rd"><span class="lo">か</span><span class="hi">え</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="かえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">바꾸다 (2그룹) · 활용: 変えます・変えて・変えない ※帰る·返る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 変(변)</div><div class="ex"><span class="ja">髪型を<u>変えます</u>。</span><button type="button" class="say" data-say="髪型を変えます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">머리 모양을 바꿉니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">替える</span><span class="rd"><span class="lo">か</span><span class="hi">え</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="かえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">갈다·교체하다 (2그룹) · 활용: 替えます・替えて・替えない ※帰る·返る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 替(체)</div><div class="ex"><span class="ja">電球を新しいものに<u>替えます</u>。</span><button type="button" class="say" data-say="電球を新しいものに替えます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">전구를 새것으로 갈아 끼웁니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">換える</span><span class="rd"><span class="lo">か</span><span class="hi">え</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="かえる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">교환하다·바꾸다 (2그룹) · 활용: 換えます・換えて・換えない ※帰る·返る(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 換(환)</div><div class="ex"><span class="ja">円をウォンに<u>換えます</u>。</span><button type="button" class="say" data-say="円をウォンに換えます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">엔을 원으로 바꿉니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">見る</span><span class="rd"><span class="hi">み</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="みる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">보다 (2그룹) · 활용: 見ます・見て・見ない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">毎晩ニュースを<u>見ます</u>。</span><button type="button" class="say" data-say="毎晩ニュースを見ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 밤 뉴스를 봅니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">煮る</span><span class="rd"><span class="lo">に</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="にる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">끓이다·삶다 (2그룹) · 활용: 煮ます・煮て・煮ない ※似る와 읽기가 같음</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 煮(자)</div><div class="ex"><span class="ja">野菜をやわらかく<u>煮ます</u>。</span><button type="button" class="say" data-say="野菜をやわらかく煮ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">채소를 부드럽게 삶습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">似る</span><span class="rd"><span class="lo">に</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="にる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">닮다 (2그룹) · 활용: 似ます・似て・似ない ※煮る와 읽기가 같음</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 似(사)</div><div class="ex"><span class="ja">子どもは親に<u>似ます</u>。</span><button type="button" class="say" data-say="子どもは親に似ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">아이는 부모를 닮습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">得る</span><span class="rd"><span class="hi">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="える" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">얻다 (2그룹) · 활용: 得ます・得て・得ない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 得(득)</div><div class="ex"><span class="ja">経験から多くのことを<u>得ます</u>。</span><button type="button" class="say" data-say="経験から多くのことを得ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">경험에서 많은 것을 얻습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">出る</span><span class="rd"><span class="hi">で</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button type="button" class="say" data-say="でる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">나가다·나오다 (2그룹) · 활용: 出ます・出て・出ない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">七時に家を<u>出ます</u>。</span><button type="button" class="say" data-say="七時に家を出ます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">7시에 집을 나섭니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">起きる</span><span class="rd"><span class="lo">お</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="おきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일어나다 (2그룹) · 활용: 起きます・起きて・起きない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 起(기)</div><div class="ex"><span class="ja">毎朝六時に<u>起きます</u>。</span><button type="button" class="say" data-say="毎朝六時に起きます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 아침 6시에 일어납니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">降りる</span><span class="rd"><span class="lo">お</span><span class="hi">り</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="おりる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">내리다 (2그룹) · 활용: 降ります・降りて・降りない ※降る(ふる, 1그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">次の駅で電車を<u>降ります</u>。</span><button type="button" class="say" data-say="次の駅で電車を降ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">다음 역에서 전철을 내립니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">借りる</span><span class="rd"><span class="lo">か</span><span class="hi">り</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="かりる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빌리다 (2그룹) · 활용: 借ります・借りて・借りない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">図書館で本を<u>借ります</u>。</span><button type="button" class="say" data-say="図書館で本を借ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">도서관에서 책을 빌립니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">足りる</span><span class="rd"><span class="lo">た</span><span class="hi">り</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="たりる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">충분하다 (2그룹) · 활용: 足ります・足りて・足りない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">一万円あれば<u>足ります</u>。</span><button type="button" class="say" data-say="一万円あれば足ります。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">1만 엔이면 충분합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">浴びる</span><span class="rd"><span class="lo">あ</span><span class="hi">び</span><span class="hi">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[0]</span></span></label><button type="button" class="say" data-say="あびる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">(샤워 등을) 하다·쬐다 (2그룹) · 활용: 浴びます・浴びて・浴びない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 浴(욕)</div><div class="ex"><span class="ja">朝シャワーを<u>浴びます</u>。</span><button type="button" class="say" data-say="朝シャワーを浴びます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">아침에 샤워를 합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">閉じる</span><span class="rd"><span class="lo">と</span><span class="hi">じ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="とじる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">닫다·닫히다 (2그룹) · 활용: 閉じます・閉じて・閉じない ※混じる(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 閉(폐)</div><div class="ex"><span class="ja">本を<u>閉じます</u>。</span><button type="button" class="say" data-say="本を閉じます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">책을 덮습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">信じる</span><span class="rd"><span class="lo">し</span><span class="hi">ん</span><span class="hi">じ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[3]</span></span></label><button type="button" class="say" data-say="しんじる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">믿다 (2그룹) · 활용: 信じます・信じて・信じない ※混じる(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 信(신)</div><div class="ex"><span class="ja">友達の言葉を<u>信じます</u>。</span><button type="button" class="say" data-say="友達の言葉を信じます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">친구의 말을 믿습니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">落ちる</span><span class="rd"><span class="lo">お</span><span class="hi">ち</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="おちる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">떨어지다 (2그룹) · 활용: 落ちます・落ちて・落ちない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 落(락)</div><div class="ex"><span class="ja">秋になると葉が<u>落ちます</u>。</span><button type="button" class="say" data-say="秋になると葉が落ちます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">가을이 되면 잎이 떨어집니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">過ぎる</span><span class="rd"><span class="lo">す</span><span class="hi">ぎ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="すぎる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">지나다·지나치다 (2그룹) · 활용: 過ぎます・過ぎて・過ぎない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 過(과)</div><div class="ex"><span class="ja">もうすぐ十時を<u>過ぎます</u>。</span><button type="button" class="say" data-say="もうすぐ十時を過ぎます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">곧 10시가 지납니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">生きる</span><span class="rd"><span class="lo">い</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="いきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">살다 (2그룹) · 활용: 生きます・生きて・生きない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 生(생)</div><div class="ex"><span class="ja">百歳まで元気に<u>生きます</u>。</span><button type="button" class="say" data-say="百歳まで元気に生きます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">백 살까지 건강하게 삽니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">飽きる</span><span class="rd"><span class="lo">あ</span><span class="hi">き</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="あきる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">질리다 (2그룹) · 활용: 飽きます・飽きて・飽きない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 飽(포)</div><div class="ex"><span class="ja">毎日同じ料理だと<u>飽きます</u>。</span><button type="button" class="say" data-say="毎日同じ料理だと飽きます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">매일 같은 요리면 질립니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">恥じる</span><span class="rd"><span class="lo">は</span><span class="hi">じ</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="はじる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">부끄러워하다 (2그룹) · 활용: 恥じます・恥じて・恥じない ※混じる(1그룹 예외)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 恥(치)</div><div class="ex"><span class="ja">自分の行動を<u>恥じます</u>。</span><button type="button" class="say" data-say="自分の行動を恥じます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">자신의 행동을 부끄러워합니다.</span></div></li>
+      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">伸びる</span><span class="rd"><span class="lo">の</span><span class="hi">び</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[2]</span></span></label><button type="button" class="say" data-say="のびる" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자라다·늘다 (2그룹) · 활용: 伸びます・伸びて・伸びない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 伸(신)</div><div class="ex"><span class="ja">髪は一か月に約一センチ<u>伸びます</u>。</span><button type="button" class="say" data-say="髪は一か月に約一センチ伸びます。" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">머리카락은 한 달에 약 1센티 자랍니다.</span></div></li>
+  </ul>
+</section>
+
+<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+<script>
+/* ===== 단어장 스크립트 ===== */
+(function(){
+  /* 뜻 보기(.rvcb)는 세션 내 임시 상태, 외움(.memcb)은 localStorage 에 저장 */
+  var KEY='vocab-mem:'+location.pathname;
+  var words=[].slice.call(document.querySelectorAll('.vocab .w'));
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  words.forEach(function(li,i){
+    var rv=li.querySelector('.rvcb'),mc=li.querySelector('.memcb');
+    if(saved[i]){mc.checked=true;li.classList.add('mem')}
+    rv.addEventListener('change',function(){li.classList.toggle('on',rv.checked)});
+    mc.addEventListener('change',function(){li.classList.toggle('mem',mc.checked);save();count()});
+  });
+  function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
+  function save(){var o={};words.forEach(function(li,i){if(li.classList.contains('mem'))o[i]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function count(){var n=words.filter(function(l){return l.classList.contains('mem')}).length;
+    [].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+n+' / '+words.length})}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='show')words.forEach(function(l){reveal(l,true)});
+    if(a==='hide')words.forEach(function(l){reveal(l,false)});
+    if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
+    if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r)}
+    if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
+    if(a==='shuffle'){[].forEach.call(document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
+  });
+  /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
+  var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
+  function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
+  function say(text,btn){
+    if(!('speechSynthesis' in window)){msg('이 브라우저는 음성 재생을 지원하지 않습니다.');return}
+    var ss=window.speechSynthesis;ss.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
+    var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
+    var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    u.onstart=function(){btn.classList.add('playing')};
+    u.onend=u.onerror=function(){btn.classList.remove('playing')};
+    ss.speak(u);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.say');if(!b)return;e.preventDefault();say(b.dataset.say,b);
+  });
+  if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+  count();
+})();
+</script>
+</body>
+</html>

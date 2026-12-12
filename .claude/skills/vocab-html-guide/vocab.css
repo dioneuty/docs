@@ -33,3 +33,24 @@
 .vrev .vocab .w:not(.on) .ex .ja{display:none}
 .vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
 @media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}
+
+/* 음성 듣기 버튼 */
+.vocab .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vocab .say{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:30px;height:30px;line-height:1;font-size:14px;cursor:pointer;flex:none;padding:0}
+.vocab .say:hover{border-color:var(--main)}
+.vocab .say.playing{background:var(--main);border-color:var(--main)}
+.vocab .ex .say{width:26px;height:26px;font-size:12px;margin-left:8px;vertical-align:middle}
+.vtool .vsay-msg{font-size:.85rem;color:#b45309;flex-basis:100%;order:9}
+.vtool .vsay-msg:empty{display:none}
+.vrev .vocab .w:not(.on) .wh .say,.vrev .vocab .w:not(.on) .ex .say{display:none}
+
+/* 악센트(높은 모라 위에 선) · 어원 */
+.vocab .rd .hi{border-top:2px solid var(--main);padding-top:1px}
+.vocab .rd .lo{border-top:2px solid transparent;padding-top:1px}
+.vocab .rd .acc{font-size:.72rem;margin-left:4px;color:var(--main);font-weight:700}
+.vocab .et{grid-column:1/-1;font-size:.84rem;color:var(--mute);margin-top:2px}
+.vocab .et .kind{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;color:var(--ink)}
+.vocab .w:not(.on) .et{display:none}
+.credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
+.vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
+.vrev .vocab .w:not(.on) .rd .acc{display:none}

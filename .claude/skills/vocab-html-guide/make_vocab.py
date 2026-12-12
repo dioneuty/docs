@@ -5,13 +5,31 @@ import json,re,sys,html,os
 H=os.path.dirname(os.path.abspath(__file__))
 T=os.path.join(H,'..','visual-html-guide','template.html')
 E=lambda s:html.escape(s,quote=False)
+A=lambda s:html.escape(s,quote=True)
 MISS=[]
 def ul(w,sent):
-    for key in (w['w'],w.get('r','')):
+    for key in (w.get('u'),w['w'],w.get('r','')):
         if key and key in sent:
             a,b=sent.split(key,1)
             return E(a)+'<u>'+E(key)+'</u>'+E(b)
     MISS.append(w['w']);return E(sent)
+SMALL=set('ゃゅょぁぃぅぇぉゎ')
+def morae(r):
+    m=[]
+    for c in r:
+        if m and c in SMALL: m[-1]+=c
+        else: m.append(c)
+    return m
+def pitch(r,acc):
+    """읽기를 모라로 나눠 높은 모라 위에 선을 긋는다. acc=[번호...] (첫 번호 기준으로 그림, 전부 [ ] 로 표기)"""
+    if not acc or not r: return E(r)
+    ms=morae(r);n=acc[0]
+    out=''
+    for i,x in enumerate(ms,1):
+        hi=(i>=2 and (n==0 or i<=n)) if n!=1 else (i==1)
+        if n>1 and i==1: hi=False
+        out+=f'<span class="{"hi" if hi else "lo"}">{E(x)}</span>'
+    return out+'<span class="acc" title="악센트 핵 위치(0=평판형)">['+','.join(map(str,acc))+']</span>'
 def main(data,out):
     d=json.load(open(data,encoding='utf-8'));t=open(T,encoding='utf-8').read()
     c=d.get('color',{})
@@ -22,10 +40,11 @@ def main(data,out):
     t=re.sub(r'<nav>.*?</nav>',lambda x:nav,t,count=1,flags=re.S)
     hdr=f"<header>\n  <h1>{d['emoji']} {E(d['title'])} 단어장</h1>\n  <p>{E(d['sub'])}</p>\n</header>"
     t=re.sub(r'<header>.*?</header>',lambda x:hdr,t,count=1,flags=re.S)
-    tool='''  <div class="vtool">
+    lang=d.get('lang','ja-JP')
+    tool=f'''  <div class="vtool" data-lang="{lang}">
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
-    <span class="vcount"></span>
+    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 '''
     body=''
@@ -34,9 +53,14 @@ def main(data,out):
         for w in s['words']:
             ex=''
             if w.get('ex'):
-                ex=f'<div class="ex"><span class="ja">{ul(w,w["ex"][0])}</span><span class="ko">{E(w["ex"][1])}</span></div>'
-            lis+=f'      <li class="w"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">{E(w["w"])}</span><span class="rd">{E(w.get("r",""))}</span></label><div class="mr"><span class="mean">{E(w["m"])}</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div>{ex}</li>\n'
+                ex=f'<div class="ex"><span class="ja">{ul(w,w["ex"][0])}</span><button type="button" class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기" title="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span></div>'
+            et=''
+            if w.get('k') or w.get('et'):
+                et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button type="button" class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기" title="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div>{et}{ex}</li>\n'
         body+=f'<section id="{s["id"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+(tool if k==0 else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
+    if any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
+        body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
     css=open(os.path.join(H,'vocab.css'),encoding='utf-8').read();js=open(os.path.join(H,'vocab.js'),encoding='utf-8').read()
     t=t.replace('</style>',css+'</style>',1).replace('</body>','<script>\n'+js+'</script>\n</body>',1)
