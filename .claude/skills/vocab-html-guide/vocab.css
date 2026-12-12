@@ -5,7 +5,15 @@
 html:not(.nav-hidden) .vtool{left:262px}
 .vtool>*,.vtool .vgrp>*{flex:none}
 main section{scroll-margin-top:72px}
-@media(max-width:900px){.vtool,html:not(.nav-hidden) .vtool{top:62px;left:8px;right:8px}main section{scroll-margin-top:124px}header{padding-bottom:64px!important}}
+#vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
+/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:900px){
+  #vmenuBtn{display:inline-flex}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  body.vmenu .vtool{display:flex}
+  .vtool .vpsel{max-width:100%}
+}
 .vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
 .vtool button:hover{border-color:var(--main)}
 .vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}

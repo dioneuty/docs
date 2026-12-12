@@ -83,6 +83,12 @@
   try{var sp=parseInt(localStorage.getItem(PK),10);if(sp>=0&&sp<secs.length)cur=sp;
     var hs=location.hash&&document.getElementById(location.hash.slice(1));if(hs&&secs.indexOf(hs)>=0)cur=secs.indexOf(hs);
     if(localStorage.getItem(VK)==='page'){PM=true;document.body.classList.add('vpage');[].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed','true')});showPage()}}catch(e){}
+  /* 좁은 화면: ⚙ 버튼으로 옵션 패널 열기/닫기 (바깥 클릭·Esc·사이드바 링크로 닫힘) */
+  var vmb=document.getElementById('vmenuBtn');
+  function vmenu(o){document.body.classList.toggle('vmenu',o);if(vmb)vmb.setAttribute('aria-expanded',o)}
+  if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
+  document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
   /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
   var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */

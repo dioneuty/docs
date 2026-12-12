@@ -135,7 +135,15 @@ svg .dash{stroke-dasharray:6 5}
 html:not(.nav-hidden) .vtool{left:262px}
 .vtool>*,.vtool .vgrp>*{flex:none}
 main section{scroll-margin-top:72px}
-@media(max-width:900px){.vtool,html:not(.nav-hidden) .vtool{top:62px;left:8px;right:8px}main section{scroll-margin-top:124px}header{padding-bottom:64px!important}}
+#vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
+/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:900px){
+  #vmenuBtn{display:inline-flex}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  body.vmenu .vtool{display:flex}
+  .vtool .vpsel{max-width:100%}
+}
 .vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
 .vtool button:hover{border-color:var(--main)}
 .vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
@@ -275,6 +283,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 </nav>
 
 <div>
+<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>
   <div class="vtool" data-lang="ja-JP">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
@@ -506,6 +515,12 @@ document.addEventListener('click',function(e){
   try{var sp=parseInt(localStorage.getItem(PK),10);if(sp>=0&&sp<secs.length)cur=sp;
     var hs=location.hash&&document.getElementById(location.hash.slice(1));if(hs&&secs.indexOf(hs)>=0)cur=secs.indexOf(hs);
     if(localStorage.getItem(VK)==='page'){PM=true;document.body.classList.add('vpage');[].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed','true')});showPage()}}catch(e){}
+  /* 좁은 화면: ⚙ 버튼으로 옵션 패널 열기/닫기 (바깥 클릭·Esc·사이드바 링크로 닫힘) */
+  var vmb=document.getElementById('vmenuBtn');
+  function vmenu(o){document.body.classList.toggle('vmenu',o);if(vmb)vmb.setAttribute('aria-expanded',o)}
+  if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
+  document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
   /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
   var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
