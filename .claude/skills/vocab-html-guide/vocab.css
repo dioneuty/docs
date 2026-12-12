@@ -91,6 +91,15 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
 .vpage .vtool .vgrp{display:contents}
 
-/* 예문만 보기: 펼치기 전에는 단어·읽기·이모지·단어 음성을 가리고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
+/* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
-.exonly .vocab .w:not(.on) .wh{min-height:24px}
+.exonly .vocab .w:not(.on) .wh,.exonly .vocab .w:not(.on) .mr{display:none}
+
+/* 카드 구성: 윗줄(단어·뜻) / 아랫줄: 뜻 보기 체크박스 + 예문 + 오른쪽 끝 외움 */
+.vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+.vocab .exr .rvcb{margin-top:4px}
+.vocab .exr{flex-wrap:wrap}
+.vocab .exr .ex{flex:1 1 180px;min-width:0;margin-top:0}
+.vocab .exr:not(:has(.ex)) .rvcb{margin-top:0}
+.vocab .exr label.mem{margin-left:auto;align-self:flex-start}
+.vocab .mr{justify-content:flex-start}

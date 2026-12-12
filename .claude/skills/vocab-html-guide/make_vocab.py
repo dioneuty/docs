@@ -55,7 +55,7 @@ def main(data,out):
     if len(gl)>1:
         gb=''.join(f'<button data-vact="fold" data-g="{i}" aria-pressed="false">▾ {E(g)}</button>' for i,g in enumerate(gl))
         tool=tool.replace('    <span class="vsay-msg"','    <span class="vgrp">'+gb+'</span>\n    <span class="vsay-msg"',1)
-    body=''
+    body='';n=0
     for k,s in enumerate(d['sections']):
         lis=''
         for w in s['words']:
@@ -66,7 +66,9 @@ def main(data,out):
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
             if w.get('k') or w.get('et'):
                 et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div>{et}{ex}</li>\n'
+            n+=1
+            cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
         body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
