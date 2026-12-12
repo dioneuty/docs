@@ -69,3 +69,6 @@ main section>h2[role=button]{cursor:pointer;user-select:none}
 main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 main section.fold>h2[role=button]::after{content:'▸'}
 main section.fold>*:not(h2):not(.vtool){display:none}
+
+/* 연상 이모지 */
+.vocab .emo{font-size:1.5rem;line-height:1;flex:none}

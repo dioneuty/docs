@@ -62,9 +62,10 @@ def main(data,out):
             if w.get('ex'):
                 ex=f'<div class="ex"><span class="ja">{ul(w,w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span></div>'
             et=''
+            emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
             if w.get('k') or w.get('et'):
                 et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div>{et}{ex}</li>\n'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div>{et}{ex}</li>\n'
         body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
