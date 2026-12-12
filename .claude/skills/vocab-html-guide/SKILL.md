@@ -74,6 +74,17 @@ description: 외국어 단어장 HTML 페이지를 만든다. 단어마다 '뜻 
 
 `data/ja-nouns.json`, `ja-verbs.json`, `ja-godan-exceptions.json` 이 일본어 단어장 3종의 원본(악센트·어원 포함)이다. 수정 후 `python -X utf8 make_vocab.py data/ja-nouns.json ../../../japanese-nouns-words.html` 로 다시 만든다.
 
+## ☁ Firebase 동기화 (선택)
+`firebase-config.json`(웹 앱 `firebaseConfig`, 공개 가능한 값만)이 스킬 폴더에 있으면 `make_vocab.py` 가 툴바에 `☁ 동기화 로그인`/`↻ 지금` 버튼과 `window.VSYNC_CONFIG` 를 넣는다(없으면 기능 자체가 없다). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를 `users/{uid}/vocab/{페이지}` 문서로 동기화하고, 충돌은 마지막 변경(`clientMs`) 우선, 처음 로그인한 기기는 외움을 서버와 합친다. SDK(13.5.0)는 gstatic CDN 에서 동적 import 한다. 설정 절차·Firestore 규칙·한계는 `FIREBASE_SETUP.md`. 모의 SDK(`window.__vsdk`)로 로직은 검증했지만 **실제 Firebase 연동은 프로젝트를 만든 뒤 따로 확인해야 한다.**
+
+## 중국어(HSK) 단어장
+`lang:"zh-CN"` 으로 만든다(예: `data/zh-hsk12.json`, HSK 3.0 1~2급 1256개). 일본어와 다른 점:
+- `r` 은 병음(성조 부호, 음절 공백). 악센트(`a`)·어종(`k`) 은 쓰지 않는다. 번체는 `et`("번체: 愛")로 둔다.
+- 🔊 은 병음이 아니라 **한자**(`w`)를 읽는다(`make_vocab.py` 가 `lang` 으로 분기).
+- 페이지 끝 출처 문구는 데이터의 `credit` 필드로 지정한다(없으면 일본어용 Kanjium/JMdict 문구가 붙으므로 중국어는 반드시 지정).
+- 단어 목록은 공개 데이터(drkameleon/complete-hsk-vocabulary, MIT; 영어 뜻 CC-CEDICT)에서 받는다. **데이터의 첫 병음이 드문 발음·성씨 발음(대문자)인 경우가 많아**(读 dòu, 说 shuì 등) 다음음·대문자 병음 항목은 예문 발음 기준으로 한 번 더 확정하는 보정 단계가 필요하다. 자동 품사 값은 부정확해서 표시하지 않았다.
+- 한글 뜻·예문·이모지는 AI 작성이므로 `credit` 에 그 사실을 밝힌다.
+
 ## 연상 이모지 (선택)
 단어 JSON 에 `emo`(이모지 한 개)를 넣으면 단어 앞에 항상 보인다(역방향 모드에서도 힌트로 남는다). 구체 명사 중 **그림이 확실한 것만** 붙이고 모호하면 비운다(예: 黒板·ハンカチ·国·頭 는 맞는 이모지가 없어 제외). 명사 760/1764개, 동사 302/756개, 5단 예외동사 29/74개에 적용.
 

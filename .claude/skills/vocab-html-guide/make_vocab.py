@@ -41,6 +41,8 @@ def main(data,out):
     hdr=f"<header>\n  <h1>{d['emoji']} {E(d['title'])} 단어장</h1>\n  <p>{E(d['sub'])}</p>\n</header>"
     t=re.sub(r'<header>.*?</header>',lambda x:hdr,t,count=1,flags=re.S)
     lang=d.get('lang','ja-JP')
+    cfgp=os.path.join(H,'firebase-config.json')
+    fb=json.load(open(cfgp,encoding='utf-8')) if os.path.exists(cfgp) and not d.get('nosync') else None
     tool=f'''  <div class="vtool" data-lang="{lang}">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
@@ -68,14 +70,18 @@ def main(data,out):
                 et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
             n+=1
             cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w.get("r") or w["w"])}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w["w"] if lang.startswith("zh") else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
         body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
-    if any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
+    if d.get('credit'):
+        body+='<p class="credit">'+E(d['credit'])+'</p>\n'
+    elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
+    if fb:
+        tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>\n    <span class="vsay-msg"',1)
     t=t.replace('<header>','<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>\n'+tool+'<header>',1)
     css=open(os.path.join(H,'vocab.css'),encoding='utf-8').read();js=open(os.path.join(H,'vocab.js'),encoding='utf-8').read()
-    t=t.replace('</style>',css+'</style>',1).replace('</body>','<script>\n'+js+'</script>\n</body>',1)
+    t=t.replace('</style>',css+'</style>',1).replace('</body>',('<script>window.VSYNC_CONFIG='+json.dumps(fb,ensure_ascii=False)+';</script>\n' if fb else '')+'<script>\n'+js+'</script>\n</body>',1)
     open(out,'w',encoding='utf-8').write(t)
     n=sum(len(s['words']) for s in d['sections']);print('밑줄 못 찾은 단어:',MISS);print(out,len(d['sections']),'sections',n,'words')
 if __name__=='__main__':main(sys.argv[1],sys.argv[2])

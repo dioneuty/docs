@@ -380,6 +380,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
     <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ N5 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ N4 · 초급</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ N3 · 중급</button></span>
+    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 <header>
@@ -2784,6 +2785,7 @@ document.addEventListener('click',function(e){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 });
 </script>
+<script>window.VSYNC_CONFIG={"apiKey": "AIzaSyCD996za8hTprOUaM5JaR8X_w8QwXPVMvw", "authDomain": "silent-autonomy-171206.firebaseapp.com", "projectId": "silent-autonomy-171206", "appId": "1:635100463955:web:dbe9f701721da3b872d7a6"};</script>
 <script>
 /* ===== 단어장 스크립트 ===== */
 (function(){
@@ -2806,14 +2808,14 @@ document.addEventListener('click',function(e){
     }
   });
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
   /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
   var secs=[].slice.call(document.querySelectorAll('main section'));
   secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
-  function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}}
+  function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
   function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
   function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
     var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
@@ -2831,6 +2833,8 @@ document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
     if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
     if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
+    if(a==='sync'){syncClick();return}
+    if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
     if(a==='prev'){goPage(cur-1);return}
     if(a==='next'){goPage(cur+1);return}
@@ -2858,10 +2862,10 @@ document.addEventListener('click',function(e){
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
     [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
-  function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}showPage();secs[cur].scrollIntoView()}
+  function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
-    try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}
+    try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
     if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
@@ -2896,6 +2900,51 @@ document.addEventListener('click',function(e){
     var b=e.target.closest('.say');if(!b)return;e.preventDefault();say(b.dataset.say,b);
   });
   if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+
+  /* ☁ Firebase 동기화 (페이지에 window.VSYNC_CONFIG 가 있을 때만). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를
+     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 충돌은 "마지막으로 바꾼 쪽 우선"(clientMs 비교). */
+  var SYNC=window.VSYNC_CONFIG||null,ready=false,applying=false,sdk=null,fbUser=null,auth=null,db=null,pushT=null;
+  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow');
+  var PAGEKEY=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'').replace(/[^A-Za-z0-9_-]/g,'_');
+  var TK='vocab-sync-ts:'+location.pathname;
+  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function localState(){return{mem:Object.keys(saved).map(Number).sort(function(a,b){return a-b}),fold:secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id}),view:PM?'page':'scroll',page:cur,n:words.length}}
+  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser}
+  function loadSdk(){if(window.__vsdk)return Promise.resolve(window.__vsdk);var B='https://www.gstatic.com/firebasejs/13.5.0/';
+    return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){var a=m[0],u=m[1],f=m[2];
+      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,setDoc:f.setDoc,serverTimestamp:f.serverTimestamp}})}
+  function initSdk(){if(!SYNC)return Promise.resolve();if(sdk)return Promise.resolve();
+    return loadSdk().then(function(s){sdk=s;var app=sdk.initializeApp(SYNC);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
+      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)pull(false)})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
+  function ref(){return sdk.doc(db,'users',fbUser.uid,'vocab',PAGEKEY)}
+  function push(){if(!fbUser||!sdk)return;var st=localState();st.clientMs=+localStorage.getItem(TK)||Date.now();st.updatedAt=sdk.serverTimestamp();
+    return sdk.setDoc(ref(),st).then(function(){msg('☁ 저장됨')}).catch(function(e){msg('☁ 저장 실패: '+(e.code||e.message))})}
+  function applyRemote(r){applying=true;try{
+    saved={};(r.mem||[]).forEach(function(i){saved[i]=1});memN=0;
+    words.forEach(function(li,i){var on=!!saved[i];li.classList.toggle('mem',on);li.querySelector('.memcb').checked=on;if(on)memN++});
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count();
+    secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
+    saveFold();
+    if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
+    setView(r.view==='page');syncGrp();
+    try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
+  }finally{applying=false}}
+  function pull(manual){if(!fbUser||!sdk)return;
+    return sdk.getDoc(ref()).then(function(snap){
+      if(!snap.exists()){return push()}
+      var r=snap.data(),lt=+localStorage.getItem(TK)||0,rt=r.clientMs||0;
+      if(r.n!==words.length){msg('☁ 서버 기록과 단어 수가 달라 동기화를 건너뜁니다');return}
+      if(!lt&&Object.keys(saved).length){var u={};(r.mem||[]).forEach(function(i){u[i]=1});Object.keys(saved).forEach(function(i){u[i]=1});r.mem=Object.keys(u).map(Number);r.clientMs=Date.now();applyRemote(r);msg('☁ 이 기기의 기록과 서버 기록을 합쳤습니다');return push()}
+      if(rt>lt){applyRemote(r);msg('☁ 서버 기록을 불러왔습니다')}
+      else if(lt>rt){return push()}
+      else if(manual)msg('☁ 이미 최신입니다')
+    }).catch(function(e){msg('☁ 불러오기 실패: '+(e.code||e.message))})}
+  function syncClick(){
+    if(!sdk){msg('☁ 동기화 모듈을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');initSdk();return}
+    if(fbUser){if(confirm('로그아웃하고 이 기기의 동기화를 끌까요? (기기에 저장된 기록은 그대로 남습니다)'))sdk.signOut(auth);return}
+    sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()).catch(function(e){msg('☁ 로그인 실패: '+(e.code||e.message))})}
+  if(SYNC){syncUi();if(sbtn)sbtn.hidden=false;(window.requestIdleCallback||function(f){setTimeout(f,300)})(initSdk)}
+  ready=true;
   count();
 })();
 </script>
