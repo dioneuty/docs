@@ -186,6 +186,13 @@ svg .dash{stroke-dasharray:6 5}
 .vrev .vocab .w:not(.on) .rd .acc{display:none}
 /* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+
+/* 급수·섹션 접기 */
+.vtool .vgrp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+main section>h2[role=button]{cursor:pointer;user-select:none}
+main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+main section.fold>h2[role=button]::after{content:'▸'}
+main section.fold>*:not(h2):not(.vtool){display:none}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -334,12 +341,13 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="n5-people">
+<section id="n5-people" data-g="0">
   <h2>1. N5 · 사람·가족</h2>
   <p>나, 가족, 친구 등 사람을 가리키는 기초 명사입니다. 자기 가족은 ちち·はは, 남의 가족은 おとうさん·おかあさん으로 구분합니다.</p>
   <div class="vtool" data-lang="ja-JP">
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ N5 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ N4 · 초급</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ N3 · 중급</button></span>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
   <ul class="vocab">
@@ -369,7 +377,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-time">
+<section id="n5-time" data-g="0">
   <h2>2. N5 · 시간·날짜</h2>
   <p>오늘·내일·아침·밤 등 시간과 날짜를 나타내는 명사입니다. 읽는 법이 불규칙한 단어(今日・昨日・今朝 등)에 주의하세요.</p>
   <ul class="vocab">
@@ -402,7 +410,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-food">
+<section id="n5-food" data-g="0">
   <h2>3. N5 · 음식·음료</h2>
   <p>식사와 음료, 과일 등 먹고 마시는 것에 관한 기초 명사입니다. 食べ物·飲み物처럼 동사에서 온 단어도 함께 익히세요.</p>
   <ul class="vocab">
@@ -431,7 +439,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-places">
+<section id="n5-places" data-g="0">
   <h2>4. N5 · 장소·건물</h2>
   <p>집, 학교, 가게, 역 등 장소와 건물을 나타내는 기초 명사입니다. 「どこ」 질문이나 「~へ行きます」 문장과 함께 쓰기 좋습니다.</p>
   <ul class="vocab">
@@ -462,7 +470,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-things">
+<section id="n5-things" data-g="0">
   <h2>5. N5 · 물건·학교·생활</h2>
   <p>책상, 가방, 전화 등 일상 물건과 공부에 관한 명사입니다. 외래어(ペン・ノート・テレビ)는 가타카나로 쓰는 것에 익숙해지세요.</p>
   <ul class="vocab">
@@ -493,7 +501,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-nature">
+<section id="n5-nature" data-g="0">
   <h2>6. N5 · 자연·날씨·동물·방위</h2>
   <p>날씨, 계절, 자연물, 동물, 방위를 나타내는 명사입니다. 「天気がいいです」「雨が降ります」 같은 문장과 함께 외우면 좋습니다.</p>
   <ul class="vocab">
@@ -522,7 +530,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5-body-transport">
+<section id="n5-body-transport" data-g="0">
   <h2>7. N5 · 몸·교통·위치</h2>
   <p>신체 부위, 탈것, 위치(上・下・右・左 등)를 나타내는 명사입니다. 교통수단은 「~で行きます」 문형과 함께 익히세요.</p>
   <ul class="vocab">
@@ -555,7 +563,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-people">
+<section id="n5x-people" data-g="0">
   <h2>8. N5 · 사람·호칭</h2>
   <p>가족 호칭과 사람을 가리키는 기초 명사입니다.</p>
   <ul class="vocab">
@@ -583,7 +591,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-time">
+<section id="n5x-time" data-g="0">
   <h2>9. N5 · 시간·요일·숫자</h2>
   <p>요일, 주기, 날짜와 숫자에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -614,7 +622,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-clothes">
+<section id="n5x-clothes" data-g="0">
   <h2>10. N5 · 옷·색</h2>
   <p>색깔과 옷, 몸에 걸치는 물건을 모았습니다.</p>
   <ul class="vocab">
@@ -645,7 +653,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-home">
+<section id="n5x-home" data-g="0">
   <h2>11. N5 · 집·가구·가전</h2>
   <p>집 안의 가구, 가전, 식기와 주거 형태입니다.</p>
   <ul class="vocab">
@@ -678,7 +686,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-school">
+<section id="n5x-school" data-g="0">
   <h2>12. N5 · 학교·공부·우편</h2>
   <p>학교생활, 공부, 우편과 읽을거리에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -708,7 +716,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-food">
+<section id="n5x-food" data-g="0">
   <h2>13. N5 · 음식·재료</h2>
   <p>요리, 재료, 과일과 간식 이름입니다.</p>
   <ul class="vocab">
@@ -737,7 +745,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-places">
+<section id="n5x-places" data-g="0">
   <h2>14. N5 · 가게·장소·위치</h2>
   <p>가게와 시설, 그리고 위치를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -766,7 +774,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5x-hobby">
+<section id="n5x-hobby" data-g="0">
   <h2>15. N5 · 취미·스포츠·날씨·동물</h2>
   <p>취미와 운동, 날씨, 동물과 몸 상태에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -795,7 +803,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-life">
+<section id="n4-life" data-g="1">
   <h2>16. N4 · 일상생활·집</h2>
   <p>집과 일상에서 자주 쓰는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -826,7 +834,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-work">
+<section id="n4-work" data-g="1">
   <h2>17. N4 · 사회·직장</h2>
   <p>회사, 사회, 뉴스에서 자주 나오는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -855,7 +863,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-school">
+<section id="n4-school" data-g="1">
   <h2>18. N4 · 학교·학습</h2>
   <p>공부와 언어 학습에서 쓰는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -881,7 +889,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-travel">
+<section id="n4-travel" data-g="1">
   <h2>19. N4 · 여행·교통</h2>
   <p>여행과 이동할 때 자주 쓰는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -910,7 +918,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-health">
+<section id="n4-health" data-g="1">
   <h2>20. N4 · 건강·몸</h2>
   <p>몸과 건강, 병원에서 쓰는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -939,7 +947,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-shop">
+<section id="n4-shop" data-g="1">
   <h2>21. N4 · 음식·쇼핑</h2>
   <p>식사와 쇼핑에서 자주 쓰는 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -968,7 +976,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4-nature">
+<section id="n4-nature" data-g="1">
   <h2>22. N4 · 자연·계절·기타</h2>
   <p>자연, 계절, 세계에 관한 N4 수준 명사입니다.</p>
   <ul class="vocab">
@@ -997,7 +1005,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-home">
+<section id="n4x-home" data-g="1">
   <h2>23. N4 · 집·가구</h2>
   <p>집 안의 가구와 설비를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -1017,7 +1025,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-school">
+<section id="n4x-school" data-g="1">
   <h2>24. N4 · 학교·공부</h2>
   <p>학교생활과 공부에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1038,7 +1046,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-work">
+<section id="n4x-work" data-g="1">
   <h2>25. N4 · 회사·직업</h2>
   <p>회사 생활과 여러 직업을 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -1067,7 +1075,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-shop">
+<section id="n4x-shop" data-g="1">
   <h2>26. N4 · 가게·쇼핑</h2>
   <p>가게와 쇼핑, 주문에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1089,7 +1097,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-health">
+<section id="n4x-health" data-g="1">
   <h2>27. N4 · 병원·몸 상태</h2>
   <p>몸 상태와 병원, 건강에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1115,7 +1123,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-travel">
+<section id="n4x-travel" data-g="1">
   <h2>28. N4 · 교통·여행</h2>
   <p>교통수단과 여행지, 시설에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1141,7 +1149,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-nature">
+<section id="n4x-nature" data-g="1">
   <h2>29. N4 · 자연·날씨</h2>
   <p>날씨와 자연, 동식물에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1163,7 +1171,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-events">
+<section id="n4x-events" data-g="1">
   <h2>30. N4 · 행사·취미</h2>
   <p>행사와 놀이, 취미, 스포츠에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1181,7 +1189,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4x-life">
+<section id="n4x-life" data-g="1">
   <h2>31. N4 · 기계·시간·기분</h2>
   <p>기계와 통신, 시간 표현, 기분과 마음에 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1207,7 +1215,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-society">
+<section id="n3-society" data-g="2">
   <h2>32. N3 · 사회·경제</h2>
   <p>뉴스에 자주 나오는 사회·경제 명사입니다.</p>
   <ul class="vocab">
@@ -1234,7 +1242,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-work">
+<section id="n3-work" data-g="2">
   <h2>33. N3 · 직장·업무</h2>
   <p>회사 생활과 업무에서 자주 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -1262,7 +1270,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-school">
+<section id="n3-school" data-g="2">
   <h2>34. N3 · 학교·연구</h2>
   <p>학업과 연구, 시험에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1288,7 +1296,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-people">
+<section id="n3-people" data-g="2">
   <h2>35. N3 · 감정·성격·인간관계</h2>
   <p>마음과 사람 사이의 관계를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -1316,7 +1324,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-life">
+<section id="n3-life" data-g="2">
   <h2>36. N3 · 생활·환경</h2>
   <p>생활, 건강, 재해, 자연환경과 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -1337,7 +1345,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-culture">
+<section id="n3-culture" data-g="2">
   <h2>37. N3 · 문화·미디어</h2>
   <p>문화, 예술, 미디어, 관광 관련 명사입니다.</p>
   <ul class="vocab">
@@ -1362,7 +1370,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3-abstract">
+<section id="n3-abstract" data-g="2">
   <h2>38. N3 · 추상 개념</h2>
   <p>글과 말에서 자주 쓰이는 추상 명사입니다.</p>
   <ul class="vocab">
@@ -1391,7 +1399,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-politics">
+<section id="n3a-politics" data-g="2">
   <h2>39. N3 · 정치·행정</h2>
   <p>국회·제도·관공서 절차 등 정치와 행정에서 자주 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -1422,7 +1430,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-economy">
+<section id="n3a-economy" data-g="2">
   <h2>40. N3 · 경제·금융</h2>
   <p>돈의 흐름과 금융, 가계·기업 재무에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1453,7 +1461,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-law">
+<section id="n3a-law" data-g="2">
   <h2>41. N3 · 법·범죄·권리</h2>
   <p>재판, 범죄, 권리와 의무 등 법과 치안에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1484,7 +1492,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-industry">
+<section id="n3a-industry" data-g="2">
   <h2>42. N3 · 산업·생산</h2>
   <p>농업·공업·제조와 자원, 건설 등 산업 현장의 명사입니다.</p>
   <ul class="vocab">
@@ -1512,7 +1520,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-work">
+<section id="n3a-work" data-g="2">
   <h2>43. N3 · 직장·고용</h2>
   <p>직책, 부서, 채용·퇴직 등 회사 생활과 고용에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1538,7 +1546,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-business">
+<section id="n3a-business" data-g="2">
   <h2>44. N3 · 비즈니스·거래</h2>
   <p>거래, 주문, 견적, 경영 등 비즈니스 현장에서 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -1568,7 +1576,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-world">
+<section id="n3a-world" data-g="2">
   <h2>45. N3 · 국제·외교</h2>
   <p>국가 간 관계, 외교, 평화·지원 등 국제 뉴스에 나오는 명사입니다.</p>
   <ul class="vocab">
@@ -1599,7 +1607,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-transport">
+<section id="n3a-transport" data-g="2">
   <h2>46. N3 · 교통·인프라</h2>
   <p>철도·도로·운임 등 교통 시설과 이동에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1622,7 +1630,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-public">
+<section id="n3a-public" data-g="2">
   <h2>47. N3 · 공공·사회기반</h2>
   <p>수도·시설·복지·방재 등 지역 사회와 공공 서비스에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1653,7 +1661,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-health">
+<section id="n3b-health" data-g="2">
   <h2>48. N3 · 건강·의료</h2>
   <p>병원과 몸 상태에 관한 명사를 모았습니다.</p>
   <ul class="vocab">
@@ -1668,7 +1676,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-food">
+<section id="n3b-food" data-g="2">
   <h2>49. N3 · 음식·요리</h2>
   <p>식재료와 식생활, 주방 도구에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1696,7 +1704,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-living">
+<section id="n3b-living" data-g="2">
   <h2>50. N3 · 주거·의복</h2>
   <p>집의 구조와 가재도구, 옷과 소품에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1716,7 +1724,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-nature">
+<section id="n3b-nature" data-g="2">
   <h2>51. N3 · 자연·재해·환경</h2>
   <p>날씨·지형·재해와 환경 문제에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1737,7 +1745,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-life">
+<section id="n3b-life" data-g="2">
   <h2>52. N3 · 동물·식물·농업</h2>
   <p>생물과 식물, 농사에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1761,7 +1769,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-science">
+<section id="n3b-science" data-g="2">
   <h2>53. N3 · 과학·기술·에너지</h2>
   <p>기계, 에너지, 물질 등 과학기술 분야 명사입니다.</p>
   <ul class="vocab">
@@ -1783,7 +1791,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-it">
+<section id="n3b-it" data-g="2">
   <h2>54. N3 · IT·컴퓨터</h2>
   <p>컴퓨터와 인터넷 사용에 자주 나오는 명사입니다.</p>
   <ul class="vocab">
@@ -1812,7 +1820,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-sports">
+<section id="n3b-sports" data-g="2">
   <h2>55. N3 · 스포츠</h2>
   <p>경기와 운동에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1836,7 +1844,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-leisure">
+<section id="n3b-leisure" data-g="2">
   <h2>56. N3 · 여가·취미·여행</h2>
   <p>쉬는 날의 즐길 거리와 놀러 갈 곳에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1858,7 +1866,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-people">
+<section id="n3c-people" data-g="2">
   <h2>57. N3 · 사람·인간관계</h2>
   <p>사람의 종류와 관계를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -1882,7 +1890,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-emotion">
+<section id="n3c-emotion" data-g="2">
   <h2>58. N3 · 감정·성격</h2>
   <p>마음과 감정, 성격을 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -1909,7 +1917,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-study">
+<section id="n3c-study" data-g="2">
   <h2>59. N3 · 교육·학문</h2>
   <p>학교생활과 공부에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1930,7 +1938,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-art">
+<section id="n3c-art" data-g="2">
   <h2>60. N3 · 문화·예술</h2>
   <p>예술과 전통문화, 공연에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1950,7 +1958,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-media">
+<section id="n3c-media" data-g="2">
   <h2>61. N3 · 미디어·언어</h2>
   <p>신문·방송·인터넷 매체와 말·글에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -1978,7 +1986,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-history">
+<section id="n3c-history" data-g="2">
   <h2>62. N3 · 종교·역사</h2>
   <p>종교, 풍습, 역사와 시대에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -2005,7 +2013,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-time">
+<section id="n3c-time" data-g="2">
   <h2>63. N3 · 시간·수량</h2>
   <p>시간의 흐름과 수량·정도를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2033,7 +2041,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-concept">
+<section id="n3c-concept" data-g="2">
   <h2>64. N3 · 추상 개념</h2>
   <p>생각·판단·가치 등 추상적인 개념을 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2061,7 +2069,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-place">
+<section id="n3c-place" data-g="2">
   <h2>65. N3 · 장소·방향</h2>
   <p>위치와 방향, 지역을 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2085,7 +2093,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-tools">
+<section id="n3d-tools" data-g="2">
   <h2>66. N3 · 도구·생활용품</h2>
   <p>집과 일터에서 쓰는 도구, 전기용품, 주방·욕실 용품입니다.</p>
   <ul class="vocab">
@@ -2116,7 +2124,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-places">
+<section id="n3d-places" data-g="2">
   <h2>67. N3 · 가게·장소·건물</h2>
   <p>동네에서 볼 수 있는 가게와 시설, 건물, 지형 비슷한 장소입니다.</p>
   <ul class="vocab">
@@ -2145,7 +2153,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-vehicles">
+<section id="n3d-vehicles" data-g="2">
   <h2>68. N3 · 탈것·교통시설</h2>
   <p>자동차, 열차, 배, 길 위의 시설과 표지를 나타내는 말입니다.</p>
   <ul class="vocab">
@@ -2174,7 +2182,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-jobs">
+<section id="n3d-jobs" data-g="2">
   <h2>69. N3 · 직업</h2>
   <p>일터에서 만나는 다양한 직업을 나타내는 말입니다.</p>
   <ul class="vocab">
@@ -2203,7 +2211,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-body-clothes">
+<section id="n3d-body-clothes" data-g="2">
   <h2>70. N3 · 신체·옷</h2>
   <p>몸의 각 부분과 일상에서 입고 신는 옷·소품입니다.</p>
   <ul class="vocab">
@@ -2233,7 +2241,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-food">
+<section id="n3d-food" data-g="2">
   <h2>71. N3 · 식재료</h2>
   <p>채소, 과일, 발효식품, 유제품 등 식재료의 이름입니다.</p>
   <ul class="vocab">
@@ -2262,7 +2270,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-nature">
+<section id="n3d-nature" data-g="2">
   <h2>72. N3 · 자연·곤충·꽃·지형</h2>
   <p>곤충, 꽃과 나무, 동물, 지형 등 자연에서 볼 수 있는 것들입니다.</p>
   <ul class="vocab">
@@ -2291,7 +2299,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-cause">
+<section id="n3e-cause" data-g="2">
   <h2>73. N3 · 원인·방법·과정</h2>
   <p>요인, 근거, 방법, 과정처럼 일의 이유와 진행 방식을 나타내는 추상 명사입니다.</p>
   <ul class="vocab">
@@ -2324,7 +2332,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-order">
+<section id="n3e-order" data-g="2">
   <h2>74. N3 · 순서·단계·시점</h2>
   <p>처음과 끝, 단계, 앞뒤 시점을 나타내는 명사를 모았습니다.</p>
   <ul class="vocab">
@@ -2354,7 +2362,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-degree">
+<section id="n3e-degree" data-g="2">
   <h2>75. N3 · 정도·비교·변화</h2>
   <p>많고 적음, 높고 낮음, 늘고 줆, 비교를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2390,7 +2398,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-nature">
+<section id="n3e-nature" data-g="2">
   <h2>76. N3 · 성질·크기·모양</h2>
   <p>사물의 모양, 크기, 길이, 속도 등 성질과 상태를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2423,7 +2431,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-position">
+<section id="n3e-position" data-g="2">
   <h2>77. N3 · 위치·방향·부위</h2>
   <p>안쪽과 바깥쪽, 앞뒤와 좌우처럼 위치와 방향 관계를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2455,7 +2463,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-form">
+<section id="n3e-form" data-g="2">
   <h2>78. N3 · 형식명사·수량·단위</h2>
   <p>때와 경우를 나타내는 형식적인 명사, 그리고 수량과 단위를 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2485,7 +2493,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-kind">
+<section id="n3e-kind" data-g="2">
   <h2>79. N3 · 종류·부분·구성</h2>
   <p>종류, 항목, 요소, 개요처럼 사물을 나누고 설명할 때 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -2516,7 +2524,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-action">
+<section id="n3f-action" data-g="2">
   <h2>80. N3 · 동작명사</h2>
   <p>する를 붙여 쓰는 사람의 활동·행위 명사입니다.</p>
   <ul class="vocab">
@@ -2544,7 +2552,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-feeling">
+<section id="n3f-feeling" data-g="2">
   <h2>81. N3 · 감정·마음·의견·성격</h2>
   <p>마음, 생각, 의견, 성격을 나타내는 명사입니다.</p>
   <ul class="vocab">
@@ -2569,7 +2577,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-school">
+<section id="n3f-school" data-g="2">
   <h2>82. N3 · 학교·학문·시험</h2>
   <p>학교생활, 공부, 시험과 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -2597,7 +2605,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-work">
+<section id="n3f-work" data-g="2">
   <h2>83. N3 · 회사 업무·행사</h2>
   <p>회사 일과 모임, 행사에 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -2625,7 +2633,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-comm">
+<section id="n3f-comm" data-g="2">
   <h2>84. N3 · 의사소통·표현·언어</h2>
   <p>대화, 연락, 문장 등 말과 표현에 관한 명사입니다.</p>
   <ul class="vocab">
@@ -2652,7 +2660,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-leisure">
+<section id="n3f-leisure" data-g="2">
   <h2>85. N3 · 취미·여가·여행</h2>
   <p>휴일, 놀이, 여행과 관련된 명사입니다.</p>
   <ul class="vocab">
@@ -2680,7 +2688,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-incident">
+<section id="n3f-incident" data-g="2">
   <h2>86. N3 · 사건·뉴스·문제</h2>
   <p>사건, 사고, 뉴스, 문제 상황에 쓰는 명사입니다.</p>
   <ul class="vocab">
@@ -2758,8 +2766,24 @@ document.addEventListener('click',function(e){
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
+  /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp()}
+  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
+    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
+    var all=ss.length&&ss.every(function(s){return s.classList.contains('fold')});
+    b.setAttribute('aria-pressed',all);b.textContent=(all?'▸ ':'▾ ')+b.textContent.slice(2)})}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('main section>h2');if(h){fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
+    var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('fold'))fold(t,false)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('main section>h2')){e.preventDefault();e.target.click()}
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp()}
     if(a==='show')words.forEach(function(l){reveal(l,true)});
     if(a==='hide')words.forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}

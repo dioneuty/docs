@@ -21,8 +21,24 @@
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
+  /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp()}
+  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
+    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
+    var all=ss.length&&ss.every(function(s){return s.classList.contains('fold')});
+    b.setAttribute('aria-pressed',all);b.textContent=(all?'▸ ':'▾ ')+b.textContent.slice(2)})}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('main section>h2');if(h){fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
+    var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('fold'))fold(t,false)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('main section>h2')){e.preventDefault();e.target.click()}
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp()}
     if(a==='show')words.forEach(function(l){reveal(l,true)});
     if(a==='hide')words.forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}

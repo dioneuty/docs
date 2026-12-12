@@ -186,6 +186,13 @@ svg .dash{stroke-dasharray:6 5}
 .vrev .vocab .w:not(.on) .rd .acc{display:none}
 /* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+
+/* 급수·섹션 접기 */
+.vtool .vgrp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+main section>h2[role=button]{cursor:pointer;user-select:none}
+main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+main section.fold>h2[role=button]::after{content:'▸'}
+main section.fold>*:not(h2):not(.vtool){display:none}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -252,12 +259,13 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="exc-core">
+<section id="exc-core" data-g="0">
   <h2>1. 핵심 예외 동사</h2>
   <p>る로 끝나고 る 앞이 い단·え단이면 보통 2그룹(見る→見ます)이지만, 아래 동사는 1그룹(5단)이라 ます형이 -ります, て형이 -って, ない형이 -らない 가 됩니다.</p>
   <div class="vtool" data-lang="ja-JP">
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 1그룹 예외 (외워야 할 동사)</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 파생·복합동사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ 2그룹 (헷갈리는 동사)</button></span>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
   <ul class="vocab">
@@ -286,7 +294,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="exc-rare">
+<section id="exc-rare" data-g="0">
   <h2>2. 덜 쓰이지만 알아 둘 예외 동사</h2>
   <p>읽기·글에서 만나는 예외 동사입니다.</p>
   <ul class="vocab">
@@ -305,7 +313,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="exc-comp">
+<section id="exc-comp" data-g="1">
   <h2>3. 예외 동사가 들어간 복합동사</h2>
   <p>뒤쪽 동사가 예외 동사이면 복합동사도 똑같이 1그룹으로 활용합니다 (…帰る, …入る, …返る, …切る).</p>
   <ul class="vocab">
@@ -327,7 +335,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="exc-look">
+<section id="exc-look" data-g="2">
   <h2>4. 예외처럼 보이는 2그룹 동사</h2>
   <p>1그룹 예외 동사와 모양·읽기가 닮았지만 2그룹이라 る 를 떼고 ます 를 붙이는 동사입니다. ※ 표시된 짝과 비교해 외우세요.</p>
   <ul class="vocab">
@@ -412,8 +420,24 @@ document.addEventListener('click',function(e){
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
+  /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp()}
+  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
+    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
+    var all=ss.length&&ss.every(function(s){return s.classList.contains('fold')});
+    b.setAttribute('aria-pressed',all);b.textContent=(all?'▸ ':'▾ ')+b.textContent.slice(2)})}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('main section>h2');if(h){fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
+    var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.classList.contains('fold'))fold(t,false)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('main section>h2')){e.preventDefault();e.target.click()}
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp()}
     if(a==='show')words.forEach(function(l){reveal(l,true)});
     if(a==='hide')words.forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}

@@ -56,3 +56,10 @@
 .vrev .vocab .w:not(.on) .rd .acc{display:none}
 /* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+
+/* 급수·섹션 접기 */
+.vtool .vgrp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+main section>h2[role=button]{cursor:pointer;user-select:none}
+main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+main section.fold>h2[role=button]::after{content:'▸'}
+main section.fold>*:not(h2):not(.vtool){display:none}
