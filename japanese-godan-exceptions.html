@@ -129,11 +129,17 @@ svg .dash{stroke-dasharray:6 5}
 [data-theme=dark] .ai li b{color:#c4b5fd}
 [data-theme=dark] .ai li.copied{background:#16341f}
 /* ===== 단어장(체크박스 뜻 가리기) ===== */
-.vtool{position:sticky;top:60px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+/* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
+.vtool::-webkit-scrollbar{display:none}
+html:not(.nav-hidden) .vtool{left:262px}
+.vtool>*,.vtool .vgrp>*{flex:none}
+main section{scroll-margin-top:72px}
+@media(max-width:900px){.vtool,html:not(.nav-hidden) .vtool{top:62px;left:8px;right:8px}main section{scroll-margin-top:124px}header{padding-bottom:64px!important}}
 .vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
 .vtool button:hover{border-color:var(--main)}
 .vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
-.vtool .vcount{margin-left:auto;font-size:.9rem;color:var(--mute)}
+.vtool .vcount{margin-left:auto;padding-left:8px;font-size:.9rem;color:var(--mute)}
 .vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
 .vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 .vocab .w.on{border-color:var(--main)}
@@ -188,7 +194,7 @@ svg .dash{stroke-dasharray:6 5}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 main section.fold>h2[role=button]::after{content:'▸'}
@@ -252,6 +258,12 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 </nav>
 
 <div>
+  <div class="vtool" data-lang="ja-JP">
+    <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 1그룹 예외 (외워야 할 동사)</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 파생·복합동사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ 2그룹 (헷갈리는 동사)</button></span>
+    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
+  </div>
 <header>
   <h1>⚠️ 일본어 5단 예외동사 단어장</h1>
   <p>る로 끝나 2그룹처럼 보이지만 1그룹(5단)으로 활용하는 동사 — 예외 동사 34개·복합동사 15개·헷갈리는 2그룹 25개</p>
@@ -262,12 +274,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 <section id="exc-core" data-g="0">
   <h2>1. 핵심 예외 동사</h2>
   <p>る로 끝나고 る 앞이 い단·え단이면 보통 2그룹(見る→見ます)이지만, 아래 동사는 1그룹(5단)이라 ます형이 -ります, て형이 -って, ない형이 -らない 가 됩니다.</p>
-  <div class="vtool" data-lang="ja-JP">
-    <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
-    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 1그룹 예외 (외워야 할 동사)</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 파생·복합동사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ 2그룹 (헷갈리는 동사)</button></span>
-    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
-  </div>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">帰る</span><span class="rd"><span class="hi">か</span><span class="lo">え</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button class="say" data-say="かえる" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">집에 돌아가다 (1그룹 예외) · 활용: 帰ります・帰って・帰らない ※変える・換える・替える(2그룹)와 구별</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span></div><div class="ex"><span class="ja">毎日六時に家へ<u>帰ります</u>。</span><button class="say" data-say="毎日六時に家へ帰ります。" aria-label="예문 듣기">🔊</button><span class="ko">매일 6시에 집에 돌아갑니다.</span></div></li>
       <li class="w"><div class="wh"><label class="rv"><input type="checkbox" class="rvcb" aria-label="뜻 보기"><span class="jp">入る</span><span class="rd"><span class="hi">は</span><span class="lo">い</span><span class="lo">る</span><span class="acc" title="악센트 핵 위치(0=평판형)">[1]</span></span></label><button class="say" data-say="はいる" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">들어가다·들어오다 (1그룹 예외) · 활용: 入ります・入って・入らない</span><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div><div class="et"><span class="kind">和語</span>한국 한자음: 入(입)</div><div class="ex"><span class="ja">靴を脱いで部屋に<u>入ります</u>。</span><button class="say" data-say="靴を脱いで部屋に入ります。" aria-label="예문 듣기">🔊</button><span class="ko">신발을 벗고 방에 들어갑니다.</span></div></li>
@@ -448,6 +454,8 @@ document.addEventListener('click',function(e){
     if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
     if(a==='shuffle'){[].forEach.call(document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });
+  /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
+  var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
   var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
   function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}

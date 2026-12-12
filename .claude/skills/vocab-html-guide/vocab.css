@@ -1,9 +1,15 @@
 /* ===== 단어장(체크박스 뜻 가리기) ===== */
-.vtool{position:sticky;top:60px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+/* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
+.vtool::-webkit-scrollbar{display:none}
+html:not(.nav-hidden) .vtool{left:262px}
+.vtool>*,.vtool .vgrp>*{flex:none}
+main section{scroll-margin-top:72px}
+@media(max-width:900px){.vtool,html:not(.nav-hidden) .vtool{top:62px;left:8px;right:8px}main section{scroll-margin-top:124px}header{padding-bottom:64px!important}}
 .vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
 .vtool button:hover{border-color:var(--main)}
 .vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
-.vtool .vcount{margin-left:auto;font-size:.9rem;color:var(--mute)}
+.vtool .vcount{margin-left:auto;padding-left:8px;font-size:.9rem;color:var(--mute)}
 .vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
 .vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 .vocab .w.on{border-color:var(--main)}
@@ -58,7 +64,7 @@
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 main section.fold>h2[role=button]::after{content:'▸'}
