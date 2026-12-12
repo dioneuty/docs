@@ -212,6 +212,10 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
 .vpage .vtool .vgrp{display:contents}
+
+/* 예문만 보기: 펼치기 전에는 단어·읽기·이모지·단어 음성을 가리고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
+.exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
+.exonly .vocab .w:not(.on) .wh{min-height:24px}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -356,7 +360,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   <div class="vtool" data-lang="ja-JP">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
-    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
     <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ N5 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ N4 · 초급</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ N3 · 중급</button></span>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -2815,10 +2819,14 @@ document.addEventListener('click',function(e){
     if(a==='show')scope().forEach(function(l){reveal(l,true)});
     if(a==='hide')scope().forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
-    if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r)}
+    if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r)setEx(false)}
+    if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });
+  /* 예문만 보기: 카드를 펼치기 전에는 단어·읽기·뜻을 가리고 예문만 둔다 (한글→외국어 모드와 배타) */
+  function setEx(on){document.body.classList.toggle('exonly',on);[].forEach.call(document.querySelectorAll('[data-vact=exonly]'),function(b){b.setAttribute('aria-pressed',on)});
+    if(on){document.body.classList.remove('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','false')})}}
   /* 보기 방식: 스크롤(전체) ⇄ 페이지(섹션 1개씩) */
   function scope(){return PM?[].slice.call(secs[cur].querySelectorAll('.vocab .w')):words}
   function closeDrawer(){var b=document.getElementById('navBtn');if(window.matchMedia&&matchMedia('(max-width:900px)').matches&&!document.documentElement.classList.contains('nav-hidden')&&b)b.click()}

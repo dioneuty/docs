@@ -82,3 +82,7 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
 .vpage .vtool .vgrp{display:contents}
+
+/* 예문만 보기: 펼치기 전에는 단어·읽기·이모지·단어 음성을 가리고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
+.exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
+.exonly .vocab .w:not(.on) .wh{min-height:24px}
