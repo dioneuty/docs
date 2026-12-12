@@ -184,6 +184,8 @@ svg .dash{stroke-dasharray:6 5}
 .credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
 .vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
 .vrev .vocab .w:not(.on) .rd .acc{display:none}
+/* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
+.vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}

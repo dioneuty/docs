@@ -74,6 +74,9 @@ description: 외국어 단어장 HTML 페이지를 만든다. 단어마다 '뜻 
 
 `data/ja-nouns.json`, `ja-verbs.json`, `ja-godan-exceptions.json` 이 일본어 단어장 3종의 원본(악센트·어원 포함)이다. 수정 후 `python -X utf8 make_vocab.py data/ja-nouns.json ../../../japanese-nouns-words.html` 로 다시 만든다.
 
+## 성능 (대용량 페이지)
+카드(`.vocab .w`)에 `content-visibility:auto; contain-intrinsic-size:auto 80px` 를 쓴다(vocab.css). 화면 밖 카드의 스타일·레이아웃·페인트를 건너뛰며 Ctrl+F 는 유지된다. 명사 1764개(노드 약 4만) 기준 로드 1084→430ms, 모드 전환 126→2ms, 섞기 232→26ms. 카드 구조(패딩·줄 수)를 바꾸면 80px 추정값을 실제 평균 높이에 맞게 다시 조정한다(전체 스크롤 높이가 실제와 크게 다르면 스크롤바가 튄다).
+
 ## 악센트·어원 (일본어, 선택)
 
 `enrich_vocab.py` 가 공개 사전 데이터로 필드를 채운다. **추측으로 채우지 않고** 일치하는 것만 쓴다.
