@@ -8,10 +8,17 @@ E=lambda s:html.escape(s,quote=False)
 A=lambda s:html.escape(s,quote=True)
 MISS=[]
 def ul(w,sent):
+    """예문에서 단어(u→w→r)에 밑줄. 띄어쓰기(exw)로 단어 안에 공백이 들어간 경우도 공백을 무시하고 찾는다."""
     for key in (w.get('u'),w['w'],w.get('r','')):
-        if key and key in sent:
+        if not key: continue
+        if key in sent:
             a,b=sent.split(key,1)
             return E(a)+'<u>'+E(key)+'</u>'+E(b)
+        idx=[i for i,c in enumerate(sent) if c!=' '];flat=''.join(sent[i] for i in idx);k=key.replace(' ','')
+        p=flat.find(k)
+        if p>=0 and k:
+            s0,e0=idx[p],idx[p+len(k)-1]+1
+            return E(sent[:s0])+'<u>'+E(sent[s0:e0])+'</u>'+E(sent[e0:])
     MISS.append(w['w']);return E(sent)
 SMALL=set('ゃゅょぁぃぅぇぉゎ')
 def morae(r):
@@ -63,7 +70,7 @@ def main(data,out):
         for w in s['words']:
             ex=''
             if w.get('ex'):
-                ex=f'<div class="ex"><span class="ja">{ul(w,w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span></div>'
+                ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span></div>'
             et=''
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
             if w.get('k') or w.get('et'):

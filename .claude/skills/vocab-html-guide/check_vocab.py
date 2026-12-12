@@ -22,6 +22,7 @@ def main(argv):
         for w in s['words']:
             k=w['w']
             if not(w.get('m') and w.get('ex') and len(w['ex'])==2): problems.append(('필드누락',s['id'],k))
+            elif w.get('exw') and w['exw'].replace(' ','')!=w['ex'][0].replace(' ',''): problems.append(('띄어쓰기본문불일치',s['id'],k))
             elif (w.get('u') or k) not in w['ex'][0] and (w.get('r') or k) not in w['ex'][0]: problems.append(('밑줄대상없음',s['id'],k))
             for field,t in (('뜻',w.get('m','').split(' · 활용')[0]),('번역',(w.get('ex') or ['',''])[-1])):
                 if re.search(r'[\u4e00-\u9fff]',t): problems.append(('한글필드에한자',s['id'],k))

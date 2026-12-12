@@ -74,6 +74,14 @@ description: 외국어 단어장 HTML 페이지를 만든다. 단어마다 '뜻 
 
 `data/ja-nouns.json`, `ja-verbs.json`, `ja-godan-exceptions.json` 이 일본어 단어장 3종의 원본(악센트·어원 포함)이다. 수정 후 `python -X utf8 make_vocab.py data/ja-nouns.json ../../../japanese-nouns-words.html` 로 다시 만든다.
 
+## 일본어 예문 띄어쓰기 (`exw`)
+일본어 예문은 한국어처럼 문절 단위로 반각 공백을 넣어 보여 준다(`私は 学生です。`). 원문 `ex[0]` 은 공백 없이 그대로 두고, 표시용 `exw` 필드를 `spacing.py` 가 만든다.
+- 실행: `python -X utf8 spacing.py data/ja-xxx.json` (형태소 분석기 필요: `pip install fugashi unidic-lite` — 시스템 파이썬 대신 venv 권장). 새 단어를 추가·수정한 뒤에는 다시 실행한다.
+- 규칙: 조사·조동사·접미사·문장부호는 앞말에 붙이고, て/で 뒤 보조동사(食べ**ている**)·サ변 する·として/によって/について 도 앞말에 붙인다. 명사끼리·부사·접속사·연체사는 띄운다. 한 글자 한자 명사는 앞 명사에 붙인다(新聞社, 九時). 표제어(`u`/`w`)가 쪼개지지 않게 그 구간 공백은 지운다.
+- 🔊 음성과 검증은 `ex[0]`(공백 없음)을 쓴다. `make_vocab.py` 의 밑줄은 공백을 무시하고 찾으며, `check_vocab.py` 는 `exw` 와 `ex[0]` 이 공백만 다른지 검사한다.
+- 중국어 등 `exw` 가 없는 데이터는 기존대로 `ex[0]` 을 그대로 보여 준다.
+- 한계: 자동 분할이라 일부는 어색할 수 있다(예: 기원 표현, 관용구).
+
 ## ☁ Firebase 동기화 (선택)
 `firebase-config.json`(웹 앱 `firebaseConfig`, 공개 가능한 값만)이 스킬 폴더에 있으면 `make_vocab.py` 가 툴바에 `☁ 동기화 로그인`/`↻ 지금` 버튼과 `window.VSYNC_CONFIG` 를 넣는다(없으면 기능 자체가 없다). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를 `users/{uid}/vocab/{페이지}` 문서로 동기화하고, 충돌은 마지막 변경(`clientMs`) 우선, 처음 로그인한 기기는 외움을 서버와 합친다. SDK(13.5.0)는 gstatic CDN 에서 동적 import 한다. 설정 절차·Firestore 규칙·한계는 `FIREBASE_SETUP.md`. 모의 SDK(`window.__vsdk`)로 로직은 검증했지만 **실제 Firebase 연동은 프로젝트를 만든 뒤 따로 확인해야 한다.**
 
