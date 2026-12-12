@@ -4,16 +4,23 @@
   var KEY='vocab-mem:'+location.pathname;
   var words=[].slice.call(document.querySelectorAll('.vocab .w'));
   var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var memN=0;
   words.forEach(function(li,i){
-    var rv=li.querySelector('.rvcb'),mc=li.querySelector('.memcb');
-    if(saved[i]){mc.checked=true;li.classList.add('mem')}
-    rv.addEventListener('change',function(){li.classList.toggle('on',rv.checked)});
-    mc.addEventListener('change',function(){li.classList.toggle('mem',mc.checked);save();count()});
+    if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
+  });
+  /* 이벤트 위임: 카드마다 리스너를 달지 않고 문서에서 한 번만 받는다 */
+  document.addEventListener('change',function(e){
+    var t=e.target,li=t.closest&&t.closest('.vocab .w');if(!li)return;
+    if(t.classList.contains('rvcb'))li.classList.toggle('on',t.checked);
+    else if(t.classList.contains('memcb')){
+      var i=words.indexOf(li);li.classList.toggle('mem',t.checked);
+      if(t.checked){saved[i]=1;memN++}else{delete saved[i];memN--}
+      save();count();
+    }
   });
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
-  function save(){var o={};words.forEach(function(li,i){if(li.classList.contains('mem'))o[i]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-  function count(){var n=words.filter(function(l){return l.classList.contains('mem')}).length;
-    [].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+n+' / '+words.length})}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+  function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
     if(a==='show')words.forEach(function(l){reveal(l,true)});
