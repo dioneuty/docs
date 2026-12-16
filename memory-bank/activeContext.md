@@ -8,3 +8,4 @@
 - 영어 CEFR 단어장 추가(index 카드 포함). 한계: 레벨 배정·예문·번역 사전 미검수, 실제 음성 재생 미검증. 다음 후보: Oxford 3000/EVP 대조, C1 이상, 구동사·숙어.
 - 최근 작업: 단어장 이모지 숨기기/보이기 버튼 추가(vocab.js·css·make_vocab.py, 페이지별 설정 기억). Firebase 동기화 대상은 아님.
 - 최근 작업: 영어 숙어 단어장 + english-vocab-guide 스킬 추가. 다음 후보: C1 이상, 구동사 전용 페이지, 레벨 경계 항목(sort out·work out·by the way 등) 검수.
+- 최근 작업: Orca 에디터 사용법 가이드 추가(orca-editor-guide.html, 10섹션, index 'AI 코딩 도구' 카드). 근거는 orca.dev/docs 의 editing/·model/quick-open·settings 원문(2026-12-17 확인). Windows 단축키 중 문서 미명시 항목은 표에 '문서 미명시'로 표기. 헤드리스 Edge 로 렌더링만 확인(클릭·복사·모바일 미검증).
