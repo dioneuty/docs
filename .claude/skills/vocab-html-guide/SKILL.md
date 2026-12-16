@@ -85,6 +85,9 @@ description: 외국어 단어장 HTML 페이지를 만든다. 단어마다 '뜻 
 ## ☁ Firebase 동기화 (선택)
 `firebase-config.json`(웹 앱 `firebaseConfig`, 공개 가능한 값만)이 스킬 폴더에 있으면 `make_vocab.py` 가 툴바에 `☁ 동기화 로그인`/`↻ 지금` 버튼과 `window.VSYNC_CONFIG` 를 넣는다(없으면 기능 자체가 없다). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를 `users/{uid}/vocab/{페이지}` 문서로 동기화하고, 충돌은 마지막 변경(`clientMs`) 우선, 처음 로그인한 기기는 외움을 서버와 합친다. SDK(13.5.0)는 gstatic CDN 에서 동적 import 한다. 설정 절차·Firestore 규칙·한계는 `FIREBASE_SETUP.md`. 모의 SDK(`window.__vsdk`)로 로직은 검증했지만 **실제 Firebase 연동은 프로젝트를 만든 뒤 따로 확인해야 한다.**
 
+## 영어(CEFR) 단어장
+`lang:"en-US"`, `r` 은 한글 품사, 🔊 은 `w` 를 읽는다. 문장 첫머리 대문자·활용형은 `u` 에 정확한 형태를 쓴다. 예: `data/en-cefr.json`(A1~B2 2062개). 레벨은 공식 목록이 없어 AI 분류이므로 `credit` 에 밝힌다. 알파벳 반씩 나눠 병렬 작성하면 레벨 안 중복은 없으나 레벨 간 중복이 많다(329/2391) → `--fix` 로 낮은 레벨 우선 제거.
+
 ## 중국어(HSK) 단어장
 `lang:"zh-CN"` 으로 만든다(예: `data/zh-hsk12.json`, HSK 3.0 1~2급 1256개). 일본어와 다른 점:
 - `r` 은 병음(성조 부호, 음절 공백). 악센트(`a`)·어종(`k`) 은 쓰지 않는다. 번체는 `et`("번체: 愛")로 둔다.
