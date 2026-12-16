@@ -4,3 +4,4 @@
 - 스킬: vocab-html-guide(외움·밑줄·음성·역방향·대규모 절차·악센트/어원), visual-html-guide(단어장 예외 규칙 반영).
 - 미완: activeContext 의 '다음 후보'.
 - 완료: 중국어 HSK 3.0 1~2급 단어장(chinese-hsk12-words.html, 1256개, 데이터 data/zh-hsk12.json). 공식 기준(1급 500·2급 772)과 수가 다름.
+- 완료: 일본어 부사 단어장(japanese-adverbs-words.html, 9섹션 183개, 데이터 data/ja-adverbs.json). 뜻·예문 AI 작성(사전 미대조, credit 에 명시), 악센트·어원 없음, exw 적용. 검증: check_vocab 0건, 밑줄 누락 0, 헤드리스 Chrome 에서 카드 183개·콘솔 오류 없음(체크 동작·모바일·음성은 미검증).
