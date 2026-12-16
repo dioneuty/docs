@@ -5,3 +5,4 @@
 - 다음 후보: N3 단어 보충, 한자음·원어 사전 대조, 다른 언어 단어장, 가이드 내용 최신화 점검.
 - 결정: 기기 간 동기화 백엔드는 Firebase(Spark, Firestore+Google 로그인). Supabase 무료 플랜은 1주일 비활성 시 일시정지돼 제외. 코드는 구현됨, 프로젝트 생성·firebase-config.json 은 사용자 몫(.claude/skills/vocab-html-guide/FIREBASE_SETUP.md).
 - 최근 작업: 일본어 형용사 단어장 추가(い/な 구분, `m` 끝에 (い형용사)/(な형용사)). 악센트(enrich_vocab)·어원·이모지는 아직 안 채움 — 다음 후보.
+- 영어 CEFR 단어장 추가(index 카드 포함). 한계: 레벨 배정·예문·번역 사전 미검수, 실제 음성 재생 미검증. 다음 후보: Oxford 3000/EVP 대조, C1 이상, 구동사·숙어.
