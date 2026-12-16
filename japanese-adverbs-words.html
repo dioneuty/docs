@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본어 부사</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#0284c7;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#0369a1;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#7dd3fc);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"💨 일본어 부사 단어장";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#f0f9ff;color:var(--main-d)}
+nav a.active{background:#e0f2fe;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+/* ===== 단어장(체크박스 뜻 가리기) ===== */
+/* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
+.vtool::-webkit-scrollbar{display:none}
+html:not(.nav-hidden) .vtool{left:262px}
+.vtool>*,.vtool .vgrp>*{flex:none}
+main section{scroll-margin-top:72px}
+#vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
+/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:900px){
+  #vmenuBtn{display:inline-flex}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  body.vmenu .vtool{display:flex}
+  .vtool .vpsel{max-width:100%}
+}
+.vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
+.vtool button:hover{border-color:var(--main)}
+.vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.vtool .vcount{margin-left:auto;padding-left:8px;font-size:.9rem;color:var(--mute)}
+.vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.vocab .w.on{border-color:var(--main)}
+.vocab .w.on.mem{border-color:#16a34a}
+.vocab label{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
+.vocab input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);flex:none}
+.vocab .jp{font-size:1.25rem;font-weight:700}
+.vocab .rd{color:var(--mute);font-size:.9rem}
+.vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vocab .mean{font-weight:600}
+.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}
+.vocab .w.mem{border-left:4px solid #16a34a}
+.vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
+.vocab input.memcb{accent-color:#16a34a}
+.hidemem .vocab .w.mem{display:none}
+.vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
+.vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
+.vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
+/* 가림 상태 (기본): 뜻은 회색 막대, 예문 원문은 보이고 한글 번역만 숨김 */
+.vocab .w:not(.on) .mean{color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
+.vocab .w:not(.on) .ex .ko{display:none}
+.vocab.noread .rd{visibility:hidden}
+/* 역방향 모드: 한국어 뜻을 보고 외국어를 떠올림 */
+.vrev .vocab .w:not(.on) .mean{color:inherit;background:none;user-select:auto}
+.vrev .vocab .w:not(.on) .jp,.vrev .vocab .w:not(.on) .rd{color:transparent;background:var(--line);border-radius:6px;user-select:none}
+/* 역방향 모드: 가려진 단어의 예문 원문은 숨기고 한글 번역은 보여줌 */
+.vrev .vocab .w:not(.on) .ex .ja{display:none}
+.vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
+@media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}
+
+/* 음성 듣기 버튼 */
+.vocab .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vocab .say{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:30px;height:30px;line-height:1;font-size:14px;cursor:pointer;flex:none;padding:0}
+.vocab .say:hover{border-color:var(--main)}
+.vocab .say.playing{background:var(--main);border-color:var(--main)}
+.vocab .ex .say{width:26px;height:26px;font-size:12px;margin-left:8px;vertical-align:middle}
+.vtool .vsay-msg{font-size:.85rem;color:#b45309;flex-basis:100%;order:9}
+.vtool .vsay-msg:empty{display:none}
+.vrev .vocab .w:not(.on) .wh .say,.vrev .vocab .w:not(.on) .ex .say{display:none}
+
+/* 악센트(높은 모라 위에 선) · 어원 */
+.vocab .rd .hi{border-top:2px solid var(--main);padding-top:1px}
+.vocab .rd .lo{border-top:2px solid transparent;padding-top:1px}
+.vocab .rd .acc{font-size:.72rem;margin-left:4px;color:var(--main);font-weight:700}
+.vocab .et{grid-column:1/-1;font-size:.84rem;color:var(--mute);margin-top:2px}
+.vocab .et .kind{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;color:var(--ink)}
+.vocab .w:not(.on) .et{display:none}
+.credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
+.vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
+.vrev .vocab .w:not(.on) .rd .acc{display:none}
+/* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
+.vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+
+/* 급수·섹션 접기 */
+.vtool .vgrp{display:contents}
+main section>h2[role=button]{cursor:pointer;user-select:none}
+body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
+body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
+
+/* 연상 이모지 */
+.vocab .emo{font-size:1.5rem;line-height:1;flex:none}
+
+/* 페이지 모드: 섹션 1개씩 */
+.vpage main section:not(.cur){display:none}
+.vpager,.pgnav{display:none}
+.vpage .vpager{display:inline-flex;gap:6px;align-items:center}
+.vpage .pgnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;color:var(--mute);font-size:.9rem}
+.pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
+.pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
+.vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
+.vpage .vtool .vgrp{display:contents}
+
+/* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
+.exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
+.exonly .vocab .w:not(.on) .wh,.exonly .vocab .w:not(.on) .mr{display:none}
+
+/* 카드 구성: 윗줄(단어·뜻) / 아랫줄: 뜻 보기 체크박스 + 예문 + 오른쪽 끝 외움 */
+.vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+.vocab .exr .rvcb{margin-top:4px}
+.vocab .exr{flex-wrap:wrap}
+.vocab .exr .ex{flex:1 1 180px;min-width:0;margin-top:0}
+.vocab .exr:not(:has(.ex)) .rvcb{margin-top:0}
+.vocab .exr label.mem{margin-left:auto;align-self:flex-start}
+.vocab .mr{justify-content:flex-start}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <div class="grp">기본 부사</div>
+  <a href="#adv-degree">1. 정도·강조</a>
+  <div class="grp">기본 부사</div>
+  <a href="#adv-freq">2. 빈도·반복</a>
+  <div class="grp">기본 부사</div>
+  <a href="#adv-time">3. 시점·시간</a>
+  <div class="grp">기본 부사</div>
+  <a href="#adv-change">4. 변화·결과</a>
+  <div class="grp">동작의 방식·태도</div>
+  <a href="#adv-manner">5. 방식·모양</a>
+  <div class="grp">말하는 사람의 태도</div>
+  <a href="#adv-judge">6. 판단·추측</a>
+  <div class="grp">말하는 사람의 태도</div>
+  <a href="#adv-agree">7. 호응·짝</a>
+  <div class="grp">수량·의성·의태어</div>
+  <a href="#adv-amount">8. 수량·범위</a>
+  <div class="grp">수량·의성·의태어</div>
+  <a href="#adv-mimic">9. 의성어·의태어</a>
+</nav>
+
+<div>
+<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>
+  <div class="vtool" data-lang="ja-JP">
+    <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
+    <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="3" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="4" aria-pressed="false">▾ 동작의 방식·태도</button><button data-vact="fold" data-g="5" aria-pressed="false">▾ 말하는 사람의 태도</button><button data-vact="fold" data-g="6" aria-pressed="false">▾ 말하는 사람의 태도</button><button data-vact="fold" data-g="7" aria-pressed="false">▾ 수량·의성·의태어</button><button data-vact="fold" data-g="8" aria-pressed="false">▾ 수량·의성·의태어</button></span>
+    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
+    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
+  </div>
+<header>
+  <h1>💨 일본어 부사 단어장</h1>
+  <p>정도·빈도·시간·변화·방식·판단·호응·수량·의성의태어까지, 체크하면 뜻과 예문이 보이는 부사 단어장</p>
+</header>
+
+<main>
+
+<section id="adv-degree" data-g="0">
+  <h2>1. 정도·강조</h2>
+  <p>동사·형용사 앞에서 '얼마나'를 나타냅니다. 긍정문에서 쓰는 정도 부사입니다(부정과 짝을 이루는 あまり·全然 등은 '호응하는 부사' 섹션).</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r1"><span class="jp">とても</span><span class="rd">とても</span></label><button class="say" data-say="とても" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">매우·아주 (부정과 함께면 도저히)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r1" aria-label="뜻 보기"><div class="ex"><span class="ja">この 映画は <u>とても</u> 面白いです。</span><button class="say" data-say="この映画はとても面白いです。" aria-label="예문 듣기">🔊</button><span class="ko">이 영화는 아주 재미있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r2"><span class="jp">すごく</span><span class="rd">すごく</span></label><button class="say" data-say="すごく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">굉장히·엄청 (회화체)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r2" aria-label="뜻 보기"><div class="ex"><span class="ja">今日は <u>すごく</u> 暑いです。</span><button class="say" data-say="今日はすごく暑いです。" aria-label="예문 듣기">🔊</button><span class="ko">오늘은 엄청 덥습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r3"><span class="jp">大変</span><span class="rd">たいへん</span></label><button class="say" data-say="たいへん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">매우·몹시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r3" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>大変</u> お世話に なりました。</span><button class="say" data-say="大変お世話になりました。" aria-label="예문 듣기">🔊</button><span class="ko">매우 신세를 졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r4"><span class="jp">非常に</span><span class="rd">ひじょうに</span></label><button class="say" data-say="ひじょうに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">대단히·매우 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r4" aria-label="뜻 보기"><div class="ex"><span class="ja">この 問題は <u>非常に</u> 難しいです。</span><button class="say" data-say="この問題は非常に難しいです。" aria-label="예문 듣기">🔊</button><span class="ko">이 문제는 대단히 어렵습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r5"><span class="jp">かなり</span><span class="rd">かなり</span></label><button class="say" data-say="かなり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꽤·상당히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r5" aria-label="뜻 보기"><div class="ex"><span class="ja">昨日は <u>かなり</u> 疲れました。</span><button class="say" data-say="昨日はかなり疲れました。" aria-label="예문 듣기">🔊</button><span class="ko">어제는 꽤 피곤했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r6"><span class="jp">相当</span><span class="rd">そうとう</span></label><button class="say" data-say="そうとう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">상당히·꽤</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r6" aria-label="뜻 보기"><div class="ex"><span class="ja">この 仕事は <u>相当</u> 時間が かかります。</span><button class="say" data-say="この仕事は相当時間がかかります。" aria-label="예문 듣기">🔊</button><span class="ko">이 일은 상당히 시간이 걸립니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r7"><span class="jp">ずいぶん</span><span class="rd">ずいぶん</span></label><button class="say" data-say="ずいぶん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꽤·몹시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r7" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ずいぶん</u> 寒く なりましたね。</span><button class="say" data-say="ずいぶん寒くなりましたね。" aria-label="예문 듣기">🔊</button><span class="ko">꽤 추워졌네요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r8"><span class="jp">結構</span><span class="rd">けっこう</span></label><button class="say" data-say="けっこう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꽤·제법</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r8" aria-label="뜻 보기"><div class="ex"><span class="ja">この カレーは <u>結構</u> 辛いです。</span><button class="say" data-say="このカレーは結構辛いです。" aria-label="예문 듣기">🔊</button><span class="ko">이 카레는 제법 맵습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r9"><span class="jp">なかなか</span><span class="rd">なかなか</span></label><button class="say" data-say="なかなか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꽤·제법 (긍정) / 좀처럼 (부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r9" aria-label="뜻 보기"><div class="ex"><span class="ja">この お茶は <u>なかなか</u> おいしいです。</span><button class="say" data-say="このお茶はなかなかおいしいです。" aria-label="예문 듣기">🔊</button><span class="ko">이 차는 꽤 맛있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r10"><span class="jp">ちょっと</span><span class="rd">ちょっと</span></label><button class="say" data-say="ちょっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금·잠깐</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r10" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ちょっと</u> 待ってください。</span><button class="say" data-say="ちょっと待ってください。" aria-label="예문 듣기">🔊</button><span class="ko">잠깐 기다려 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r11"><span class="jp">少し</span><span class="rd">すこし</span></label><button class="say" data-say="すこし" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금·약간</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r11" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>少し</u> 休みましょう。</span><button class="say" data-say="少し休みましょう。" aria-label="예문 듣기">🔊</button><span class="ko">조금 쉽시다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r12"><span class="jp">やや</span><span class="rd">やや</span></label><button class="say" data-say="やや" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">약간·다소</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r12" aria-label="뜻 보기"><div class="ex"><span class="ja">今日は <u>やや</u> 風が 強いです。</span><button class="say" data-say="今日はやや風が強いです。" aria-label="예문 듣기">🔊</button><span class="ko">오늘은 바람이 약간 강합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r13"><span class="jp">割と</span><span class="rd">わりと</span></label><button class="say" data-say="わりと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">비교적·의외로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r13" aria-label="뜻 보기"><div class="ex"><span class="ja">この 問題は <u>割と</u> 簡単でした。</span><button class="say" data-say="この問題は割と簡単でした。" aria-label="예문 듣기">🔊</button><span class="ko">이 문제는 비교적 쉬웠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r14"><span class="jp">もっと</span><span class="rd">もっと</span></label><button class="say" data-say="もっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">더·좀 더</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r14" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もっと</u> ゆっくり 話してください。</span><button class="say" data-say="もっとゆっくり話してください。" aria-label="예문 듣기">🔊</button><span class="ko">더 천천히 말해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r15"><span class="jp">ずっと</span><span class="rd">ずっと</span></label><button class="say" data-say="ずっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">훨씬 / 쭉·계속</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r15" aria-label="뜻 보기"><div class="ex"><span class="ja">兄は 私より <u>ずっと</u> 背が 高いです。</span><button class="say" data-say="兄は私よりずっと背が高いです。" aria-label="예문 듣기">🔊</button><span class="ko">형은 저보다 훨씬 키가 큽니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r16"><span class="jp">一番</span><span class="rd">いちばん</span></label><button class="say" data-say="いちばん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가장·제일</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r16" aria-label="뜻 보기"><div class="ex"><span class="ja">私は 夏が <u>一番</u> 好きです。</span><button class="say" data-say="私は夏が一番好きです。" aria-label="예문 듣기">🔊</button><span class="ko">저는 여름을 가장 좋아합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r17"><span class="jp">最も</span><span class="rd">もっとも</span></label><button class="say" data-say="もっとも" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가장·가장 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r17" aria-label="뜻 보기"><div class="ex"><span class="ja">健康は <u>最も</u> 大切な ものです。</span><button class="say" data-say="健康は最も大切なものです。" aria-label="예문 듣기">🔊</button><span class="ko">건강은 가장 소중한 것입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r18"><span class="jp">実に</span><span class="rd">じつに</span></label><button class="say" data-say="じつに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">실로·참으로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r18" aria-label="뜻 보기"><div class="ex"><span class="ja">ここの 景色は <u>実に</u> 美しいです。</span><button class="say" data-say="ここの景色は実に美しいです。" aria-label="예문 듣기">🔊</button><span class="ko">이곳의 경치는 실로 아름답습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r19"><span class="jp">十分</span><span class="rd">じゅうぶん</span></label><button class="say" data-say="じゅうぶん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">충분히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r19" aria-label="뜻 보기"><div class="ex"><span class="ja">昨夜は <u>十分</u>に 寝ました。</span><button class="say" data-say="昨夜は十分に寝ました。" aria-label="예문 듣기">🔊</button><span class="ko">어젯밤은 충분히 잤습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r20"><span class="jp">さらに</span><span class="rd">さらに</span></label><button class="say" data-say="さらに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">더욱·게다가</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r20" aria-label="뜻 보기"><div class="ex"><span class="ja">雨は <u>さらに</u> 強く なりました。</span><button class="say" data-say="雨はさらに強くなりました。" aria-label="예문 듣기">🔊</button><span class="ko">비는 더욱 강해졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r21"><span class="jp">ますます</span><span class="rd">ますます</span></label><button class="say" data-say="ますます" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">점점 더·더욱더</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r21" aria-label="뜻 보기"><div class="ex"><span class="ja">夜に なって、 <u>ますます</u> 寒く なりました。</span><button class="say" data-say="夜になって、ますます寒くなりました。" aria-label="예문 듣기">🔊</button><span class="ko">밤이 되어 점점 더 추워졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-freq" data-g="1">
+  <h2>2. 빈도·반복</h2>
+  <p>'얼마나 자주' 하는지를 나타냅니다. 많음 → 적음 순서(いつも → ときどき → たまに → めったに)로 감각을 익히세요.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r22"><span class="jp">いつも</span><span class="rd">いつも</span></label><button class="say" data-say="いつも" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">항상·늘</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r22" aria-label="뜻 보기"><div class="ex"><span class="ja">朝は <u>いつも</u> コーヒーを 飲みます。</span><button class="say" data-say="朝はいつもコーヒーを飲みます。" aria-label="예문 듣기">🔊</button><span class="ko">아침에는 항상 커피를 마십니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r23"><span class="jp">常に</span><span class="rd">つねに</span></label><button class="say" data-say="つねに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">늘·언제나 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r23" aria-label="뜻 보기"><div class="ex"><span class="ja">医者は <u>常に</u> 冷静で なければ なりません。</span><button class="say" data-say="医者は常に冷静でなければなりません。" aria-label="예문 듣기">🔊</button><span class="ko">의사는 늘 냉정해야 합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r24"><span class="jp">よく</span><span class="rd">よく</span></label><button class="say" data-say="よく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자주 / 잘</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r24" aria-label="뜻 보기"><div class="ex"><span class="ja">週末は <u>よく</u> 図書館へ 行きます。</span><button class="say" data-say="週末はよく図書館へ行きます。" aria-label="예문 듣기">🔊</button><span class="ko">주말에는 자주 도서관에 갑니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r25"><span class="jp">しょっちゅう</span><span class="rd">しょっちゅう</span></label><button class="say" data-say="しょっちゅう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">툭하면·자주 (회화체)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r25" aria-label="뜻 보기"><div class="ex"><span class="ja">弟は <u>しょっちゅう</u> 携帯を なくします。</span><button class="say" data-say="弟はしょっちゅう携帯をなくします。" aria-label="예문 듣기">🔊</button><span class="ko">동생은 툭하면 휴대폰을 잃어버립니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r26"><span class="jp">しばしば</span><span class="rd">しばしば</span></label><button class="say" data-say="しばしば" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">종종·자주 (글말)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r26" aria-label="뜻 보기"><div class="ex"><span class="ja">この 道では <u>しばしば</u> 事故が 起きます。</span><button class="say" data-say="この道ではしばしば事故が起きます。" aria-label="예문 듣기">🔊</button><span class="ko">이 길에서는 종종 사고가 일어납니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r27"><span class="jp">たびたび</span><span class="rd">たびたび</span></label><button class="say" data-say="たびたび" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">여러 번·자주</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r27" aria-label="뜻 보기"><div class="ex"><span class="ja">彼には <u>たびたび</u> 会います。</span><button class="say" data-say="彼にはたびたび会います。" aria-label="예문 듣기">🔊</button><span class="ko">그와는 여러 번 만납니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r28"><span class="jp">普段</span><span class="rd">ふだん</span></label><button class="say" data-say="ふだん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">평소·평상시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r28" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>普段</u>は 電車で 会社に 行きます。</span><button class="say" data-say="普段は電車で会社に行きます。" aria-label="예문 듣기">🔊</button><span class="ko">평소에는 전철로 회사에 갑니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r29"><span class="jp">時々</span><span class="rd">ときどき</span></label><button class="say" data-say="ときどき" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가끔·때때로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r29" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>時々</u>、 友達に 手紙を 書きます。</span><button class="say" data-say="時々、友達に手紙を書きます。" aria-label="예문 듣기">🔊</button><span class="ko">가끔 친구에게 편지를 씁니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r30"><span class="jp">時には</span><span class="rd">ときには</span></label><button class="say" data-say="ときには" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">때로는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r30" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>時には</u> 一人に なりたいです。</span><button class="say" data-say="時には一人になりたいです。" aria-label="예문 듣기">🔊</button><span class="ko">때로는 혼자 있고 싶습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r31"><span class="jp">たまに</span><span class="rd">たまに</span></label><button class="say" data-say="たまに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">드물게·이따금</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r31" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>たまに</u> 外で 食事を します。</span><button class="say" data-say="たまに外で食事をします。" aria-label="예문 듣기">🔊</button><span class="ko">이따금 밖에서 식사를 합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r32"><span class="jp">必ず</span><span class="rd">かならず</span></label><button class="say" data-say="かならず" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">반드시·꼭</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r32" aria-label="뜻 보기"><div class="ex"><span class="ja">明日は <u>必ず</u> 来てください。</span><button class="say" data-say="明日は必ず来てください。" aria-label="예문 듣기">🔊</button><span class="ko">내일은 반드시 와 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r33"><span class="jp">また</span><span class="rd">また</span></label><button class="say" data-say="また" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">또·다시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r33" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>また</u> 明日 会いましょう。</span><button class="say" data-say="また明日会いましょう。" aria-label="예문 듣기">🔊</button><span class="ko">내일 또 만납시다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r34"><span class="jp">再び</span><span class="rd">ふたたび</span></label><button class="say" data-say="ふたたび" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다시·재차 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r34" aria-label="뜻 보기"><div class="ex"><span class="ja">彼は <u>再び</u> その 町を 訪れました。</span><button class="say" data-say="彼は再びその町を訪れました。" aria-label="예문 듣기">🔊</button><span class="ko">그는 다시 그 마을을 찾았습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r35"><span class="jp">もう一度</span><span class="rd">もういちど</span></label><button class="say" data-say="もういちど" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한 번 더</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r35" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もう一度</u> 言ってください。</span><button class="say" data-say="もう一度言ってください。" aria-label="예문 듣기">🔊</button><span class="ko">한 번 더 말해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r36"><span class="jp">何度も</span><span class="rd">なんども</span></label><button class="say" data-say="なんども" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">몇 번이나·여러 번</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r36" aria-label="뜻 보기"><div class="ex"><span class="ja">この 本は <u>何度も</u> 読みました。</span><button class="say" data-say="この本は何度も読みました。" aria-label="예문 듣기">🔊</button><span class="ko">이 책은 몇 번이나 읽었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r37"><span class="jp">絶えず</span><span class="rd">たえず</span></label><button class="say" data-say="たえず" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">끊임없이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r37" aria-label="뜻 보기"><div class="ex"><span class="ja">赤ちゃんは <u>絶えず</u> 泣いています。</span><button class="say" data-say="赤ちゃんは絶えず泣いています。" aria-label="예문 듣기">🔊</button><span class="ko">아기는 끊임없이 울고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r38"><span class="jp">相変わらず</span><span class="rd">あいかわらず</span></label><button class="say" data-say="あいかわらず" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">변함없이·여전히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r38" aria-label="뜻 보기"><div class="ex"><span class="ja">父は <u>相変わらず</u> 元気です。</span><button class="say" data-say="父は相変わらず元気です。" aria-label="예문 듣기">🔊</button><span class="ko">아버지는 변함없이 건강합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-time" data-g="2">
+  <h2>3. 시점·시간</h2>
+  <p>'언제'에 해당하는 부사입니다. もう/まだ 는 부정문·긍정문에 따라 뜻이 달라지니 예문으로 확인하세요.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r39"><span class="jp">もう</span><span class="rd">もう</span></label><button class="say" data-say="もう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이미·벌써 / 이제 곧</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r39" aria-label="뜻 보기"><div class="ex"><span class="ja">宿題は <u>もう</u> 終わりました。</span><button class="say" data-say="宿題はもう終わりました。" aria-label="예문 듣기">🔊</button><span class="ko">숙제는 이미 끝났습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r40"><span class="jp">まだ</span><span class="rd">まだ</span></label><button class="say" data-say="まだ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아직·여전히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r40" aria-label="뜻 보기"><div class="ex"><span class="ja">晩ご飯は <u>まだ</u> 食べていません。</span><button class="say" data-say="晩ご飯はまだ食べていません。" aria-label="예문 듣기">🔊</button><span class="ko">저녁은 아직 먹지 않았습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r41"><span class="jp">すでに</span><span class="rd">すでに</span></label><button class="say" data-say="すでに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이미·벌써 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r41" aria-label="뜻 보기"><div class="ex"><span class="ja">会議は <u>すでに</u> 始まっています。</span><button class="say" data-say="会議はすでに始まっています。" aria-label="예문 듣기">🔊</button><span class="ko">회의는 이미 시작되었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r42"><span class="jp">すぐ</span><span class="rd">すぐ</span></label><button class="say" data-say="すぐ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">곧·바로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r42" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>すぐ</u>に 行きますから、 待っていてください。</span><button class="say" data-say="すぐに行きますから、待っていてください。" aria-label="예문 듣기">🔊</button><span class="ko">바로 갈 테니 기다려 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r43"><span class="jp">今すぐ</span><span class="rd">いますぐ</span></label><button class="say" data-say="いますぐ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">지금 당장</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r43" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>今すぐ</u> 医者に 行った ほうが いいです。</span><button class="say" data-say="今すぐ医者に行ったほうがいいです。" aria-label="예문 듣기">🔊</button><span class="ko">지금 당장 병원에 가는 게 좋습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r44"><span class="jp">さっき</span><span class="rd">さっき</span></label><button class="say" data-say="さっき" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아까·조금 전</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r44" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>さっき</u>、 山田さんから 電話が ありました。</span><button class="say" data-say="さっき、山田さんから電話がありました。" aria-label="예문 듣기">🔊</button><span class="ko">아까 야마다 씨에게서 전화가 왔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r45"><span class="jp">先ほど</span><span class="rd">さきほど</span></label><button class="say" data-say="さきほど" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금 전 (정중)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r45" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>先ほど</u>は ありがとう ございました。</span><button class="say" data-say="先ほどはありがとうございました。" aria-label="예문 듣기">🔊</button><span class="ko">조금 전에는 감사했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r46"><span class="jp">間もなく</span><span class="rd">まもなく</span></label><button class="say" data-say="まもなく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">곧·머지않아</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r46" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>間もなく</u> 電車が 参ります。</span><button class="say" data-say="間もなく電車が参ります。" aria-label="예문 듣기">🔊</button><span class="ko">곧 전철이 도착합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r47"><span class="jp">そろそろ</span><span class="rd">そろそろ</span></label><button class="say" data-say="そろそろ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">슬슬·이제 곧</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r47" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>そろそろ</u> 帰りましょう。</span><button class="say" data-say="そろそろ帰りましょう。" aria-label="예문 듣기">🔊</button><span class="ko">슬슬 돌아갑시다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r48"><span class="jp">そのうち</span><span class="rd">そのうち</span></label><button class="say" data-say="そのうち" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조만간·머지않아</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r48" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>そのうち</u>、 また 遊びに 来てください。</span><button class="say" data-say="そのうち、また遊びに来てください。" aria-label="예문 듣기">🔊</button><span class="ko">조만간 또 놀러 오세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r49"><span class="jp">いずれ</span><span class="rd">いずれ</span></label><button class="say" data-say="いずれ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">언젠가·조만간</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r49" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>いずれ</u> 結果が わかるでしょう。</span><button class="say" data-say="いずれ結果がわかるでしょう。" aria-label="예문 듣기">🔊</button><span class="ko">언젠가 결과를 알게 되겠지요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r50"><span class="jp">後で</span><span class="rd">あとで</span></label><button class="say" data-say="あとで" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">나중에</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r50" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>後で</u> 電話します。</span><button class="say" data-say="後で電話します。" aria-label="예문 듣기">🔊</button><span class="ko">나중에 전화하겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r51"><span class="jp">先に</span><span class="rd">さきに</span></label><button class="say" data-say="さきに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">먼저·앞서</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r51" aria-label="뜻 보기"><div class="ex"><span class="ja">すみません、 <u>先に</u> 失礼します。</span><button class="say" data-say="すみません、先に失礼します。" aria-label="예문 듣기">🔊</button><span class="ko">죄송합니다, 먼저 실례하겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r52"><span class="jp">前もって</span><span class="rd">まえもって</span></label><button class="say" data-say="まえもって" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">미리·사전에</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r52" aria-label="뜻 보기"><div class="ex"><span class="ja">行く 前に <u>前もって</u> 連絡してください。</span><button class="say" data-say="行く前に前もって連絡してください。" aria-label="예문 듣기">🔊</button><span class="ko">가기 전에 미리 연락해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r53"><span class="jp">早速</span><span class="rd">さっそく</span></label><button class="say" data-say="さっそく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">즉시·바로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r53" aria-label="뜻 보기"><div class="ex"><span class="ja">新しい カメラを <u>早速</u> 使ってみました。</span><button class="say" data-say="新しいカメラを早速使ってみました。" aria-label="예문 듣기">🔊</button><span class="ko">새 카메라를 바로 써 보았습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r54"><span class="jp">早く</span><span class="rd">はやく</span></label><button class="say" data-say="はやく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빨리·일찍</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r54" aria-label="뜻 보기"><div class="ex"><span class="ja">明日は <u>早く</u> 起きなければ なりません。</span><button class="say" data-say="明日は早く起きなければなりません。" aria-label="예문 듣기">🔊</button><span class="ko">내일은 일찍 일어나야 합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r55"><span class="jp">早めに</span><span class="rd">はやめに</span></label><button class="say" data-say="はやめに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일찌감치·좀 일찍</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r55" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>早めに</u> 家を 出ました。</span><button class="say" data-say="早めに家を出ました。" aria-label="예문 듣기">🔊</button><span class="ko">일찌감치 집을 나섰습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r56"><span class="jp">ちょうど</span><span class="rd">ちょうど</span></label><button class="say" data-say="ちょうど" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마침·딱</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r56" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ちょうど</u> 今、 家に着きました。</span><button class="say" data-say="ちょうど今、家に着きました。" aria-label="예문 듣기">🔊</button><span class="ko">마침 지금 집에 도착했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r57"><span class="jp">初めて</span><span class="rd">はじめて</span></label><button class="say" data-say="はじめて" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">처음으로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r57" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>初めて</u> 日本に 来ました。</span><button class="say" data-say="初めて日本に来ました。" aria-label="예문 듣기">🔊</button><span class="ko">처음으로 일본에 왔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r58"><span class="jp">最近</span><span class="rd">さいきん</span></label><button class="say" data-say="さいきん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">최근·요즘</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r58" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>最近</u>、 忙しくて 運動していません。</span><button class="say" data-say="最近、忙しくて運動していません。" aria-label="예문 듣기">🔊</button><span class="ko">요즘 바빠서 운동을 하지 못하고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r59"><span class="jp">今度</span><span class="rd">こんど</span></label><button class="say" data-say="こんど" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이번·다음번</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r59" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>今度</u>の 日曜日は 暇です。</span><button class="say" data-say="今度の日曜日は暇です。" aria-label="예문 듣기">🔊</button><span class="ko">이번 일요일은 한가합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r60"><span class="jp">しばらく</span><span class="rd">しばらく</span></label><button class="say" data-say="しばらく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">잠시·한동안</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r60" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>しばらく</u> 待ってください。</span><button class="say" data-say="しばらく待ってください。" aria-label="예문 듣기">🔊</button><span class="ko">잠시 기다려 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r61"><span class="jp">同時に</span><span class="rd">どうじに</span></label><button class="say" data-say="どうじに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">동시에</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r61" aria-label="뜻 보기"><div class="ex"><span class="ja">二人は <u>同時に</u> 笑いました。</span><button class="say" data-say="二人は同時に笑いました。" aria-label="예문 듣기">🔊</button><span class="ko">두 사람은 동시에 웃었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-change" data-g="3">
+  <h2>4. 변화·결과</h2>
+  <p>변화가 일어나는 방식과 결과가 나온 모습을 나타냅니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r62"><span class="jp">だんだん</span><span class="rd">だんだん</span></label><button class="say" data-say="だんだん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">점점·차츰</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r62" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>だんだん</u> 暖かく なってきました。</span><button class="say" data-say="だんだん暖かくなってきました。" aria-label="예문 듣기">🔊</button><span class="ko">점점 따뜻해졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r63"><span class="jp">どんどん</span><span class="rd">どんどん</span></label><button class="say" data-say="どんどん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">계속해서·척척</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r63" aria-label="뜻 보기"><div class="ex"><span class="ja">町は <u>どんどん</u> 大きく なっています。</span><button class="say" data-say="町はどんどん大きくなっています。" aria-label="예문 듣기">🔊</button><span class="ko">도시는 계속해서 커지고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r64"><span class="jp">少しずつ</span><span class="rd">すこしずつ</span></label><button class="say" data-say="すこしずつ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금씩</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r64" aria-label="뜻 보기"><div class="ex"><span class="ja">日本語が <u>少しずつ</u> わかってきました。</span><button class="say" data-say="日本語が少しずつわかってきました。" aria-label="예문 듣기">🔊</button><span class="ko">일본어를 조금씩 알게 되었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r65"><span class="jp">徐々に</span><span class="rd">じょじょに</span></label><button class="say" data-say="じょじょに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">서서히·점차</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r65" aria-label="뜻 보기"><div class="ex"><span class="ja">薬は <u>徐々に</u> 効いてきました。</span><button class="say" data-say="薬は徐々に効いてきました。" aria-label="예문 듣기">🔊</button><span class="ko">약이 서서히 듣기 시작했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r66"><span class="jp">次第に</span><span class="rd">しだいに</span></label><button class="say" data-say="しだいに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">점차·차츰</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r66" aria-label="뜻 보기"><div class="ex"><span class="ja">空は <u>次第に</u> 明るく なりました。</span><button class="say" data-say="空は次第に明るくなりました。" aria-label="예문 듣기">🔊</button><span class="ko">하늘은 점차 밝아졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r67"><span class="jp">次々に</span><span class="rd">つぎつぎに</span></label><button class="say" data-say="つぎつぎに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">잇따라·차례차례</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r67" aria-label="뜻 보기"><div class="ex"><span class="ja">お客さんが <u>次々に</u> 来ました。</span><button class="say" data-say="お客さんが次々に来ました。" aria-label="예문 듣기">🔊</button><span class="ko">손님이 잇따라 왔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r68"><span class="jp">急に</span><span class="rd">きゅうに</span></label><button class="say" data-say="きゅうに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">갑자기</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r68" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>急に</u> 雨が 降ってきました。</span><button class="say" data-say="急に雨が降ってきました。" aria-label="예문 듣기">🔊</button><span class="ko">갑자기 비가 내리기 시작했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r69"><span class="jp">突然</span><span class="rd">とつぜん</span></label><button class="say" data-say="とつぜん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">돌연·갑자기</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r69" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>突然</u>、 電気が 消えました。</span><button class="say" data-say="突然、電気が消えました。" aria-label="예문 듣기">🔊</button><span class="ko">갑자기 불이 꺼졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r70"><span class="jp">一気に</span><span class="rd">いっきに</span></label><button class="say" data-say="いっきに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">단숨에</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r70" aria-label="뜻 보기"><div class="ex"><span class="ja">ジュースを <u>一気に</u> 飲みました。</span><button class="say" data-say="ジュースを一気に飲みました。" aria-label="예문 듣기">🔊</button><span class="ko">주스를 단숨에 마셨습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r71"><span class="jp">一度に</span><span class="rd">いちどに</span></label><button class="say" data-say="いちどに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한꺼번에</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r71" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>一度に</u> たくさんは 食べられません。</span><button class="say" data-say="一度にたくさんは食べられません。" aria-label="예문 듣기">🔊</button><span class="ko">한꺼번에 많이는 먹을 수 없습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r72"><span class="jp">やっと</span><span class="rd">やっと</span></label><button class="say" data-say="やっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">겨우·드디어</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r72" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>やっと</u> 宿題が 終わりました。</span><button class="say" data-say="やっと宿題が終わりました。" aria-label="예문 듣기">🔊</button><span class="ko">겨우 숙제가 끝났습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r73"><span class="jp">ついに</span><span class="rd">ついに</span></label><button class="say" data-say="ついに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마침내·드디어</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r73" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ついに</u> 夢が 叶いました。</span><button class="say" data-say="ついに夢が叶いました。" aria-label="예문 듣기">🔊</button><span class="ko">마침내 꿈이 이루어졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r74"><span class="jp">とうとう</span><span class="rd">とうとう</span></label><button class="say" data-say="とうとう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">결국·마침내</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r74" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>とうとう</u> 雨が 降り 出しました。</span><button class="say" data-say="とうとう雨が降り出しました。" aria-label="예문 듣기">🔊</button><span class="ko">마침내 비가 내리기 시작했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r75"><span class="jp">結局</span><span class="rd">けっきょく</span></label><button class="say" data-say="けっきょく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">결국</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r75" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>結局</u>、 行かない ことにしました。</span><button class="say" data-say="結局、行かないことにしました。" aria-label="예문 듣기">🔊</button><span class="ko">결국 가지 않기로 했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r76"><span class="jp">すっかり</span><span class="rd">すっかり</span></label><button class="say" data-say="すっかり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">완전히·몽땅</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r76" aria-label="뜻 보기"><div class="ex"><span class="ja">約束を <u>すっかり</u> 忘れていました。</span><button class="say" data-say="約束をすっかり忘れていました。" aria-label="예문 듣기">🔊</button><span class="ko">약속을 완전히 잊고 있었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r77"><span class="jp">やがて</span><span class="rd">やがて</span></label><button class="say" data-say="やがて" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이윽고·머지않아</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r77" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>やがて</u> 雨は やみました。</span><button class="say" data-say="やがて雨はやみました。" aria-label="예문 듣기">🔊</button><span class="ko">이윽고 비는 그쳤습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-manner" data-g="4">
+  <h2>5. 방식·모양</h2>
+  <p>동작을 '어떻게' 하는지 나타냅니다. 형용사에서 만든 부사(な형용사+に, い형용사의 い→く)도 함께 익힙니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r78"><span class="jp">ゆっくり</span><span class="rd">ゆっくり</span></label><button class="say" data-say="ゆっくり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">천천히·느긋하게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r78" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ゆっくり</u> 歩いてください。</span><button class="say" data-say="ゆっくり歩いてください。" aria-label="예문 듣기">🔊</button><span class="ko">천천히 걸어 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r79"><span class="jp">はっきり</span><span class="rd">はっきり</span></label><button class="say" data-say="はっきり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">분명히·또렷이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r79" aria-label="뜻 보기"><div class="ex"><span class="ja">もう 少し <u>はっきり</u> 話してください。</span><button class="say" data-say="もう少しはっきり話してください。" aria-label="예문 듣기">🔊</button><span class="ko">좀 더 또렷하게 말해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r80"><span class="jp">しっかり</span><span class="rd">しっかり</span></label><button class="say" data-say="しっかり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">단단히·똑바로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r80" aria-label="뜻 보기"><div class="ex"><span class="ja">手すりに <u>しっかり</u> つかまってください。</span><button class="say" data-say="手すりにしっかりつかまってください。" aria-label="예문 듣기">🔊</button><span class="ko">손잡이를 단단히 잡아 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r81"><span class="jp">ちゃんと</span><span class="rd">ちゃんと</span></label><button class="say" data-say="ちゃんと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">제대로·똑바로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r81" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ちゃんと</u> 座り なさい。</span><button class="say" data-say="ちゃんと座りなさい。" aria-label="예문 듣기">🔊</button><span class="ko">똑바로 앉으렴.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r82"><span class="jp">きちんと</span><span class="rd">きちんと</span></label><button class="say" data-say="きちんと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">깔끔히·정확히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r82" aria-label="뜻 보기"><div class="ex"><span class="ja">部屋を <u>きちんと</u> 片付けました。</span><button class="say" data-say="部屋をきちんと片付けました。" aria-label="예문 듣기">🔊</button><span class="ko">방을 깔끔히 정리했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r83"><span class="jp">わざわざ</span><span class="rd">わざわざ</span></label><button class="say" data-say="わざわざ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일부러·번거롭게도</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r83" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>わざわざ</u> 来てくださって ありがとう ございます。</span><button class="say" data-say="わざわざ来てくださってありがとうございます。" aria-label="예문 듣기">🔊</button><span class="ko">일부러 와 주셔서 감사합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r84"><span class="jp">わざと</span><span class="rd">わざと</span></label><button class="say" data-say="わざと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">고의로·일부러</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r84" aria-label="뜻 보기"><div class="ex"><span class="ja">彼は <u>わざと</u> 負けた ようです。</span><button class="say" data-say="彼はわざと負けたようです。" aria-label="예문 듣기">🔊</button><span class="ko">그는 일부러 진 것 같습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r85"><span class="jp">一緒に</span><span class="rd">いっしょに</span></label><button class="say" data-say="いっしょに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">함께·같이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r85" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>一緒に</u> 昼ご飯を 食べませんか。</span><button class="say" data-say="一緒に昼ご飯を食べませんか。" aria-label="예문 듣기">🔊</button><span class="ko">함께 점심 먹지 않을래요?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r86"><span class="jp">別々に</span><span class="rd">べつべつに</span></label><button class="say" data-say="べつべつに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">따로따로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r86" aria-label="뜻 보기"><div class="ex"><span class="ja">お会計は <u>別々に</u> お願い します。</span><button class="say" data-say="お会計は別々にお願いします。" aria-label="예문 듣기">🔊</button><span class="ko">계산은 따로따로 부탁드립니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r87"><span class="jp">一人で</span><span class="rd">ひとりで</span></label><button class="say" data-say="ひとりで" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">혼자서</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r87" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>一人で</u> 旅行に 行きました。</span><button class="say" data-say="一人で旅行に行きました。" aria-label="예문 듣기">🔊</button><span class="ko">혼자서 여행을 갔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r88"><span class="jp">互いに</span><span class="rd">たがいに</span></label><button class="say" data-say="たがいに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">서로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r88" aria-label="뜻 보기"><div class="ex"><span class="ja">私たちは <u>互いに</u> 助け合いました。</span><button class="say" data-say="私たちは互いに助け合いました。" aria-label="예문 듣기">🔊</button><span class="ko">우리는 서로 도왔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r89"><span class="jp">直接</span><span class="rd">ちょくせつ</span></label><button class="say" data-say="ちょくせつ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">직접</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r89" aria-label="뜻 보기"><div class="ex"><span class="ja">社長に <u>直接</u> 会って 話しました。</span><button class="say" data-say="社長に直接会って話しました。" aria-label="예문 듣기">🔊</button><span class="ko">사장님을 직접 만나서 이야기했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r90"><span class="jp">順番に</span><span class="rd">じゅんばんに</span></label><button class="say" data-say="じゅんばんに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">순서대로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r90" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>順番に</u> 名前を 呼びます。</span><button class="say" data-say="順番に名前を呼びます。" aria-label="예문 듣기">🔊</button><span class="ko">순서대로 이름을 부릅니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r91"><span class="jp">自由に</span><span class="rd">じゆうに</span></label><button class="say" data-say="じゆうに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자유롭게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r91" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>自由に</u> 使ってください。</span><button class="say" data-say="自由に使ってください。" aria-label="예문 듣기">🔊</button><span class="ko">자유롭게 사용해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r92"><span class="jp">自然に</span><span class="rd">しぜんに</span></label><button class="say" data-say="しぜんに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자연스럽게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r92" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>自然に</u> 笑顔に なりました。</span><button class="say" data-say="自然に笑顔になりました。" aria-label="예문 듣기">🔊</button><span class="ko">자연스럽게 웃는 얼굴이 되었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r93"><span class="jp">無理に</span><span class="rd">むりに</span></label><button class="say" data-say="むりに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">무리하게·억지로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r93" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>無理に</u> 食べなくても いいですよ。</span><button class="say" data-say="無理に食べなくてもいいですよ。" aria-label="예문 듣기">🔊</button><span class="ko">억지로 먹지 않아도 괜찮아요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r94"><span class="jp">簡単に</span><span class="rd">かんたんに</span></label><button class="say" data-say="かんたんに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">간단히·쉽게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r94" aria-label="뜻 보기"><div class="ex"><span class="ja">この 機械は <u>簡単に</u> 使えます。</span><button class="say" data-say="この機械は簡単に使えます。" aria-label="예문 듣기">🔊</button><span class="ko">이 기계는 쉽게 쓸 수 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r95"><span class="jp">静かに</span><span class="rd">しずかに</span></label><button class="say" data-say="しずかに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조용히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r95" aria-label="뜻 보기"><div class="ex"><span class="ja">図書館では <u>静かに</u> 話してください。</span><button class="say" data-say="図書館では静かに話してください。" aria-label="예문 듣기">🔊</button><span class="ko">도서관에서는 조용히 이야기해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r96"><span class="jp">丁寧に</span><span class="rd">ていねいに</span></label><button class="say" data-say="ていねいに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">정성껏·공손히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r96" aria-label="뜻 보기"><div class="ex"><span class="ja">字を <u>丁寧に</u> 書きました。</span><button class="say" data-say="字を丁寧に書きました。" aria-label="예문 듣기">🔊</button><span class="ko">글씨를 정성껏 썼습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r97"><span class="jp">詳しく</span><span class="rd">くわしく</span></label><button class="say" data-say="くわしく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자세히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r97" aria-label="뜻 보기"><div class="ex"><span class="ja">事故の ことを <u>詳しく</u> 説明してください。</span><button class="say" data-say="事故のことを詳しく説明してください。" aria-label="예문 듣기">🔊</button><span class="ko">사고에 대해 자세히 설명해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r98"><span class="jp">正しく</span><span class="rd">ただしく</span></label><button class="say" data-say="ただしく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">올바르게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r98" aria-label="뜻 보기"><div class="ex"><span class="ja">漢字を <u>正しく</u> 書いてください。</span><button class="say" data-say="漢字を正しく書いてください。" aria-label="예문 듣기">🔊</button><span class="ko">한자를 올바르게 써 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r99"><span class="jp">思い切り</span><span class="rd">おもいきり</span></label><button class="say" data-say="おもいきり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마음껏·힘껏</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r99" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>思い切り</u> 泣いたら、 すっきり しました。</span><button class="say" data-say="思い切り泣いたら、すっきりしました。" aria-label="예문 듣기">🔊</button><span class="ko">마음껏 울었더니 후련해졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-judge" data-g="5">
+  <h2>6. 판단·추측</h2>
+  <p>사실을 얼마나 확신하는지, 어떻게 느끼는지 말하는 사람의 판단을 나타냅니다. 확신 정도: 絶対に &gt; きっと &gt; たぶん &gt; もしかすると 순으로 약해집니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r100"><span class="jp">絶対に</span><span class="rd">ぜったいに</span></label><button class="say" data-say="ぜったいに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">절대로·꼭</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r100" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>絶対に</u> 約束を 守ります。</span><button class="say" data-say="絶対に約束を守ります。" aria-label="예문 듣기">🔊</button><span class="ko">절대로 약속을 지키겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r101"><span class="jp">きっと</span><span class="rd">きっと</span></label><button class="say" data-say="きっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">틀림없이·분명</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r101" aria-label="뜻 보기"><div class="ex"><span class="ja">明日は <u>きっと</u> 晴れるでしょう。</span><button class="say" data-say="明日はきっと晴れるでしょう。" aria-label="예문 듣기">🔊</button><span class="ko">내일은 분명 맑겠지요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r102"><span class="jp">たぶん</span><span class="rd">たぶん</span></label><button class="say" data-say="たぶん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아마</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r102" aria-label="뜻 보기"><div class="ex"><span class="ja">彼は <u>たぶん</u> 来ないと 思います。</span><button class="say" data-say="彼はたぶん来ないと思います。" aria-label="예문 듣기">🔊</button><span class="ko">그는 아마 오지 않을 것 같습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r103"><span class="jp">おそらく</span><span class="rd">おそらく</span></label><button class="say" data-say="おそらく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아마도 (격식)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r103" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>おそらく</u> 彼は 知らないでしょう。</span><button class="say" data-say="おそらく彼は知らないでしょう。" aria-label="예문 듣기">🔊</button><span class="ko">아마도 그는 모를 것입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r104"><span class="jp">もしかすると</span><span class="rd">もしかすると</span></label><button class="say" data-say="もしかすると" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어쩌면</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r104" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もしかすると</u>、 雪が 降るかも しれません。</span><button class="say" data-say="もしかすると、雪が降るかもしれません。" aria-label="예문 듣기">🔊</button><span class="ko">어쩌면 눈이 올지도 모릅니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r105"><span class="jp">もしかして</span><span class="rd">もしかして</span></label><button class="say" data-say="もしかして" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">혹시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r105" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もしかして</u>、 山田さんですか。</span><button class="say" data-say="もしかして、山田さんですか。" aria-label="예문 듣기">🔊</button><span class="ko">혹시 야마다 씨인가요?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r106"><span class="jp">もちろん</span><span class="rd">もちろん</span></label><button class="say" data-say="もちろん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">물론</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r106" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もちろん</u> 手伝いますよ。</span><button class="say" data-say="もちろん手伝いますよ。" aria-label="예문 듣기">🔊</button><span class="ko">물론 도와드리지요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r107"><span class="jp">当然</span><span class="rd">とうぜん</span></label><button class="say" data-say="とうぜん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">당연히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r107" aria-label="뜻 보기"><div class="ex"><span class="ja">約束を 破ったら、 怒られるのは <u>当然</u>です。</span><button class="say" data-say="約束を破ったら、怒られるのは当然です。" aria-label="예문 듣기">🔊</button><span class="ko">약속을 어기면 혼나는 것은 당연합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r108"><span class="jp">やはり</span><span class="rd">やはり</span></label><button class="say" data-say="やはり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">역시</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r108" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>やはり</u> 日本の 夏は 暑いですね。</span><button class="say" data-say="やはり日本の夏は暑いですね。" aria-label="예문 듣기">🔊</button><span class="ko">역시 일본의 여름은 덥네요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r109"><span class="jp">やっぱり</span><span class="rd">やっぱり</span></label><button class="say" data-say="やっぱり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">역시 (회화체)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r109" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>やっぱり</u> 家が 一番ですね。</span><button class="say" data-say="やっぱり家が一番ですね。" aria-label="예문 듣기">🔊</button><span class="ko">역시 집이 최고네요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r110"><span class="jp">本当に</span><span class="rd">ほんとうに</span></label><button class="say" data-say="ほんとうに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">정말로·진짜</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r110" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>本当に</u> ありがとう ございました。</span><button class="say" data-say="本当にありがとうございました。" aria-label="예문 듣기">🔊</button><span class="ko">정말로 감사했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r111"><span class="jp">実は</span><span class="rd">じつは</span></label><button class="say" data-say="じつは" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">사실은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r111" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>実は</u>、 来月 結婚します。</span><button class="say" data-say="実は、来月結婚します。" aria-label="예문 듣기">🔊</button><span class="ko">사실은 다음 달에 결혼합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r112"><span class="jp">確か</span><span class="rd">たしか</span></label><button class="say" data-say="たしか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">분명(히)·아마 (기억에 의하면)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r112" aria-label="뜻 보기"><div class="ex"><span class="ja">彼は <u>確か</u> 去年 卒業した はずです。</span><button class="say" data-say="彼は確か去年卒業したはずです。" aria-label="예문 듣기">🔊</button><span class="ko">그는 분명 작년에 졸업했을 것입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r113"><span class="jp">案外</span><span class="rd">あんがい</span></label><button class="say" data-say="あんがい" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">의외로·생각보다</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r113" aria-label="뜻 보기"><div class="ex"><span class="ja">この 料理は <u>案外</u> 簡単です。</span><button class="say" data-say="この料理は案外簡単です。" aria-label="예문 듣기">🔊</button><span class="ko">이 요리는 의외로 간단합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r114"><span class="jp">意外と</span><span class="rd">いがいと</span></label><button class="say" data-say="いがいと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">의외로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r114" aria-label="뜻 보기"><div class="ex"><span class="ja">試験は <u>意外と</u> 易しかったです。</span><button class="say" data-say="試験は意外と易しかったです。" aria-label="예문 듣기">🔊</button><span class="ko">시험은 의외로 쉬웠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r115"><span class="jp">どうせ</span><span class="rd">どうせ</span></label><button class="say" data-say="どうせ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어차피</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r115" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>どうせ</u> 間に合わないから、 ゆっくり 行きましょう。</span><button class="say" data-say="どうせ間に合わないから、ゆっくり行きましょう。" aria-label="예문 듣기">🔊</button><span class="ko">어차피 시간에 못 맞추니 천천히 갑시다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r116"><span class="jp">せっかく</span><span class="rd">せっかく</span></label><button class="say" data-say="せっかく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">모처럼·애써</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r116" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>せっかく</u>の 休みなのに、 雨ですね。</span><button class="say" data-say="せっかくの休みなのに、雨ですね。" aria-label="예문 듣기">🔊</button><span class="ko">모처럼의 휴일인데 비가 오네요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r117"><span class="jp">むしろ</span><span class="rd">むしろ</span></label><button class="say" data-say="むしろ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">오히려</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r117" aria-label="뜻 보기"><div class="ex"><span class="ja">暑い より、 <u>むしろ</u> 寒い ほうが 好きです。</span><button class="say" data-say="暑いより、むしろ寒いほうが好きです。" aria-label="예문 듣기">🔊</button><span class="ko">더운 것보다 오히려 추운 편이 좋습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r118"><span class="jp">かえって</span><span class="rd">かえって</span></label><button class="say" data-say="かえって" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">도리어·오히려</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r118" aria-label="뜻 보기"><div class="ex"><span class="ja">急いだら、 <u>かえって</u> 遅く なりました。</span><button class="say" data-say="急いだら、かえって遅くなりました。" aria-label="예문 듣기">🔊</button><span class="ko">서둘렀더니 도리어 늦어졌습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r119"><span class="jp">一応</span><span class="rd">いちおう</span></label><button class="say" data-say="いちおう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일단·우선</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r119" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>一応</u>、 傘を 持っていきます。</span><button class="say" data-say="一応、傘を持っていきます。" aria-label="예문 듣기">🔊</button><span class="ko">일단 우산을 가지고 가겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-agree" data-g="6">
+  <h2>7. 호응·짝</h2>
+  <p>뒤에 오는 표현(부정·〜たい・〜ても 등)이 정해져 있는 부사입니다. 문장 끝까지 보고 쌍으로 외우세요. (표시: 부사 ↔ 짝)</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r120"><span class="jp">あまり</span><span class="rd">あまり</span></label><button class="say" data-say="あまり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">그다지·별로 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r120" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>あまり</u> お腹が すいていません。</span><button class="say" data-say="あまりお腹がすいていません。" aria-label="예문 듣기">🔊</button><span class="ko">별로 배가 고프지 않습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r121"><span class="jp">全然</span><span class="rd">ぜんぜん</span></label><button class="say" data-say="ぜんぜん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">전혀 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r121" aria-label="뜻 보기"><div class="ex"><span class="ja">日本語は <u>全然</u> わかりません。</span><button class="say" data-say="日本語は全然わかりません。" aria-label="예문 듣기">🔊</button><span class="ko">일본어는 전혀 모릅니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r122"><span class="jp">少しも</span><span class="rd">すこしも</span></label><button class="say" data-say="すこしも" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금도 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r122" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>少しも</u> 痛く ありません。</span><button class="say" data-say="少しも痛くありません。" aria-label="예문 듣기">🔊</button><span class="ko">조금도 아프지 않습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r123"><span class="jp">ちっとも</span><span class="rd">ちっとも</span></label><button class="say" data-say="ちっとも" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금도·전혀 (↔ 부정, 회화체)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r123" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ちっとも</u> 知りませんでした。</span><button class="say" data-say="ちっとも知りませんでした。" aria-label="예문 듣기">🔊</button><span class="ko">전혀 몰랐습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r124"><span class="jp">決して</span><span class="rd">けっして</span></label><button class="say" data-say="けっして" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">결코 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r124" aria-label="뜻 보기"><div class="ex"><span class="ja">この ことは <u>決して</u> 忘れません。</span><button class="say" data-say="このことは決して忘れません。" aria-label="예문 듣기">🔊</button><span class="ko">이 일은 결코 잊지 않겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r125"><span class="jp">めったに</span><span class="rd">めったに</span></label><button class="say" data-say="めったに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">좀처럼·거의 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r125" aria-label="뜻 보기"><div class="ex"><span class="ja">お酒は <u>めったに</u> 飲みません。</span><button class="say" data-say="お酒はめったに飲みません。" aria-label="예문 듣기">🔊</button><span class="ko">술은 좀처럼 마시지 않습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r126"><span class="jp">一度も</span><span class="rd">いちども</span></label><button class="say" data-say="いちども" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한 번도 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r126" aria-label="뜻 보기"><div class="ex"><span class="ja">富士山には <u>一度も</u> 登った ことが ありません。</span><button class="say" data-say="富士山には一度も登ったことがありません。" aria-label="예문 듣기">🔊</button><span class="ko">후지산에는 한 번도 올라간 적이 없습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r127"><span class="jp">二度と</span><span class="rd">にどと</span></label><button class="say" data-say="にどと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">두 번 다시 (↔ 부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r127" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>二度と</u> うそは つきません。</span><button class="say" data-say="二度とうそはつきません。" aria-label="예문 듣기">🔊</button><span class="ko">두 번 다시 거짓말은 하지 않겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r128"><span class="jp">まさか</span><span class="rd">まさか</span></label><button class="say" data-say="まさか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">설마 (↔ 부정적 추측)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r128" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>まさか</u> 彼が 来るとは 思いませんでした。</span><button class="say" data-say="まさか彼が来るとは思いませんでした。" aria-label="예문 듣기">🔊</button><span class="ko">설마 그가 올 줄은 몰랐습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r129"><span class="jp">ぜひ</span><span class="rd">ぜひ</span></label><button class="say" data-say="ぜひ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꼭·부디 (↔ 〜たい・〜てください)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r129" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ぜひ</u> 遊びに 来てください。</span><button class="say" data-say="ぜひ遊びに来てください。" aria-label="예문 듣기">🔊</button><span class="ko">꼭 놀러 오세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r130"><span class="jp">どうか</span><span class="rd">どうか</span></label><button class="say" data-say="どうか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">부디·제발 (↔ 부탁)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r130" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>どうか</u> よろしく お願い します。</span><button class="say" data-say="どうかよろしくお願いします。" aria-label="예문 듣기">🔊</button><span class="ko">부디 잘 부탁드립니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r131"><span class="jp">もし</span><span class="rd">もし</span></label><button class="say" data-say="もし" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">만약 (↔ 〜たら・〜ば)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r131" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>もし</u> 雨が 降ったら、 中止します。</span><button class="say" data-say="もし雨が降ったら、中止します。" aria-label="예문 듣기">🔊</button><span class="ko">만약 비가 오면 중지하겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r132"><span class="jp">たとえ</span><span class="rd">たとえ</span></label><button class="say" data-say="たとえ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">설령 (↔ 〜ても)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r132" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>たとえ</u> 失敗しても、 あきらめません。</span><button class="say" data-say="たとえ失敗しても、あきらめません。" aria-label="예문 듣기">🔊</button><span class="ko">설령 실패해도 포기하지 않겠습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r133"><span class="jp">まるで</span><span class="rd">まるで</span></label><button class="say" data-say="まるで" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마치 (↔ 〜ようだ)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r133" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>まるで</u> 夢の ようです。</span><button class="say" data-say="まるで夢のようです。" aria-label="예문 듣기">🔊</button><span class="ko">마치 꿈 같습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r134"><span class="jp">なぜ</span><span class="rd">なぜ</span></label><button class="say" data-say="なぜ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">왜 (↔ 〜か)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r134" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>なぜ</u> 遅れたのですか。</span><button class="say" data-say="なぜ遅れたのですか。" aria-label="예문 듣기">🔊</button><span class="ko">왜 늦었습니까?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r135"><span class="jp">どうして</span><span class="rd">どうして</span></label><button class="say" data-say="どうして" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어째서·왜</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r135" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>どうして</u> 泣いているのですか。</span><button class="say" data-say="どうして泣いているのですか。" aria-label="예문 듣기">🔊</button><span class="ko">어째서 울고 있습니까?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r136"><span class="jp">いくら</span><span class="rd">いくら</span></label><button class="say" data-say="いくら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아무리 (↔ 〜ても)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r136" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>いくら</u> 探しても、 見つかりません。</span><button class="say" data-say="いくら探しても、見つかりません。" aria-label="예문 듣기">🔊</button><span class="ko">아무리 찾아도 보이지 않습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-amount" data-g="7">
+  <h2>8. 수량·범위</h2>
+  <p>'얼마나·어느 범위까지'를 나타냅니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r137"><span class="jp">たくさん</span><span class="rd">たくさん</span></label><button class="say" data-say="たくさん" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">많이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r137" aria-label="뜻 보기"><div class="ex"><span class="ja">公園に <u>たくさん</u> 人が います。</span><button class="say" data-say="公園にたくさん人がいます。" aria-label="예문 듣기">🔊</button><span class="ko">공원에 사람이 많이 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r138"><span class="jp">大勢</span><span class="rd">おおぜい</span></label><button class="say" data-say="おおぜい" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">여럿·많은 사람</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r138" aria-label="뜻 보기"><div class="ex"><span class="ja">駅に <u>大勢</u>の 人が 集まっています。</span><button class="say" data-say="駅に大勢の人が集まっています。" aria-label="예문 듣기">🔊</button><span class="ko">역에 많은 사람이 모여 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r139"><span class="jp">全部</span><span class="rd">ぜんぶ</span></label><button class="say" data-say="ぜんぶ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">전부·다</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r139" aria-label="뜻 보기"><div class="ex"><span class="ja">宿題は <u>全部</u> 終わりました。</span><button class="say" data-say="宿題は全部終わりました。" aria-label="예문 듣기">🔊</button><span class="ko">숙제는 전부 끝났습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r140"><span class="jp">全て</span><span class="rd">すべて</span></label><button class="say" data-say="すべて" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">모두·전부</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r140" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>すべて</u> 私の 責任です。</span><button class="say" data-say="すべて私の責任です。" aria-label="예문 듣기">🔊</button><span class="ko">모두 제 책임입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r141"><span class="jp">みんな</span><span class="rd">みんな</span></label><button class="say" data-say="みんな" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">모두·다들</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r141" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>みんな</u> 元気です。</span><button class="say" data-say="みんな元気です。" aria-label="예문 듣기">🔊</button><span class="ko">모두 건강합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r142"><span class="jp">ほとんど</span><span class="rd">ほとんど</span></label><button class="say" data-say="ほとんど" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">거의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r142" aria-label="뜻 보기"><div class="ex"><span class="ja">漢字は <u>ほとんど</u> 読めます。</span><button class="say" data-say="漢字はほとんど読めます。" aria-label="예문 듣기">🔊</button><span class="ko">한자는 거의 읽을 수 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r143"><span class="jp">ほぼ</span><span class="rd">ほぼ</span></label><button class="say" data-say="ほぼ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">거의·대략</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r143" aria-label="뜻 보기"><div class="ex"><span class="ja">準備は <u>ほぼ</u> 終わりました。</span><button class="say" data-say="準備はほぼ終わりました。" aria-label="예문 듣기">🔊</button><span class="ko">준비는 거의 끝났습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r144"><span class="jp">だいたい</span><span class="rd">だいたい</span></label><button class="say" data-say="だいたい" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">대체로·대충</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r144" aria-label="뜻 보기"><div class="ex"><span class="ja">説明は <u>だいたい</u> わかりました。</span><button class="say" data-say="説明はだいたいわかりました。" aria-label="예문 듣기">🔊</button><span class="ko">설명은 대체로 이해했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r145"><span class="jp">およそ</span><span class="rd">およそ</span></label><button class="say" data-say="およそ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">대략·약</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r145" aria-label="뜻 보기"><div class="ex"><span class="ja">駅までは <u>およそ</u> 十分です。</span><button class="say" data-say="駅まではおよそ十分です。" aria-label="예문 듣기">🔊</button><span class="ko">역까지는 대략 10분입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r146"><span class="jp">約</span><span class="rd">やく</span></label><button class="say" data-say="やく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">약·대략</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r146" aria-label="뜻 보기"><div class="ex"><span class="ja">会議は <u>約</u>一 時間 かかりました。</span><button class="say" data-say="会議は約一時間かかりました。" aria-label="예문 듣기">🔊</button><span class="ko">회의는 약 한 시간 걸렸습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r147"><span class="jp">少々</span><span class="rd">しょうしょう</span></label><button class="say" data-say="しょうしょう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조금·약간 (정중)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r147" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>少々</u> お待ち ください。</span><button class="say" data-say="少々お待ちください。" aria-label="예문 듣기">🔊</button><span class="ko">잠시만 기다려 주십시오.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r148"><span class="jp">多少</span><span class="rd">たしょう</span></label><button class="say" data-say="たしょう" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다소·어느 정도</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r148" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>多少</u>の お金なら 貸せます。</span><button class="say" data-say="多少のお金なら貸せます。" aria-label="예문 듣기">🔊</button><span class="ko">어느 정도의 돈이라면 빌려줄 수 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r149"><span class="jp">わずか</span><span class="rd">わずか</span></label><button class="say" data-say="わずか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">불과·간신히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r149" aria-label="뜻 보기"><div class="ex"><span class="ja">残りは <u>わずか</u> 三日です。</span><button class="say" data-say="残りはわずか三日です。" aria-label="예문 듣기">🔊</button><span class="ko">남은 것은 불과 사흘입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r150"><span class="jp">たった</span><span class="rd">たった</span></label><button class="say" data-say="たった" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">겨우·단지</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r150" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>たった</u> 五分で 着きました。</span><button class="say" data-say="たった五分で着きました。" aria-label="예문 듣기">🔊</button><span class="ko">겨우 5분 만에 도착했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r151"><span class="jp">せいぜい</span><span class="rd">せいぜい</span></label><button class="say" data-say="せいぜい" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">기껏해야·고작</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r151" aria-label="뜻 보기"><div class="ex"><span class="ja">この 店は、 <u>せいぜい</u> 十人しか 入れません。</span><button class="say" data-say="この店は、せいぜい十人しか入れません。" aria-label="예문 듣기">🔊</button><span class="ko">이 가게는 기껏해야 열 명밖에 못 들어갑니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r152"><span class="jp">少なくとも</span><span class="rd">すくなくとも</span></label><button class="say" data-say="すくなくとも" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">적어도</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r152" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>少なくとも</u> 一 時間は 勉強しましょう。</span><button class="say" data-say="少なくとも一時間は勉強しましょう。" aria-label="예문 듣기">🔊</button><span class="ko">적어도 한 시간은 공부합시다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r153"><span class="jp">特に</span><span class="rd">とくに</span></label><button class="say" data-say="とくに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">특히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r153" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>特に</u> 魚が 好きです。</span><button class="say" data-say="特に魚が好きです。" aria-label="예문 듣기">🔊</button><span class="ko">특히 생선을 좋아합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r154"><span class="jp">主に</span><span class="rd">おもに</span></label><button class="say" data-say="おもに" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">주로</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r154" aria-label="뜻 보기"><div class="ex"><span class="ja">週末は <u>主に</u> 家で 過ごします。</span><button class="say" data-say="週末は主に家で過ごします。" aria-label="예문 듣기">🔊</button><span class="ko">주말에는 주로 집에서 보냅니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r155"><span class="jp">全く</span><span class="rd">まったく</span></label><button class="say" data-say="まったく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">완전히·정말 (긍정) / 전혀 (부정)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r155" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>全く</u> その 通りです。</span><button class="say" data-say="全くその通りです。" aria-label="예문 듣기">🔊</button><span class="ko">완전히 그 말씀대로입니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r156"><span class="jp">ただ</span><span class="rd">ただ</span></label><button class="say" data-say="ただ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">단지·그저</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r156" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ただ</u> 一つだけ お願いが あります。</span><button class="say" data-say="ただ一つだけお願いがあります。" aria-label="예문 듣기">🔊</button><span class="ko">단 하나만 부탁이 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adv-mimic" data-g="8">
+  <h2>9. 의성어·의태어</h2>
+  <p>일본어는 소리·모양·상태·감정을 나타내는 의성·의태어(オノマトペ)가 매우 많습니다. 자주 쓰는 것부터 익히세요. 대부분 '〜と' 또는 'する'와 함께 쓰입니다.</p>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r157"><span class="jp">わくわく</span><span class="rd">わくわく</span></label><button class="say" data-say="わくわく" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">두근두근 (기대)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r157" aria-label="뜻 보기"><div class="ex"><span class="ja">明日の 旅行が 楽しみで、 <u>わくわく</u> します。</span><button class="say" data-say="明日の旅行が楽しみで、わくわくします。" aria-label="예문 듣기">🔊</button><span class="ko">내일 여행이 기대돼서 두근두근합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r158"><span class="jp">どきどき</span><span class="rd">どきどき</span></label><button class="say" data-say="どきどき" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">두근두근 (긴장)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r158" aria-label="뜻 보기"><div class="ex"><span class="ja">発表の 前は、 <u>どきどき</u> します。</span><button class="say" data-say="発表の前は、どきどきします。" aria-label="예문 듣기">🔊</button><span class="ko">발표 전에는 두근두근합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r159"><span class="jp">はらはら</span><span class="rd">はらはら</span></label><button class="say" data-say="はらはら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조마조마</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r159" aria-label="뜻 보기"><div class="ex"><span class="ja">試合を、 <u>はらはら</u> しながら 見ました。</span><button class="say" data-say="試合を、はらはらしながら見ました。" aria-label="예문 듣기">🔊</button><span class="ko">경기를 조마조마하며 보았습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r160"><span class="jp">にこにこ</span><span class="rd">にこにこ</span></label><button class="say" data-say="にこにこ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">싱글벙글</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r160" aria-label="뜻 보기"><div class="ex"><span class="ja">彼女は いつも <u>にこにこ</u> しています。</span><button class="say" data-say="彼女はいつもにこにこしています。" aria-label="예문 듣기">🔊</button><span class="ko">그녀는 늘 싱글벙글하고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r161"><span class="jp">いらいら</span><span class="rd">いらいら</span></label><button class="say" data-say="いらいら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">짜증·안달</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r161" aria-label="뜻 보기"><div class="ex"><span class="ja">電車が 遅れて、 <u>いらいら</u>しました。</span><button class="say" data-say="電車が遅れて、いらいらしました。" aria-label="예문 듣기">🔊</button><span class="ko">전철이 늦어서 짜증이 났습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r162"><span class="jp">がっかり</span><span class="rd">がっかり</span></label><button class="say" data-say="がっかり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">실망·낙담</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r162" aria-label="뜻 보기"><div class="ex"><span class="ja">試験に 落ちて、 <u>がっかり</u> しました。</span><button class="say" data-say="試験に落ちて、がっかりしました。" aria-label="예문 듣기">🔊</button><span class="ko">시험에 떨어져서 실망했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r163"><span class="jp">びっくり</span><span class="rd">びっくり</span></label><button class="say" data-say="びっくり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">깜짝 놀람</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r163" aria-label="뜻 보기"><div class="ex"><span class="ja">大きな 音に <u>びっくり</u>しました。</span><button class="say" data-say="大きな音にびっくりしました。" aria-label="예문 듣기">🔊</button><span class="ko">큰 소리에 깜짝 놀랐습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r164"><span class="jp">ほっと</span><span class="rd">ほっと</span></label><button class="say" data-say="ほっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">안심·한시름 놓음</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r164" aria-label="뜻 보기"><div class="ex"><span class="ja">無事に 着いて、 <u>ほっと</u> しました。</span><button class="say" data-say="無事に着いて、ほっとしました。" aria-label="예문 듣기">🔊</button><span class="ko">무사히 도착해서 안심했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r165"><span class="jp">ぐっすり</span><span class="rd">ぐっすり</span></label><button class="say" data-say="ぐっすり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">푹 (자다)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r165" aria-label="뜻 보기"><div class="ex"><span class="ja">昨夜は <u>ぐっすり</u> 眠りました。</span><button class="say" data-say="昨夜はぐっすり眠りました。" aria-label="예문 듣기">🔊</button><span class="ko">어젯밤은 푹 잤습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r166"><span class="jp">ぺらぺら</span><span class="rd">ぺらぺら</span></label><button class="say" data-say="ぺらぺら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">유창하게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r166" aria-label="뜻 보기"><div class="ex"><span class="ja">彼は 英語が <u>ぺらぺら</u>です。</span><button class="say" data-say="彼は英語がぺらぺらです。" aria-label="예문 듣기">🔊</button><span class="ko">그는 영어가 유창합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r167"><span class="jp">すらすら</span><span class="rd">すらすら</span></label><button class="say" data-say="すらすら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">술술</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r167" aria-label="뜻 보기"><div class="ex"><span class="ja">子どもが 本を <u>すらすら</u> 読んでいます。</span><button class="say" data-say="子どもが本をすらすら読んでいます。" aria-label="예문 듣기">🔊</button><span class="ko">아이가 책을 술술 읽고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r168"><span class="jp">ぴったり</span><span class="rd">ぴったり</span></label><button class="say" data-say="ぴったり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꼭 맞음·딱</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r168" aria-label="뜻 보기"><div class="ex"><span class="ja">この 服は サイズが <u>ぴったり</u>です。</span><button class="say" data-say="この服はサイズがぴったりです。" aria-label="예문 듣기">🔊</button><span class="ko">이 옷은 사이즈가 딱 맞습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r169"><span class="jp">ぎりぎり</span><span class="rd">ぎりぎり</span></label><button class="say" data-say="ぎりぎり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아슬아슬·빠듯이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r169" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ぎりぎり</u>で 電車に 間に合いました。</span><button class="say" data-say="ぎりぎりで電車に間に合いました。" aria-label="예문 듣기">🔊</button><span class="ko">아슬아슬하게 전철에 맞췄습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r170"><span class="jp">うっかり</span><span class="rd">うっかり</span></label><button class="say" data-say="うっかり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">깜빡·무심코</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r170" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>うっかり</u>傘を 忘れました。</span><button class="say" data-say="うっかり傘を忘れました。" aria-label="예문 듣기">🔊</button><span class="ko">깜빡 우산을 잊었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r171"><span class="jp">ぼんやり</span><span class="rd">ぼんやり</span></label><button class="say" data-say="ぼんやり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">멍하니·어렴풋이</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r171" aria-label="뜻 보기"><div class="ex"><span class="ja">窓の 外を <u>ぼんやり</u> 見ていました。</span><button class="say" data-say="窓の外をぼんやり見ていました。" aria-label="예문 듣기">🔊</button><span class="ko">창밖을 멍하니 보고 있었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r172"><span class="jp">のんびり</span><span class="rd">のんびり</span></label><button class="say" data-say="のんびり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">느긋하게</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r172" aria-label="뜻 보기"><div class="ex"><span class="ja">休みの 日は 家で <u>のんびり</u> します。</span><button class="say" data-say="休みの日は家でのんびりします。" aria-label="예문 듣기">🔊</button><span class="ko">쉬는 날에는 집에서 느긋하게 보냅니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r173"><span class="jp">ぶらぶら</span><span class="rd">ぶらぶら</span></label><button class="say" data-say="ぶらぶら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어슬렁어슬렁</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r173" aria-label="뜻 보기"><div class="ex"><span class="ja">町を <u>ぶらぶら</u> 歩きました。</span><button class="say" data-say="町をぶらぶら歩きました。" aria-label="예문 듣기">🔊</button><span class="ko">동네를 어슬렁어슬렁 걸었습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r174"><span class="jp">ぐずぐず</span><span class="rd">ぐずぐず</span></label><button class="say" data-say="ぐずぐず" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">꾸물꾸물</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r174" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>ぐずぐず</u> していると 遅れますよ。</span><button class="say" data-say="ぐずぐずしていると遅れますよ。" aria-label="예문 듣기">🔊</button><span class="ko">꾸물거리면 늦어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r175"><span class="jp">そっと</span><span class="rd">そっと</span></label><button class="say" data-say="そっと" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">살며시·조용히</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r175" aria-label="뜻 보기"><div class="ex"><span class="ja">赤ちゃんを <u>そっと</u> ベッドに 寝かせました。</span><button class="say" data-say="赤ちゃんをそっとベッドに寝かせました。" aria-label="예문 듣기">🔊</button><span class="ko">아기를 살며시 침대에 눕혔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r176"><span class="jp">こっそり</span><span class="rd">こっそり</span></label><button class="say" data-say="こっそり" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">몰래</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r176" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>こっそり</u> 部屋を 出ました。</span><button class="say" data-say="こっそり部屋を出ました。" aria-label="예문 듣기">🔊</button><span class="ko">몰래 방을 나갔습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r177"><span class="jp">ざあざあ</span><span class="rd">ざあざあ</span></label><button class="say" data-say="ざあざあ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">주룩주룩 (비)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r177" aria-label="뜻 보기"><div class="ex"><span class="ja">朝から 雨が <u>ざあざあ</u> 降っています。</span><button class="say" data-say="朝から雨がざあざあ降っています。" aria-label="예문 듣기">🔊</button><span class="ko">아침부터 비가 주룩주룩 내리고 있습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r178"><span class="jp">ぴかぴか</span><span class="rd">ぴかぴか</span></label><button class="say" data-say="ぴかぴか" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">반짝반짝</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r178" aria-label="뜻 보기"><div class="ex"><span class="ja">靴を <u>ぴかぴか</u>に 磨きました。</span><button class="say" data-say="靴をぴかぴかに磨きました。" aria-label="예문 듣기">🔊</button><span class="ko">구두를 반짝반짝하게 닦았습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r179"><span class="jp">ふわふわ</span><span class="rd">ふわふわ</span></label><button class="say" data-say="ふわふわ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">푹신푹신·보송보송</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r179" aria-label="뜻 보기"><div class="ex"><span class="ja">この パンは <u>ふわふわ</u>です。</span><button class="say" data-say="このパンはふわふわです。" aria-label="예문 듣기">🔊</button><span class="ko">이 빵은 푹신푹신합니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r180"><span class="jp">ぺこぺこ</span><span class="rd">ぺこぺこ</span></label><button class="say" data-say="ぺこぺこ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">배가 몹시 고픔</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r180" aria-label="뜻 보기"><div class="ex"><span class="ja">お腹が <u>ぺこぺこ</u>です。</span><button class="say" data-say="お腹がぺこぺこです。" aria-label="예문 듣기">🔊</button><span class="ko">배가 몹시 고픕니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r181"><span class="jp">ふらふら</span><span class="rd">ふらふら</span></label><button class="say" data-say="ふらふら" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">휘청휘청·비틀비틀</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r181" aria-label="뜻 보기"><div class="ex"><span class="ja">熱が あって、 <u>ふらふら</u> します。</span><button class="say" data-say="熱があって、ふらふらします。" aria-label="예문 듣기">🔊</button><span class="ko">열이 있어서 휘청거립니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r182"><span class="jp">ぐるぐる</span><span class="rd">ぐるぐる</span></label><button class="say" data-say="ぐるぐる" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빙글빙글</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r182" aria-label="뜻 보기"><div class="ex"><span class="ja">目が <u>ぐるぐる</u> 回ります。</span><button class="say" data-say="目がぐるぐる回ります。" aria-label="예문 듣기">🔊</button><span class="ko">눈이 빙글빙글 돕니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r183"><span class="jp">ごろごろ</span><span class="rd">ごろごろ</span></label><button class="say" data-say="ごろごろ" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뒹굴뒹굴</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r183" aria-label="뜻 보기"><div class="ex"><span class="ja">日曜日は 一日中 <u>ごろごろ</u> していました。</span><button class="say" data-say="日曜日は一日中ごろごろしていました。" aria-label="예문 듣기">🔊</button><span class="ko">일요일은 하루 종일 뒹굴뒹굴했습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<p class="credit">뜻·예문·한글 번역·이모지는 AI(Claude)가 작성했으며 사전 대조를 거치지 않았습니다. 레벨(N5~N3) 구분은 공식 목록이 아닌 추정이므로 학습 전 사전·원어민 검수를 권장합니다.</p>
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+<script>window.VSYNC_CONFIG={"apiKey": "AIzaSyCD996za8hTprOUaM5JaR8X_w8QwXPVMvw", "authDomain": "silent-autonomy-171206.firebaseapp.com", "projectId": "silent-autonomy-171206", "appId": "1:635100463955:web:dbe9f701721da3b872d7a6"};</script>
+<script>
+/* ===== 단어장 스크립트 ===== */
+(function(){
+  /* 뜻 보기(.rvcb)는 세션 내 임시 상태, 외움(.memcb)은 localStorage 에 저장 */
+  var KEY='vocab-mem:'+location.pathname;
+  var words=[].slice.call(document.querySelectorAll('.vocab .w'));
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var memN=0;
+  words.forEach(function(li,i){
+    if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
+  });
+  /* 이벤트 위임: 카드마다 리스너를 달지 않고 문서에서 한 번만 받는다 */
+  document.addEventListener('change',function(e){
+    var t=e.target,li=t.closest&&t.closest('.vocab .w');if(!li)return;
+    if(t.classList.contains('rvcb'))li.classList.toggle('on',t.checked);
+    else if(t.classList.contains('memcb')){
+      var i=words.indexOf(li);li.classList.toggle('mem',t.checked);
+      if(t.checked){saved[i]=1;memN++}else{delete saved[i];memN--}
+      save();count();
+    }
+  });
+  function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
+  function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
+  /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
+  var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
+  var FK='vocab-fold:'+location.pathname;
+  function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
+  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
+    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
+    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
+    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
+    var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('main section>h2')){e.preventDefault();e.target.click()}
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
+    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
+    if(a==='sync'){syncClick();return}
+    if(a==='syncnow'){pull(true);return}
+    if(a==='view'){setView(!PM);return}
+    if(a==='prev'){goPage(cur-1);return}
+    if(a==='next'){goPage(cur+1);return}
+    if(a==='show')scope().forEach(function(l){reveal(l,true)});
+    if(a==='hide')scope().forEach(function(l){reveal(l,false)});
+    if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
+    if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r)setEx(false)}
+    if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
+    if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
+  });
+  /* 예문만 보기: 카드를 펼치기 전에는 단어·읽기·뜻을 가리고 예문만 둔다 (한글→외국어 모드와 배타) */
+  function setEx(on){document.body.classList.toggle('exonly',on);[].forEach.call(document.querySelectorAll('[data-vact=exonly]'),function(b){b.setAttribute('aria-pressed',on)});
+    if(on){document.body.classList.remove('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','false')})}}
+  /* 보기 방식: 스크롤(전체) ⇄ 페이지(섹션 1개씩) */
+  function scope(){return PM?[].slice.call(secs[cur].querySelectorAll('.vocab .w')):words}
+  function closeDrawer(){var b=document.getElementById('navBtn');if(window.matchMedia&&matchMedia('(max-width:900px)').matches&&!document.documentElement.classList.contains('nav-hidden')&&b)b.click()}
+  var sel=document.querySelector('.vpsel'),pg=document.querySelector('.vpg');
+  if(sel)sel.innerHTML=secs.map(function(s,i){return '<option value="'+i+'">'+(i+1)+'. '+s.querySelector('h2').textContent.replace(/^\d+\.\s*/,'')+'</option>'}).join('');
+  secs.forEach(function(s,i){var d=document.createElement('div');d.className='pgnav';d.innerHTML='<button data-vact="prev">‹ 이전</button><span>'+(i+1)+' / '+secs.length+'</span><button data-vact="next">다음 ›</button>';s.appendChild(d)});
+  /* 페이지 모드에서는 스크롤 위치 대신 현재 섹션으로 사이드바 강조 (템플릿의 스크롤 스파이를 덮어씀) */
+  function fixNav(){if(!PM)return;var ls=[].slice.call(document.querySelectorAll('nav a'));ls.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+secs[cur].id)})}
+  window.addEventListener('scroll',fixNav,{passive:true});
+  function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
+    if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
+    [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+  function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
+  function setView(p){PM=p;document.body.classList.toggle('vpage',p);
+    [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
+    try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
+    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+  document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
+  document.addEventListener('keydown',function(e){
+    if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
+    if(e.key==='ArrowLeft'){e.preventDefault();goPage(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();goPage(cur+1)}});
+  try{var sp=parseInt(localStorage.getItem(PK),10);if(sp>=0&&sp<secs.length)cur=sp;
+    var hs=location.hash&&document.getElementById(location.hash.slice(1));if(hs&&secs.indexOf(hs)>=0)cur=secs.indexOf(hs);
+    if(localStorage.getItem(VK)==='page'){PM=true;document.body.classList.add('vpage');[].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed','true')});showPage()}}catch(e){}
+  /* 좁은 화면: ⚙ 버튼으로 옵션 패널 열기/닫기 (바깥 클릭·Esc·사이드바 링크로 닫힘) */
+  var vmb=document.getElementById('vmenuBtn');
+  function vmenu(o){document.body.classList.toggle('vmenu',o);if(vmb)vmb.setAttribute('aria-expanded',o)}
+  if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
+  document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
+  /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
+  var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
+  var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
+  function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
+  function say(text,btn){
+    if(!('speechSynthesis' in window)){msg('이 브라우저는 음성 재생을 지원하지 않습니다.');return}
+    var ss=window.speechSynthesis;ss.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
+    var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
+    var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    u.onstart=function(){btn.classList.add('playing')};
+    u.onend=u.onerror=function(){btn.classList.remove('playing')};
+    ss.speak(u);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.say');if(!b)return;e.preventDefault();say(b.dataset.say,b);
+  });
+  if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+
+  /* ☁ Firebase 동기화 (페이지에 window.VSYNC_CONFIG 가 있을 때만). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를
+     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 충돌은 "마지막으로 바꾼 쪽 우선"(clientMs 비교). */
+  var SYNC=window.VSYNC_CONFIG||null,ready=false,applying=false,sdk=null,fbUser=null,auth=null,db=null,pushT=null;
+  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow');
+  var PAGEKEY=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'').replace(/[^A-Za-z0-9_-]/g,'_');
+  var TK='vocab-sync-ts:'+location.pathname;
+  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function localState(){return{mem:Object.keys(saved).map(Number).sort(function(a,b){return a-b}),fold:secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id}),view:PM?'page':'scroll',page:cur,n:words.length}}
+  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser}
+  function loadSdk(){if(window.__vsdk)return Promise.resolve(window.__vsdk);var B='https://www.gstatic.com/firebasejs/13.5.0/';
+    return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){var a=m[0],u=m[1],f=m[2];
+      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,setDoc:f.setDoc,serverTimestamp:f.serverTimestamp}})}
+  function initSdk(){if(!SYNC)return Promise.resolve();if(sdk)return Promise.resolve();
+    return loadSdk().then(function(s){sdk=s;var app=sdk.initializeApp(SYNC);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
+      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)pull(false)})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
+  function ref(){return sdk.doc(db,'users',fbUser.uid,'vocab',PAGEKEY)}
+  function push(){if(!fbUser||!sdk)return;var st=localState();st.clientMs=+localStorage.getItem(TK)||Date.now();st.updatedAt=sdk.serverTimestamp();
+    return sdk.setDoc(ref(),st).then(function(){msg('☁ 저장됨')}).catch(function(e){msg('☁ 저장 실패: '+(e.code||e.message))})}
+  function applyRemote(r){applying=true;try{
+    saved={};(r.mem||[]).forEach(function(i){saved[i]=1});memN=0;
+    words.forEach(function(li,i){var on=!!saved[i];li.classList.toggle('mem',on);li.querySelector('.memcb').checked=on;if(on)memN++});
+    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count();
+    secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
+    saveFold();
+    if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
+    setView(r.view==='page');syncGrp();
+    try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
+  }finally{applying=false}}
+  function pull(manual){if(!fbUser||!sdk)return;
+    return sdk.getDoc(ref()).then(function(snap){
+      if(!snap.exists()){return push()}
+      var r=snap.data(),lt=+localStorage.getItem(TK)||0,rt=r.clientMs||0;
+      if(r.n!==words.length){msg('☁ 서버 기록과 단어 수가 달라 동기화를 건너뜁니다');return}
+      if(!lt&&Object.keys(saved).length){var u={};(r.mem||[]).forEach(function(i){u[i]=1});Object.keys(saved).forEach(function(i){u[i]=1});r.mem=Object.keys(u).map(Number);r.clientMs=Date.now();applyRemote(r);msg('☁ 이 기기의 기록과 서버 기록을 합쳤습니다');return push()}
+      if(rt>lt){applyRemote(r);msg('☁ 서버 기록을 불러왔습니다')}
+      else if(lt>rt){return push()}
+      else if(manual)msg('☁ 이미 최신입니다')
+    }).catch(function(e){msg('☁ 불러오기 실패: '+(e.code||e.message))})}
+  function syncClick(){
+    if(!sdk){msg('☁ 동기화 모듈을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');initSdk();return}
+    if(fbUser){if(confirm('로그아웃하고 이 기기의 동기화를 끌까요? (기기에 저장된 기록은 그대로 남습니다)'))sdk.signOut(auth);return}
+    sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()).catch(function(e){msg('☁ 로그인 실패: '+(e.code||e.message))})}
+  if(SYNC){syncUi();if(sbtn)sbtn.hidden=false;(window.requestIdleCallback||function(f){setTimeout(f,300)})(initSdk)}
+  ready=true;
+  count();
+})();
+</script>
+</body>
+</html>

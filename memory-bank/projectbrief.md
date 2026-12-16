@@ -6,9 +6,9 @@
 ## 저장소 구성 (루트)
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 목차 페이지(카드 13개, 분류별) |
+| `index.html` | 목차 페이지(카드 16개, 분류별) |
 | 가이드 10개 | aws-ai, claude-code, claude-code-tips, docker, git, github-actions, kubernetes, linux, terraform, japanese-vocab-guide `*.html` |
-| 단어장 | japanese-nouns-words(86섹션), japanese-verbs-words(46), japanese-godan-exceptions(4), japanese-adjectives-words(15) |
+| 단어장 | japanese-nouns-words(86섹션), japanese-verbs-words(46), japanese-godan-exceptions(4), japanese-adjectives-words(15), japanese-adverbs-words(9), chinese-hsk12-words |
 | `.claude/skills/` | 이 저장소 작업용 스킬: visual-html-guide, vocab-html-guide |
 | `skills/`, `agents/` | 별개의 참고 자료: Java/Spring 프로젝트용 스킬·에이전트 정의 모음(layered-architecture, jooq-helper, playwright-e2e-api 등 + memory-bank-manager). 다른 프로젝트 현장에서 쓰려고 보관한 것. 이 저장소의 HTML 작업과 무관하며 수정·삭제하지 않는다 |
 | `프롬프트.md` | 가이드 생성용 프롬프트 메모 |
