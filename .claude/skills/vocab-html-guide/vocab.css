@@ -80,6 +80,7 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 
 /* 연상 이모지 */
 .vocab .emo{font-size:1.5rem;line-height:1;flex:none}
+.noemo .vocab .emo{display:none}
 
 /* 페이지 모드: 섹션 1개씩 */
 .vpage main section:not(.cur){display:none}
