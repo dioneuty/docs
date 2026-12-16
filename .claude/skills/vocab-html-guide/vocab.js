@@ -55,8 +55,13 @@
     if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r)setEx(false)}
     if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
+    if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });
+  /* 이모지 숨기기: 설정은 페이지별로 기억 */
+  var EK='vocab-noemo:'+location.pathname;
+  function setEmo(off){document.body.classList.toggle('noemo',off);[].forEach.call(document.querySelectorAll('[data-vact=emo]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(EK,'1');else localStorage.removeItem(EK)}catch(e){}}
+  try{if(localStorage.getItem(EK)==='1')setEmo(true)}catch(e){}
   /* 예문만 보기: 카드를 펼치기 전에는 단어·읽기·뜻을 가리고 예문만 둔다 (한글→외국어 모드와 배타) */
   function setEx(on){document.body.classList.toggle('exonly',on);[].forEach.call(document.querySelectorAll('[data-vact=exonly]'),function(b){b.setAttribute('aria-pressed',on)});
     if(on){document.body.classList.remove('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','false')})}}
