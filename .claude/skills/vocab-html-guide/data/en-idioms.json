@@ -1,0 +1,3656 @@
+{
+ "title": "영어 숙어 CEFR A1~B2",
+ "emoji": "💬",
+ "lang": "en-US",
+ "sub": "체크하면 뜻과 예문이 보이는 영어 숙어·구동사 단어장 — CEFR A1·A2·B1·B2",
+ "color": {
+  "main": "#0d9488",
+  "main_d": "#0f766e",
+  "grad": "#5eead4",
+  "hover": "#f0fdfa",
+  "active": "#ccfbf1"
+ },
+ "credit": "CEFR 레벨은 공식 숙어 목록이 없어 AI가 일반적인 난이도를 기준으로 분류했습니다(출처별로 한 단계 다를 수 있음). 한글 뜻·예문·번역은 AI가 작성했으며 사전 대조는 하지 않았습니다.",
+ "sections": [
+  {
+   "id": "ia1-1",
+   "grp": "A1 · 입문",
+   "title": "A1 · 일상 구동사",
+   "words": [
+    {
+     "w": "get up",
+     "r": "구동사",
+     "m": "일어나다",
+     "ex": [
+      "I get up at seven every day.",
+      "나는 매일 7시에 일어나요."
+     ],
+     "u": "get up"
+    },
+    {
+     "w": "wake up",
+     "r": "구동사",
+     "m": "잠에서 깨다",
+     "ex": [
+      "I wake up at six.",
+      "나는 6시에 잠에서 깨요."
+     ],
+     "u": "wake up"
+    },
+    {
+     "w": "sit down",
+     "r": "구동사",
+     "m": "앉다",
+     "ex": [
+      "Please sit down here.",
+      "여기에 앉으세요."
+     ],
+     "u": "sit down"
+    },
+    {
+     "w": "stand up",
+     "r": "구동사",
+     "m": "일어서다",
+     "ex": [
+      "Stand up, please.",
+      "일어서 주세요."
+     ],
+     "u": "Stand up"
+    },
+    {
+     "w": "put on",
+     "r": "구동사",
+     "m": "입다, 쓰다, 신다",
+     "ex": [
+      "She puts on her coat.",
+      "그녀는 코트를 입어요."
+     ],
+     "u": "puts on"
+    },
+    {
+     "w": "take off",
+     "r": "구동사",
+     "m": "벗다",
+     "ex": [
+      "He takes off his shoes.",
+      "그는 신발을 벗어요."
+     ],
+     "u": "takes off"
+    },
+    {
+     "w": "turn on",
+     "r": "구동사",
+     "m": "켜다",
+     "ex": [
+      "Please turn on the light.",
+      "불을 켜 주세요."
+     ],
+     "u": "turn on"
+    },
+    {
+     "w": "turn off",
+     "r": "구동사",
+     "m": "끄다",
+     "ex": [
+      "Turn off the TV, please.",
+      "TV를 꺼 주세요."
+     ],
+     "u": "Turn off"
+    },
+    {
+     "w": "come in",
+     "r": "구동사",
+     "m": "들어오다",
+     "ex": [
+      "Please come in.",
+      "들어오세요."
+     ],
+     "u": "come in"
+    },
+    {
+     "w": "go out",
+     "r": "구동사",
+     "m": "나가다, 외출하다",
+     "ex": [
+      "We go out on Sundays.",
+      "우리는 일요일마다 외출해요."
+     ],
+     "u": "go out"
+    },
+    {
+     "w": "come back",
+     "r": "구동사",
+     "m": "돌아오다",
+     "ex": [
+      "I come back at five.",
+      "나는 5시에 돌아와요."
+     ],
+     "u": "come back"
+    },
+    {
+     "w": "go back",
+     "r": "구동사",
+     "m": "돌아가다",
+     "ex": [
+      "I go back home at night.",
+      "나는 밤에 집으로 돌아가요."
+     ],
+     "u": "go back"
+    },
+    {
+     "w": "look for",
+     "r": "구동사",
+     "m": "찾다",
+     "ex": [
+      "I look for my keys.",
+      "나는 내 열쇠를 찾아요."
+     ],
+     "u": "look for"
+    },
+    {
+     "w": "pick up",
+     "r": "구동사",
+     "m": "데리러 가다, 집어 들다",
+     "ex": [
+      "I pick up my son at school.",
+      "나는 학교에서 아들을 데려와요."
+     ],
+     "u": "pick up"
+    },
+    {
+     "w": "get on",
+     "r": "구동사",
+     "m": "(버스·기차에) 타다",
+     "ex": [
+      "He gets on the bus.",
+      "그는 버스에 타요."
+     ],
+     "u": "gets on"
+    },
+    {
+     "w": "get off",
+     "r": "구동사",
+     "m": "(버스·기차에서) 내리다",
+     "ex": [
+      "She gets off the bus here.",
+      "그녀는 여기서 버스에서 내려요."
+     ],
+     "u": "gets off"
+    },
+    {
+     "w": "clean up",
+     "r": "구동사",
+     "m": "청소하다, 정리하다",
+     "ex": [
+      "Let's clean up the room.",
+      "방을 청소하자."
+     ],
+     "u": "clean up"
+    },
+    {
+     "w": "get home",
+     "r": "고정 표현",
+     "m": "집에 도착하다",
+     "ex": [
+      "I get home at six.",
+      "나는 6시에 집에 도착해요."
+     ],
+     "u": "get home"
+    },
+    {
+     "w": "go home",
+     "r": "고정 표현",
+     "m": "집에 가다",
+     "ex": [
+      "She goes home at five.",
+      "그녀는 5시에 집에 가요."
+     ],
+     "u": "goes home"
+    },
+    {
+     "w": "go to bed",
+     "r": "고정 표현",
+     "m": "자러 가다",
+     "ex": [
+      "I go to bed at ten.",
+      "나는 10시에 자러 가요."
+     ],
+     "u": "go to bed"
+    }
+   ]
+  },
+  {
+   "id": "ia1-2",
+   "grp": "A1 · 입문",
+   "title": "A1 · 자주 쓰는 표현",
+   "words": [
+    {
+     "w": "a lot of",
+     "r": "고정 표현",
+     "m": "많은",
+     "ex": [
+      "I have a lot of books.",
+      "나는 책이 많아요."
+     ],
+     "u": "a lot of"
+    },
+    {
+     "w": "look at",
+     "r": "구동사",
+     "m": "~을 보다",
+     "ex": [
+      "Look at the picture.",
+      "그림을 보세요."
+     ],
+     "u": "Look at"
+    },
+    {
+     "w": "listen to",
+     "r": "구동사",
+     "m": "~을 듣다",
+     "ex": [
+      "I listen to music.",
+      "나는 음악을 들어요."
+     ],
+     "u": "listen to"
+    },
+    {
+     "w": "of course",
+     "r": "고정 표현",
+     "m": "물론",
+     "ex": [
+      "Of course, you can sit here.",
+      "물론이죠, 여기 앉아도 돼요."
+     ],
+     "u": "Of course"
+    },
+    {
+     "w": "right now",
+     "r": "고정 표현",
+     "m": "지금 당장",
+     "ex": [
+      "I am busy right now.",
+      "나는 지금 바빠요."
+     ],
+     "u": "right now"
+    },
+    {
+     "w": "at home",
+     "r": "고정 표현",
+     "m": "집에(서)",
+     "ex": [
+      "He is at home today.",
+      "그는 오늘 집에 있어요."
+     ],
+     "u": "at home"
+    },
+    {
+     "w": "at school",
+     "r": "고정 표현",
+     "m": "학교에(서)",
+     "ex": [
+      "The children are at school.",
+      "아이들은 학교에 있어요."
+     ],
+     "u": "at school"
+    },
+    {
+     "w": "at work",
+     "r": "고정 표현",
+     "m": "직장에(서)",
+     "ex": [
+      "My father is at work.",
+      "아버지는 직장에 계세요."
+     ],
+     "u": "at work"
+    },
+    {
+     "w": "in the morning",
+     "r": "고정 표현",
+     "m": "아침에, 오전에",
+     "ex": [
+      "I drink coffee in the morning.",
+      "나는 아침에 커피를 마셔요."
+     ],
+     "u": "in the morning"
+    },
+    {
+     "w": "in the afternoon",
+     "r": "고정 표현",
+     "m": "오후에",
+     "ex": [
+      "We play soccer in the afternoon.",
+      "우리는 오후에 축구를 해요."
+     ],
+     "u": "in the afternoon"
+    },
+    {
+     "w": "in the evening",
+     "r": "고정 표현",
+     "m": "저녁에",
+     "ex": [
+      "I watch TV in the evening.",
+      "나는 저녁에 TV를 봐요."
+     ],
+     "u": "in the evening"
+    },
+    {
+     "w": "at night",
+     "r": "고정 표현",
+     "m": "밤에",
+     "ex": [
+      "The stars are bright at night.",
+      "밤에는 별이 밝아요."
+     ],
+     "u": "at night"
+    },
+    {
+     "w": "every day",
+     "r": "고정 표현",
+     "m": "매일",
+     "ex": [
+      "I walk every day.",
+      "나는 매일 걸어요."
+     ],
+     "u": "every day"
+    },
+    {
+     "w": "next to",
+     "r": "고정 표현",
+     "m": "~의 옆에",
+     "ex": [
+      "The bank is next to the school.",
+      "은행은 학교 옆에 있어요."
+     ],
+     "u": "next to"
+    },
+    {
+     "w": "in front of",
+     "r": "고정 표현",
+     "m": "~의 앞에",
+     "ex": [
+      "The car is in front of the house.",
+      "차가 집 앞에 있어요."
+     ],
+     "u": "in front of"
+    },
+    {
+     "w": "on time",
+     "r": "고정 표현",
+     "m": "제시간에",
+     "ex": [
+      "The bus comes on time.",
+      "버스는 제시간에 와요."
+     ],
+     "u": "on time"
+    },
+    {
+     "w": "a little",
+     "r": "고정 표현",
+     "m": "조금",
+     "ex": [
+      "I speak a little English.",
+      "나는 영어를 조금 해요."
+     ],
+     "u": "a little"
+    },
+    {
+     "w": "a few",
+     "r": "고정 표현",
+     "m": "몇 개(명)의",
+     "ex": [
+      "I have a few friends here.",
+      "나는 여기에 친구가 몇 명 있어요."
+     ],
+     "u": "a few"
+    },
+    {
+     "w": "how many",
+     "r": "고정 표현",
+     "m": "몇 개, 얼마나 많이",
+     "ex": [
+      "How many apples do you have?",
+      "사과가 몇 개 있어요?"
+     ],
+     "u": "How many"
+    },
+    {
+     "w": "how much",
+     "r": "고정 표현",
+     "m": "얼마, 얼마나 많이",
+     "ex": [
+      "How much is this bag?",
+      "이 가방은 얼마예요?"
+     ],
+     "u": "How much"
+    }
+   ]
+  },
+  {
+   "id": "ia1-3",
+   "grp": "A1 · 입문",
+   "title": "A1 · 인사·질문 표현",
+   "words": [
+    {
+     "w": "good morning",
+     "r": "고정 표현",
+     "m": "좋은 아침이에요 (아침 인사)",
+     "ex": [
+      "Good morning, Mr. Kim.",
+      "좋은 아침이에요, 김 선생님."
+     ],
+     "u": "Good morning"
+    },
+    {
+     "w": "good night",
+     "r": "고정 표현",
+     "m": "안녕히 주무세요",
+     "ex": [
+      "Good night, Mom.",
+      "안녕히 주무세요, 엄마."
+     ],
+     "u": "Good night"
+    },
+    {
+     "w": "see you later",
+     "r": "고정 표현",
+     "m": "나중에 봐요",
+     "ex": [
+      "See you later, Tom.",
+      "나중에 봐, 톰."
+     ],
+     "u": "See you later"
+    },
+    {
+     "w": "how are you",
+     "r": "고정 표현",
+     "m": "어떻게 지내세요?",
+     "ex": [
+      "Hi, how are you?",
+      "안녕, 어떻게 지내?"
+     ],
+     "u": "how are you"
+    },
+    {
+     "w": "nice to meet you",
+     "r": "고정 표현",
+     "m": "만나서 반갑습니다",
+     "ex": [
+      "Nice to meet you.",
+      "만나서 반갑습니다."
+     ],
+     "u": "Nice to meet you"
+    },
+    {
+     "w": "excuse me",
+     "r": "고정 표현",
+     "m": "실례합니다, 저기요",
+     "ex": [
+      "Excuse me, where is the station?",
+      "실례합니다, 역이 어디예요?"
+     ],
+     "u": "Excuse me"
+    },
+    {
+     "w": "you're welcome",
+     "r": "고정 표현",
+     "m": "천만에요",
+     "ex": [
+      "You're welcome.",
+      "천만에요."
+     ],
+     "u": "You're welcome"
+    },
+    {
+     "w": "no problem",
+     "r": "고정 표현",
+     "m": "문제없어요, 괜찮아요",
+     "ex": [
+      "No problem. I can help you.",
+      "괜찮아요. 제가 도와줄게요."
+     ],
+     "u": "No problem"
+    },
+    {
+     "w": "me too",
+     "r": "고정 표현",
+     "m": "나도요",
+     "ex": [
+      "I like pizza. Me too.",
+      "나는 피자를 좋아해요. 나도요."
+     ],
+     "u": "Me too"
+    },
+    {
+     "w": "good luck",
+     "r": "고정 표현",
+     "m": "행운을 빌어요",
+     "ex": [
+      "Good luck on your test.",
+      "시험 잘 보세요."
+     ],
+     "u": "Good luck"
+    },
+    {
+     "w": "have a nice day",
+     "r": "고정 표현",
+     "m": "좋은 하루 보내세요",
+     "ex": [
+      "Goodbye. Have a nice day.",
+      "안녕히 가세요. 좋은 하루 보내세요."
+     ],
+     "u": "Have a nice day"
+    },
+    {
+     "w": "take care",
+     "r": "고정 표현",
+     "m": "몸조심하세요",
+     "ex": [
+      "Take care, see you soon.",
+      "몸조심해요, 곧 봐요."
+     ],
+     "u": "Take care"
+    },
+    {
+     "w": "here you are",
+     "r": "고정 표현",
+     "m": "여기 있어요 (건넬 때)",
+     "ex": [
+      "Here you are. This is your coffee.",
+      "여기 있어요. 커피예요."
+     ],
+     "u": "Here you are"
+    },
+    {
+     "w": "I'd like",
+     "r": "고정 표현",
+     "m": "~을 원합니다, ~을 주세요",
+     "ex": [
+      "I'd like some water, please.",
+      "물 좀 주세요."
+     ],
+     "u": "I'd like"
+    },
+    {
+     "w": "would you like",
+     "r": "고정 표현",
+     "m": "~을 드시겠어요?",
+     "ex": [
+      "Would you like some tea?",
+      "차 좀 드시겠어요?"
+     ],
+     "u": "Would you like"
+    },
+    {
+     "w": "what time",
+     "r": "고정 표현",
+     "m": "몇 시",
+     "ex": [
+      "What time is it?",
+      "몇 시예요?"
+     ],
+     "u": "What time"
+    },
+    {
+     "w": "how old",
+     "r": "고정 표현",
+     "m": "몇 살",
+     "ex": [
+      "How old are you?",
+      "몇 살이에요?"
+     ],
+     "u": "How old"
+    },
+    {
+     "w": "where are you from",
+     "r": "고정 표현",
+     "m": "어디 출신이세요?",
+     "ex": [
+      "Where are you from?",
+      "어디 출신이세요?"
+     ],
+     "u": "Where are you from"
+    },
+    {
+     "w": "what's your name",
+     "r": "고정 표현",
+     "m": "이름이 뭐예요?",
+     "ex": [
+      "What's your name?",
+      "이름이 뭐예요?"
+     ],
+     "u": "What's your name"
+    },
+    {
+     "w": "welcome to",
+     "r": "고정 표현",
+     "m": "~에 오신 것을 환영합니다",
+     "ex": [
+      "Welcome to my house.",
+      "우리 집에 온 걸 환영해요."
+     ],
+     "u": "Welcome to"
+    }
+   ]
+  },
+  {
+   "id": "ia2-1",
+   "grp": "A2 · 초급",
+   "title": "A2 · 일상 구동사",
+   "words": [
+    {
+     "w": "find out",
+     "r": "구동사",
+     "m": "~을 알아내다, 알게 되다",
+     "ex": [
+      "I want to find out the answer.",
+      "나는 답을 알아내고 싶어요."
+     ],
+     "u": "find out"
+    },
+    {
+     "w": "give up",
+     "r": "구동사",
+     "m": "포기하다",
+     "ex": [
+      "Don't give up now.",
+      "지금 포기하지 마세요."
+     ],
+     "u": "give up"
+    },
+    {
+     "w": "grow up",
+     "r": "구동사",
+     "m": "자라다, 성장하다",
+     "ex": [
+      "I grew up in a small town.",
+      "나는 작은 마을에서 자랐어요."
+     ],
+     "u": "grew up"
+    },
+    {
+     "w": "look after",
+     "r": "구동사",
+     "m": "~을 돌보다",
+     "ex": [
+      "She looks after her little brother.",
+      "그녀는 남동생을 돌봐요."
+     ],
+     "u": "looks after"
+    },
+    {
+     "w": "look forward to",
+     "r": "구동사",
+     "m": "~을 기대하다, 고대하다",
+     "ex": [
+      "I am looking forward to the weekend.",
+      "나는 주말을 기대하고 있어요."
+     ],
+     "u": "looking forward to"
+    },
+    {
+     "w": "throw away",
+     "r": "구동사",
+     "m": "~을 버리다",
+     "ex": [
+      "Do not throw away this paper.",
+      "이 종이를 버리지 마세요."
+     ],
+     "u": "throw away"
+    },
+    {
+     "w": "fill in",
+     "r": "구동사",
+     "m": "~을 채워 넣다, 작성하다",
+     "ex": [
+      "Please fill in this form.",
+      "이 양식을 작성해 주세요."
+     ],
+     "u": "fill in"
+    },
+    {
+     "w": "try on",
+     "r": "구동사",
+     "m": "~을 입어 보다",
+     "ex": [
+      "Can I try on this shirt?",
+      "이 셔츠를 입어 봐도 될까요?"
+     ],
+     "u": "try on"
+    },
+    {
+     "w": "hurry up",
+     "r": "구동사",
+     "m": "서두르다",
+     "ex": [
+      "Hurry up, or we will be late.",
+      "서두르세요, 안 그러면 늦어요."
+     ],
+     "u": "Hurry up"
+    },
+    {
+     "w": "check in",
+     "r": "구동사",
+     "m": "체크인하다, 투숙 수속을 하다",
+     "ex": [
+      "We check in at the hotel at three.",
+      "우리는 3시에 호텔에서 체크인해요."
+     ],
+     "u": "check in"
+    },
+    {
+     "w": "check out",
+     "r": "구동사",
+     "m": "체크아웃하다, ~을 확인해 보다",
+     "ex": [
+      "We must check out before noon.",
+      "우리는 정오 전에 체크아웃해야 해요."
+     ],
+     "u": "check out"
+    }
+   ]
+  },
+  {
+   "id": "ia2-2",
+   "grp": "A2 · 초급",
+   "title": "A2 · 활동·관계 구동사",
+   "words": [
+    {
+     "w": "get along",
+     "r": "구동사",
+     "m": "잘 지내다",
+     "ex": [
+      "I get along with my neighbors.",
+      "나는 이웃들과 잘 지내요."
+     ],
+     "u": "get along"
+    },
+    {
+     "w": "get back",
+     "r": "구동사",
+     "m": "돌아오다, 돌아가다",
+     "ex": [
+      "He got back home late.",
+      "그는 늦게 집에 돌아왔어요."
+     ],
+     "u": "got back"
+    },
+    {
+     "w": "hang out",
+     "r": "구동사",
+     "m": "어울려 놀다",
+     "ex": [
+      "I like to hang out with my friends.",
+      "나는 친구들과 어울려 노는 것을 좋아해요."
+     ],
+     "u": "hang out"
+    },
+    {
+     "w": "hold on",
+     "r": "구동사",
+     "m": "잠깐 기다리다, 꽉 잡다",
+     "ex": [
+      "Hold on a minute, please.",
+      "잠깐만 기다려 주세요."
+     ],
+     "u": "Hold on"
+    },
+    {
+     "w": "call back",
+     "r": "구동사",
+     "m": "다시 전화하다",
+     "ex": [
+      "I will call you back later.",
+      "나중에 다시 전화할게요."
+     ],
+     "u": "call you back"
+    },
+    {
+     "w": "calm down",
+     "r": "구동사",
+     "m": "진정하다",
+     "ex": [
+      "Please calm down.",
+      "진정하세요."
+     ],
+     "u": "calm down"
+    },
+    {
+     "w": "cheer up",
+     "r": "구동사",
+     "m": "기운을 내다, 힘내다",
+     "ex": [
+      "Cheer up! Everything will be fine.",
+      "힘내요! 다 괜찮을 거예요."
+     ],
+     "u": "Cheer up"
+    },
+    {
+     "w": "come over",
+     "r": "구동사",
+     "m": "(집에) 들르다, 놀러 오다",
+     "ex": [
+      "Can you come over tomorrow?",
+      "내일 놀러 올 수 있어요?"
+     ],
+     "u": "come over"
+    },
+    {
+     "w": "figure out",
+     "r": "구동사",
+     "m": "~을 알아내다, 이해하다",
+     "ex": [
+      "I can't figure out this problem.",
+      "나는 이 문제를 풀지 못하겠어요."
+     ],
+     "u": "figure out"
+    },
+    {
+     "w": "keep on",
+     "r": "구동사",
+     "m": "계속하다",
+     "ex": [
+      "Keep on trying.",
+      "계속 노력하세요."
+     ],
+     "u": "Keep on"
+    },
+    {
+     "w": "log in",
+     "r": "구동사",
+     "m": "로그인하다",
+     "ex": [
+      "Please log in to your account.",
+      "계정에 로그인해 주세요."
+     ],
+     "u": "log in"
+    },
+    {
+     "w": "move in",
+     "r": "구동사",
+     "m": "이사 들어오다",
+     "ex": [
+      "They moved in last week.",
+      "그들은 지난주에 이사 들어왔어요."
+     ],
+     "u": "moved in"
+    },
+    {
+     "w": "run out of",
+     "r": "구동사",
+     "m": "~이 떨어지다, 다 써 버리다",
+     "ex": [
+      "We ran out of milk.",
+      "우리는 우유가 떨어졌어요."
+     ],
+     "u": "ran out of"
+    },
+    {
+     "w": "show up",
+     "r": "구동사",
+     "m": "나타나다",
+     "ex": [
+      "He didn't show up at the party.",
+      "그는 파티에 나타나지 않았어요."
+     ],
+     "u": "show up"
+    },
+    {
+     "w": "sign up",
+     "r": "구동사",
+     "m": "등록하다, 가입하다",
+     "ex": [
+      "I want to sign up for the class.",
+      "나는 그 수업에 등록하고 싶어요."
+     ],
+     "u": "sign up"
+    },
+    {
+     "w": "slow down",
+     "r": "구동사",
+     "m": "속도를 늦추다",
+     "ex": [
+      "Please slow down.",
+      "속도를 늦춰 주세요."
+     ],
+     "u": "slow down"
+    },
+    {
+     "w": "speak up",
+     "r": "구동사",
+     "m": "더 크게 말하다",
+     "ex": [
+      "Could you speak up, please?",
+      "더 크게 말씀해 주시겠어요?"
+     ],
+     "u": "speak up"
+    },
+    {
+     "w": "take care of",
+     "r": "구동사",
+     "m": "~을 돌보다, 처리하다",
+     "ex": [
+      "I take care of my dog.",
+      "나는 내 개를 돌봐요."
+     ],
+     "u": "take care of"
+    },
+    {
+     "w": "work out",
+     "r": "구동사",
+     "m": "운동하다, 잘 풀리다",
+     "ex": [
+      "I work out at the gym.",
+      "나는 체육관에서 운동해요."
+     ],
+     "u": "work out"
+    },
+    {
+     "w": "set up",
+     "r": "구동사",
+     "m": "~을 설치하다, 준비하다",
+     "ex": [
+      "He set up the tent.",
+      "그는 텐트를 쳤어요."
+     ],
+     "u": "set up"
+    }
+   ]
+  },
+  {
+   "id": "ia2-3",
+   "grp": "A2 · 초급",
+   "title": "A2 · 일상 고정 표현",
+   "words": [
+    {
+     "w": "by the way",
+     "r": "고정 표현",
+     "m": "그런데, 참",
+     "ex": [
+      "By the way, what time is it?",
+      "그런데 지금 몇 시예요?"
+     ],
+     "u": "By the way"
+    },
+    {
+     "w": "for example",
+     "r": "고정 표현",
+     "m": "예를 들어",
+     "ex": [
+      "I like fruit, for example, apples.",
+      "나는 과일을 좋아해요, 예를 들어 사과요."
+     ],
+     "u": "for example"
+    },
+    {
+     "w": "kind of",
+     "r": "고정 표현",
+     "m": "약간, 좀",
+     "ex": [
+      "I am kind of tired today.",
+      "나는 오늘 좀 피곤해요."
+     ],
+     "u": "kind of"
+    },
+    {
+     "w": "take a break",
+     "r": "관용구",
+     "m": "잠깐 쉬다",
+     "ex": [
+      "Let's take a break.",
+      "잠깐 쉽시다."
+     ],
+     "u": "take a break"
+    },
+    {
+     "w": "have fun",
+     "r": "관용구",
+     "m": "재미있게 놀다",
+     "ex": [
+      "Have fun at the party!",
+      "파티에서 재미있게 놀아요!"
+     ],
+     "u": "Have fun"
+    },
+    {
+     "w": "make a mistake",
+     "r": "관용구",
+     "m": "실수하다",
+     "ex": [
+      "Everyone makes a mistake sometimes.",
+      "누구나 가끔 실수해요."
+     ],
+     "u": "makes a mistake"
+    },
+    {
+     "w": "take a photo",
+     "r": "관용구",
+     "m": "사진을 찍다",
+     "ex": [
+      "Can I take a photo here?",
+      "여기서 사진을 찍어도 될까요?"
+     ],
+     "u": "take a photo"
+    },
+    {
+     "w": "go shopping",
+     "r": "관용구",
+     "m": "쇼핑하러 가다",
+     "ex": [
+      "We go shopping on Saturdays.",
+      "우리는 토요일마다 쇼핑하러 가요."
+     ],
+     "u": "go shopping"
+    },
+    {
+     "w": "go for a walk",
+     "r": "관용구",
+     "m": "산책하러 가다",
+     "ex": [
+      "Let's go for a walk after dinner.",
+      "저녁 먹고 산책하러 가요."
+     ],
+     "u": "go for a walk"
+    },
+    {
+     "w": "make friends",
+     "r": "관용구",
+     "m": "친구를 사귀다",
+     "ex": [
+      "It is easy to make friends here.",
+      "여기서는 친구를 사귀기 쉬워요."
+     ],
+     "u": "make friends"
+    },
+    {
+     "w": "have a look",
+     "r": "관용구",
+     "m": "한번 보다",
+     "ex": [
+      "Can I have a look at your book?",
+      "당신의 책을 한번 봐도 될까요?"
+     ],
+     "u": "have a look"
+    },
+    {
+     "w": "take a shower",
+     "r": "관용구",
+     "m": "샤워하다",
+     "ex": [
+      "I take a shower every morning.",
+      "나는 매일 아침 샤워해요."
+     ],
+     "u": "take a shower"
+    },
+    {
+     "w": "by mistake",
+     "r": "고정 표현",
+     "m": "실수로",
+     "ex": [
+      "I took your bag by mistake.",
+      "제가 실수로 당신의 가방을 가져갔어요."
+     ],
+     "u": "by mistake"
+    },
+    {
+     "w": "take a seat",
+     "r": "관용구",
+     "m": "자리에 앉다",
+     "ex": [
+      "Please take a seat.",
+      "자리에 앉으세요."
+     ],
+     "u": "take a seat"
+    },
+    {
+     "w": "make a call",
+     "r": "관용구",
+     "m": "전화를 걸다",
+     "ex": [
+      "I need to make a call.",
+      "나는 전화를 해야 해요."
+     ],
+     "u": "make a call"
+    },
+    {
+     "w": "do the dishes",
+     "r": "관용구",
+     "m": "설거지하다",
+     "ex": [
+      "I do the dishes after dinner.",
+      "나는 저녁 식사 후에 설거지해요."
+     ],
+     "u": "do the dishes"
+    },
+    {
+     "w": "in a hurry",
+     "r": "고정 표현",
+     "m": "서둘러, 급하게",
+     "ex": [
+      "He left in a hurry.",
+      "그는 서둘러 떠났어요."
+     ],
+     "u": "in a hurry"
+    },
+    {
+     "w": "on the phone",
+     "r": "고정 표현",
+     "m": "통화 중인",
+     "ex": [
+      "She is on the phone now.",
+      "그녀는 지금 통화 중이에요."
+     ],
+     "u": "on the phone"
+    }
+   ]
+  },
+  {
+   "id": "ia2-4",
+   "grp": "A2 · 초급",
+   "title": "A2 · 시간·빈도 표현",
+   "words": [
+    {
+     "w": "at the moment",
+     "r": "고정 표현",
+     "m": "지금, 현재",
+     "ex": [
+      "I am busy at the moment.",
+      "나는 지금 바빠요."
+     ],
+     "u": "at the moment"
+    },
+    {
+     "w": "right away",
+     "r": "고정 표현",
+     "m": "즉시, 곧바로",
+     "ex": [
+      "Please come right away.",
+      "즉시 와 주세요."
+     ],
+     "u": "right away"
+    },
+    {
+     "w": "as soon as",
+     "r": "고정 표현",
+     "m": "~하자마자",
+     "ex": [
+      "Call me as soon as you arrive.",
+      "도착하자마자 전화해 주세요."
+     ],
+     "u": "as soon as"
+    },
+    {
+     "w": "once in a while",
+     "r": "관용구",
+     "m": "가끔, 이따금",
+     "ex": [
+      "I eat out once in a while.",
+      "나는 가끔 외식해요."
+     ],
+     "u": "once in a while"
+    },
+    {
+     "w": "every now and then",
+     "r": "관용구",
+     "m": "때때로, 가끔",
+     "ex": [
+      "We visit him every now and then.",
+      "우리는 가끔 그를 찾아가요."
+     ],
+     "u": "every now and then"
+    },
+    {
+     "w": "from time to time",
+     "r": "관용구",
+     "m": "때때로",
+     "ex": [
+      "She calls me from time to time.",
+      "그녀는 때때로 내게 전화해요."
+     ],
+     "u": "from time to time"
+    },
+    {
+     "w": "at first",
+     "r": "고정 표현",
+     "m": "처음에는",
+     "ex": [
+      "At first, I was afraid.",
+      "처음에는 두려웠어요."
+     ],
+     "u": "At first"
+    },
+    {
+     "w": "at last",
+     "r": "고정 표현",
+     "m": "마침내, 드디어",
+     "ex": [
+      "At last, we arrived home.",
+      "마침내 우리는 집에 도착했어요."
+     ],
+     "u": "At last"
+    },
+    {
+     "w": "in the end",
+     "r": "고정 표현",
+     "m": "결국, 마지막에는",
+     "ex": [
+      "In the end, he won the game.",
+      "결국 그가 경기에서 이겼어요."
+     ],
+     "u": "In the end"
+    },
+    {
+     "w": "all day",
+     "r": "고정 표현",
+     "m": "하루 종일",
+     "ex": [
+      "It rained all day.",
+      "하루 종일 비가 왔어요."
+     ],
+     "u": "all day"
+    },
+    {
+     "w": "all the time",
+     "r": "고정 표현",
+     "m": "항상, 늘",
+     "ex": [
+      "He plays games all the time.",
+      "그는 늘 게임을 해요."
+     ],
+     "u": "all the time"
+    },
+    {
+     "w": "for a long time",
+     "r": "고정 표현",
+     "m": "오랫동안",
+     "ex": [
+      "I waited for a long time.",
+      "나는 오랫동안 기다렸어요."
+     ],
+     "u": "for a long time"
+    },
+    {
+     "w": "in time",
+     "r": "고정 표현",
+     "m": "시간에 맞게, 늦지 않게",
+     "ex": [
+      "We got there in time for the movie.",
+      "우리는 영화 시간에 맞게 거기 도착했어요."
+     ],
+     "u": "in time"
+    },
+    {
+     "w": "as usual",
+     "r": "고정 표현",
+     "m": "평소처럼",
+     "ex": [
+      "As usual, he was late.",
+      "평소처럼 그는 늦었어요."
+     ],
+     "u": "As usual"
+    },
+    {
+     "w": "these days",
+     "r": "고정 표현",
+     "m": "요즘",
+     "ex": [
+      "I am very busy these days.",
+      "나는 요즘 매우 바빠요."
+     ],
+     "u": "these days"
+    },
+    {
+     "w": "one day",
+     "r": "고정 표현",
+     "m": "언젠가, 어느 날",
+     "ex": [
+      "One day, I will visit Paris.",
+      "언젠가 나는 파리에 갈 거예요."
+     ],
+     "u": "One day"
+    },
+    {
+     "w": "in the future",
+     "r": "고정 표현",
+     "m": "미래에, 앞으로",
+     "ex": [
+      "I want to be a doctor in the future.",
+      "나는 앞으로 의사가 되고 싶어요."
+     ],
+     "u": "in the future"
+    },
+    {
+     "w": "at the same time",
+     "r": "고정 표현",
+     "m": "동시에",
+     "ex": [
+      "They arrived at the same time.",
+      "그들은 동시에 도착했어요."
+     ],
+     "u": "at the same time"
+    },
+    {
+     "w": "sooner or later",
+     "r": "관용구",
+     "m": "조만간, 언젠가는",
+     "ex": [
+      "Sooner or later, you will understand.",
+      "조만간 당신도 이해하게 될 거예요."
+     ],
+     "u": "Sooner or later"
+    },
+    {
+     "w": "day after day",
+     "r": "고정 표현",
+     "m": "날마다, 매일같이",
+     "ex": [
+      "He studies day after day.",
+      "그는 날마다 공부해요."
+     ],
+     "u": "day after day"
+    },
+    {
+     "w": "twice a week",
+     "r": "고정 표현",
+     "m": "일주일에 두 번",
+     "ex": [
+      "I swim twice a week.",
+      "나는 일주일에 두 번 수영해요."
+     ],
+     "u": "twice a week"
+    }
+   ]
+  },
+  {
+   "id": "ia2-5",
+   "grp": "A2 · 초급",
+   "title": "A2 · 감정·의견·상태 표현",
+   "words": [
+    {
+     "w": "be interested in",
+     "r": "고정 표현",
+     "m": "~에 관심이 있다",
+     "ex": [
+      "I am interested in music.",
+      "나는 음악에 관심이 있어요."
+     ],
+     "u": "am interested in"
+    },
+    {
+     "w": "be afraid of",
+     "r": "고정 표현",
+     "m": "~을 무서워하다",
+     "ex": [
+      "She is afraid of dogs.",
+      "그녀는 개를 무서워해요."
+     ],
+     "u": "is afraid of"
+    },
+    {
+     "w": "be good at",
+     "r": "고정 표현",
+     "m": "~을 잘하다",
+     "ex": [
+      "He is good at math.",
+      "그는 수학을 잘해요."
+     ],
+     "u": "is good at"
+    },
+    {
+     "w": "be bad at",
+     "r": "고정 표현",
+     "m": "~을 못하다",
+     "ex": [
+      "I am bad at singing.",
+      "나는 노래를 못해요."
+     ],
+     "u": "am bad at"
+    },
+    {
+     "w": "be proud of",
+     "r": "고정 표현",
+     "m": "~을 자랑스러워하다",
+     "ex": [
+      "I am proud of you.",
+      "나는 당신이 자랑스러워요."
+     ],
+     "u": "am proud of"
+    },
+    {
+     "w": "be tired of",
+     "r": "고정 표현",
+     "m": "~에 싫증이 나다",
+     "ex": [
+      "I am tired of this food.",
+      "나는 이 음식에 질렸어요."
+     ],
+     "u": "am tired of"
+    },
+    {
+     "w": "be worried about",
+     "r": "고정 표현",
+     "m": "~을 걱정하다",
+     "ex": [
+      "She is worried about the test.",
+      "그녀는 시험을 걱정해요."
+     ],
+     "u": "is worried about"
+    },
+    {
+     "w": "be ready for",
+     "r": "고정 표현",
+     "m": "~할 준비가 되다",
+     "ex": [
+      "Are you ready for the trip?",
+      "여행 갈 준비가 됐어요?"
+     ],
+     "u": "ready for"
+    },
+    {
+     "w": "be full of",
+     "r": "고정 표현",
+     "m": "~로 가득 차다",
+     "ex": [
+      "The room is full of people.",
+      "방이 사람들로 가득 차 있어요."
+     ],
+     "u": "is full of"
+    },
+    {
+     "w": "be late for",
+     "r": "고정 표현",
+     "m": "~에 늦다",
+     "ex": [
+      "I was late for school.",
+      "나는 학교에 늦었어요."
+     ],
+     "u": "was late for"
+    },
+    {
+     "w": "be famous for",
+     "r": "고정 표현",
+     "m": "~로 유명하다",
+     "ex": [
+      "This city is famous for its food.",
+      "이 도시는 음식으로 유명해요."
+     ],
+     "u": "is famous for"
+    },
+    {
+     "w": "be different from",
+     "r": "고정 표현",
+     "m": "~와 다르다",
+     "ex": [
+      "My phone is different from yours.",
+      "내 전화기는 당신 것과 달라요."
+     ],
+     "u": "is different from"
+    },
+    {
+     "w": "be fond of",
+     "r": "고정 표현",
+     "m": "~을 좋아하다",
+     "ex": [
+      "He is fond of cats.",
+      "그는 고양이를 좋아해요."
+     ],
+     "u": "is fond of"
+    },
+    {
+     "w": "look like",
+     "r": "고정 표현",
+     "m": "~처럼 보이다, ~을 닮다",
+     "ex": [
+      "You look like your mother.",
+      "당신은 어머니를 닮았어요."
+     ],
+     "u": "look like"
+    },
+    {
+     "w": "feel like",
+     "r": "고정 표현",
+     "m": "~하고 싶다, ~한 기분이 들다",
+     "ex": [
+      "I feel like having pizza.",
+      "나는 피자를 먹고 싶은 기분이에요."
+     ],
+     "u": "feel like"
+    },
+    {
+     "w": "in my opinion",
+     "r": "고정 표현",
+     "m": "내 생각에는",
+     "ex": [
+      "In my opinion, it is a good plan.",
+      "내 생각에는 좋은 계획이에요."
+     ],
+     "u": "In my opinion"
+    },
+    {
+     "w": "make sense",
+     "r": "관용구",
+     "m": "말이 되다, 이해가 되다",
+     "ex": [
+      "That does not make sense.",
+      "그것은 말이 안 돼요."
+     ],
+     "u": "make sense"
+    },
+    {
+     "w": "agree with",
+     "r": "고정 표현",
+     "m": "~에게 동의하다",
+     "ex": [
+      "I agree with you.",
+      "나는 당신에게 동의해요."
+     ],
+     "u": "agree with"
+    },
+    {
+     "w": "care about",
+     "r": "고정 표현",
+     "m": "~을 신경 쓰다, 아끼다",
+     "ex": [
+      "I care about my friends.",
+      "나는 친구들을 아껴요."
+     ],
+     "u": "care about"
+    },
+    {
+     "w": "laugh at",
+     "r": "구동사",
+     "m": "~을 비웃다, 보고 웃다",
+     "ex": [
+      "Don't laugh at him.",
+      "그를 비웃지 마세요."
+     ],
+     "u": "laugh at"
+    },
+    {
+     "w": "be angry with",
+     "r": "고정 표현",
+     "m": "~에게 화가 나다",
+     "ex": [
+      "Mom is angry with me.",
+      "엄마가 나에게 화가 났어요."
+     ],
+     "u": "is angry with"
+    },
+    {
+     "w": "be sure of",
+     "r": "고정 표현",
+     "m": "~을 확신하다",
+     "ex": [
+      "I am sure of the answer.",
+      "나는 그 답을 확신해요."
+     ],
+     "u": "am sure of"
+    },
+    {
+     "w": "be similar to",
+     "r": "고정 표현",
+     "m": "~와 비슷하다",
+     "ex": [
+      "Her bag is similar to mine.",
+      "그녀의 가방은 내 것과 비슷해요."
+     ],
+     "u": "is similar to"
+    }
+   ]
+  },
+  {
+   "id": "ib1-1",
+   "grp": "B1 · 중급",
+   "title": "B1 · 구동사 (1)",
+   "words": [
+    {
+     "w": "carry on",
+     "r": "구동사",
+     "m": "계속하다",
+     "ex": [
+      "Please carry on with your work.",
+      "하던 일을 계속하세요."
+     ],
+     "u": "carry on"
+    },
+    {
+     "w": "put off",
+     "r": "구동사",
+     "m": "미루다, 연기하다",
+     "ex": [
+      "Don't put off your homework until tomorrow.",
+      "숙제를 내일로 미루지 마세요."
+     ],
+     "u": "put off"
+    },
+    {
+     "w": "turn down",
+     "r": "구동사",
+     "m": "거절하다, (소리를) 줄이다",
+     "ex": [
+      "He turned down the job offer.",
+      "그는 그 일자리 제안을 거절했어요."
+     ],
+     "u": "turned down"
+    },
+    {
+     "w": "break down",
+     "r": "구동사",
+     "m": "고장 나다",
+     "ex": [
+      "Our car broke down on the highway.",
+      "우리 차가 고속도로에서 고장 났어요."
+     ],
+     "u": "broke down"
+    },
+    {
+     "w": "bring up",
+     "r": "구동사",
+     "m": "(화제를) 꺼내다, 키우다",
+     "ex": [
+      "She brought up the problem at the meeting.",
+      "그녀는 회의에서 그 문제를 꺼냈어요."
+     ],
+     "u": "brought up"
+    },
+    {
+     "w": "call off",
+     "r": "구동사",
+     "m": "취소하다",
+     "ex": [
+      "They called off the game because of rain.",
+      "비 때문에 경기가 취소됐어요."
+     ],
+     "u": "called off"
+    },
+    {
+     "w": "cut down on",
+     "r": "구동사",
+     "m": "~을 줄이다",
+     "ex": [
+      "You should cut down on sugar.",
+      "설탕 섭취를 줄이는 게 좋아요."
+     ],
+     "u": "cut down on"
+    },
+    {
+     "w": "get along with",
+     "r": "구동사",
+     "m": "~와 잘 지내다",
+     "ex": [
+      "I get along with my coworkers very well.",
+      "나는 직장 동료들과 아주 잘 지내요."
+     ],
+     "u": "get along with"
+    },
+    {
+     "w": "get over",
+     "r": "구동사",
+     "m": "(병·충격에서) 회복하다, 극복하다",
+     "ex": [
+      "It took her a week to get over the flu.",
+      "그녀는 독감에서 회복하는 데 일주일이 걸렸어요."
+     ],
+     "u": "get over"
+    }
+   ]
+  },
+  {
+   "id": "ib1-2",
+   "grp": "B1 · 중급",
+   "title": "B1 · 구동사 (2)",
+   "words": [
+    {
+     "w": "come across",
+     "r": "구동사",
+     "m": "우연히 마주치다, 우연히 발견하다",
+     "ex": [
+      "I came across an old photo in the drawer.",
+      "서랍에서 오래된 사진을 우연히 발견했어요."
+     ],
+     "u": "came across"
+    },
+    {
+     "w": "deal with",
+     "r": "구동사",
+     "m": "~을 다루다, 처리하다",
+     "ex": [
+      "She deals with customer complaints every day.",
+      "그녀는 매일 고객 불만을 처리해요."
+     ],
+     "u": "deals with"
+    },
+    {
+     "w": "end up",
+     "r": "구동사",
+     "m": "결국 ~하게 되다",
+     "ex": [
+      "We ended up staying home all weekend.",
+      "우리는 결국 주말 내내 집에 있었어요."
+     ],
+     "u": "ended up"
+    },
+    {
+     "w": "go through",
+     "r": "구동사",
+     "m": "겪다, 검토하다",
+     "ex": [
+      "He went through a difficult time last year.",
+      "그는 작년에 힘든 시기를 겪었어요."
+     ],
+     "u": "went through"
+    },
+    {
+     "w": "join in",
+     "r": "구동사",
+     "m": "(활동에) 참여하다",
+     "ex": [
+      "Everyone joined in the singing.",
+      "모두가 노래에 함께했어요."
+     ],
+     "u": "joined in"
+    },
+    {
+     "w": "keep up with",
+     "r": "구동사",
+     "m": "~에 뒤처지지 않다",
+     "ex": [
+      "It's hard to keep up with new technology.",
+      "새로운 기술을 따라가기는 어려워요."
+     ],
+     "u": "keep up with"
+    },
+    {
+     "w": "let down",
+     "r": "구동사",
+     "m": "실망시키다",
+     "ex": [
+      "I don't want to let you down.",
+      "당신을 실망시키고 싶지 않아요."
+     ],
+     "u": "let you down"
+    },
+    {
+     "w": "make up",
+     "r": "구동사",
+     "m": "지어내다, 화해하다",
+     "ex": [
+      "He made up an excuse for being late.",
+      "그는 지각한 것에 대한 핑계를 지어냈어요."
+     ],
+     "u": "made up"
+    },
+    {
+     "w": "point out",
+     "r": "구동사",
+     "m": "지적하다, 가리키다",
+     "ex": [
+      "She pointed out a mistake in my report.",
+      "그녀는 내 보고서의 실수를 지적했어요."
+     ],
+     "u": "pointed out"
+    },
+    {
+     "w": "put up with",
+     "r": "구동사",
+     "m": "~을 참다, 견디다",
+     "ex": [
+      "I can't put up with this noise any longer.",
+      "이 소음을 더는 참을 수 없어요."
+     ],
+     "u": "put up with"
+    },
+    {
+     "w": "run into",
+     "r": "구동사",
+     "m": "우연히 만나다",
+     "ex": [
+      "I ran into my old teacher at the market.",
+      "시장에서 옛 선생님을 우연히 만났어요."
+     ],
+     "u": "ran into"
+    },
+    {
+     "w": "take over",
+     "r": "구동사",
+     "m": "인계받다, 넘겨받다",
+     "ex": [
+      "She will take over the company next year.",
+      "그녀는 내년에 회사를 넘겨받을 거예요."
+     ],
+     "u": "take over"
+    },
+    {
+     "w": "try out",
+     "r": "구동사",
+     "m": "시험 삼아 해 보다",
+     "ex": [
+      "I want to try out the new restaurant.",
+      "그 새 식당에 가 보고 싶어요."
+     ],
+     "u": "try out"
+    },
+    {
+     "w": "warm up",
+     "r": "구동사",
+     "m": "준비 운동을 하다, 따뜻해지다",
+     "ex": [
+      "The players warm up before every game.",
+      "선수들은 매 경기 전에 준비 운동을 해요."
+     ],
+     "u": "warm up"
+    },
+    {
+     "w": "back up",
+     "r": "구동사",
+     "m": "백업하다, 지지하다",
+     "ex": [
+      "You should back up your files regularly.",
+      "파일을 정기적으로 백업해야 해요."
+     ],
+     "u": "back up"
+    },
+    {
+     "w": "catch up with",
+     "r": "구동사",
+     "m": "~를 따라잡다",
+     "ex": [
+      "Run ahead, and I'll catch up with you.",
+      "먼저 가세요, 제가 따라잡을게요."
+     ],
+     "u": "catch up with"
+    },
+    {
+     "w": "drop off",
+     "r": "구동사",
+     "m": "내려 주다, 맡기다",
+     "ex": [
+      "I'll drop you off at the airport.",
+      "공항에 내려 줄게요."
+     ],
+     "u": "drop you off"
+    }
+   ]
+  },
+  {
+   "id": "ib1-3",
+   "grp": "B1 · 중급",
+   "title": "B1 · 일상 관용구",
+   "words": [
+    {
+     "w": "piece of cake",
+     "r": "관용구",
+     "m": "식은 죽 먹기",
+     "ex": [
+      "The test was a piece of cake.",
+      "그 시험은 식은 죽 먹기였어요."
+     ],
+     "u": "piece of cake"
+    },
+    {
+     "w": "break the ice",
+     "r": "관용구",
+     "m": "어색한 분위기를 깨다",
+     "ex": [
+      "He told a joke to break the ice.",
+      "그는 어색한 분위기를 깨려고 농담을 했어요."
+     ],
+     "u": "break the ice"
+    },
+    {
+     "w": "all of a sudden",
+     "r": "고정 표현",
+     "m": "갑자기",
+     "ex": [
+      "All of a sudden, the lights went out.",
+      "갑자기 불이 꺼졌어요."
+     ],
+     "u": "All of a sudden"
+    },
+    {
+     "w": "by accident",
+     "r": "고정 표현",
+     "m": "우연히, 실수로",
+     "ex": [
+      "I deleted the file by accident.",
+      "나는 실수로 그 파일을 지웠어요."
+     ],
+     "u": "by accident"
+    },
+    {
+     "w": "on purpose",
+     "r": "고정 표현",
+     "m": "일부러",
+     "ex": [
+      "I didn't break the cup on purpose.",
+      "나는 일부러 컵을 깬 게 아니에요."
+     ],
+     "u": "on purpose"
+    },
+    {
+     "w": "in charge of",
+     "r": "고정 표현",
+     "m": "~을 담당하는, 책임지는",
+     "ex": [
+      "She is in charge of the marketing team.",
+      "그녀는 마케팅 팀을 책임지고 있어요."
+     ],
+     "u": "in charge of"
+    },
+    {
+     "w": "in fact",
+     "r": "고정 표현",
+     "m": "사실은, 실제로",
+     "ex": [
+      "In fact, I have never been to Europe.",
+      "사실 저는 유럽에 가 본 적이 없어요."
+     ],
+     "u": "In fact"
+    },
+    {
+     "w": "as well as",
+     "r": "고정 표현",
+     "m": "~뿐만 아니라, ~와 마찬가지로",
+     "ex": [
+      "She speaks French as well as English.",
+      "그녀는 영어뿐만 아니라 프랑스어도 해요."
+     ],
+     "u": "as well as"
+    },
+    {
+     "w": "take it easy",
+     "r": "관용구",
+     "m": "여유를 갖다, 무리하지 않다",
+     "ex": [
+      "You should take it easy this weekend.",
+      "이번 주말에는 무리하지 말고 쉬세요."
+     ],
+     "u": "take it easy"
+    },
+    {
+     "w": "no way",
+     "r": "관용구",
+     "m": "절대 아니야, 말도 안 돼",
+     "ex": [
+      "No way! You won the lottery?",
+      "말도 안 돼! 복권에 당첨됐다고요?"
+     ],
+     "u": "No way"
+    },
+    {
+     "w": "so far",
+     "r": "고정 표현",
+     "m": "지금까지",
+     "ex": [
+      "So far, the trip has been great.",
+      "지금까지 여행은 아주 좋아요."
+     ],
+     "u": "So far"
+    },
+    {
+     "w": "by heart",
+     "r": "관용구",
+     "m": "외워서, 암기하여",
+     "ex": [
+      "She knows the whole poem by heart.",
+      "그녀는 그 시 전체를 외우고 있어요."
+     ],
+     "u": "by heart"
+    },
+    {
+     "w": "on the other hand",
+     "r": "고정 표현",
+     "m": "반면에",
+     "ex": [
+      "The job pays well, but on the other hand, the hours are long.",
+      "그 일은 보수가 좋지만 반면에 근무 시간이 길어요."
+     ],
+     "u": "on the other hand"
+    },
+    {
+     "w": "for the time being",
+     "r": "고정 표현",
+     "m": "당분간",
+     "ex": [
+      "You can stay here for the time being.",
+      "당분간 여기에 머물러도 돼요."
+     ],
+     "u": "for the time being"
+    }
+   ]
+  },
+  {
+   "id": "ib1-4",
+   "grp": "B1 · 중급",
+   "title": "B1 · 일·학교",
+   "words": [
+    {
+     "w": "get the hang of",
+     "r": "관용구",
+     "m": "~의 요령을 터득하다",
+     "ex": [
+      "I'm finally getting the hang of this software.",
+      "이 소프트웨어의 요령을 드디어 익히고 있어요."
+     ],
+     "u": "getting the hang of"
+    },
+    {
+     "w": "make a living",
+     "r": "관용구",
+     "m": "생계를 꾸리다",
+     "ex": [
+      "He makes a living as a taxi driver.",
+      "그는 택시 운전사로 생계를 꾸려요."
+     ],
+     "u": "makes a living"
+    },
+    {
+     "w": "hand in",
+     "r": "구동사",
+     "m": "제출하다",
+     "ex": [
+      "Please hand in your essays by Friday.",
+      "금요일까지 에세이를 제출하세요."
+     ],
+     "u": "hand in"
+    },
+    {
+     "w": "take part in",
+     "r": "고정 표현",
+     "m": "~에 참가하다",
+     "ex": [
+      "Many students took part in the contest.",
+      "많은 학생이 대회에 참가했어요."
+     ],
+     "u": "took part in"
+    },
+    {
+     "w": "take place",
+     "r": "고정 표현",
+     "m": "열리다, 일어나다",
+     "ex": [
+      "The meeting will take place on Monday.",
+      "회의는 월요일에 열릴 거예요."
+     ],
+     "u": "take place"
+    },
+    {
+     "w": "meet a deadline",
+     "r": "고정 표현",
+     "m": "마감을 지키다",
+     "ex": [
+      "We worked all night to meet the deadline.",
+      "우리는 마감을 맞추려고 밤새 일했어요."
+     ],
+     "u": "meet the deadline"
+    },
+    {
+     "w": "work overtime",
+     "r": "고정 표현",
+     "m": "야근하다, 초과 근무하다",
+     "ex": [
+      "I had to work overtime again yesterday.",
+      "어제도 또 야근을 해야 했어요."
+     ],
+     "u": "work overtime"
+    },
+    {
+     "w": "take a day off",
+     "r": "고정 표현",
+     "m": "하루 쉬다",
+     "ex": [
+      "I'm going to take a day off next Friday.",
+      "다음 주 금요일에 하루 쉴 거예요."
+     ],
+     "u": "take a day off"
+    },
+    {
+     "w": "call in sick",
+     "r": "고정 표현",
+     "m": "전화로 병가를 내다",
+     "ex": [
+      "Tom called in sick this morning.",
+      "톰은 오늘 아침 병가를 냈어요."
+     ],
+     "u": "called in sick"
+    },
+    {
+     "w": "give a presentation",
+     "r": "고정 표현",
+     "m": "발표하다",
+     "ex": [
+      "She gave a presentation to the whole class.",
+      "그녀는 반 전체 앞에서 발표했어요."
+     ],
+     "u": "gave a presentation"
+    },
+    {
+     "w": "on business",
+     "r": "고정 표현",
+     "m": "업무로, 출장으로",
+     "ex": [
+      "My father is traveling on business.",
+      "아버지는 출장 중이세요."
+     ],
+     "u": "on business"
+    },
+    {
+     "w": "pass an exam",
+     "r": "고정 표현",
+     "m": "시험에 합격하다",
+     "ex": [
+      "I studied hard to pass the exam.",
+      "나는 시험에 합격하려고 열심히 공부했어요."
+     ],
+     "u": "pass the exam"
+    },
+    {
+     "w": "do one's best",
+     "r": "관용구",
+     "m": "최선을 다하다",
+     "ex": [
+      "I'll do my best to finish on time.",
+      "제시간에 끝내려고 최선을 다할게요."
+     ],
+     "u": "do my best"
+    },
+    {
+     "w": "make progress",
+     "r": "고정 표현",
+     "m": "진전을 보이다, 발전하다",
+     "ex": [
+      "You are making good progress in English.",
+      "당신은 영어가 많이 늘고 있어요."
+     ],
+     "u": "making good progress"
+    },
+    {
+     "w": "make an effort",
+     "r": "고정 표현",
+     "m": "노력하다",
+     "ex": [
+      "He made an effort to learn the language.",
+      "그는 그 언어를 배우려고 노력했어요."
+     ],
+     "u": "made an effort"
+    },
+    {
+     "w": "pay attention to",
+     "r": "고정 표현",
+     "m": "~에 주의를 기울이다",
+     "ex": [
+      "Please pay attention to the teacher.",
+      "선생님께 집중해 주세요."
+     ],
+     "u": "pay attention to"
+    },
+    {
+     "w": "take notes",
+     "r": "고정 표현",
+     "m": "필기하다, 메모하다",
+     "ex": [
+      "I take notes during every lecture.",
+      "나는 모든 강의 중에 필기를 해요."
+     ],
+     "u": "take notes"
+    },
+    {
+     "w": "cut class",
+     "r": "관용구",
+     "m": "수업을 빼먹다",
+     "ex": [
+      "He got in trouble for cutting class.",
+      "그는 수업을 빼먹어서 혼났어요."
+     ],
+     "u": "cutting class"
+    },
+    {
+     "w": "catch up on",
+     "r": "구동사",
+     "m": "밀린 것을 따라잡다",
+     "ex": [
+      "I need to catch up on my sleep.",
+      "밀린 잠을 자야 해요."
+     ],
+     "u": "catch up on"
+    },
+    {
+     "w": "be responsible for",
+     "r": "고정 표현",
+     "m": "~에 책임이 있다",
+     "ex": [
+      "Who is responsible for this project?",
+      "누가 이 프로젝트를 책임지고 있어요?"
+     ],
+     "u": "is responsible for"
+    },
+    {
+     "w": "fall behind",
+     "r": "구동사",
+     "m": "뒤처지다",
+     "ex": [
+      "He fell behind in his schoolwork.",
+      "그는 학업에서 뒤처졌어요."
+     ],
+     "u": "fell behind"
+    }
+   ]
+  },
+  {
+   "id": "ib1-5",
+   "grp": "B1 · 중급",
+   "title": "B1 · 감정·상태",
+   "words": [
+    {
+     "w": "over the moon",
+     "r": "관용구",
+     "m": "뛸 듯이 기뻐하는",
+     "ex": [
+      "She was over the moon about the news.",
+      "그녀는 그 소식에 뛸 듯이 기뻐했어요."
+     ],
+     "u": "over the moon"
+    },
+    {
+     "w": "under the weather",
+     "r": "관용구",
+     "m": "몸이 좋지 않은",
+     "ex": [
+      "I'm feeling a bit under the weather today.",
+      "오늘은 몸이 좀 안 좋아요."
+     ],
+     "u": "under the weather"
+    },
+    {
+     "w": "feel blue",
+     "r": "관용구",
+     "m": "우울하다",
+     "ex": [
+      "I always feel blue on rainy days.",
+      "나는 비 오는 날에는 늘 우울해요."
+     ],
+     "u": "feel blue"
+    },
+    {
+     "w": "in a good mood",
+     "r": "고정 표현",
+     "m": "기분이 좋은",
+     "ex": [
+      "He is in a good mood today.",
+      "그는 오늘 기분이 좋아요."
+     ],
+     "u": "in a good mood"
+    },
+    {
+     "w": "in a bad mood",
+     "r": "고정 표현",
+     "m": "기분이 나쁜",
+     "ex": [
+      "She was in a bad mood after the argument.",
+      "그녀는 말다툼 후 기분이 나빴어요."
+     ],
+     "u": "in a bad mood"
+    },
+    {
+     "w": "lose one's temper",
+     "r": "관용구",
+     "m": "화를 내다, 이성을 잃다",
+     "ex": [
+      "He lost his temper and shouted at us.",
+      "그는 화를 내며 우리에게 소리쳤어요."
+     ],
+     "u": "lost his temper"
+    },
+    {
+     "w": "get on one's nerves",
+     "r": "관용구",
+     "m": "~의 신경을 건드리다",
+     "ex": [
+      "That loud music is getting on my nerves.",
+      "저 시끄러운 음악이 신경에 거슬려요."
+     ],
+     "u": "getting on my nerves"
+    },
+    {
+     "w": "drive someone crazy",
+     "r": "관용구",
+     "m": "~를 미치게 하다",
+     "ex": [
+      "This noise is driving me crazy.",
+      "이 소음 때문에 미치겠어요."
+     ],
+     "u": "driving me crazy"
+    },
+    {
+     "w": "cry over spilt milk",
+     "r": "관용구",
+     "m": "이미 엎질러진 일을 후회하다",
+     "ex": [
+      "There's no use crying over spilt milk.",
+      "이미 엎질러진 물을 두고 후회해 봐야 소용없어요."
+     ],
+     "u": "crying over spilt milk"
+    },
+    {
+     "w": "look on the bright side",
+     "r": "관용구",
+     "m": "긍정적으로 보다",
+     "ex": [
+      "Try to look on the bright side.",
+      "긍정적인 면을 보려고 해 보세요."
+     ],
+     "u": "look on the bright side"
+    },
+    {
+     "w": "make fun of",
+     "r": "고정 표현",
+     "m": "놀리다, 조롱하다",
+     "ex": [
+      "Don't make fun of him.",
+      "그를 놀리지 마세요."
+     ],
+     "u": "make fun of"
+    },
+    {
+     "w": "get cold feet",
+     "r": "관용구",
+     "m": "겁이 나서 망설이다",
+     "ex": [
+      "He got cold feet before the wedding.",
+      "그는 결혼식 전에 겁이 나서 망설였어요."
+     ],
+     "u": "got cold feet"
+    },
+    {
+     "w": "on edge",
+     "r": "관용구",
+     "m": "초조한, 긴장한",
+     "ex": [
+      "I've been on edge all day.",
+      "나는 하루 종일 초조했어요."
+     ],
+     "u": "on edge"
+    },
+    {
+     "w": "fed up with",
+     "r": "관용구",
+     "m": "~에 질린, 넌더리 나는",
+     "ex": [
+      "I'm fed up with this cold weather.",
+      "이 추운 날씨에 질렸어요."
+     ],
+     "u": "fed up with"
+    },
+    {
+     "w": "sick of",
+     "r": "관용구",
+     "m": "~에 질린, 지긋지긋한",
+     "ex": [
+      "I'm sick of eating the same food every day.",
+      "매일 같은 음식을 먹는 게 지겨워요."
+     ],
+     "u": "sick of"
+    },
+    {
+     "w": "burst into tears",
+     "r": "관용구",
+     "m": "울음을 터뜨리다",
+     "ex": [
+      "The little girl burst into tears.",
+      "어린 소녀가 울음을 터뜨렸어요."
+     ],
+     "u": "burst into tears"
+    },
+    {
+     "w": "pull oneself together",
+     "r": "관용구",
+     "m": "마음을 가다듬다",
+     "ex": [
+      "He tried to pull himself together before the interview.",
+      "그는 면접 전에 마음을 가다듬으려고 했어요."
+     ],
+     "u": "pull himself together"
+    },
+    {
+     "w": "let off steam",
+     "r": "관용구",
+     "m": "쌓인 감정을 풀다",
+     "ex": [
+      "Running helps me let off steam.",
+      "달리기는 쌓인 스트레스를 푸는 데 도움이 돼요."
+     ],
+     "u": "let off steam"
+    },
+    {
+     "w": "have mixed feelings",
+     "r": "고정 표현",
+     "m": "복잡한 심경이다",
+     "ex": [
+      "I have mixed feelings about moving abroad.",
+      "해외로 이사하는 것에 대해 복잡한 심경이에요."
+     ],
+     "u": "have mixed feelings"
+    },
+    {
+     "w": "keep calm",
+     "r": "고정 표현",
+     "m": "침착함을 유지하다",
+     "ex": [
+      "It is important to keep calm in an emergency.",
+      "비상시에는 침착함을 유지하는 것이 중요해요."
+     ],
+     "u": "keep calm"
+    }
+   ]
+  },
+  {
+   "id": "ib1-6",
+   "grp": "B1 · 중급",
+   "title": "B1 · 관계·시간",
+   "words": [
+    {
+     "w": "keep in touch",
+     "r": "관용구",
+     "m": "연락하고 지내다",
+     "ex": [
+      "Let's keep in touch after graduation.",
+      "졸업 후에도 계속 연락하고 지내요."
+     ],
+     "u": "keep in touch"
+    },
+    {
+     "w": "lose touch with",
+     "r": "관용구",
+     "m": "~와 연락이 끊기다",
+     "ex": [
+      "I lost touch with my old classmates.",
+      "나는 옛 반 친구들과 연락이 끊겼어요."
+     ],
+     "u": "lost touch with"
+    },
+    {
+     "w": "fall in love with",
+     "r": "고정 표현",
+     "m": "~와 사랑에 빠지다",
+     "ex": [
+      "He fell in love with her at first sight.",
+      "그는 첫눈에 그녀와 사랑에 빠졌어요."
+     ],
+     "u": "fell in love with"
+    },
+    {
+     "w": "break up with",
+     "r": "구동사",
+     "m": "~와 헤어지다",
+     "ex": [
+      "She broke up with her boyfriend last month.",
+      "그녀는 지난달에 남자친구와 헤어졌어요."
+     ],
+     "u": "broke up with"
+    },
+    {
+     "w": "have a lot in common",
+     "r": "고정 표현",
+     "m": "공통점이 많다",
+     "ex": [
+      "We have a lot in common.",
+      "우리는 공통점이 많아요."
+     ],
+     "u": "have a lot in common"
+    },
+    {
+     "w": "see eye to eye",
+     "r": "관용구",
+     "m": "의견이 일치하다",
+     "ex": [
+      "My brother and I don't always see eye to eye.",
+      "형과 나는 항상 의견이 일치하지는 않아요."
+     ],
+     "u": "see eye to eye"
+    },
+    {
+     "w": "get to know",
+     "r": "고정 표현",
+     "m": "~와 알게 되다, 친해지다",
+     "ex": [
+      "I'd like to get to know my neighbors.",
+      "이웃들과 친해지고 싶어요."
+     ],
+     "u": "get to know"
+    },
+    {
+     "w": "ask out",
+     "r": "구동사",
+     "m": "데이트를 신청하다",
+     "ex": [
+      "He asked her out to dinner.",
+      "그는 그녀에게 저녁 데이트를 신청했어요."
+     ],
+     "u": "asked her out"
+    },
+    {
+     "w": "count on",
+     "r": "구동사",
+     "m": "~을 믿다, 의지하다",
+     "ex": [
+      "You can count on me.",
+      "저를 믿으셔도 돼요."
+     ],
+     "u": "count on"
+    },
+    {
+     "w": "get together",
+     "r": "구동사",
+     "m": "모이다, 만나다",
+     "ex": [
+      "Let's get together for lunch sometime.",
+      "언제 점심 먹으러 만나요."
+     ],
+     "u": "get together"
+    },
+    {
+     "w": "for ages",
+     "r": "관용구",
+     "m": "오랫동안",
+     "ex": [
+      "I haven't seen her for ages.",
+      "그녀를 오랫동안 못 봤어요."
+     ],
+     "u": "for ages"
+    },
+    {
+     "w": "in the long run",
+     "r": "관용구",
+     "m": "장기적으로 보면",
+     "ex": [
+      "Saving money will help you in the long run.",
+      "저축은 장기적으로 도움이 될 거예요."
+     ],
+     "u": "in the long run"
+    },
+    {
+     "w": "ahead of time",
+     "r": "고정 표현",
+     "m": "미리, 예정보다 일찍",
+     "ex": [
+      "Please send me the report ahead of time.",
+      "보고서를 미리 보내 주세요."
+     ],
+     "u": "ahead of time"
+    },
+    {
+     "w": "behind schedule",
+     "r": "고정 표현",
+     "m": "예정보다 늦은",
+     "ex": [
+      "The project is behind schedule.",
+      "그 프로젝트는 일정보다 늦어지고 있어요."
+     ],
+     "u": "behind schedule"
+    },
+    {
+     "w": "just in case",
+     "r": "고정 표현",
+     "m": "만일을 대비해서",
+     "ex": [
+      "Take an umbrella just in case.",
+      "만일을 대비해 우산을 가져가세요."
+     ],
+     "u": "just in case"
+    },
+    {
+     "w": "around the clock",
+     "r": "관용구",
+     "m": "24시간 내내",
+     "ex": [
+      "The hospital is open around the clock.",
+      "그 병원은 24시간 내내 열려 있어요."
+     ],
+     "u": "around the clock"
+    },
+    {
+     "w": "day by day",
+     "r": "고정 표현",
+     "m": "나날이, 하루하루",
+     "ex": [
+      "Her English is getting better day by day.",
+      "그녀의 영어는 나날이 좋아지고 있어요."
+     ],
+     "u": "day by day"
+    },
+    {
+     "w": "the other day",
+     "r": "고정 표현",
+     "m": "요전 날, 며칠 전에",
+     "ex": [
+      "I met your sister the other day.",
+      "요전 날 당신 여동생을 만났어요."
+     ],
+     "u": "the other day"
+    },
+    {
+     "w": "for good",
+     "r": "관용구",
+     "m": "영원히, 완전히",
+     "ex": [
+      "He left the country for good.",
+      "그는 영영 그 나라를 떠났어요."
+     ],
+     "u": "for good"
+    }
+   ]
+  },
+  {
+   "id": "ib2-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 (1)",
+   "words": [
+    {
+     "w": "carry out",
+     "r": "구동사",
+     "m": "수행하다, 실행하다",
+     "ex": [
+      "The team carried out a survey last month.",
+      "그 팀은 지난달에 설문 조사를 실시했어요."
+     ],
+     "u": "carried out"
+    },
+    {
+     "w": "look into",
+     "r": "구동사",
+     "m": "조사하다, 살펴보다",
+     "ex": [
+      "The police are looking into the case.",
+      "경찰이 그 사건을 조사하고 있어요."
+     ],
+     "u": "looking into"
+    },
+    {
+     "w": "come up with",
+     "r": "구동사",
+     "m": "(생각을) 떠올리다, 내놓다",
+     "ex": [
+      "She came up with a brilliant solution.",
+      "그녀는 훌륭한 해결책을 떠올렸어요."
+     ],
+     "u": "came up with"
+    },
+    {
+     "w": "fall apart",
+     "r": "구동사",
+     "m": "무너지다, 산산이 부서지다",
+     "ex": [
+      "Their plan fell apart at the last minute.",
+      "그들의 계획은 마지막 순간에 무산됐어요."
+     ],
+     "u": "fell apart"
+    },
+    {
+     "w": "make up for",
+     "r": "구동사",
+     "m": "만회하다, 보상하다",
+     "ex": [
+      "He worked extra hours to make up for his mistake.",
+      "그는 실수를 만회하려고 초과 근무를 했어요."
+     ],
+     "u": "make up for"
+    },
+    {
+     "w": "pull off",
+     "r": "구동사",
+     "m": "해내다, 성공시키다",
+     "ex": [
+      "Nobody thought they could pull it off, but they did.",
+      "아무도 그들이 해낼 거라 생각하지 않았지만 해냈어요."
+     ],
+     "u": "pull it off"
+    },
+    {
+     "w": "rule out",
+     "r": "구동사",
+     "m": "배제하다",
+     "ex": [
+      "Doctors have ruled out a serious illness.",
+      "의사들은 심각한 질병의 가능성을 배제했어요."
+     ],
+     "u": "ruled out"
+    }
+   ]
+  },
+  {
+   "id": "ib2-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 (2)",
+   "words": [
+    {
+     "w": "sort out",
+     "r": "구동사",
+     "m": "해결하다, 정리하다",
+     "ex": [
+      "We need to sort out this problem today.",
+      "우리는 오늘 이 문제를 해결해야 해요."
+     ],
+     "u": "sort out"
+    },
+    {
+     "w": "turn out",
+     "r": "구동사",
+     "m": "~로 판명되다, 결국 ~되다",
+     "ex": [
+      "The movie turned out to be much better than I expected.",
+      "그 영화는 기대보다 훨씬 좋은 것으로 드러났어요."
+     ],
+     "u": "turned out"
+    },
+    {
+     "w": "fill in for",
+     "r": "구동사",
+     "m": "~을 대신하다",
+     "ex": [
+      "Could you fill in for me on Monday?",
+      "월요일에 제 대신 근무해 줄 수 있나요?"
+     ],
+     "u": "fill in for"
+    },
+    {
+     "w": "get away with",
+     "r": "구동사",
+     "m": "벌을 받지 않고 넘어가다",
+     "ex": [
+      "He got away with cheating on the test.",
+      "그는 시험에서 부정행위를 하고도 무사히 넘어갔어요."
+     ],
+     "u": "got away with"
+    },
+    {
+     "w": "hold back",
+     "r": "구동사",
+     "m": "참다, 억제하다",
+     "ex": [
+      "She couldn't hold back her tears.",
+      "그녀는 눈물을 참을 수 없었어요."
+     ],
+     "u": "hold back"
+    },
+    {
+     "w": "look up to",
+     "r": "구동사",
+     "m": "존경하다",
+     "ex": [
+      "Many young players look up to him.",
+      "많은 젊은 선수들이 그를 존경해요."
+     ],
+     "u": "look up to"
+    },
+    {
+     "w": "look down on",
+     "r": "구동사",
+     "m": "깔보다, 얕보다",
+     "ex": [
+      "She never looks down on anyone.",
+      "그녀는 누구도 깔보지 않아요."
+     ],
+     "u": "looks down on"
+    },
+    {
+     "w": "stand out",
+     "r": "구동사",
+     "m": "눈에 띄다, 두드러지다",
+     "ex": [
+      "Her red coat made her stand out in the crowd.",
+      "빨간 코트 덕분에 그녀는 군중 속에서 눈에 띄었어요."
+     ],
+     "u": "stand out"
+    },
+    {
+     "w": "stand for",
+     "r": "구동사",
+     "m": "의미하다, 상징하다",
+     "ex": [
+      "What does this abbreviation stand for?",
+      "이 약어는 무엇을 의미하나요?"
+     ],
+     "u": "stand for"
+    },
+    {
+     "w": "take on",
+     "r": "구동사",
+     "m": "(일을) 맡다, 고용하다",
+     "ex": [
+      "I don't want to take on any more work.",
+      "저는 더 이상 일을 맡고 싶지 않아요."
+     ],
+     "u": "take on"
+    },
+    {
+     "w": "wear out",
+     "r": "구동사",
+     "m": "닳다, 지치게 하다",
+     "ex": [
+      "These shoes wore out after one year.",
+      "이 신발은 1년 만에 닳아 버렸어요."
+     ],
+     "u": "wore out"
+    },
+    {
+     "w": "step down",
+     "r": "구동사",
+     "m": "물러나다, 사임하다",
+     "ex": [
+      "The director will step down next year.",
+      "그 이사는 내년에 물러날 거예요."
+     ],
+     "u": "step down"
+    },
+    {
+     "w": "sum up",
+     "r": "구동사",
+     "m": "요약하다",
+     "ex": [
+      "Let me sum up the main points.",
+      "주요 요점을 요약해 볼게요."
+     ],
+     "u": "sum up"
+    }
+   ]
+  },
+  {
+   "id": "ib2-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 비즈니스·돈",
+   "words": [
+    {
+     "w": "in the red",
+     "r": "관용구",
+     "m": "적자인",
+     "ex": [
+      "The company has been in the red for three years.",
+      "그 회사는 3년째 적자예요."
+     ],
+     "u": "in the red"
+    },
+    {
+     "w": "in the black",
+     "r": "관용구",
+     "m": "흑자인",
+     "ex": [
+      "We finally got back in the black this quarter.",
+      "우리는 이번 분기에 마침내 흑자로 돌아섰어요."
+     ],
+     "u": "in the black"
+    },
+    {
+     "w": "break even",
+     "r": "관용구",
+     "m": "수지가 맞다, 본전이다",
+     "ex": [
+      "The shop only just broke even last year.",
+      "그 가게는 작년에 겨우 본전을 맞췄어요."
+     ],
+     "u": "broke even"
+    },
+    {
+     "w": "make ends meet",
+     "r": "관용구",
+     "m": "겨우 먹고살다",
+     "ex": [
+      "It's hard to make ends meet on a low salary.",
+      "낮은 월급으로 먹고살기는 힘들어요."
+     ],
+     "u": "make ends meet"
+    },
+    {
+     "w": "cost an arm and a leg",
+     "r": "관용구",
+     "m": "엄청나게 비싸다",
+     "ex": [
+      "The repairs cost an arm and a leg.",
+      "수리비가 엄청나게 비쌌어요."
+     ],
+     "u": "cost an arm and a leg"
+    },
+    {
+     "w": "on a tight budget",
+     "r": "고정 표현",
+     "m": "빠듯한 예산으로",
+     "ex": [
+      "We are traveling on a tight budget.",
+      "우리는 빠듯한 예산으로 여행하고 있어요."
+     ],
+     "u": "on a tight budget"
+    },
+    {
+     "w": "the bottom line",
+     "r": "관용구",
+     "m": "핵심, 최종 결과(수익)",
+     "ex": [
+      "The bottom line is that we need more customers.",
+      "핵심은 우리에게 더 많은 고객이 필요하다는 거예요."
+     ],
+     "u": "The bottom line"
+    },
+    {
+     "w": "cut corners",
+     "r": "관용구",
+     "m": "절차를 생략하다, 대충 하다",
+     "ex": [
+      "They cut corners to save money.",
+      "그들은 돈을 아끼려고 절차를 생략했어요."
+     ],
+     "u": "cut corners"
+    },
+    {
+     "w": "red tape",
+     "r": "관용구",
+     "m": "관료적 형식주의",
+     "ex": [
+      "Starting a business involves a lot of red tape.",
+      "사업을 시작하려면 번거로운 행정 절차가 많아요."
+     ],
+     "u": "red tape"
+    },
+    {
+     "w": "pull strings",
+     "r": "관용구",
+     "m": "연줄을 이용하다",
+     "ex": [
+      "He pulled strings to get her the job.",
+      "그는 연줄을 이용해 그녀에게 일자리를 구해 줬어요."
+     ],
+     "u": "pulled strings"
+    },
+    {
+     "w": "get the ball rolling",
+     "r": "관용구",
+     "m": "일을 시작하다",
+     "ex": [
+      "Let's get the ball rolling with a quick meeting.",
+      "짧은 회의로 일을 시작해 봅시다."
+     ],
+     "u": "get the ball rolling"
+    },
+    {
+     "w": "call it a day",
+     "r": "관용구",
+     "m": "하루 일을 마치다",
+     "ex": [
+      "It's late, so let's call it a day.",
+      "늦었으니 오늘은 여기까지 합시다."
+     ],
+     "u": "call it a day"
+    },
+    {
+     "w": "learn the ropes",
+     "r": "관용구",
+     "m": "요령을 익히다",
+     "ex": [
+      "It takes a few weeks to learn the ropes here.",
+      "여기서 요령을 익히려면 몇 주가 걸려요."
+     ],
+     "u": "learn the ropes"
+    },
+    {
+     "w": "go the extra mile",
+     "r": "관용구",
+     "m": "한층 더 노력하다",
+     "ex": [
+      "She always goes the extra mile for her clients.",
+      "그녀는 항상 고객을 위해 한층 더 노력해요."
+     ],
+     "u": "goes the extra mile"
+    },
+    {
+     "w": "think outside the box",
+     "r": "관용구",
+     "m": "틀에서 벗어나 생각하다",
+     "ex": [
+      "We need to think outside the box to solve this.",
+      "이걸 해결하려면 틀에서 벗어나 생각해야 해요."
+     ],
+     "u": "think outside the box"
+    },
+    {
+     "w": "ahead of schedule",
+     "r": "고정 표현",
+     "m": "일정보다 앞선",
+     "ex": [
+      "We finished the work ahead of schedule.",
+      "우리는 일정보다 일찍 작업을 끝냈어요."
+     ],
+     "u": "ahead of schedule"
+    },
+    {
+     "w": "on behalf of",
+     "r": "고정 표현",
+     "m": "~을 대표하여",
+     "ex": [
+      "I'm writing on behalf of the whole team.",
+      "팀 전체를 대표해서 글을 씁니다."
+     ],
+     "u": "on behalf of"
+    },
+    {
+     "w": "keep track of",
+     "r": "고정 표현",
+     "m": "~을 계속 파악하다",
+     "ex": [
+      "It's hard to keep track of every expense.",
+      "모든 지출을 계속 파악하기는 어려워요."
+     ],
+     "u": "keep track of"
+    },
+    {
+     "w": "take advantage of",
+     "r": "고정 표현",
+     "m": "~을 이용하다, 활용하다",
+     "ex": [
+      "You should take advantage of this offer.",
+      "이 혜택을 활용하시는 게 좋아요."
+     ],
+     "u": "take advantage of"
+    },
+    {
+     "w": "a win-win situation",
+     "r": "고정 표현",
+     "m": "모두에게 이득인 상황",
+     "ex": [
+      "The deal is a win-win situation for both sides.",
+      "그 거래는 양측 모두에게 이득이 되는 상황이에요."
+     ],
+     "u": "a win-win situation"
+    }
+   ]
+  },
+  {
+   "id": "ib2-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 의견·논쟁",
+   "words": [
+    {
+     "w": "the tip of the iceberg",
+     "r": "관용구",
+     "m": "빙산의 일각",
+     "ex": [
+      "These complaints are just the tip of the iceberg.",
+      "이 불만들은 빙산의 일각일 뿐이에요."
+     ],
+     "u": "the tip of the iceberg"
+    },
+    {
+     "w": "beat around the bush",
+     "r": "관용구",
+     "m": "돌려 말하다",
+     "ex": [
+      "Stop beating around the bush and tell me the truth.",
+      "돌려 말하지 말고 사실대로 말해 주세요."
+     ],
+     "u": "beating around the bush"
+    },
+    {
+     "w": "hit the nail on the head",
+     "r": "관용구",
+     "m": "정확히 핵심을 짚다",
+     "ex": [
+      "You hit the nail on the head with that comment.",
+      "그 말씀이 정확히 핵심을 짚었어요."
+     ],
+     "u": "hit the nail on the head"
+    },
+    {
+     "w": "agree to disagree",
+     "r": "관용구",
+     "m": "서로 의견 차이를 인정하다",
+     "ex": [
+      "We agreed to disagree and moved on.",
+      "우리는 서로 의견이 다름을 인정하고 넘어갔어요."
+     ],
+     "u": "agreed to disagree"
+    },
+    {
+     "w": "play devil's advocate",
+     "r": "관용구",
+     "m": "일부러 반대 입장을 취하다",
+     "ex": [
+      "Let me play devil's advocate for a moment.",
+      "잠깐 일부러 반대 입장에서 말해 볼게요."
+     ],
+     "u": "play devil's advocate"
+    },
+    {
+     "w": "take with a grain of salt",
+     "r": "관용구",
+     "m": "에누리해서 듣다",
+     "ex": [
+      "You should take his stories with a grain of salt.",
+      "그의 이야기는 에누리해서 들어야 해요."
+     ],
+     "u": "take his stories with a grain of salt"
+    },
+    {
+     "w": "in a nutshell",
+     "r": "관용구",
+     "m": "간단히 말해서",
+     "ex": [
+      "In a nutshell, the plan failed.",
+      "간단히 말해서 그 계획은 실패했어요."
+     ],
+     "u": "In a nutshell"
+    },
+    {
+     "w": "speak one's mind",
+     "r": "관용구",
+     "m": "솔직하게 말하다",
+     "ex": [
+      "She is not afraid to speak her mind.",
+      "그녀는 솔직하게 말하기를 두려워하지 않아요."
+     ],
+     "u": "speak her mind"
+    },
+    {
+     "w": "stick to one's guns",
+     "r": "관용구",
+     "m": "입장을 굽히지 않다",
+     "ex": [
+      "He stuck to his guns despite the criticism.",
+      "그는 비판에도 입장을 굽히지 않았어요."
+     ],
+     "u": "stuck to his guns"
+    },
+    {
+     "w": "split hairs",
+     "r": "관용구",
+     "m": "사소한 것을 따지다",
+     "ex": [
+      "Let's not split hairs over a few dollars.",
+      "몇 달러 가지고 시시콜콜 따지지 맙시다."
+     ],
+     "u": "split hairs"
+    },
+    {
+     "w": "jump to conclusions",
+     "r": "관용구",
+     "m": "성급하게 결론짓다",
+     "ex": [
+      "Don't jump to conclusions before you hear the facts.",
+      "사실을 듣기 전에 성급하게 결론 내리지 마세요."
+     ],
+     "u": "jump to conclusions"
+    },
+    {
+     "w": "on the same page",
+     "r": "관용구",
+     "m": "같은 생각인, 의견이 일치하는",
+     "ex": [
+      "We need to make sure everyone is on the same page.",
+      "모두가 같은 생각인지 확인해야 해요."
+     ],
+     "u": "on the same page"
+    },
+    {
+     "w": "put it bluntly",
+     "r": "관용구",
+     "m": "솔직히 말하면",
+     "ex": [
+      "To put it bluntly, the idea won't work.",
+      "솔직히 말하면 그 아이디어는 통하지 않을 거예요."
+     ],
+     "u": "put it bluntly"
+    },
+    {
+     "w": "for the sake of argument",
+     "r": "고정 표현",
+     "m": "논의를 위해 가정하여",
+     "ex": [
+      "For the sake of argument, let's say you are right.",
+      "논의를 위해 당신이 옳다고 가정해 봅시다."
+     ],
+     "u": "For the sake of argument"
+    },
+    {
+     "w": "miss the point",
+     "r": "관용구",
+     "m": "요점을 놓치다",
+     "ex": [
+      "I think you are missing the point of my question.",
+      "제 질문의 요점을 놓치고 계신 것 같아요."
+     ],
+     "u": "missing the point"
+    },
+    {
+     "w": "make a case for",
+     "r": "관용구",
+     "m": "~을 위해 주장하다",
+     "ex": [
+      "She made a strong case for a four-day work week.",
+      "그녀는 주 4일 근무제를 강하게 주장했어요."
+     ],
+     "u": "made a strong case for"
+    },
+    {
+     "w": "turn a blind eye",
+     "r": "관용구",
+     "m": "눈감아 주다",
+     "ex": [
+      "The manager turned a blind eye to the mistakes.",
+      "관리자는 그 실수들을 눈감아 줬어요."
+     ],
+     "u": "turned a blind eye"
+    },
+    {
+     "w": "draw a conclusion",
+     "r": "고정 표현",
+     "m": "결론을 내리다",
+     "ex": [
+      "It is too early to draw a conclusion from the data.",
+      "그 자료로 결론을 내리기에는 아직 일러요."
+     ],
+     "u": "draw a conclusion"
+    },
+    {
+     "w": "in favor of",
+     "r": "고정 표현",
+     "m": "~에 찬성하여",
+     "ex": [
+      "Most people voted in favor of the change.",
+      "대부분의 사람이 그 변경에 찬성표를 던졌어요."
+     ],
+     "u": "in favor of"
+    },
+    {
+     "w": "by and large",
+     "r": "고정 표현",
+     "m": "대체로",
+     "ex": [
+      "By and large, the event was a success.",
+      "대체로 그 행사는 성공적이었어요."
+     ],
+     "u": "By and large"
+    },
+    {
+     "w": "as far as I'm concerned",
+     "r": "고정 표현",
+     "m": "내 생각에는",
+     "ex": [
+      "As far as I'm concerned, the matter is closed.",
+      "제 생각에는 그 문제는 끝났어요."
+     ],
+     "u": "As far as I'm concerned"
+    }
+   ]
+  },
+  {
+   "id": "ib2-5",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 감정·성격",
+   "words": [
+    {
+     "w": "on cloud nine",
+     "r": "관용구",
+     "m": "매우 행복한",
+     "ex": [
+      "She has been on cloud nine since the wedding.",
+      "그녀는 결혼식 이후로 매우 행복해해요."
+     ],
+     "u": "on cloud nine"
+    },
+    {
+     "w": "down in the dumps",
+     "r": "관용구",
+     "m": "우울한, 기운 없는",
+     "ex": [
+      "He's been down in the dumps since he lost his job.",
+      "그는 실직한 이후로 우울해해요."
+     ],
+     "u": "down in the dumps"
+    },
+    {
+     "w": "keep one's cool",
+     "r": "관용구",
+     "m": "침착함을 유지하다",
+     "ex": [
+      "She kept her cool during the emergency.",
+      "그녀는 비상 상황에서도 침착함을 유지했어요."
+     ],
+     "u": "kept her cool"
+    },
+    {
+     "w": "bite the bullet",
+     "r": "관용구",
+     "m": "이를 악물고 해내다",
+     "ex": [
+      "I had to bite the bullet and apologize.",
+      "저는 이를 악물고 사과해야 했어요."
+     ],
+     "u": "bite the bullet"
+    },
+    {
+     "w": "face the music",
+     "r": "관용구",
+     "m": "결과를 받아들이다, 책임지다",
+     "ex": [
+      "He broke the window and had to face the music.",
+      "그는 창문을 깨서 책임을 져야 했어요."
+     ],
+     "u": "face the music"
+    },
+    {
+     "w": "the last straw",
+     "r": "관용구",
+     "m": "참을 수 있는 한계를 넘게 하는 일",
+     "ex": [
+      "Being late again was the last straw for his boss.",
+      "또 지각한 것이 상사에게는 참을 수 있는 한계를 넘는 일이었어요."
+     ],
+     "u": "the last straw"
+    },
+    {
+     "w": "a blessing in disguise",
+     "r": "관용구",
+     "m": "불행인 줄 알았던 행운",
+     "ex": [
+      "Losing that job was a blessing in disguise.",
+      "그 직장을 잃은 것이 불행 중 다행이었어요."
+     ],
+     "u": "a blessing in disguise"
+    },
+    {
+     "w": "have a soft spot for",
+     "r": "관용구",
+     "m": "~에게 약하다, ~을 특별히 좋아하다",
+     "ex": [
+      "I have a soft spot for old movies.",
+      "저는 옛날 영화를 특별히 좋아해요."
+     ],
+     "u": "have a soft spot for"
+    },
+    {
+     "w": "drive someone up the wall",
+     "r": "관용구",
+     "m": "~을 몹시 짜증 나게 하다",
+     "ex": [
+      "The noise from upstairs drives me up the wall.",
+      "위층에서 나는 소음이 저를 몹시 짜증 나게 해요."
+     ],
+     "u": "drives me up the wall"
+    },
+    {
+     "w": "be fed up with",
+     "r": "고정 표현",
+     "m": "~에 질리다, 지긋지긋하다",
+     "ex": [
+      "I'm fed up with the long commute.",
+      "긴 출퇴근 시간에 진절머리가 나요."
+     ],
+     "u": "fed up with"
+    },
+    {
+     "w": "take it to heart",
+     "r": "관용구",
+     "m": "마음에 깊이 새기다, 심각하게 받아들이다",
+     "ex": [
+      "Don't take his comments to heart.",
+      "그의 말을 마음에 담아 두지 마세요."
+     ],
+     "u": "take his comments to heart"
+    },
+    {
+     "w": "keep one's chin up",
+     "r": "관용구",
+     "m": "기운을 내다, 낙담하지 않다",
+     "ex": [
+      "Keep your chin up, things will get better.",
+      "기운 내세요, 상황은 나아질 거예요."
+     ],
+     "u": "Keep your chin up"
+    },
+    {
+     "w": "wear one's heart on one's sleeve",
+     "r": "관용구",
+     "m": "감정을 숨김없이 드러내다",
+     "ex": [
+      "He wears his heart on his sleeve.",
+      "그는 감정을 숨김없이 드러내요."
+     ],
+     "u": "wears his heart on his sleeve"
+    }
+   ]
+  },
+  {
+   "id": "ib2-6",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 정도·상황",
+   "words": [
+    {
+     "w": "on the spot",
+     "r": "관용구",
+     "m": "즉석에서, 현장에서",
+     "ex": [
+      "She was offered the job on the spot.",
+      "그녀는 그 자리에서 바로 일자리를 제안받았어요."
+     ],
+     "u": "on the spot"
+    },
+    {
+     "w": "get the hang of it",
+     "r": "관용구",
+     "m": "요령을 터득하다",
+     "ex": [
+      "It was hard at first, but I got the hang of it.",
+      "처음엔 어려웠지만 요령을 터득했어요."
+     ],
+     "u": "got the hang of it"
+    },
+    {
+     "w": "out of the blue",
+     "r": "관용구",
+     "m": "갑자기, 뜬금없이",
+     "ex": [
+      "He called me out of the blue yesterday.",
+      "그가 어제 갑자기 저에게 전화했어요."
+     ],
+     "u": "out of the blue"
+    },
+    {
+     "w": "once in a blue moon",
+     "r": "관용구",
+     "m": "아주 드물게",
+     "ex": [
+      "We eat out only once in a blue moon.",
+      "우리는 아주 드물게 외식해요."
+     ],
+     "u": "once in a blue moon"
+    },
+    {
+     "w": "by far",
+     "r": "고정 표현",
+     "m": "단연코, 훨씬",
+     "ex": [
+      "This is by far the best meal I've had.",
+      "이건 제가 먹어 본 중 단연 최고의 식사예요."
+     ],
+     "u": "by far"
+    },
+    {
+     "w": "to a large extent",
+     "r": "고정 표현",
+     "m": "대부분, 상당 부분",
+     "ex": [
+      "Success depends to a large extent on hard work.",
+      "성공은 상당 부분 노력에 달려 있어요."
+     ],
+     "u": "to a large extent"
+    },
+    {
+     "w": "to some extent",
+     "r": "고정 표현",
+     "m": "어느 정도는",
+     "ex": [
+      "To some extent, you are right.",
+      "어느 정도는 당신 말이 맞아요."
+     ],
+     "u": "To some extent"
+    },
+    {
+     "w": "more or less",
+     "r": "고정 표현",
+     "m": "거의, 대략",
+     "ex": [
+      "The report is more or less finished.",
+      "보고서는 거의 끝났어요."
+     ],
+     "u": "more or less"
+    },
+    {
+     "w": "in the nick of time",
+     "r": "관용구",
+     "m": "아슬아슬하게 제때",
+     "ex": [
+      "We arrived at the station in the nick of time.",
+      "우리는 아슬아슬하게 제때 역에 도착했어요."
+     ],
+     "u": "in the nick of time"
+    },
+    {
+     "w": "at stake",
+     "r": "고정 표현",
+     "m": "걸려 있는, 위태로운",
+     "ex": [
+      "A lot of money is at stake in this deal.",
+      "이 거래에는 많은 돈이 걸려 있어요."
+     ],
+     "u": "at stake"
+    },
+    {
+     "w": "out of control",
+     "r": "고정 표현",
+     "m": "통제 불능인",
+     "ex": [
+      "The fire got out of control quickly.",
+      "불길은 순식간에 통제 불능이 됐어요."
+     ],
+     "u": "out of control"
+    },
+    {
+     "w": "on the verge of",
+     "r": "고정 표현",
+     "m": "막 ~하려는 참인",
+     "ex": [
+      "The company is on the verge of collapse.",
+      "그 회사는 붕괴 직전이에요."
+     ],
+     "u": "on the verge of"
+    },
+    {
+     "w": "on the brink of",
+     "r": "고정 표현",
+     "m": "~의 직전인",
+     "ex": [
+      "The two countries were on the brink of war.",
+      "두 나라는 전쟁 직전이었어요."
+     ],
+     "u": "on the brink of"
+    },
+    {
+     "w": "from scratch",
+     "r": "고정 표현",
+     "m": "처음부터, 맨땅에서",
+     "ex": [
+      "She built the business from scratch.",
+      "그녀는 맨땅에서 그 사업을 일궜어요."
+     ],
+     "u": "from scratch"
+    },
+    {
+     "w": "off the top of one's head",
+     "r": "관용구",
+     "m": "즉흥적으로, 얼핏 생각하기에",
+     "ex": [
+      "I can't give you the exact figure off the top of my head.",
+      "정확한 수치는 지금 바로 말씀드리기 어려워요."
+     ],
+     "u": "off the top of my head"
+    },
+    {
+     "w": "at all costs",
+     "r": "고정 표현",
+     "m": "어떤 대가를 치르더라도",
+     "ex": [
+      "We must avoid a delay at all costs.",
+      "우리는 무슨 일이 있어도 지연을 피해야 해요."
+     ],
+     "u": "at all costs"
+    },
+    {
+     "w": "far from",
+     "r": "고정 표현",
+     "m": "전혀 ~이 아닌",
+     "ex": [
+      "The task is far from easy.",
+      "그 일은 결코 쉽지 않아요."
+     ],
+     "u": "far from"
+    },
+    {
+     "w": "the other way around",
+     "r": "고정 표현",
+     "m": "반대로",
+     "ex": [
+      "I didn't follow him; it was the other way around.",
+      "제가 그를 따라간 게 아니라 반대였어요."
+     ],
+     "u": "the other way around"
+    },
+    {
+     "w": "all in all",
+     "r": "고정 표현",
+     "m": "전체적으로 보아",
+     "ex": [
+      "All in all, it was a pleasant trip.",
+      "전체적으로 즐거운 여행이었어요."
+     ],
+     "u": "All in all"
+    },
+    {
+     "w": "a matter of time",
+     "r": "고정 표현",
+     "m": "시간문제",
+     "ex": [
+      "It's only a matter of time before he finds out.",
+      "그가 알게 되는 건 시간문제예요."
+     ],
+     "u": "a matter of time"
+    },
+    {
+     "w": "in the middle of nowhere",
+     "r": "관용구",
+     "m": "외딴 곳에",
+     "ex": [
+      "Their house is in the middle of nowhere.",
+      "그들의 집은 외딴 곳에 있어요."
+     ],
+     "u": "in the middle of nowhere"
+    },
+    {
+     "w": "no matter what",
+     "r": "고정 표현",
+     "m": "무슨 일이 있어도",
+     "ex": [
+      "I will support you no matter what.",
+      "무슨 일이 있어도 당신을 지지할게요."
+     ],
+     "u": "no matter what"
+    },
+    {
+     "w": "at the end of one's rope",
+     "r": "관용구",
+     "m": "한계에 다다른",
+     "ex": [
+      "After weeks of stress, she was at the end of her rope.",
+      "몇 주간의 스트레스로 그녀는 한계에 다다랐어요."
+     ],
+     "u": "at the end of her rope"
+    }
+   ]
+  }
+ ]
+}

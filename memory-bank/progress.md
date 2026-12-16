@@ -8,3 +8,4 @@
 - 완료: 일본어 부사 단어장(japanese-adverbs-words.html, 9섹션 183개, 데이터 data/ja-adverbs.json). 뜻·예문 AI 작성(사전 미대조, credit 에 명시), 악센트·어원 없음, exw 적용. 검증: check_vocab 0건, 밑줄 누락 0, 헤드리스 Chrome 에서 카드 183개·콘솔 오류 없음(체크 동작·모바일·음성은 미검증).
 - 완료: 영어 CEFR A1~B2 단어장(english-cefr-words.html, 2062개: A1 460/A2 558/B1 520/B2 524, 109섹션, 데이터 data/en-cefr.json). 공식 목록이 없어 레벨은 AI 분류(Oxford 3000 등 참고, 미대조). r=품사(한글), 🔊은 w(영어)를 읽음(make_vocab.py 가 lang en/zh 로 분기), 대문자·활용형은 u 에 정확히 기입.
 - 완료: 단어장 툴바에 '이모지 숨기기' 토글(`data-vact=emo`, body.noemo, localStorage `vocab-noemo:경로`) 추가, 일본어 3종·중국어 단어장 재생성. 브라우저 실제 클릭 동작은 미검증.
+- 완료: 영어 숙어 CEFR A1~B2 단어장(english-idioms-words.html, 350개: A1 60/A2 93/B1 100/B2 97, 20섹션, 데이터 data/en-idioms.json). 레벨별 에이전트 4개로 작성(442개) 후 레벨 간 중복 92개 제거. 레벨·뜻·예문 AI 작성·사전 미대조. 검증: check_vocab 0건, 밑줄 누락 0 (브라우저 동작·음성 미검증). 스킬 `.claude/skills/english-vocab-guide` 추가.
