@@ -4,6 +4,8 @@
 - `visual-html-guide`: SKILL.md, template.html(CSS·JS·사이드바·다크모드 고정), svg-patterns.md(SVG 조합), ai-prompt-patterns.md(섹션 끝 `.ai` 박스). 가이드 = 섹션마다 그림 1개 이상 + AI 프롬프트 박스, 파일명 `<주제>-guide.html`.
 - `vocab-html-guide`: SKILL.md, make_vocab.py(JSON→HTML), check_vocab.py(검증), enrich_vocab.py(악센트·어원), vocab.css/js, loan_origin_extra.json(외래어 원어 수동 매핑), data/(원본 JSON 3종). 단어장은 visual 템플릿 위에 얹되 AI 박스는 없음.
 
+- `english-vocab-guide`: 영어(CEFR 단어·숙어) 전용 데이터 규칙·절차. 생성은 vocab-html-guide 스크립트 사용.
+
 ## 단어장 파이프라인
 병렬 에이전트가 JSON 작성(중복 방지: 제외 목록·가나 행 분할) → `check_vocab.py` → `enrich_vocab.py`(a 악센트, k 어종, et 어원) → `make_vocab.py` → 헤드리스 Chrome 검증.
 JSON 필드: w(표기) r(읽기) m(뜻) ex([원문, 번역]) u(예문 속 활용형, 밑줄용) a k et. 섹션: id/title/grp/intro/words.
