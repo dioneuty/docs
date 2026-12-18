@@ -163,6 +163,7 @@ main section{scroll-margin-top:72px}
 .vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
 .vocab input.memcb{accent-color:#16a34a}
 .hidemem .vocab .w.mem{display:none}
+.hideun .vocab .w:not(.mem){display:none}
 .vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
 .vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
 .vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
@@ -330,7 +331,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   <div class="vtool" data-lang="en-US">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
-    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
     <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="3" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="4" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="5" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="6" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="7" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="8" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="9" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="10" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="11" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="12" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="13" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="14" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="15" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="16" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="17" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="18" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="19" aria-pressed="false">▾ B2 · 중상급</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
@@ -899,7 +900,7 @@ document.addEventListener('click',function(e){
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
     if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r)setEx(false)}
     if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
-    if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
+    if(a==='hidemem'||a==='hideun'){var o=a==='hidemem'?'hideun':'hidemem';var h=b.getAttribute('aria-pressed')!=='true';document.body.classList.toggle(a,h);document.body.classList.remove(o);[].forEach.call(document.querySelectorAll('[data-vact=hidemem],[data-vact=hideun]'),function(x){x.setAttribute('aria-pressed',document.body.classList.contains(x.dataset.vact))})}
     if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });

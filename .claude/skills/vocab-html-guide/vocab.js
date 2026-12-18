@@ -54,7 +54,7 @@
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
     if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r)setEx(false)}
     if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
-    if(a==='hidemem'){var h=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',h);document.body.classList.toggle('hidemem',h)}
+    if(a==='hidemem'||a==='hideun'){var o=a==='hidemem'?'hideun':'hidemem';var h=b.getAttribute('aria-pressed')!=='true';document.body.classList.toggle(a,h);document.body.classList.remove(o);[].forEach.call(document.querySelectorAll('[data-vact=hidemem],[data-vact=hideun]'),function(x){x.setAttribute('aria-pressed',document.body.classList.contains(x.dataset.vact))})}
     if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });

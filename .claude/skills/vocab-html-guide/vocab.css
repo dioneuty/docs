@@ -33,6 +33,7 @@ main section{scroll-margin-top:72px}
 .vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
 .vocab input.memcb{accent-color:#16a34a}
 .hidemem .vocab .w.mem{display:none}
+.hideun .vocab .w:not(.mem){display:none}
 .vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
 .vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
 .vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
