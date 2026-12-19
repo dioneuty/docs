@@ -75,6 +75,8 @@ def main(data,out):
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
             if w.get('k') or w.get('et'):
                 et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
+            nu=f'<div class="nu"><span class="nul">뉘앙스</span>{E(w["nu"])}</div>' if w.get('nu') else ''
+            et+=nu
             n+=1
             cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
             lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
@@ -83,6 +85,9 @@ def main(data,out):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'
     elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
+    if any(w.get('nu') for s in d['sections'] for w in s['words']):
+        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">',1)
+        body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
     if fb:
         tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>\n    <span class="vsay-msg"',1)
