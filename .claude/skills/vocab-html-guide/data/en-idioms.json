@@ -25,7 +25,8 @@
       "I get up at seven every day.",
       "나는 매일 7시에 일어나요."
      ],
-     "u": "get up"
+     "u": "get up",
+     "nu": "잠자리에서 몸을 일으키는 동작이다. wake up은 눈을 뜨는 것이고 get up은 실제로 침대에서 나오는 것이라 둘이 다르다."
     },
     {
      "w": "wake up",
@@ -35,7 +36,8 @@
       "I wake up at six.",
       "나는 6시에 잠에서 깨요."
      ],
-     "u": "wake up"
+     "u": "wake up",
+     "nu": "눈을 뜨고 잠이 깨는 순간을 말한다. 침대에서 나오는 get up과 구별하며, 남을 깨울 때는 wake her up처럼 목적어를 사이에 넣는다."
     },
     {
      "w": "sit down",
@@ -45,7 +47,8 @@
       "Please sit down here.",
       "여기에 앉으세요."
      ],
-     "u": "sit down"
+     "u": "sit down",
+     "nu": "서 있다가 앉는 동작에 쓴다. 이미 앉아 있는 상태는 be seated나 sit이고, sit down은 '앉는 순간'의 동작이라는 점이 다르다."
     },
     {
      "w": "stand up",
@@ -55,7 +58,8 @@
       "Stand up, please.",
       "일어서 주세요."
      ],
-     "u": "Stand up"
+     "u": "Stand up",
+     "nu": "앉았다가 일어서는 동작이다. 잠자리에서 일어나는 get up과 달리 몸을 세워 서는 것만 가리키며, 명령문으로 자주 쓴다."
     },
     {
      "w": "put on",
@@ -65,7 +69,8 @@
       "She puts on her coat.",
       "그녀는 코트를 입어요."
      ],
-     "u": "puts on"
+     "u": "puts on",
+     "nu": "옷·모자·안경·신발 등 몸에 걸치는 거의 모든 것에 쓰는 '입다·쓰다·신다'의 통합 표현이다. 입고 있는 상태는 wear이고 put on은 입는 동작이다."
     },
     {
      "w": "take off",
@@ -75,7 +80,8 @@
       "He takes off his shoes.",
       "그는 신발을 벗어요."
      ],
-     "u": "takes off"
+     "u": "takes off",
+     "nu": "put on의 반대로, 옷·신발·모자를 벗는 동작이다. 대명사 목적어는 take them off처럼 사이에 넣는다. 비행기가 이륙하다는 뜻도 있다."
     },
     {
      "w": "turn on",
@@ -85,7 +91,8 @@
       "Please turn on the light.",
       "불을 켜 주세요."
      ],
-     "u": "turn on"
+     "u": "turn on",
+     "nu": "전등·TV·기계 등을 켤 때 쓴다. 스위치나 버튼을 돌리거나 눌러 작동시키는 느낌이며, 수도나 가스를 틀 때도 쓴다. 반대는 turn off이다."
     },
     {
      "w": "turn off",
@@ -95,7 +102,8 @@
       "Turn off the TV, please.",
       "TV를 꺼 주세요."
      ],
-     "u": "Turn off"
+     "u": "Turn off",
+     "nu": "전등·TV·수도·기계를 끄거나 잠글 때 쓴다. turn on의 반대이며, 목적어가 대명사면 turn it off처럼 사이에 넣는다."
     },
     {
      "w": "come in",
@@ -105,7 +113,8 @@
       "Please come in.",
       "들어오세요."
      ],
-     "u": "come in"
+     "u": "come in",
+     "nu": "밖에서 안으로 들어올 때 쓰며, 손님을 맞을 때 'Come in!'이라고 한다. 말하는 사람이 안쪽에 있는 시점이고, 가는 쪽 시점은 go in이다."
     },
     {
      "w": "go out",
@@ -115,7 +124,8 @@
       "We go out on Sundays.",
       "우리는 일요일마다 외출해요."
      ],
-     "u": "go out"
+     "u": "go out",
+     "nu": "집이나 건물 밖으로 나가 놀거나 볼일을 보는 외출을 뜻한다. 데이트나 외식을 하러 나갈 때도 자주 쓰고, go out with는 '사귀다'라는 뜻도 된다."
     },
     {
      "w": "come back",
@@ -125,7 +135,8 @@
       "I come back at five.",
       "나는 5시에 돌아와요."
      ],
-     "u": "come back"
+     "u": "come back",
+     "nu": "말하는 사람이 있는 곳이나 원래 있던 곳으로 되돌아올 때 쓴다. 시점이 '오는 쪽'이라 go back과 구별하고, 장소는 come back to로 붙인다."
     },
     {
      "w": "go back",
@@ -135,7 +146,8 @@
       "I go back home at night.",
       "나는 밤에 집으로 돌아가요."
      ],
-     "u": "go back"
+     "u": "go back",
+     "nu": "원래 있던 곳이나 이전 장소로 되돌아갈 때 쓴다. 'go back to school'처럼 to를 붙이며, 가는 쪽 시점이라 come back과 구별한다."
     },
     {
      "w": "look for",
@@ -145,7 +157,8 @@
       "I look for my keys.",
       "나는 내 열쇠를 찾아요."
      ],
-     "u": "look for"
+     "u": "look for",
+     "nu": "잃어버렸거나 필요한 것을 찾아 나서는 과정을 말한다. 찾아낸다는 결과는 find이고 look for는 '찾는 중'이다. look for a job처럼 구직에도 쓴다."
     },
     {
      "w": "pick up",
@@ -155,7 +168,8 @@
       "I pick up my son at school.",
       "나는 학교에서 아들을 데려와요."
      ],
-     "u": "pick up"
+     "u": "pick up",
+     "nu": "바닥의 물건을 집어 들거나 사람을 차로 데리러 갈 때 쓴다. 예문처럼 학교·역에서 사람을 태우는 상황에 자주 나오며, 반대는 drop off이다."
     },
     {
      "w": "get on",
@@ -165,7 +179,8 @@
       "He gets on the bus.",
       "그는 버스에 타요."
      ],
-     "u": "gets on"
+     "u": "gets on",
+     "nu": "버스·기차·비행기·배처럼 몸을 펴고 탈 수 있는 큰 탈것에 쓴다. 승용차나 택시는 get in으로 구별하고, 반대는 get off이다."
     },
     {
      "w": "get off",
@@ -175,7 +190,8 @@
       "She gets off the bus here.",
       "그녀는 여기서 버스에서 내려요."
      ],
-     "u": "gets off"
+     "u": "gets off",
+     "nu": "버스·기차·비행기에서 내릴 때 쓴다. 승용차·택시에서 내릴 때는 get out of를 쓰고, 탈 때는 get on이라 짝으로 외운다."
     },
     {
      "w": "clean up",
@@ -185,7 +201,8 @@
       "Let's clean up the room.",
       "방을 청소하자."
      ],
-     "u": "clean up"
+     "u": "clean up",
+     "nu": "어질러진 방이나 장소를 깨끗이 치우고 정돈하는 표현이다. 단순한 clean보다 '다 치워 말끔하게 한다'는 마무리의 느낌이 강하다."
     },
     {
      "w": "get home",
@@ -195,7 +212,8 @@
       "I get home at six.",
       "나는 6시에 집에 도착해요."
      ],
-     "u": "get home"
+     "u": "get home",
+     "nu": "집에 도착하는 순간을 말한다. get home에는 to가 필요 없다는 점이 중요하다. home이 부사로 쓰여서 'get to home'은 틀린 표현이다."
     },
     {
      "w": "go home",
@@ -205,7 +223,8 @@
       "She goes home at five.",
       "그녀는 5시에 집에 가요."
      ],
-     "u": "goes home"
+     "u": "goes home",
+     "nu": "집으로 향해 가는 동작이다. home이 부사라 go to home이 아니라 go home이 맞다. 흔한 오류이니 전치사 to를 붙이지 않는다."
     },
     {
      "w": "go to bed",
@@ -215,7 +234,8 @@
       "I go to bed at ten.",
       "나는 10시에 자러 가요."
      ],
-     "u": "go to bed"
+     "u": "go to bed",
+     "nu": "잠자리에 들러 가는 행위로, 실제로 잠드는 것과는 다르다. 'go to bed'에는 관사가 없으며 'the bed'라고 하면 가구를 가리키게 된다."
     }
    ]
   },
@@ -232,7 +252,8 @@
       "I have a lot of books.",
       "나는 책이 많아요."
      ],
-     "u": "a lot of"
+     "u": "a lot of",
+     "nu": "가산·불가산 명사 모두에 쓰는 가장 일반적인 '많은'. 긍정문에서 자연스럽고, 부정문·의문문에서는 many나 much가 더 흔하다. 구어에서는 lots of도 쓴다."
     },
     {
      "w": "look at",
@@ -242,7 +263,8 @@
       "Look at the picture.",
       "그림을 보세요."
      ],
-     "u": "Look at"
+     "u": "Look at",
+     "nu": "움직이지 않는 대상을 의도적으로 바라볼 때 쓴다. 전치사 at이 꼭 필요하다. 눈에 그냥 들어오는 see나 움직이는 것을 지켜보는 watch와 구별한다."
     },
     {
      "w": "listen to",
@@ -252,7 +274,8 @@
       "I listen to music.",
       "나는 음악을 들어요."
      ],
-     "u": "listen to"
+     "u": "listen to",
+     "nu": "소리에 귀를 기울여 듣는다는 의미로 전치사 to가 반드시 필요하다. 'listen music'은 흔한 오류이다. 저절로 들리는 hear와 구별한다."
     },
     {
      "w": "of course",
@@ -262,7 +285,8 @@
       "Of course, you can sit here.",
       "물론이죠, 여기 앉아도 돼요."
      ],
-     "u": "Of course"
+     "u": "Of course",
+     "nu": "질문이나 부탁에 흔쾌히 승낙할 때 쓰는 '당연하죠'. 중립적이고 정중한 대답이며, 뒤에 not을 붙인 'of course not'은 '물론 아니죠'라는 강한 부정이다."
     },
     {
      "w": "right now",
@@ -272,7 +296,8 @@
       "I am busy right now.",
       "나는 지금 바빠요."
      ],
-     "u": "right now"
+     "u": "right now",
+     "nu": "말하는 바로 이 순간을 가리키며 now보다 '지금 당장'이라는 강조가 있다. 문장 끝이나 처음에 두고, 상황이 바로 지금임을 분명히 할 때 쓴다."
     },
     {
      "w": "at home",
@@ -282,7 +307,8 @@
       "He is at home today.",
       "그는 오늘 집에 있어요."
      ],
-     "u": "at home"
+     "u": "at home",
+     "nu": "집에 있는 상태를 뜻하며, 전치사는 in이 아니라 at을 쓰고 관사도 없다. 'at my home'도 가능하지만 'at home'이 훨씬 일반적이다."
     },
     {
      "w": "at school",
@@ -292,7 +318,8 @@
       "The children are at school.",
       "아이들은 학교에 있어요."
      ],
-     "u": "at school"
+     "u": "at school",
+     "nu": "학생으로서 학교에 있는 상태를 나타낸다. 관사 없이 쓰며, 건물 자체를 가리킬 때는 at the school로 구별한다. 수업 중이거나 다니는 학교라는 느낌이 있다."
     },
     {
      "w": "at work",
@@ -302,7 +329,8 @@
       "My father is at work.",
       "아버지는 직장에 계세요."
      ],
-     "u": "at work"
+     "u": "at work",
+     "nu": "일터에 있거나 근무 중인 상태를 말한다. 관사 없이 at work로 쓰며, 'go to work'은 출근하다이다. 회사 건물보다 '일하는 중'이라는 느낌이다."
     },
     {
      "w": "in the morning",
@@ -312,7 +340,8 @@
       "I drink coffee in the morning.",
       "나는 아침에 커피를 마셔요."
      ],
-     "u": "in the morning"
+     "u": "in the morning",
+     "nu": "하루 중 오전 시간대를 나타내는 시간 표현으로 in the morning을 쓴다. 'at morning'은 틀리고, 정확한 시각이나 밤에는 at을 쓴다."
     },
     {
      "w": "in the afternoon",
@@ -322,7 +351,8 @@
       "We play soccer in the afternoon.",
       "우리는 오후에 축구를 해요."
      ],
-     "u": "in the afternoon"
+     "u": "in the afternoon",
+     "nu": "정오부터 해 지기 전까지의 시간대를 말한다. 시간대 앞에는 in the를 쓰는 것이 규칙이고, 'at afternoon'은 틀린 표현이다."
     },
     {
      "w": "in the evening",
@@ -332,7 +362,8 @@
       "I watch TV in the evening.",
       "나는 저녁에 TV를 봐요."
      ],
-     "u": "in the evening"
+     "u": "in the evening",
+     "nu": "해 질 무렵부터 잠자리에 들기 전까지를 가리킨다. in the evening으로 쓰며, 'tonight(오늘 밤)'과 구별한다. 저녁 식사를 하는 시간대이다."
     },
     {
      "w": "at night",
@@ -342,7 +373,8 @@
       "The stars are bright at night.",
       "밤에는 별이 밝아요."
      ],
-     "u": "at night"
+     "u": "at night",
+     "nu": "시간대 중 night만은 in the가 아니라 at을 쓴다. 'in the night'은 한밤중의 특정한 일을 말할 때만 쓴다. 습관적인 밤에는 at night이다."
     },
     {
      "w": "every day",
@@ -352,7 +384,8 @@
       "I walk every day.",
       "나는 매일 걸어요."
      ],
-     "u": "every day"
+     "u": "every day",
+     "nu": "반복되는 일상을 나타내는 부사구로 everyday와 철자를 구별한다. 'every day'는 부사구이고 everyday는 '일상적인'이라는 형용사이다."
     },
     {
      "w": "next to",
@@ -362,7 +395,8 @@
       "The bank is next to the school.",
       "은행은 학교 옆에 있어요."
      ],
-     "u": "next to"
+     "u": "next to",
+     "nu": "바로 곁에 붙어 있는 위치를 말하는 전치사구로, 뒤에 to가 꼭 필요하다. 'next the school'은 오류이다. beside나 by도 비슷하게 쓴다."
     },
     {
      "w": "in front of",
@@ -372,7 +406,8 @@
       "The car is in front of the house.",
       "차가 집 앞에 있어요."
      ],
-     "u": "in front of"
+     "u": "in front of",
+     "nu": "어떤 대상의 정면 쪽에 있음을 나타낸다. 건물 안에서 사람이나 사물의 앞쪽은 at the front of로 구별하며, 반대는 behind이다."
     },
     {
      "w": "on time",
@@ -382,7 +417,8 @@
       "The bus comes on time.",
       "버스는 제시간에 와요."
      ],
-     "u": "on time"
+     "u": "on time",
+     "nu": "약속이나 일정에 맞춰 늦지도 일찍도 아닌 시간에 맞는 것을 뜻한다. in time(시간 안에 맞게, 늦지 않게)과 헷갈리지 않도록 구별한다."
     },
     {
      "w": "a little",
@@ -392,7 +428,8 @@
       "I speak a little English.",
       "나는 영어를 조금 해요."
      ],
-     "u": "a little"
+     "u": "a little",
+     "nu": "불가산 명사나 동사 뒤에서 '조금'이라는 긍정적 느낌을 준다. a가 빠진 little은 '거의 없다'는 부정이 되므로 a를 꼭 붙인다."
     },
     {
      "w": "a few",
@@ -402,7 +439,8 @@
       "I have a few friends here.",
       "나는 여기에 친구가 몇 명 있어요."
      ],
-     "u": "a few"
+     "u": "a few",
+     "nu": "셀 수 있는 복수 명사 앞에서 '몇몇은 있다'는 긍정적 느낌이다. a가 빠진 few는 '거의 없다'는 부정이 되어 뜻이 정반대가 된다."
     },
     {
      "w": "how many",
@@ -412,7 +450,8 @@
       "How many apples do you have?",
       "사과가 몇 개 있어요?"
      ],
-     "u": "How many"
+     "u": "How many",
+     "nu": "셀 수 있는 명사의 수량을 물을 때 쓰며 뒤에 복수 명사가 온다. 셀 수 없는 명사는 how much로 묻는다. 'How many people?'처럼 쓴다."
     },
     {
      "w": "how much",
@@ -422,7 +461,8 @@
       "How much is this bag?",
       "이 가방은 얼마예요?"
      ],
-     "u": "How much"
+     "u": "How much",
+     "nu": "셀 수 없는 명사의 양이나 가격을 물을 때 쓴다. 가격을 물을 때 가장 흔한 표현이며, 셀 수 있는 복수 명사의 수는 how many이다."
     }
    ]
   },
@@ -439,7 +479,8 @@
       "Good morning, Mr. Kim.",
       "좋은 아침이에요, 김 선생님."
      ],
-     "u": "Good morning"
+     "u": "Good morning",
+     "nu": "아침에 하는 인사로 보통 정오 전까지 쓴다. 가볍게 Morning!이라고 줄여 말하기도 한다. 예문처럼 호칭을 붙이면 공손한 느낌이 난다."
     },
     {
      "w": "good night",
@@ -449,7 +490,8 @@
       "Good night, Mom.",
       "안녕히 주무세요, 엄마."
      ],
-     "u": "Good night"
+     "u": "Good night",
+     "nu": "잠자러 가기 전 헤어질 때 하는 밤 인사이다. 만났을 때 인사로는 쓰지 않는다. 한국어 '잘 자'에 해당하며 Sweet dreams와도 함께 쓴다."
     },
     {
      "w": "see you later",
@@ -459,7 +501,8 @@
       "See you later, Tom.",
       "나중에 봐, 톰."
      ],
-     "u": "See you later"
+     "u": "See you later",
+     "nu": "곧 다시 볼 사이에서 가볍게 헤어질 때 쓴다. 정확한 시기를 기약하지 않으며 친구·동료 사이에 두루 쓰이는 구어 인사이다."
     },
     {
      "w": "how are you",
@@ -469,7 +512,8 @@
       "Hi, how are you?",
       "안녕, 어떻게 지내?"
      ],
-     "u": "how are you"
+     "u": "how are you",
+     "nu": "안부를 묻는 인사로, 진짜 상태를 묻기보다 인사말 성격이 강하다. 보통 'Fine, thanks. And you?'로 답한다. 처음 만난 사이에는 How do you do도 쓴다."
     },
     {
      "w": "nice to meet you",
@@ -479,7 +523,8 @@
       "Nice to meet you.",
       "만나서 반갑습니다."
      ],
-     "u": "Nice to meet you"
+     "u": "Nice to meet you",
+     "nu": "처음 만났을 때 하는 인사로 정중하고 무난하다. 대답은 'Nice to meet you, too.'이다. 헤어질 때는 It was nice meeting you로 과거형을 쓴다."
     },
     {
      "w": "excuse me",
@@ -489,7 +534,8 @@
       "Excuse me, where is the station?",
       "실례합니다, 역이 어디예요?"
      ],
-     "u": "Excuse me"
+     "u": "Excuse me",
+     "nu": "낯선 사람에게 말을 걸거나 지나갈 때, 방해해서 미안할 때 쓴다. 길을 묻기 전에 꺼내는 말로 자주 쓰며, 잘못했을 때 사과하는 sorry와 구별한다."
     },
     {
      "w": "you're welcome",
@@ -499,7 +545,8 @@
       "You're welcome.",
       "천만에요."
      ],
-     "u": "You're welcome"
+     "u": "You're welcome",
+     "nu": "고맙다는 말에 대한 가장 기본적인 대답이다. 줄여서 No problem이나 격의 없는 My pleasure(기꺼이)라고도 한다. 발음은 you're를 '유어'로 한다."
     },
     {
      "w": "no problem",
@@ -509,7 +556,8 @@
       "No problem. I can help you.",
       "괜찮아요. 제가 도와줄게요."
      ],
-     "u": "No problem"
+     "u": "No problem",
+     "nu": "부탁이나 고맙다는 말에 가볍게 대답하는 구어체이다. 'Can you help me?'에 '그럼요'로 답하거나 사과에 '괜찮아요'로 받을 때도 쓴다."
     },
     {
      "w": "me too",
@@ -519,7 +567,8 @@
       "I like pizza. Me too.",
       "나는 피자를 좋아해요. 나도요."
      ],
-     "u": "Me too"
+     "u": "Me too",
+     "nu": "상대와 같은 처지·취향임을 맞장구칠 때 쓰는 구어체이다. 긍정문에는 Me too, 부정문에는 Me neither로 답한다. 'Me too'로 부정에 답하면 틀린다."
     },
     {
      "w": "good luck",
@@ -529,7 +578,8 @@
       "Good luck on your test.",
       "시험 잘 보세요."
      ],
-     "u": "Good luck"
+     "u": "Good luck",
+     "nu": "시험·면접·경기 전에 상대의 성공을 비는 말이다. 'Good luck on/with ...'처럼 뒤에 전치사로 대상을 붙인다. 'Good luck!'만으로도 충분히 자연스럽다."
     },
     {
      "w": "have a nice day",
@@ -539,7 +589,8 @@
       "Goodbye. Have a nice day.",
       "안녕히 가세요. 좋은 하루 보내세요."
      ],
-     "u": "Have a nice day"
+     "u": "Have a nice day",
+     "nu": "헤어지며 건네는 상투적인 인사로 가게 점원이 손님에게 자주 쓴다. 답은 'You too.'이다. 직역하면 어색하지만 영어권에서 흔한 작별 인사이다."
     },
     {
      "w": "take care",
@@ -549,7 +600,8 @@
       "Take care, see you soon.",
       "몸조심해요, 곧 봐요."
      ],
-     "u": "Take care"
+     "u": "Take care",
+     "nu": "작별하며 건강·안전을 바라는 말로, 친근하고 따뜻한 느낌이다. 'Take care of yourself'의 줄임이며, 편지·메일의 마무리 말로도 자주 쓴다."
     },
     {
      "w": "here you are",
@@ -559,7 +611,8 @@
       "Here you are. This is your coffee.",
       "여기 있어요. 커피예요."
      ],
-     "u": "Here you are"
+     "u": "Here you are",
+     "nu": "물건을 상대에게 건넬 때 쓰는 표현으로, 'Here you go'도 거의 같은 뜻이다. 서점·식당·가게에서 점원이 주문품을 줄 때 흔히 쓴다."
     },
     {
      "w": "I'd like",
@@ -569,7 +622,8 @@
       "I'd like some water, please.",
       "물 좀 주세요."
      ],
-     "u": "I'd like"
+     "u": "I'd like",
+     "nu": "I want보다 훨씬 공손한 주문·요청 표현이다. 뒤에 명사나 to 동사가 온다. 식당·가게에서 쓰며 'I want ...'는 직설적이어서 아이 같은 느낌을 준다."
     },
     {
      "w": "would you like",
@@ -579,7 +633,8 @@
       "Would you like some tea?",
       "차 좀 드시겠어요?"
      ],
-     "u": "Would you like"
+     "u": "Would you like",
+     "nu": "음식이나 음료를 정중하게 권할 때 쓰는 표현이다. Do you want ...?보다 공손하며, 권유할 때는 any 대신 some을 쓰는 것이 자연스럽다."
     },
     {
      "w": "what time",
@@ -589,7 +644,8 @@
       "What time is it?",
       "몇 시예요?"
      ],
-     "u": "What time"
+     "u": "What time",
+     "nu": "시각이나 시간대를 물을 때 쓰는 의문 표현이다. 'What time is it?'이 현재 시각을 묻는 가장 기본 문장이며 'How much time'은 소요 시간을 묻는다."
     },
     {
      "w": "how old",
@@ -599,7 +655,8 @@
       "How old are you?",
       "몇 살이에요?"
      ],
-     "u": "How old"
+     "u": "How old",
+     "nu": "나이·건물 연식 등을 물을 때 쓴다. 'How old are you?'처럼 be동사와 함께 쓰고 '몇 살이야?'에 해당한다. 'How many years'는 이 뜻으로 쓰지 않는다."
     },
     {
      "w": "where are you from",
@@ -609,7 +666,8 @@
       "Where are you from?",
       "어디 출신이세요?"
      ],
-     "u": "Where are you from"
+     "u": "Where are you from",
+     "nu": "출신 국가나 고향을 묻는 표현이다. 현재형 are를 쓰며 'Where do you come from?'과 뜻이 같다. 대답은 'I'm from Korea.'처럼 한다."
     },
     {
      "w": "what's your name",
@@ -619,7 +677,8 @@
       "What's your name?",
       "이름이 뭐예요?"
      ],
-     "u": "What's your name"
+     "u": "What's your name",
+     "nu": "이름을 묻는 가장 기본 표현이다. 'What is your name?'의 축약형이며 대답은 'My name is ...' 또는 간단히 'I'm ...'이라고 한다."
     },
     {
      "w": "welcome to",
@@ -629,7 +688,8 @@
       "Welcome to my house.",
       "우리 집에 온 걸 환영해요."
      ],
-     "u": "Welcome to"
+     "u": "Welcome to",
+     "nu": "장소나 모임에 온 사람을 환영하는 말로 뒤에 장소명이 온다. 간판이나 안내문에도 자주 보이며 반드시 to가 필요하다. 'Welcome home'은 to 없이 쓴다."
     }
    ]
   },
@@ -646,7 +706,8 @@
       "I want to find out the answer.",
       "나는 답을 알아내고 싶어요."
      ],
-     "u": "find out"
+     "u": "find out",
+     "nu": "모르던 사실을 조사하거나 알아봐서 알게 된다는 뜻이다. 'find'가 물건을 찾아내는 것인 데 비해 find out은 정보·진실에 쓴다. about으로 대상을 붙이기도 한다."
     },
     {
      "w": "give up",
@@ -656,7 +717,8 @@
       "Don't give up now.",
       "지금 포기하지 마세요."
      ],
-     "u": "give up"
+     "u": "give up",
+     "nu": "더 이상 시도하지 않고 그만두는 표현이다. 뒤에 동사를 쓸 때는 giving up smoking처럼 -ing를 붙인다. 'Don't give up'은 격려할 때 자주 쓴다."
     },
     {
      "w": "grow up",
@@ -666,7 +728,8 @@
       "I grew up in a small town.",
       "나는 작은 마을에서 자랐어요."
      ],
-     "u": "grew up"
+     "u": "grew up",
+     "nu": "어린 시절을 보내며 어른이 되는 과정을 뜻한다. 목적어를 취하지 않는 자동사 구동사이고 'grow up in 장소' 형태로 자주 쓰인다. 식물을 기르는 것은 grow이다."
     },
     {
      "w": "look after",
@@ -676,7 +739,8 @@
       "She looks after her little brother.",
       "그녀는 남동생을 돌봐요."
      ],
-     "u": "looks after"
+     "u": "looks after",
+     "nu": "아이·환자·동물·집 등을 맡아 보살핀다는 뜻이다. take care of와 거의 같지만 look after는 영국 영어에서 더 흔하고 '돌본다'는 쪽에 가깝다."
     },
     {
      "w": "look forward to",
@@ -686,7 +750,8 @@
       "I am looking forward to the weekend.",
       "나는 주말을 기대하고 있어요."
      ],
-     "u": "looking forward to"
+     "u": "looking forward to",
+     "nu": "기대되는 일을 기다린다는 뜻이다. 이때 to는 전치사라서 뒤에 동사원형이 아니라 명사나 -ing가 온다. 'look forward to see'는 흔한 오류이다."
     },
     {
      "w": "throw away",
@@ -696,7 +761,8 @@
       "Do not throw away this paper.",
       "이 종이를 버리지 마세요."
      ],
-     "u": "throw away"
+     "u": "throw away",
+     "nu": "쓰레기나 필요 없는 물건을 버린다는 뜻이다. 대명사는 throw it away처럼 사이에 넣는다. 그냥 throw는 '던지다'이며, 멀리 던진다는 감각이 있다."
     },
     {
      "w": "fill in",
@@ -706,7 +772,8 @@
       "Please fill in this form.",
       "이 양식을 작성해 주세요."
      ],
-     "u": "fill in"
+     "u": "fill in",
+     "nu": "양식·서류의 빈칸을 채워 적을 때 쓴다. 미국 영어에서는 fill out도 같은 뜻으로 많이 쓴다. 컵 등을 가득 채우는 것은 fill up이다."
     },
     {
      "w": "try on",
@@ -716,7 +783,8 @@
       "Can I try on this shirt?",
       "이 셔츠를 입어 봐도 될까요?"
      ],
-     "u": "try on"
+     "u": "try on",
+     "nu": "가게에서 사기 전에 옷·신발이 맞는지 입어 보는 동작이다. 대명사는 try it on처럼 사이에 넣는다. 맛을 보는 것은 try이고 try on은 착용에 쓴다."
     },
     {
      "w": "hurry up",
@@ -726,7 +794,8 @@
       "Hurry up, or we will be late.",
       "서두르세요, 안 그러면 늦어요."
      ],
-     "u": "Hurry up"
+     "u": "Hurry up",
+     "nu": "상대에게 서두르라고 재촉하는 명령문으로 자주 쓴다. 동작이 느린 사람에게 쓰면 다소 재촉하는 말투가 되며, 'Hurry up!'은 일상 구어에서 흔하다."
     },
     {
      "w": "check in",
@@ -736,7 +805,8 @@
       "We check in at the hotel at three.",
       "우리는 3시에 호텔에서 체크인해요."
      ],
-     "u": "check in"
+     "u": "check in",
+     "nu": "호텔·공항에서 도착 수속을 하는 것이다. 'check in at' 뒤에 장소를 붙이며, 반대말은 check out이다. 명사형 check-in은 하이픈을 붙여 쓴다."
     },
     {
      "w": "check out",
@@ -746,7 +816,8 @@
       "We must check out before noon.",
       "우리는 정오 전에 체크아웃해야 해요."
      ],
-     "u": "check out"
+     "u": "check out",
+     "nu": "호텔에서 숙박을 마치고 나가는 수속을 한다는 뜻이 기본이다. 또 '확인해 보다, 구경하다'라는 뜻도 있어 Check this out!은 '이것 좀 봐!'라는 구어이다."
     }
    ]
   },
@@ -763,7 +834,8 @@
       "I get along with my neighbors.",
       "나는 이웃들과 잘 지내요."
      ],
-     "u": "get along"
+     "u": "get along",
+     "nu": "사람들과 사이좋게 지낸다는 뜻으로 'get along with 사람'으로 쓴다. 영국에서는 get on이라고도 한다. 일이 잘 되어 간다는 뜻으로도 쓴다."
     },
     {
      "w": "get back",
@@ -773,7 +845,8 @@
       "He got back home late.",
       "그는 늦게 집에 돌아왔어요."
      ],
-     "u": "got back"
+     "u": "got back",
+     "nu": "갔던 곳에서 돌아오거나 원래 자리로 돌아오는 것이다. come back과 비슷하지만 get back은 돌아오는 '도착'에 초점이 있다. 물건을 돌려받는다는 뜻도 있다."
     },
     {
      "w": "hang out",
@@ -783,7 +856,8 @@
       "I like to hang out with my friends.",
       "나는 친구들과 어울려 노는 것을 좋아해요."
      ],
-     "u": "hang out"
+     "u": "hang out",
+     "nu": "특별한 목적 없이 친구들과 어울려 시간을 보낸다는 구어체이다. 'hang out with 사람', 'hang out at 장소'로 쓰며 편한 사이에 쓰는 표현이다."
     },
     {
      "w": "hold on",
@@ -793,7 +867,8 @@
       "Hold on a minute, please.",
       "잠깐만 기다려 주세요."
      ],
-     "u": "Hold on"
+     "u": "Hold on",
+     "nu": "전화나 대화에서 잠깐 기다려 달라고 할 때 쓰는 구어이다. 또 물건을 단단히 잡으라는 뜻도 있다. 격식 있는 자리에서는 Please wait이 더 정중하다."
     },
     {
      "w": "call back",
@@ -803,7 +878,8 @@
       "I will call you back later.",
       "나중에 다시 전화할게요."
      ],
-     "u": "call you back"
+     "u": "call you back",
+     "nu": "받지 못한 전화나 끊은 상대에게 다시 걸 때 쓴다. 대명사는 call you back처럼 사이에 넣는다. 영국에서는 ring back도 쓴다."
     },
     {
      "w": "calm down",
@@ -813,7 +889,8 @@
       "Please calm down.",
       "진정하세요."
      ],
-     "u": "calm down"
+     "u": "calm down",
+     "nu": "화가 나거나 흥분한 사람에게 진정하라고 하거나 스스로 가라앉힐 때 쓴다. 'Calm down!'은 상황에 따라 상대를 더 화나게 할 수도 있어 조심해서 쓴다."
     },
     {
      "w": "cheer up",
@@ -823,7 +900,8 @@
       "Cheer up! Everything will be fine.",
       "힘내요! 다 괜찮을 거예요."
      ],
-     "u": "Cheer up"
+     "u": "Cheer up",
+     "nu": "우울하거나 낙심한 사람에게 힘내라고 격려하는 말이다. 'Cheer up!'은 가벼운 위로의 구어체이다. 목적어를 넣어 cheer him up이라고도 한다."
     },
     {
      "w": "come over",
@@ -833,7 +911,8 @@
       "Can you come over tomorrow?",
       "내일 놀러 올 수 있어요?"
      ],
-     "u": "come over"
+     "u": "come over",
+     "nu": "가까운 사람의 집에 잠깐 놀러 오거나 들르는 것을 말한다. 말하는 사람이 있는 곳으로 온다는 시점이며, 편한 사이의 방문에 쓰는 구어이다."
     },
     {
      "w": "figure out",
@@ -843,7 +922,8 @@
       "I can't figure out this problem.",
       "나는 이 문제를 풀지 못하겠어요."
      ],
-     "u": "figure out"
+     "u": "figure out",
+     "nu": "생각을 거듭해 문제나 방법을 알아낸다는 뜻이다. find out은 정보를 찾는 것이고 figure out은 스스로 따져서 이해·해결한다는 점이 다르다."
     },
     {
      "w": "keep on",
@@ -853,7 +933,8 @@
       "Keep on trying.",
       "계속 노력하세요."
      ],
-     "u": "Keep on"
+     "u": "Keep on",
+     "nu": "멈추지 않고 하던 일을 이어 간다는 뜻이다. 뒤에 동사가 오면 -ing를 붙인다. keep -ing와 거의 같은 뜻이지만 keep on은 끈기·반복의 느낌이 조금 더 있다."
     },
     {
      "w": "log in",
@@ -863,7 +944,8 @@
       "Please log in to your account.",
       "계정에 로그인해 주세요."
      ],
-     "u": "log in"
+     "u": "log in",
+     "nu": "계정이나 컴퓨터 시스템에 접속할 때 쓰는 동사이다. 명사형은 login이라 한 단어로 쓰고, 동사 구는 log in으로 띄어 쓴다. 반대는 log out이다."
     },
     {
      "w": "move in",
@@ -873,7 +955,8 @@
       "They moved in last week.",
       "그들은 지난주에 이사 들어왔어요."
      ],
-     "u": "moved in"
+     "u": "moved in",
+     "nu": "새집이나 새 방에 들어와 살기 시작한다는 뜻이다. 나가는 쪽은 move out이다. 장소를 붙이려면 move into 또는 move in to를 쓴다."
     },
     {
      "w": "run out of",
@@ -883,7 +966,8 @@
       "We ran out of milk.",
       "우리는 우유가 떨어졌어요."
      ],
-     "u": "ran out of"
+     "u": "ran out of",
+     "nu": "우유·시간·돈 등이 바닥나 더 이상 없다는 뜻이다. 뒤에 반드시 of가 온다. 모든 것을 써 버렸다는 느낌이며 run out만 쓰면 주어가 '떨어지는' 것이 된다."
     },
     {
      "w": "show up",
@@ -893,7 +977,8 @@
       "He didn't show up at the party.",
       "그는 파티에 나타나지 않았어요."
      ],
-     "u": "show up"
+     "u": "show up",
+     "nu": "약속이나 모임에 모습을 드러낸다는 구어체이다. 예문처럼 부정으로 쓰면 '나타나지 않았다'는 불만의 어감이 있다. 격식체 표현은 turn up이나 arrive이다."
     },
     {
      "w": "sign up",
@@ -903,7 +988,8 @@
       "I want to sign up for the class.",
       "나는 그 수업에 등록하고 싶어요."
      ],
-     "u": "sign up"
+     "u": "sign up",
+     "nu": "강좌·서비스·행사에 이름을 올려 신청하거나 가입한다는 뜻이다. 대상은 sign up for로 붙인다. 계약이나 서류에 서명하는 sign과는 구별한다."
     },
     {
      "w": "slow down",
@@ -913,7 +999,8 @@
       "Please slow down.",
       "속도를 늦춰 주세요."
      ],
-     "u": "slow down"
+     "u": "slow down",
+     "nu": "차나 사람의 속도를 줄이거나 하던 일을 천천히 하라는 뜻이다. 말을 너무 빨리 하는 사람에게도 쓴다. 반대는 speed up이다."
     },
     {
      "w": "speak up",
@@ -923,7 +1010,8 @@
       "Could you speak up, please?",
       "더 크게 말씀해 주시겠어요?"
      ],
-     "u": "speak up"
+     "u": "speak up",
+     "nu": "작거나 잘 안 들리는 목소리를 더 크게 하라는 뜻이다. 또 의견을 용기 있게 말하라는 뜻으로도 쓴다. 예문처럼 Could you로 시작하면 공손하다."
     },
     {
      "w": "take care of",
@@ -933,7 +1021,8 @@
       "I take care of my dog.",
       "나는 내 개를 돌봐요."
      ],
-     "u": "take care of"
+     "u": "take care of",
+     "nu": "사람·동물을 돌보거나 일을 처리하는 두 가지 뜻이 있다. look after보다 일·문제의 해결까지 폭넓게 쓰이고 'I'll take care of it'은 '제가 맡을게요'이다."
     },
     {
      "w": "work out",
@@ -943,7 +1032,8 @@
       "I work out at the gym.",
       "나는 체육관에서 운동해요."
      ],
-     "u": "work out"
+     "u": "work out",
+     "nu": "헬스장 등에서 몸을 단련하는 운동이다. 또 일·계획이 잘 풀린다는 뜻도 있어 문맥으로 구별한다. exercise보다 구어적이고 일상에서 흔하다."
     },
     {
      "w": "set up",
@@ -953,7 +1043,8 @@
       "He set up the tent.",
       "그는 텐트를 쳤어요."
      ],
-     "u": "set up"
+     "u": "set up",
+     "nu": "텐트·장비·기계 등을 설치하거나 모임·행사를 준비한다는 뜻이다. 사업·회사를 세운다는 뜻도 있다. 명사로는 하이픈 없이 setup으로도 쓴다."
     }
    ]
   },
@@ -970,7 +1061,8 @@
       "By the way, what time is it?",
       "그런데 지금 몇 시예요?"
      ],
-     "u": "By the way"
+     "u": "By the way",
+     "nu": "대화 중 화제를 부드럽게 바꾸거나 잊었던 말을 덧붙일 때 쓰는 연결 표현이다. 줄여서 BTW라고 메시지에 쓰기도 한다. 구어에서도 글에서도 두루 쓴다."
     },
     {
      "w": "for example",
@@ -980,7 +1072,8 @@
       "I like fruit, for example, apples.",
       "나는 과일을 좋아해요, 예를 들어 사과요."
      ],
-     "u": "for example"
+     "u": "for example",
+     "nu": "앞서 한 말의 구체적인 예를 들 때 쓰는 연결 표현이다. 줄여서 e.g.라고 쓰고, 말할 때는 보통 for example이라고 읽는다. 앞뒤로 쉼표를 둔다."
     },
     {
      "w": "kind of",
@@ -990,7 +1083,8 @@
       "I am kind of tired today.",
       "나는 오늘 좀 피곤해요."
      ],
-     "u": "kind of"
+     "u": "kind of",
+     "nu": "형용사나 동사 앞에서 정도를 누그러뜨리는 구어체 부사구이다. sort of와 거의 같은 뜻으로, 확실하게 말하기 싫을 때도 쓴다. 격식 있는 글에서는 쓰지 않는다."
     },
     {
      "w": "take a break",
@@ -1000,7 +1094,8 @@
       "Let's take a break.",
       "잠깐 쉽시다."
      ],
-     "u": "take a break"
+     "u": "take a break",
+     "nu": "일을 잠깐 멈추고 쉬는 표현이다. 동사 take를 쓰는 것이 핵심으로 'make a break'나 'do a break'는 틀리다. 짧은 휴식이며 쉬는 시간은 a break이다."
     },
     {
      "w": "have fun",
@@ -1010,7 +1105,8 @@
       "Have fun at the party!",
       "파티에서 재미있게 놀아요!"
      ],
-     "u": "Have fun"
+     "u": "Have fun",
+     "nu": "즐겁게 놀라고 상대에게 건네는 말로 파티·여행 등 앞둔 때에 쓴다. 동사 have를 쓰고 fun 앞에 관사가 없다. 'Enjoy yourself'와 비슷하다."
     },
     {
      "w": "make a mistake",
@@ -1020,7 +1116,8 @@
       "Everyone makes a mistake sometimes.",
       "누구나 가끔 실수해요."
      ],
-     "u": "makes a mistake"
+     "u": "makes a mistake",
+     "nu": "동사 make와 짝을 이루는 대표 조합으로 'do a mistake'는 틀린다. 오류나 잘못된 선택을 한다는 뜻이며 철자·계산 틀림에도 쓴다."
     },
     {
      "w": "take a photo",
@@ -1030,7 +1127,8 @@
       "Can I take a photo here?",
       "여기서 사진을 찍어도 될까요?"
      ],
-     "u": "take a photo"
+     "u": "take a photo",
+     "nu": "사진을 찍는다는 가장 일반적인 표현으로 동사는 take를 쓴다. 'make a photo'는 한국어식 오류이다. 영국에서는 take a picture도 흔하다."
     },
     {
      "w": "go shopping",
@@ -1040,7 +1138,8 @@
       "We go shopping on Saturdays.",
       "우리는 토요일마다 쇼핑하러 가요."
      ],
-     "u": "go shopping"
+     "u": "go shopping",
+     "nu": "쇼핑을 하러 간다는 표현으로 go -ing 형태의 대표 예이다. 'go shopping at 장소'처럼 장소는 at이나 in으로 붙이고 to는 쓰지 않는다."
     },
     {
      "w": "go for a walk",
@@ -1050,7 +1149,8 @@
       "Let's go for a walk after dinner.",
       "저녁 먹고 산책하러 가요."
      ],
-     "u": "go for a walk"
+     "u": "go for a walk",
+     "nu": "가볍게 걷는 산책을 하러 가는 표현이다. 'take a walk'도 거의 같은 뜻이다. 관사 a와 전치사 for를 빠뜨리지 말고, 같이 걷자고 할 때 Let's로 권유한다."
     },
     {
      "w": "make friends",
@@ -1060,7 +1160,8 @@
       "It is easy to make friends here.",
       "여기서는 친구를 사귀기 쉬워요."
      ],
-     "u": "make friends"
+     "u": "make friends",
+     "nu": "'친구를 만들다'가 아니라 make friends로 쓰며, friend는 항상 복수형이다. 사귀는 상대가 둘 이상이기 때문이다. make friends with Tom처럼 with로 상대를 붙인다."
     },
     {
      "w": "have a look",
@@ -1070,7 +1171,8 @@
       "Can I have a look at your book?",
       "당신의 책을 한번 봐도 될까요?"
      ],
-     "u": "have a look"
+     "u": "have a look",
+     "nu": "have a look at ~은 look at보다 가볍게 한번 훑어보는 느낌의 구어체다. 영국식 영어에서 특히 흔하고 미국에서는 take a look이 더 자주 쓰인다."
     },
     {
      "w": "take a shower",
@@ -1080,7 +1182,8 @@
       "I take a shower every morning.",
       "나는 매일 아침 샤워해요."
      ],
-     "u": "take a shower"
+     "u": "take a shower",
+     "nu": "영국식은 have a shower, 미국식은 take a shower가 흔하다. 욕조에 몸을 담그는 목욕은 take a bath로 구분한다. 'do a shower'는 틀린 표현이다."
     },
     {
      "w": "by mistake",
@@ -1090,7 +1193,8 @@
       "I took your bag by mistake.",
       "제가 실수로 당신의 가방을 가져갔어요."
      ],
-     "u": "by mistake"
+     "u": "by mistake",
+     "nu": "의도 없이 잘못 해서 생긴 일에 쓴다. 반대말은 on purpose다. 가방이나 우산을 바꿔 가져가는 것처럼 물건이나 행동을 잘못 고른 상황에 자주 나온다."
     },
     {
      "w": "take a seat",
@@ -1100,7 +1204,8 @@
       "Please take a seat.",
       "자리에 앉으세요."
      ],
-     "u": "take a seat"
+     "u": "take a seat",
+     "nu": "Please take a seat는 sit down보다 훨씬 공손해서 손님이나 방문객에게 앉기를 권할 때 쓴다. sit down은 명령처럼 들릴 수 있다. have a seat도 같은 뜻이다."
     },
     {
      "w": "make a call",
@@ -1110,7 +1215,8 @@
       "I need to make a call.",
       "나는 전화를 해야 해요."
      ],
-     "u": "make a call"
+     "u": "make a call",
+     "nu": "call someone이 '~에게 전화하다'라면 make a call은 전화를 건다는 행위 자체에 초점을 둔다. make a phone call로도 쓰고, 받는 쪽은 take a call이나 answer the phone이라고 한다."
     },
     {
      "w": "do the dishes",
@@ -1120,7 +1226,8 @@
       "I do the dishes after dinner.",
       "나는 저녁 식사 후에 설거지해요."
      ],
-     "u": "do the dishes"
+     "u": "do the dishes",
+     "nu": "설거지에는 wash가 아니라 do를 쓰고 dishes는 복수형이다. wash the dishes도 맞지만 do the dishes가 더 일상적이다. 영국에서는 do the washing-up이라고도 한다."
     },
     {
      "w": "in a hurry",
@@ -1130,7 +1237,8 @@
       "He left in a hurry.",
       "그는 서둘러 떠났어요."
      ],
-     "u": "in a hurry"
+     "u": "in a hurry",
+     "nu": "시간에 쫓겨 급하게 하는 모습을 나타낸다. in a hurry 뒤에 to부정사를 붙여 in a hurry to leave처럼 쓰기도 한다. 'in hurry'처럼 a를 빼먹지 않도록 주의한다."
     },
     {
      "w": "on the phone",
@@ -1140,7 +1248,8 @@
       "She is on the phone now.",
       "그녀는 지금 통화 중이에요."
      ],
-     "u": "on the phone"
+     "u": "on the phone",
+     "nu": "on the phone은 통화 중이라는 상태를 나타낸다. 전치사가 in이 아니라 on이다. talk on the phone처럼 쓰고, 통화 중이라 연결이 안 되면 He's on the phone이라고 안내한다."
     }
    ]
   },
@@ -1157,7 +1266,8 @@
       "I am busy at the moment.",
       "나는 지금 바빠요."
      ],
-     "u": "at the moment"
+     "u": "at the moment",
+     "nu": "지금 이 시점의 상태를 말하는 가장 무난한 표현이며 진행형이나 현재형과 잘 맞는다. now보다 약간 공손하고 거절·양해의 뉘앙스가 있어 I'm busy at the moment처럼 자주 쓴다."
     },
     {
      "w": "right away",
@@ -1167,7 +1277,8 @@
       "Please come right away.",
       "즉시 와 주세요."
      ],
-     "u": "right away"
+     "u": "right away",
+     "nu": "부탁이나 지시를 받고 바로 움직이겠다는 느낌이 있다. immediately보다 구어체이고 at once와 거의 같은 뜻이다. I'll do it right away처럼 대답으로도 많이 쓴다."
     },
     {
      "w": "as soon as",
@@ -1177,7 +1288,8 @@
       "Call me as soon as you arrive.",
       "도착하자마자 전화해 주세요."
      ],
-     "u": "as soon as"
+     "u": "as soon as",
+     "nu": "접속사처럼 뒤에 절이 온다. 미래의 일이라도 as soon as 절에는 현재시제를 쓴다는 점에 주의한다(as soon as you arrive). 뒤에 명사가 오면 as soon as possible 같은 별개 표현이 된다."
     },
     {
      "w": "once in a while",
@@ -1187,7 +1299,8 @@
       "I eat out once in a while.",
       "나는 가끔 외식해요."
      ],
-     "u": "once in a while"
+     "u": "once in a while",
+     "nu": "빈도가 낮지만 아예 없지는 않을 때 쓴다. sometimes보다 드물고 never보다는 잦은 정도다. 문장 끝이나 앞에 자유롭게 놓을 수 있다."
     },
     {
      "w": "every now and then",
@@ -1197,7 +1310,8 @@
       "We visit him every now and then.",
       "우리는 가끔 그를 찾아가요."
      ],
-     "u": "every now and then"
+     "u": "every now and then",
+     "nu": "once in a while과 비슷하게 가끔 일어나는 일을 말하는 구어체다. 규칙적이지 않고 불규칙하게 일어난다는 느낌이다. every now and again이라고도 한다."
     },
     {
      "w": "from time to time",
@@ -1207,7 +1321,8 @@
       "She calls me from time to time.",
       "그녀는 때때로 내게 전화해요."
      ],
-     "u": "from time to time"
+     "u": "from time to time",
+     "nu": "every now and then과 거의 같은 뜻이며 한 단계 덜 구어적이라 글에서도 쓴다. 일정하지는 않아도 꾸준히 이어지는 일에 어울린다."
     },
     {
      "w": "at first",
@@ -1217,7 +1332,8 @@
       "At first, I was afraid.",
       "처음에는 두려웠어요."
      ],
-     "u": "At first"
+     "u": "At first",
+     "nu": "처음 상황을 말한 뒤 이후 변화가 나온다는 신호로, 뒤에는 보통 but나 later가 이어진다. at the first는 틀리다. 단순히 '첫 번째로'라는 순서는 first나 first of all로 쓴다."
     },
     {
      "w": "at last",
@@ -1227,7 +1343,8 @@
       "At last, we arrived home.",
       "마침내 우리는 집에 도착했어요."
      ],
-     "u": "At last"
+     "u": "At last",
+     "nu": "오래 기다리거나 애쓴 끝에 겨우 이뤄졌다는 안도감이 담겨 있다. finally와 비슷하지만 기다림의 피로나 안도의 느낌이 더 강하다. at the last와 혼동하지 않는다."
     },
     {
      "w": "in the end",
@@ -1237,7 +1354,8 @@
       "In the end, he won the game.",
       "결국 그가 경기에서 이겼어요."
      ],
-     "u": "In the end"
+     "u": "In the end",
+     "nu": "과정을 거친 뒤의 최종 결과를 말한다. 뒤에 반전이나 결론이 오는 경우가 많다. at last가 안도감을 담는 것과 달리 감정 없이 결과만 전달한다."
     },
     {
      "w": "all day",
@@ -1247,7 +1365,8 @@
       "It rained all day.",
       "하루 종일 비가 왔어요."
      ],
-     "u": "all day"
+     "u": "all day",
+     "nu": "아침부터 저녁까지 내내 이어지는 상태나 동작에 쓰며 전치사가 필요 없다. all day long으로 강조할 수 있다. 같은 구조로 all night, all week, all year도 쓴다."
     },
     {
      "w": "all the time",
@@ -1257,7 +1376,8 @@
       "He plays games all the time.",
       "그는 늘 게임을 해요."
      ],
-     "u": "all the time"
+     "u": "all the time",
+     "nu": "always와 비슷하게 매우 자주를 말하지만 과장하거나 불평하는 느낌이 자주 섞인다. 진행형과 쓰면 짜증 난다는 뉘앙스가 강해진다. 문장 끝에 두는 것이 자연스럽다."
     },
     {
      "w": "for a long time",
@@ -1267,7 +1387,8 @@
       "I waited for a long time.",
       "나는 오랫동안 기다렸어요."
      ],
-     "u": "for a long time"
+     "u": "for a long time",
+     "nu": "기간이 길다는 것을 나타내며 wait, live, know 같은 동사와 자주 쓴다. 부정문과 의문문에서는 for long이 더 자연스럽다. 'since a long time'은 틀리다."
     },
     {
      "w": "in time",
@@ -1277,7 +1398,8 @@
       "We got there in time for the movie.",
       "우리는 영화 시간에 맞게 거기 도착했어요."
      ],
-     "u": "in time"
+     "u": "in time",
+     "nu": "마감이나 약속 시간 안에 도착하거나 끝내는 것을 말하며 in time for ~, in time to ~ 꼴로 쓴다. on time은 정각에 맞춰서라는 뜻으로 서로 다르다."
     },
     {
      "w": "as usual",
@@ -1287,7 +1409,8 @@
       "As usual, he was late.",
       "평소처럼 그는 늦었어요."
      ],
-     "u": "As usual"
+     "u": "As usual",
+     "nu": "늘 하던 대로, 예상대로라는 뜻이다. 예문처럼 He was late가 새삼스럽지 않다는 약간 체념하거나 비꼬는 느낌을 줄 수 있다. as always라고도 한다."
     },
     {
      "w": "these days",
@@ -1297,7 +1420,8 @@
       "I am very busy these days.",
       "나는 요즘 매우 바빠요."
      ],
-     "u": "these days"
+     "u": "these days",
+     "nu": "현재를 포함한 요즘의 상태를 말하며 현재형이나 현재진행형과 쓴다. 과거 시제와는 쓰지 않는다. nowadays와 비슷하지만 these days가 더 구어적이다."
     },
     {
      "w": "one day",
@@ -1307,7 +1431,8 @@
       "One day, I will visit Paris.",
       "언젠가 나는 파리에 갈 거예요."
      ],
-     "u": "One day"
+     "u": "One day",
+     "nu": "과거의 어느 날과 미래의 언젠가를 모두 가리킬 수 있어서 시제로 구분한다. 예문처럼 미래 형태와 쓰면 막연한 바람이나 계획을 말한다. someday와 비슷하게 쓴다."
     },
     {
      "w": "in the future",
@@ -1317,7 +1442,8 @@
       "I want to be a doctor in the future.",
       "나는 앞으로 의사가 되고 싶어요."
      ],
-     "u": "in the future"
+     "u": "in the future",
+     "nu": "지금부터 이후의 시간을 말하며 막연한 미래를 가리킨다. 전치사는 in이며 'at the future'는 틀리다. in the near future는 가까운 미래라는 뜻이다."
     },
     {
      "w": "at the same time",
@@ -1327,7 +1453,8 @@
       "They arrived at the same time.",
       "그들은 동시에 도착했어요."
      ],
-     "u": "at the same time"
+     "u": "at the same time",
+     "nu": "두 가지 일이 같은 순간에 일어난다는 뜻이다. 또 앞의 내용과 반대되는 점을 덧붙일 때도 쓴다. at the same time은 시점이 같다는 뜻이며 at a time(한 번에)과 다르다."
     },
     {
      "w": "sooner or later",
@@ -1337,7 +1464,8 @@
       "Sooner or later, you will understand.",
       "조만간 당신도 이해하게 될 거예요."
      ],
-     "u": "Sooner or later"
+     "u": "Sooner or later",
+     "nu": "시기는 불확실하지만 결국 일어난다는 확신을 담는다. 경고나 위로의 뜻으로 자주 쓰고 보통 문장 앞에 온다. 순서를 sooner or later로 고정해서 쓴다."
     },
     {
      "w": "day after day",
@@ -1347,7 +1475,8 @@
       "He studies day after day.",
       "그는 날마다 공부해요."
      ],
-     "u": "day after day"
+     "u": "day after day",
+     "nu": "같은 일이 지루할 만큼 반복되거나 꾸준히 이어진다는 느낌이다. 끈기를 칭찬할 때도 지루함을 말할 때도 쓴다. day by day는 조금씩 변해 가는 점진적인 변화에 쓰므로 구별한다."
     },
     {
      "w": "twice a week",
@@ -1357,7 +1486,8 @@
       "I swim twice a week.",
       "나는 일주일에 두 번 수영해요."
      ],
-     "u": "twice a week"
+     "u": "twice a week",
+     "nu": "횟수에 a week을 붙여 빈도를 말하는 기본 형태다. once a week, three times a week처럼 쓴다. 'two times'보다 twice가 자연스럽고 per week는 격식체다."
     }
    ]
   },
@@ -1374,7 +1504,8 @@
       "I am interested in music.",
       "나는 음악에 관심이 있어요."
      ],
-     "u": "am interested in"
+     "u": "am interested in",
+     "nu": "전치사가 in이라는 점이 핵심이다. 뒤에는 명사나 -ing가 온다(interested in learning). interested는 사람이 느끼는 감정이고, 대상이 흥미를 주면 interesting이라고 한다."
     },
     {
      "w": "be afraid of",
@@ -1384,7 +1515,8 @@
       "She is afraid of dogs.",
       "그녀는 개를 무서워해요."
      ],
-     "u": "is afraid of"
+     "u": "is afraid of",
+     "nu": "대상이 무섭다는 일반적인 감정을 말하며 of 뒤에 명사나 -ing가 온다. scared of와 거의 같다. 걱정되어서 하지 못하는 경우에는 afraid to do를 쓰는 차이가 있다."
     },
     {
      "w": "be good at",
@@ -1394,7 +1526,8 @@
       "He is good at math.",
       "그는 수학을 잘해요."
      ],
-     "u": "is good at"
+     "u": "is good at",
+     "nu": "능력이 좋다는 뜻으로 전치사는 at이며 뒤에는 명사나 -ing가 온다(good at swimming). 대상이 사람이면 good with나 good to처럼 전치사가 달라지니 주의한다."
     },
     {
      "w": "be bad at",
@@ -1404,7 +1537,8 @@
       "I am bad at singing.",
       "나는 노래를 못해요."
      ],
-     "u": "am bad at"
+     "u": "am bad at",
+     "nu": "be good at의 반대로, 서툴다는 뜻이다. 전치사는 at이다. 솔직하게 말하는 편이어서 I'm not good at보다 직접적이므로 상황에 따라 완곡하게 not good at을 쓰기도 한다."
     },
     {
      "w": "be proud of",
@@ -1414,7 +1548,8 @@
       "I am proud of you.",
       "나는 당신이 자랑스러워요."
      ],
-     "u": "am proud of"
+     "u": "am proud of",
+     "nu": "자신이나 가까운 사람의 성취에 대해 뿌듯함을 나타낸다. 전치사 of 뒤에 사람이나 -ing가 온다. 좋은 뜻으로 쓰지만 proud 자체는 거만하다는 뜻도 있다."
     },
     {
      "w": "be tired of",
@@ -1424,7 +1559,8 @@
       "I am tired of this food.",
       "나는 이 음식에 질렸어요."
      ],
-     "u": "am tired of"
+     "u": "am tired of",
+     "nu": "오랫동안 겪어서 지겨워졌다는 뜻으로 of를 쓴다. fed up with보다 약하고 bored with와 비슷하다. be tired from은 피곤하다는 뜻이므로 구별한다."
     },
     {
      "w": "be worried about",
@@ -1434,7 +1570,8 @@
       "She is worried about the test.",
       "그녀는 시험을 걱정해요."
      ],
-     "u": "is worried about"
+     "u": "is worried about",
+     "nu": "앞으로 일어날 수 있는 일이나 현재의 문제를 걱정할 때 쓰며 about 뒤에 명사나 -ing가 온다. worried about 사람은 그 사람의 안위를 걱정한다는 뜻이다."
     },
     {
      "w": "be ready for",
@@ -1444,7 +1581,8 @@
       "Are you ready for the trip?",
       "여행 갈 준비가 됐어요?"
      ],
-     "u": "ready for"
+     "u": "ready for",
+     "nu": "준비가 되었다는 뜻이며 for 뒤에 사건·시험·여행이 온다. 동작이 뒤따르면 ready to do로 쓴다(ready to go). Are you ready?처럼 단독으로도 많이 쓴다."
     },
     {
      "w": "be full of",
@@ -1454,7 +1592,8 @@
       "The room is full of people.",
       "방이 사람들로 가득 차 있어요."
      ],
-     "u": "is full of"
+     "u": "is full of",
+     "nu": "장소나 용기에 무언가가 가득 차 있다는 표현이다. 뒤에 복수나 불가산 명사를 쓰고 of 뒤에는 관사 없이 와도 된다. full with는 틀리다."
     },
     {
      "w": "be late for",
@@ -1464,7 +1603,8 @@
       "I was late for school.",
       "나는 학교에 늦었어요."
      ],
-     "u": "was late for"
+     "u": "was late for",
+     "nu": "약속이나 일정에 늦는다는 뜻으로 전치사는 for다(late for school). 늦은 이유를 말할 때는 late because of나 late due to로 쓴다. in late는 틀린 표현이다."
     },
     {
      "w": "be famous for",
@@ -1474,7 +1614,8 @@
       "This city is famous for its food.",
       "이 도시는 음식으로 유명해요."
      ],
-     "u": "is famous for"
+     "u": "is famous for",
+     "nu": "좋은 점이나 특징으로 널리 알려진 것을 말한다. 전치사는 for다. 나쁜 이유로 유명한 경우에는 notorious for를 쓴다. famous as는 '~로서'라는 자격을 나타낸다."
     },
     {
      "w": "be different from",
@@ -1484,7 +1625,8 @@
       "My phone is different from yours.",
       "내 전화기는 당신 것과 달라요."
      ],
-     "u": "is different from"
+     "u": "is different from",
+     "nu": "한국어 '다르다'에 이끌려 different than이나 different to를 쓰기 쉽다. 가장 기본이고 안전한 형태는 different from이다. 미국에서는 than도 쓰이고 영국에서는 to도 쓰인다."
     },
     {
      "w": "be fond of",
@@ -1494,7 +1636,8 @@
       "He is fond of cats.",
       "그는 고양이를 좋아해요."
      ],
-     "u": "is fond of"
+     "u": "is fond of",
+     "nu": "like보다 오래되고 약간 점잖은 느낌으로, 애정을 가지고 좋아한다는 뜻이다. 일상 대화에서는 덜 쓰이며 I'm fond of her처럼 사람에게도 쓴다. 뒤에 -ing가 올 수 있다."
     },
     {
      "w": "look like",
@@ -1504,7 +1647,8 @@
       "You look like your mother.",
       "당신은 어머니를 닮았어요."
      ],
-     "u": "look like"
+     "u": "look like",
+     "nu": "뒤에 명사가 오면 생김새가 닮았거나 ~처럼 보인다는 뜻이다. 전치사 like 뒤에는 명사나 대명사가 온다. 외모를 묻는 What does he look like?와 성격을 묻는 What is he like?는 다르다."
     },
     {
      "w": "feel like",
@@ -1514,7 +1658,8 @@
       "I feel like having pizza.",
       "나는 피자를 먹고 싶은 기분이에요."
      ],
-     "u": "feel like"
+     "u": "feel like",
+     "nu": "feel like 뒤에 -ing를 붙이면 '~하고 싶다'는 가벼운 욕구를 말한다. 명사가 오면 '~한 기분이다'라는 뜻도 된다. 'feel like to do'는 틀리다."
     },
     {
      "w": "in my opinion",
@@ -1524,7 +1669,8 @@
       "In my opinion, it is a good plan.",
       "내 생각에는 좋은 계획이에요."
      ],
-     "u": "In my opinion"
+     "u": "In my opinion",
+     "nu": "의견을 말할 때 쓰는 가장 기본적인 표현으로 I think보다 약간 격식이 있다. 문장 앞에 쓰고 쉼표를 붙인다. 'in my opinion' 대신 'on my opinion'이라고 하지 않도록 한다."
     },
     {
      "w": "make sense",
@@ -1534,7 +1680,8 @@
       "That does not make sense.",
       "그것은 말이 안 돼요."
      ],
-     "u": "make sense"
+     "u": "make sense",
+     "nu": "논리나 이치가 맞다는 뜻으로 상황이 이해된다고 할 때도 쓴다. 부정형 doesn't make sense는 앞뒤가 안 맞는다고 할 때 자주 쓴다. 비슷한 표현인 'It's sensible'은 '분별 있다'로 뜻이 다르다."
     },
     {
      "w": "agree with",
@@ -1544,7 +1691,8 @@
       "I agree with you.",
       "나는 당신에게 동의해요."
      ],
-     "u": "agree with"
+     "u": "agree with",
+     "nu": "사람에게 동의할 때는 agree with, 제안이나 계획에는 agree to, 사안 자체에는 agree on을 쓴다. 한국어는 '동의하다'라서 전치사를 놓치기 쉽다. 'agree to you'는 틀리다."
     },
     {
      "w": "care about",
@@ -1554,7 +1702,8 @@
       "I care about my friends.",
       "나는 친구들을 아껴요."
      ],
-     "u": "care about"
+     "u": "care about",
+     "nu": "관심을 가지고 중요하게 여긴다는 뜻이다. care for는 돌본다는 뜻이거나 좋아한다는 뜻으로 구별된다. 부정문 I don't care about it은 상관없다는 무관심의 표현이다."
     },
     {
      "w": "laugh at",
@@ -1564,7 +1713,8 @@
       "Don't laugh at him.",
       "그를 비웃지 마세요."
      ],
-     "u": "laugh at"
+     "u": "laugh at",
+     "nu": "laugh at은 목적어가 있으면 비웃는다는 부정적인 뜻이 강하다. 전치사 at이 핵심이고 laugh with는 같이 웃는다는 뜻이다. 농담 자체가 웃길 때는 laugh at a joke도 쓴다."
     },
     {
      "w": "be angry with",
@@ -1574,7 +1724,8 @@
       "Mom is angry with me.",
       "엄마가 나에게 화가 났어요."
      ],
-     "u": "is angry with"
+     "u": "is angry with",
+     "nu": "사람에게 화가 났을 때는 with를 쓰고 상황이나 일에는 about이나 at을 쓴다. 미국 영어에서는 mad at이 더 흔하다. 'angry to'는 틀리다."
     },
     {
      "w": "be sure of",
@@ -1584,7 +1735,8 @@
       "I am sure of the answer.",
       "나는 그 답을 확신해요."
      ],
-     "u": "am sure of"
+     "u": "am sure of",
+     "nu": "어떤 사실이나 결과를 확신한다는 뜻이다. be sure of 뒤에는 명사나 -ing가 오고 절이 오면 be sure that으로 쓴다. be sure to do는 '꼭 ~해라'라는 당부여서 다르다."
     },
     {
      "w": "be similar to",
@@ -1594,7 +1746,8 @@
       "Her bag is similar to mine.",
       "그녀의 가방은 내 것과 비슷해요."
      ],
-     "u": "is similar to"
+     "u": "is similar to",
+     "nu": "완전히 같지는 않지만 비슷하다는 뜻으로 전치사는 to다. similar with는 틀리다. 비교 대상 둘이 모두 주어일 때는 are similar라고만 해도 된다."
     }
    ]
   },
@@ -1611,7 +1764,8 @@
       "Please carry on with your work.",
       "하던 일을 계속하세요."
      ],
-     "u": "carry on"
+     "u": "carry on",
+     "nu": "하던 일을 멈추지 않고 이어 간다는 뜻이다. carry on with + 명사, carry on -ing 둘 다 가능하다. continue보다 구어체다. 명령형 Carry on!은 '계속하세요'라는 말이다."
     },
     {
      "w": "put off",
@@ -1621,7 +1775,8 @@
       "Don't put off your homework until tomorrow.",
       "숙제를 내일로 미루지 마세요."
      ],
-     "u": "put off"
+     "u": "put off",
+     "nu": "일정을 뒤로 미룬다는 뜻이다. 목적어가 대명사이면 put it off처럼 사이에 낀다. 뒤에 -ing를 붙여 put off doing도 자주 쓴다. postpone보다 구어체다."
     },
     {
      "w": "turn down",
@@ -1631,7 +1786,8 @@
       "He turned down the job offer.",
       "그는 그 일자리 제안을 거절했어요."
      ],
-     "u": "turned down"
+     "u": "turned down",
+     "nu": "제안이나 초대를 거절한다는 뜻과 볼륨·온도를 낮춘다는 뜻이 있다. 목적어가 대명사이면 turned it down처럼 쓴다. reject보다 부드럽고 구어체이며 반대는 turn up이다."
     },
     {
      "w": "break down",
@@ -1641,7 +1797,8 @@
       "Our car broke down on the highway.",
       "우리 차가 고속도로에서 고장 났어요."
      ],
-     "u": "broke down"
+     "u": "broke down",
+     "nu": "기계나 차가 고장 나서 멈추는 상황에 쓴다. 목적어를 따로 두지 않는 자동사다. 관계나 협상이 깨질 때도 쓰고, 문제를 분석해 나누다는 뜻도 있다. 명사형은 breakdown이다."
     },
     {
      "w": "bring up",
@@ -1651,7 +1808,8 @@
       "She brought up the problem at the meeting.",
       "그녀는 회의에서 그 문제를 꺼냈어요."
      ],
-     "u": "brought up"
+     "u": "brought up",
+     "nu": "대화에서 화제를 꺼낼 때, 그리고 아이를 키울 때 쓴다. 두 뜻 모두 목적어가 대명사이면 bring it up처럼 쓴다. 아이 양육은 raise와 비슷하지만 bring up이 더 일상적이다."
     },
     {
      "w": "call off",
@@ -1661,7 +1819,8 @@
       "They called off the game because of rain.",
       "비 때문에 경기가 취소됐어요."
      ],
-     "u": "called off"
+     "u": "called off",
+     "nu": "예정된 행사나 계획을 취소할 때 쓴다. 목적어가 대명사이면 call it off로 쓴다. cancel과 거의 같지만 구어체다. 예문처럼 비 때문에 같은 외부 사정에 자주 쓴다."
     },
     {
      "w": "cut down on",
@@ -1671,7 +1830,8 @@
       "You should cut down on sugar.",
       "설탕 섭취를 줄이는 게 좋아요."
      ],
-     "u": "cut down on"
+     "u": "cut down on",
+     "nu": "담배나 설탕처럼 해로운 것의 양을 줄인다는 뜻이다. 뒤에 명사나 -ing가 온다. 완전히 끊는 것이 아니라 줄이는 것이고 완전히 끊는 것은 give up이다. reduce보다 구어체다."
     },
     {
      "w": "get along with",
@@ -1681,7 +1841,8 @@
       "I get along with my coworkers very well.",
       "나는 직장 동료들과 아주 잘 지내요."
      ],
-     "u": "get along with"
+     "u": "get along with",
+     "nu": "사람과 사이좋게 지낸다는 뜻이다. 뒤에는 사람이 오며 with를 빼먹기 쉽다. 같은 의미로 get on with(영국식)도 쓴다. 일이 잘 진행된다는 뜻으로 get along만 쓸 수도 있다."
     },
     {
      "w": "get over",
@@ -1691,7 +1852,8 @@
       "It took her a week to get over the flu.",
       "그녀는 독감에서 회복하는 데 일주일이 걸렸어요."
      ],
-     "u": "get over"
+     "u": "get over",
+     "nu": "병, 이별, 충격 같은 힘든 일에서 벗어난다는 뜻이다. 목적어가 반드시 필요하다. 문제나 장애물을 극복하다는 뜻으로도 쓴다. recover from은 병에 주로 쓰고 get over는 감정에도 쓴다."
     }
    ]
   },
@@ -1708,7 +1870,8 @@
       "I came across an old photo in the drawer.",
       "서랍에서 오래된 사진을 우연히 발견했어요."
      ],
-     "u": "came across"
+     "u": "came across",
+     "nu": "예상하지 못한 물건이나 사람을 우연히 발견할 때 쓴다. 찾으려던 것이 아니라는 점이 find와 다르다. 목적어는 항상 뒤에 온다. come across as ~는 '~로 보이다'라는 다른 뜻이다."
     },
     {
      "w": "deal with",
@@ -1718,7 +1881,8 @@
       "She deals with customer complaints every day.",
       "그녀는 매일 고객 불만을 처리해요."
      ],
-     "u": "deals with"
+     "u": "deals with",
+     "nu": "문제, 사람, 상황을 맡아 처리한다는 뜻이다. handle과 비슷하지만 어려운 대상에 쓰는 경우가 많다. 전치사 with를 빼면 안 된다. 수동태로도 쓴다(The problem was dealt with)."
     },
     {
      "w": "end up",
@@ -1728,7 +1892,8 @@
       "We ended up staying home all weekend.",
       "우리는 결국 주말 내내 집에 있었어요."
      ],
-     "u": "ended up"
+     "u": "ended up",
+     "nu": "의도하지 않았지만 결국 어떤 상태나 결과에 이르렀다는 뜻이다. 뒤에 -ing나 장소 전치사구가 온다(end up in Busan). 'end up to do'는 틀리다."
     },
     {
      "w": "go through",
@@ -1738,7 +1903,8 @@
       "He went through a difficult time last year.",
       "그는 작년에 힘든 시기를 겪었어요."
      ],
-     "u": "went through"
+     "u": "went through",
+     "nu": "어려운 경험이나 힘든 시기를 겪는다는 뜻과 서류·목록을 꼼꼼히 살핀다는 뜻이 있다. 예문처럼 시기를 목적어로 하면 고생을 겪었다는 뜻이다. 둘 다 목적어가 뒤에 온다."
     },
     {
      "w": "join in",
@@ -1748,7 +1914,8 @@
       "Everyone joined in the singing.",
       "모두가 노래에 함께했어요."
      ],
-     "u": "joined in"
+     "u": "joined in",
+     "nu": "이미 진행 중인 활동에 참여한다는 뜻이다. 노래나 게임 같은 단체 활동에 어울린다. 뒤에 in을 한 번 더 쓰므로 join in the game처럼 쓴다. 단순 가입은 join이다."
     },
     {
      "w": "keep up with",
@@ -1758,7 +1925,8 @@
       "It's hard to keep up with new technology.",
       "새로운 기술을 따라가기는 어려워요."
      ],
-     "u": "keep up with"
+     "u": "keep up with",
+     "nu": "변화나 속도에 뒤처지지 않도록 계속 따라간다는 뜻이다. 뒤에 with와 명사가 온다. 기술, 유행, 물가, 달리는 속도에 모두 쓴다. catch up with는 이미 뒤처진 것을 따라잡는다는 점이 다르다."
     },
     {
      "w": "let down",
@@ -1768,7 +1936,8 @@
       "I don't want to let you down.",
       "당신을 실망시키고 싶지 않아요."
      ],
-     "u": "let you down"
+     "u": "let you down",
+     "nu": "기대에 부응하지 못해 상대를 실망시킨다는 뜻이다. 목적어가 대명사이면 let you down처럼 사이에 낀다. disappoint보다 구어체이고 신뢰를 저버렸다는 느낌이 강하다."
     },
     {
      "w": "make up",
@@ -1778,7 +1947,8 @@
       "He made up an excuse for being late.",
       "그는 지각한 것에 대한 핑계를 지어냈어요."
      ],
-     "u": "made up"
+     "u": "made up",
+     "nu": "이야기나 변명을 지어낸다는 뜻과 다툰 뒤 화해한다는 뜻이 있다. 화해는 보통 make up with 사람으로 쓴다. 화장하다는 뜻도 있어서 문맥으로 판단해야 한다."
     },
     {
      "w": "point out",
@@ -1788,7 +1958,8 @@
       "She pointed out a mistake in my report.",
       "그녀는 내 보고서의 실수를 지적했어요."
      ],
-     "u": "pointed out"
+     "u": "pointed out",
+     "nu": "사실이나 실수를 상대가 알도록 짚어 준다는 뜻이다. 손가락으로 가리킨다는 뜻도 있다. point out 뒤에 that절이나 명사가 온다. 잘못을 말할 때 비난이 아닌 객관적인 어감이다."
     },
     {
      "w": "put up with",
@@ -1798,7 +1969,8 @@
       "I can't put up with this noise any longer.",
       "이 소음을 더는 참을 수 없어요."
      ],
-     "u": "put up with"
+     "u": "put up with",
+     "nu": "불쾌한 사람이나 상황을 어쩔 수 없이 참는다는 뜻이다. 보통 부정문 can't put up with로 쓰며 참을 수 없다는 불만을 나타낸다. tolerate보다 구어체다. 세 단어가 모두 필요하다."
     },
     {
      "w": "run into",
@@ -1808,7 +1980,8 @@
       "I ran into my old teacher at the market.",
       "시장에서 옛 선생님을 우연히 만났어요."
      ],
-     "u": "ran into"
+     "u": "ran into",
+     "nu": "아는 사람을 뜻밖에 만났을 때 쓴다. 약속 없이 만났다는 점이 meet와 다르고 bump into와 거의 같다. 차 등에 부딪친다는 뜻도 있다. 목적어는 항상 뒤에 온다."
     },
     {
      "w": "take over",
@@ -1818,7 +1991,8 @@
       "She will take over the company next year.",
       "그녀는 내년에 회사를 넘겨받을 거예요."
      ],
-     "u": "take over"
+     "u": "take over",
+     "nu": "이전 사람이 하던 일, 직책, 회사를 넘겨받는다는 뜻이다. 목적어가 대명사이면 take it over로 쓴다. 기업 인수에도 쓴다. 명사형 takeover는 경영권 인수를 말한다."
     },
     {
      "w": "try out",
@@ -1828,7 +2002,8 @@
       "I want to try out the new restaurant.",
       "그 새 식당에 가 보고 싶어요."
      ],
-     "u": "try out"
+     "u": "try out",
+     "nu": "식당, 제품, 방법을 시험 삼아 써 본다는 뜻이다. 마음에 들지 확인하려는 가벼운 시도다. 목적어가 대명사이면 try it out으로 쓴다. 단순 try보다 구체적인 시험이라는 뜻이 더해진다."
     },
     {
      "w": "warm up",
@@ -1838,7 +2013,8 @@
       "The players warm up before every game.",
       "선수들은 매 경기 전에 준비 운동을 해요."
      ],
-     "u": "warm up"
+     "u": "warm up",
+     "nu": "운동 전에 몸을 푸는 것을 가리키며 warm-up은 명사형이다. 날씨, 음식, 엔진이 따뜻해진다는 뜻도 있고 분위기가 달아오를 때도 쓴다. 타동사로도 쓰고 warm up the soup처럼 쓴다."
     },
     {
      "w": "back up",
@@ -1848,7 +2024,8 @@
       "You should back up your files regularly.",
       "파일을 정기적으로 백업해야 해요."
      ],
-     "u": "back up"
+     "u": "back up",
+     "nu": "컴퓨터 파일을 복사해 두는 백업 뜻과 누군가의 말이나 입장을 지지해 준다는 뜻이 있다. 명사나 형용사 backup은 붙여 쓴다. 차를 뒤로 뺀다는 뜻도 있다."
     },
     {
      "w": "catch up with",
@@ -1858,7 +2035,8 @@
       "Run ahead, and I'll catch up with you.",
       "먼저 가세요, 제가 따라잡을게요."
      ],
-     "u": "catch up with"
+     "u": "catch up with",
+     "nu": "앞서가는 상대에게 속도나 수준을 따라붙는다는 뜻이다. 앞서 있는 사람이나 이미 뒤처진 상황에 쓰며, keep up with가 처지지 않고 유지하는 것과 구별된다. with를 빼면 catch up만으로도 쓴다."
     },
     {
      "w": "drop off",
@@ -1868,7 +2046,8 @@
       "I'll drop you off at the airport.",
       "공항에 내려 줄게요."
      ],
-     "u": "drop you off"
+     "u": "drop you off",
+     "nu": "사람을 차에서 내려 주거나 물건을 맡기러 가져다줄 때 쓴다. 사람이면 drop you off처럼 대명사가 사이에 낀다. 세탁소나 수리점에 맡길 때도 쓴다. pick up과 반대 흐름이다."
     }
    ]
   },
@@ -1885,7 +2064,8 @@
       "The test was a piece of cake.",
       "그 시험은 식은 죽 먹기였어요."
      ],
-     "u": "piece of cake"
+     "u": "piece of cake",
+     "nu": "매우 쉬운 일을 가리키는 구어체 관용구로, 한국어 '식은 죽 먹기'에 해당한다. 케이크가 먹기 쉽다는 데서 왔다. a piece of cake 앞에 부정관사를 붙여 쓴다. easy as pie도 비슷하다."
     },
     {
      "w": "break the ice",
@@ -1895,7 +2075,8 @@
       "He told a joke to break the ice.",
       "그는 어색한 분위기를 깨려고 농담을 했어요."
      ],
-     "u": "break the ice"
+     "u": "break the ice",
+     "nu": "처음 만난 사람들 사이의 어색한 분위기를 풀어 주는 행동을 말한다. 농담이나 가벼운 질문이 대표적이다. ice breaker라는 명사형은 모임 초반의 게임이나 활동을 뜻한다."
     },
     {
      "w": "all of a sudden",
@@ -1905,7 +2086,8 @@
       "All of a sudden, the lights went out.",
       "갑자기 불이 꺼졌어요."
      ],
-     "u": "All of a sudden"
+     "u": "All of a sudden",
+     "nu": "예상하지 못한 일이 갑자기 일어났을 때 쓰는 표현으로 suddenly와 같지만 문장 맨 앞에 두는 일이 많다. 이야기에서 반전이 일어나는 장면에 어울린다. 구어체와 문어체에 모두 쓴다."
     },
     {
      "w": "by accident",
@@ -1915,7 +2097,8 @@
       "I deleted the file by accident.",
       "나는 실수로 그 파일을 지웠어요."
      ],
-     "u": "by accident"
+     "u": "by accident",
+     "nu": "의도 없이 우연히 일어났다는 뜻이다. by mistake는 실수로 잘못했다는 뜻이고 by accident는 사고나 우연에 가깝다. 두 표현은 서로 바꿔 쓸 수 있는 경우가 많다. 반대는 on purpose다."
     },
     {
      "w": "on purpose",
@@ -1925,7 +2108,8 @@
       "I didn't break the cup on purpose.",
       "나는 일부러 컵을 깬 게 아니에요."
      ],
-     "u": "on purpose"
+     "u": "on purpose",
+     "nu": "의도적으로 한다는 뜻으로 deliberately의 구어 표현이다. 예문처럼 부정문과 쓰면 '고의가 아니었다'고 변명하는 말이 된다. by accident와 짝을 이루는 반대말이다."
     },
     {
      "w": "in charge of",
@@ -1935,7 +2119,8 @@
       "She is in charge of the marketing team.",
       "그녀는 마케팅 팀을 책임지고 있어요."
      ],
-     "u": "in charge of"
+     "u": "in charge of",
+     "nu": "어떤 일이나 사람을 맡아 책임진다는 뜻이다. 뒤에 명사나 -ing가 온다. in charge 뒤에 of를 빼면 '책임자인'이라는 단독 표현이 된다. take charge of는 맡게 되는 순간의 행위다."
     },
     {
      "w": "in fact",
@@ -1945,7 +2130,8 @@
       "In fact, I have never been to Europe.",
       "사실 저는 유럽에 가 본 적이 없어요."
      ],
-     "u": "In fact"
+     "u": "In fact",
+     "nu": "앞 내용을 강조하거나 반대되는 사실을 덧붙일 때 쓰는 연결어다. 한국어 '사실은'에 해당하지만 단순한 정정이나 강조에 쓴다. 문장 맨 앞에서 쉼표를 붙여 쓰는 일이 많다."
     },
     {
      "w": "as well as",
@@ -1955,7 +2141,8 @@
       "She speaks French as well as English.",
       "그녀는 영어뿐만 아니라 프랑스어도 해요."
      ],
-     "u": "as well as"
+     "u": "as well as",
+     "nu": "A as well as B는 'B뿐만 아니라 A도'라는 뜻이며 강조점은 A에 있다. 주어가 되면 동사는 A에 일치시킨다. 예문처럼 능력을 비교해서 말하면 '~만큼 잘'이라는 다른 뜻도 된다."
     },
     {
      "w": "take it easy",
@@ -1965,7 +2152,8 @@
       "You should take it easy this weekend.",
       "이번 주말에는 무리하지 말고 쉬세요."
      ],
-     "u": "take it easy"
+     "u": "take it easy",
+     "nu": "스트레스를 받지 말고 편하게 하라는 가벼운 말이다. 헤어질 때 인사로 Take it easy! 하는 구어체로 쓰이기도 한다. 격식 있는 자리에서는 잘 쓰이지 않는다."
     },
     {
      "w": "no way",
@@ -1975,7 +2163,8 @@
       "No way! You won the lottery?",
       "말도 안 돼! 복권에 당첨됐다고요?"
      ],
-     "u": "No way"
+     "u": "No way",
+     "nu": "믿기지 않거나 강하게 거절할 때 쓰는 구어체다. 놀람이면 '말도 안 돼'가 되고 거절이면 '절대 안 돼'가 된다. 친구 사이에서 많이 쓰고 격식 있는 자리에서는 부적절하다."
     },
     {
      "w": "so far",
@@ -1985,7 +2174,8 @@
       "So far, the trip has been great.",
       "지금까지 여행은 아주 좋아요."
      ],
-     "u": "So far"
+     "u": "So far",
+     "nu": "현재까지의 경과를 말할 때 쓰며 보통 현재완료와 함께 쓴다. 앞으로 달라질 수도 있다는 여운이 있다. so far so good은 지금까지는 괜찮다는 숙어다."
     },
     {
      "w": "by heart",
@@ -1995,7 +2185,8 @@
       "She knows the whole poem by heart.",
       "그녀는 그 시 전체를 외우고 있어요."
      ],
-     "u": "by heart"
+     "u": "by heart",
+     "nu": "learn by heart와 know by heart처럼 쓰며 시나 대사를 완전히 외웠다는 뜻이다. 미국에서는 memorize를 더 많이 쓰고 영국에서는 by heart가 흔하다. 마음으로 이해한다는 뜻이 아니다."
     },
     {
      "w": "on the other hand",
@@ -2005,7 +2196,8 @@
       "The job pays well, but on the other hand, the hours are long.",
       "그 일은 보수가 좋지만 반면에 근무 시간이 길어요."
      ],
-     "u": "on the other hand"
+     "u": "on the other hand",
+     "nu": "앞서 말한 점과 대조되는 면을 소개할 때 쓰는 연결어다. 보통 on the one hand와 짝을 이루며 단독으로도 쓴다. 문장 앞이나 but 뒤에 두며 쉼표를 붙인다. however보다 균형을 맞추는 느낌이다."
     },
     {
      "w": "for the time being",
@@ -2015,7 +2207,8 @@
       "You can stay here for the time being.",
       "당분간 여기에 머물러도 돼요."
      ],
-     "u": "for the time being"
+     "u": "for the time being",
+     "nu": "지금은 이렇게 하고 나중에 바뀔 수 있다는 임시 상태를 나타낸다. 영구적이지 않은 조치라는 점이 for now와 비슷하다. 격식 있는 글에서도 쓰이며 'for a time being'은 틀리다."
     }
    ]
   },
@@ -2032,7 +2225,8 @@
       "I'm finally getting the hang of this software.",
       "이 소프트웨어의 요령을 드디어 익히고 있어요."
      ],
-     "u": "getting the hang of"
+     "u": "getting the hang of",
+     "nu": "처음엔 낯설던 것의 요령이 생겼다는 구어체다. 예문처럼 get the hang of + 명사나 -ing로 쓴다. 기술이나 기계, 운동의 감을 잡았다는 느낌이고 hang 앞에 the를 붙인다."
     },
     {
      "w": "make a living",
@@ -2042,7 +2236,8 @@
       "He makes a living as a taxi driver.",
       "그는 택시 운전사로 생계를 꾸려요."
      ],
-     "u": "makes a living"
+     "u": "makes a living",
+     "nu": "돈을 벌어 생활한다는 뜻으로, 직업을 말하는 방식이다. make a living as a ~ 형태로 많이 쓴다. earn a living도 같은 뜻이다. 일의 종류보다 생계 수단에 초점을 둔다."
     },
     {
      "w": "hand in",
@@ -2052,7 +2247,8 @@
       "Please hand in your essays by Friday.",
       "금요일까지 에세이를 제출하세요."
      ],
-     "u": "hand in"
+     "u": "hand in",
+     "nu": "과제나 서류를 선생님이나 상사에게 제출한다는 뜻이다. 목적어가 대명사이면 hand it in으로 쓴다. submit보다 구어체이며 학교와 직장 모두에서 쓴다. 반대로 hand out은 나눠 준다는 뜻이다."
     },
     {
      "w": "take part in",
@@ -2062,7 +2258,8 @@
       "Many students took part in the contest.",
       "많은 학생이 대회에 참가했어요."
      ],
-     "u": "took part in"
+     "u": "took part in",
+     "nu": "대회, 회의, 활동에 직접 참여한다는 뜻으로 participate in의 일상 표현이다. 전치사 in을 꼭 붙인다. take part만 쓰기도 한다. join은 구성원이 되는 것이라는 점이 다르다."
     },
     {
      "w": "take place",
@@ -2072,7 +2269,8 @@
       "The meeting will take place on Monday.",
       "회의는 월요일에 열릴 거예요."
      ],
-     "u": "take place"
+     "u": "take place",
+     "nu": "행사나 사건이 열리거나 발생한다는 뜻으로 수동태로 쓰지 않는다(take place는 자동사처럼 쓴다). 계획된 행사에 쓰며 happen보다 격식이 있다. 우연한 사고에는 happen이 더 자연스럽다."
     },
     {
      "w": "meet a deadline",
@@ -2082,7 +2280,8 @@
       "We worked all night to meet the deadline.",
       "우리는 마감을 맞추려고 밤새 일했어요."
      ],
-     "u": "meet the deadline"
+     "u": "meet the deadline",
+     "nu": "정해진 기한 안에 일을 끝낸다는 뜻이다. meet 대신 make를 쓰지 않는다. 반대는 miss a deadline이다. 비즈니스 영어에서 자주 쓰며 deadline 앞에는 the나 소유격이 온다."
     },
     {
      "w": "work overtime",
@@ -2092,7 +2291,8 @@
       "I had to work overtime again yesterday.",
       "어제도 또 야근을 해야 했어요."
      ],
-     "u": "work overtime"
+     "u": "work overtime",
+     "nu": "정규 근무 시간을 넘겨 일하는 것을 말한다. 보통 추가 수당이 붙는다는 뉘앙스가 있다. overtime은 부사로 쓰이므로 전치사 없이 바로 붙이며, 명사로 overtime pay도 쓴다. 한국어 '야근'은 밤 근무라는 뜻이 더 강하다."
     },
     {
      "w": "take a day off",
@@ -2102,7 +2302,8 @@
       "I'm going to take a day off next Friday.",
       "다음 주 금요일에 하루 쉴 거예요."
      ],
-     "u": "take a day off"
+     "u": "take a day off",
+     "nu": "휴가나 쉬는 날을 하루 내는 가장 일반적인 표현. 동사는 take를 쓰며 have가 아니다. 일정이 정해진 휴가에 쓰고, 아파서 쉬는 경우는 call in sick을 쓴다."
     },
     {
      "w": "call in sick",
@@ -2112,7 +2313,8 @@
       "Tom called in sick this morning.",
       "톰은 오늘 아침 병가를 냈어요."
      ],
-     "u": "called in sick"
+     "u": "called in sick",
+     "nu": "아파서 못 나간다고 직장·학교에 전화나 연락으로 알릴 때 쓴다. 'in sick'이 한 덩어리이며 call in만으로는 '전화를 걸어 알리다'가 되어 sick을 꼭 붙여야 병가 의미가 된다."
     },
     {
      "w": "give a presentation",
@@ -2122,7 +2324,8 @@
       "She gave a presentation to the whole class.",
       "그녀는 반 전체 앞에서 발표했어요."
      ],
-     "u": "gave a presentation"
+     "u": "gave a presentation",
+     "nu": "동사는 give를 쓴다(make a presentation도 가능). do a presentation은 어색하다. 'give a presentation on/about 주제'로 주제를 붙이고, 회의·수업·행사에서 하는 발표를 말한다."
     },
     {
      "w": "on business",
@@ -2132,7 +2335,8 @@
       "My father is traveling on business.",
       "아버지는 출장 중이세요."
      ],
-     "u": "on business"
+     "u": "on business",
+     "nu": "출장이나 업무 때문에 이동할 때 쓰며, 'travel on business'가 자주 쓰이는 짝이다. 반대는 on vacation이다. 전치사는 on이고 for가 아니라는 점에 주의한다."
     },
     {
      "w": "pass an exam",
@@ -2142,7 +2346,8 @@
       "I studied hard to pass the exam.",
       "나는 시험에 합격하려고 열심히 공부했어요."
      ],
-     "u": "pass the exam"
+     "u": "pass the exam",
+     "nu": "시험에 합격하다·통과하다는 뜻이다. pass는 '합격'이고 시험을 '치르다'는 take an exam이다. 한국어 '시험을 보다'를 see로 옮기는 실수를 피한다. 반대는 fail."
     },
     {
      "w": "do one's best",
@@ -2152,7 +2357,8 @@
       "I'll do my best to finish on time.",
       "제시간에 끝내려고 최선을 다할게요."
      ],
-     "u": "do my best"
+     "u": "do my best",
+     "nu": "결과와 상관없이 가진 힘을 다해 노력한다는 뜻의 흔한 표현. one's는 주어에 맞게 my·his 등으로 바꾼다. 'I'll do my best.'는 일상에서 자주 하는 다짐의 말이다."
     },
     {
      "w": "make progress",
@@ -2162,7 +2368,8 @@
       "You are making good progress in English.",
       "당신은 영어가 많이 늘고 있어요."
      ],
-     "u": "making good progress"
+     "u": "making good progress",
+     "nu": "학습·일·치료 등에서 조금씩 나아질 때 쓴다. progress는 불가산명사라 a progress라고 쓰지 않는다. 'make good/great progress'처럼 형용사를 붙여 정도를 말한다."
     },
     {
      "w": "make an effort",
@@ -2172,7 +2379,8 @@
       "He made an effort to learn the language.",
       "그는 그 언어를 배우려고 노력했어요."
      ],
-     "u": "made an effort"
+     "u": "made an effort",
+     "nu": "어려운 일을 해내려고 일부러 애쓴다는 느낌이다. 'make an effort to + 동사'가 기본 형태이고 effort는 앞에 an을 붙인다. 가볍게 해 본다기보다 노력의 의지를 강조한다."
     },
     {
      "w": "pay attention to",
@@ -2182,7 +2390,8 @@
       "Please pay attention to the teacher.",
       "선생님께 집중해 주세요."
      ],
-     "u": "pay attention to"
+     "u": "pay attention to",
+     "nu": "뒤에 명사가 와서 '~에 주의를 기울이다, 귀 기울이다'가 된다. to 뒤에는 동명사나 명사를 쓴다. 명령문 'Pay attention!'은 수업에서 흔하다. attention은 불가산명사다."
     },
     {
      "w": "take notes",
@@ -2192,7 +2401,8 @@
       "I take notes during every lecture.",
       "나는 모든 강의 중에 필기를 해요."
      ],
-     "u": "take notes"
+     "u": "take notes",
+     "nu": "강의·회의 중에 적을 때 쓰며 복수형 notes를 쓰는 것이 자연스럽다. write notes보다 take notes가 정착된 짝이다. 'take notes on 내용'으로 대상을 붙일 수 있다."
     },
     {
      "w": "cut class",
@@ -2202,7 +2412,8 @@
       "He got in trouble for cutting class.",
       "그는 수업을 빼먹어서 혼났어요."
      ],
-     "u": "cutting class"
+     "u": "cutting class",
+     "nu": "학교 수업을 무단으로 빼먹는다는 구어 표현이다. 비슷한 skip class도 흔하고, 영국에서는 bunk off도 쓴다. 좋지 않은 행동이라는 부정적 느낌이 담겨 있다."
     },
     {
      "w": "catch up on",
@@ -2212,7 +2423,8 @@
       "I need to catch up on my sleep.",
       "밀린 잠을 자야 해요."
      ],
-     "u": "catch up on"
+     "u": "catch up on",
+     "nu": "밀린 일·잠·공부를 뒤늦게 보충한다는 뜻으로 on 뒤에 대상이 온다. 'catch up with 사람'은 앞선 사람을 따라잡는다는 뜻이라 구분한다. 근황을 주고받는 만남에도 쓴다."
     },
     {
      "w": "be responsible for",
@@ -2222,7 +2434,8 @@
       "Who is responsible for this project?",
       "누가 이 프로젝트를 책임지고 있어요?"
      ],
-     "u": "is responsible for"
+     "u": "is responsible for",
+     "nu": "일·사람·결과에 대한 책임을 말하며 for 뒤에 명사나 동명사가 온다. 잘못의 탓뿐 아니라 담당한다는 중립적 의미로도 쓴다. 'Who is responsible?'은 책임자를 묻는 말이다."
     },
     {
      "w": "fall behind",
@@ -2232,7 +2445,8 @@
       "He fell behind in his schoolwork.",
       "그는 학업에서 뒤처졌어요."
      ],
-     "u": "fell behind"
+     "u": "fell behind",
+     "nu": "공부·일·일정에서 다른 사람이나 계획보다 뒤처질 때 쓴다. 뒤에 in(분야)이나 on(지불·일정)을 붙인다. 반대는 keep up with이며 get ahead는 앞서 나간다는 뜻이다."
     }
    ]
   },
@@ -2249,7 +2463,8 @@
       "She was over the moon about the news.",
       "그녀는 그 소식에 뛸 듯이 기뻐했어요."
      ],
-     "u": "over the moon"
+     "u": "over the moon",
+     "nu": "기쁨이 극에 달했을 때 쓰는 구어 표현으로 영국 영어에서 특히 자주 쓴다. 보통 be over the moon about/with로 쓴다. happy보다 훨씬 강한 감정이다."
     },
     {
      "w": "under the weather",
@@ -2259,7 +2474,8 @@
       "I'm feeling a bit under the weather today.",
       "오늘은 몸이 좀 안 좋아요."
      ],
-     "u": "under the weather"
+     "u": "under the weather",
+     "nu": "크게 아프지는 않지만 몸이 안 좋을 때 쓰는 가벼운 표현. 감기 기운이나 컨디션 난조에 어울리고 심각한 병에는 쓰지 않는다. 주로 feel/be under the weather 형태다."
     },
     {
      "w": "feel blue",
@@ -2269,7 +2485,8 @@
       "I always feel blue on rainy days.",
       "나는 비 오는 날에는 늘 우울해요."
      ],
-     "u": "feel blue"
+     "u": "feel blue",
+     "nu": "파랑이 우울함을 뜻하는 표현으로 기분이 가라앉았을 때 쓴다. depressed처럼 의학적 느낌이 아니라 일시적인 울적함이다. 한국어 '블루하다'와 비슷한 느낌이다."
     },
     {
      "w": "in a good mood",
@@ -2279,7 +2496,8 @@
       "He is in a good mood today.",
       "그는 오늘 기분이 좋아요."
      ],
-     "u": "in a good mood"
+     "u": "in a good mood",
+     "nu": "기분이 좋은 상태를 나타내며 mood 앞에 a를 붙인다. 'in the mood for 명사'는 '~하고 싶은 기분'이라는 다른 표현이니 구분한다. 반대는 in a bad mood."
     },
     {
      "w": "in a bad mood",
@@ -2289,7 +2507,8 @@
       "She was in a bad mood after the argument.",
       "그녀는 말다툼 후 기분이 나빴어요."
      ],
-     "u": "in a bad mood"
+     "u": "in a bad mood",
+     "nu": "기분이 언짢고 짜증이 난 상태를 말한다. 화가 폭발한 것은 아니고 그날의 기분이 나쁘다는 정도다. 비슷한 말로 in a foul mood는 더 강하다."
     },
     {
      "w": "lose one's temper",
@@ -2299,7 +2518,8 @@
       "He lost his temper and shouted at us.",
       "그는 화를 내며 우리에게 소리쳤어요."
      ],
-     "u": "lost his temper"
+     "u": "lost his temper",
+     "nu": "참던 화를 못 참고 터뜨릴 때 쓴다. temper는 '성질, 기분'이며 소유격 one's를 주어에 맞춰 바꾼다. 한국어 '이성을 잃다'에 가깝고 소리치는 장면과 자주 어울린다."
     },
     {
      "w": "get on one's nerves",
@@ -2309,7 +2529,8 @@
       "That loud music is getting on my nerves.",
       "저 시끄러운 음악이 신경에 거슬려요."
      ],
-     "u": "getting on my nerves"
+     "u": "getting on my nerves",
+     "nu": "소음·말버릇처럼 반복되는 것이 거슬려 짜증 날 때 쓴다. one's 자리에 my·her 등을 넣는다. 화를 내기보다 신경이 곤두서는 느낌이며 일상 구어에서 흔하다."
     },
     {
      "w": "drive someone crazy",
@@ -2319,7 +2540,8 @@
       "This noise is driving me crazy.",
       "이 소음 때문에 미치겠어요."
      ],
-     "u": "driving me crazy"
+     "u": "driving me crazy",
+     "nu": "짜증나거나 괴로워서 견디기 힘들게 만든다는 구어 표현. 'drive me crazy/mad/nuts'도 비슷하다. 문맥에 따라 사랑에 빠져 정신 못 차리게 하는 뜻도 가능하다."
     },
     {
      "w": "cry over spilt milk",
@@ -2329,7 +2551,8 @@
       "There's no use crying over spilt milk.",
       "이미 엎질러진 물을 두고 후회해 봐야 소용없어요."
      ],
-     "u": "crying over spilt milk"
+     "u": "crying over spilt milk",
+     "nu": "이미 벌어진 일을 두고 후회해도 소용없다는 충고로, 보통 'no use crying over spilt milk'로 쓴다. 미국에서는 spilled를 쓰기도 한다. 위로·조언할 때 쓰는 속담이다."
     },
     {
      "w": "look on the bright side",
@@ -2339,7 +2562,8 @@
       "Try to look on the bright side.",
       "긍정적인 면을 보려고 해 보세요."
      ],
-     "u": "look on the bright side"
+     "u": "look on the bright side",
+     "nu": "나쁜 상황에서도 좋은 면을 찾아보자고 권할 때 쓴다. 'Always look on the bright side of life'처럼 낙관을 권하는 표현이다. 전치사는 on을 쓴다."
     },
     {
      "w": "make fun of",
@@ -2349,7 +2573,8 @@
       "Don't make fun of him.",
       "그를 놀리지 마세요."
      ],
-     "u": "make fun of"
+     "u": "make fun of",
+     "nu": "누군가의 외모나 행동을 놀려 대는 것으로, 장난에서 모욕까지 폭이 넓다. 'make fun of 사람'으로 쓰고 대개 부정적으로 보기에 조심한다. tease는 좀 더 가볍다."
     },
     {
      "w": "get cold feet",
@@ -2359,7 +2584,8 @@
       "He got cold feet before the wedding.",
       "그는 결혼식 전에 겁이 나서 망설였어요."
      ],
-     "u": "got cold feet"
+     "u": "got cold feet",
+     "nu": "결혼·큰 결정을 앞두고 갑자기 겁이 나서 물러서는 상황에 쓴다. 'get/have cold feet'로 쓰며 실제 발이 차가운 것과는 무관하다. 결혼식 이야기에서 특히 자주 나온다."
     },
     {
      "w": "on edge",
@@ -2369,7 +2595,8 @@
       "I've been on edge all day.",
       "나는 하루 종일 초조했어요."
      ],
-     "u": "on edge"
+     "u": "on edge",
+     "nu": "긴장·불안해서 신경이 곤두선 상태를 말하며 'on edge'로 on 뒤에 관사를 붙이지 않는다. 시험·결과를 기다리는 상황에 어울린다. nervous보다 더 팽팽한 느낌이다."
     },
     {
      "w": "fed up with",
@@ -2379,7 +2606,8 @@
       "I'm fed up with this cold weather.",
       "이 추운 날씨에 질렸어요."
      ],
-     "u": "fed up with"
+     "u": "fed up with",
+     "nu": "오래 겪어서 더는 참기 싫은 마음을 나타내며 뒤에 with를 쓴다. tired of보다 짜증이 강하고 구어체다. 같은 뜻으로 sick of도 쓰며 격식 있는 글에는 맞지 않는다."
     },
     {
      "w": "sick of",
@@ -2389,7 +2617,8 @@
       "I'm sick of eating the same food every day.",
       "매일 같은 음식을 먹는 게 지겨워요."
      ],
-     "u": "sick of"
+     "u": "sick of",
+     "nu": "반복되는 것에 질려 지긋지긋하다는 뜻으로 뒤에 of를 쓰며 명사나 동명사가 온다. tired of보다 감정이 강하다. 몸이 아프다는 sick과 달리 감정 표현임에 유의한다."
     },
     {
      "w": "burst into tears",
@@ -2399,7 +2628,8 @@
       "The little girl burst into tears.",
       "어린 소녀가 울음을 터뜨렸어요."
      ],
-     "u": "burst into tears"
+     "u": "burst into tears",
+     "nu": "감정이 북받쳐 갑자기 울음이 터진다는 뜻으로 burst out crying과 같은 뜻이다. 서서히 우는 것이 아니라 순간적인 상황에 쓴다. 이야기체 글에 자주 나온다."
     },
     {
      "w": "pull oneself together",
@@ -2409,7 +2639,8 @@
       "He tried to pull himself together before the interview.",
       "그는 면접 전에 마음을 가다듬으려고 했어요."
      ],
-     "u": "pull himself together"
+     "u": "pull himself together",
+     "nu": "흥분하거나 낙담한 상태에서 마음을 추스르고 침착해진다는 뜻으로 재귀대명사가 주어와 일치해야 한다(pull myself together). 명령문 'Pull yourself together!'는 다소 직설적이다."
     },
     {
      "w": "let off steam",
@@ -2419,7 +2650,8 @@
       "Running helps me let off steam.",
       "달리기는 쌓인 스트레스를 푸는 데 도움이 돼요."
      ],
-     "u": "let off steam"
+     "u": "let off steam",
+     "nu": "쌓인 스트레스나 분노를 운동·수다 등으로 푼다는 뜻이다. 증기를 빼서 압력을 낮추는 이미지에서 왔다. 보통 긍정적인 해소를 뜻하고 'blow off steam'도 같은 뜻이다."
     },
     {
      "w": "have mixed feelings",
@@ -2429,7 +2661,8 @@
       "I have mixed feelings about moving abroad.",
       "해외로 이사하는 것에 대해 복잡한 심경이에요."
      ],
-     "u": "have mixed feelings"
+     "u": "have mixed feelings",
+     "nu": "한 가지 일에 기쁨과 걱정처럼 상반된 감정이 함께 있을 때 쓴다. 'mixed feelings about/on 대상'으로 쓰고 feelings는 복수형이다. 한국어 '시원섭섭하다'에도 어울린다."
     },
     {
      "w": "keep calm",
@@ -2439,7 +2672,8 @@
       "It is important to keep calm in an emergency.",
       "비상시에는 침착함을 유지하는 것이 중요해요."
      ],
-     "u": "keep calm"
+     "u": "keep calm",
+     "nu": "당황하지 않고 침착함을 유지한다는 뜻이다. 'Keep calm and carry on'이라는 유명한 문구로도 알려져 있다. calm은 형용사이므로 부사 calmly로 쓰지 않는다."
     }
    ]
   },
@@ -2456,7 +2690,8 @@
       "Let's keep in touch after graduation.",
       "졸업 후에도 계속 연락하고 지내요."
      ],
-     "u": "keep in touch"
+     "u": "keep in touch",
+     "nu": "헤어진 뒤에도 연락을 이어 간다는 뜻으로 작별 인사로 자주 쓴다. 'Keep in touch.'는 가볍게 쓰는 말이다. touch 앞에 관사가 없고 'keep in touch with 사람'으로 쓴다."
     },
     {
      "w": "lose touch with",
@@ -2466,7 +2701,8 @@
       "I lost touch with my old classmates.",
       "나는 옛 반 친구들과 연락이 끊겼어요."
      ],
-     "u": "lost touch with"
+     "u": "lost touch with",
+     "nu": "자연스럽게 소식이 끊겨 연락이 안 된다는 뜻으로 keep in touch의 반대다. with 뒤에 사람이 오며 touch 앞에 관사가 없다. 연락이 끊겼다 해서 싸운 것은 아니다."
     },
     {
      "w": "fall in love with",
@@ -2476,7 +2712,8 @@
       "He fell in love with her at first sight.",
       "그는 첫눈에 그녀와 사랑에 빠졌어요."
      ],
-     "u": "fell in love with"
+     "u": "fell in love with",
+     "nu": "사랑에 빠지는 순간의 변화를 말하며 전치사는 with를 쓴다. 상태는 be in love with로 구분한다. 사람뿐 아니라 도시·음악 등에도 쓸 수 있다."
     },
     {
      "w": "break up with",
@@ -2486,7 +2723,8 @@
       "She broke up with her boyfriend last month.",
       "그녀는 지난달에 남자친구와 헤어졌어요."
      ],
-     "u": "broke up with"
+     "u": "broke up with",
+     "nu": "연인 관계를 끝낸다는 구동사로 with 뒤에 상대가 온다. 결혼한 사이의 이혼은 get divorced로 따로 쓴다. 헤어지자고 한 쪽이 주어가 되는 경우가 많다."
     },
     {
      "w": "have a lot in common",
@@ -2496,7 +2734,8 @@
       "We have a lot in common.",
       "우리는 공통점이 많아요."
      ],
-     "u": "have a lot in common"
+     "u": "have a lot in common",
+     "nu": "관심사·성격 등 서로 닮은 점이 많다는 뜻으로 'have a lot in common with 사람'으로 쓴다. 반대는 have nothing in common. common 앞에 관사를 쓰지 않는다."
     },
     {
      "w": "see eye to eye",
@@ -2506,7 +2745,8 @@
       "My brother and I don't always see eye to eye.",
       "형과 나는 항상 의견이 일치하지는 않아요."
      ],
-     "u": "see eye to eye"
+     "u": "see eye to eye",
+     "nu": "서로 눈높이를 맞추듯 의견이 맞는다는 뜻이다. 주로 not always나 don't 같은 부정문에서 '의견이 안 맞는다'로 쓴다. 'see eye to eye on/about 주제'로 쓴다."
     },
     {
      "w": "get to know",
@@ -2516,7 +2756,8 @@
       "I'd like to get to know my neighbors.",
       "이웃들과 친해지고 싶어요."
      ],
-     "u": "get to know"
+     "u": "get to know",
+     "nu": "처음 만난 사람이나 대상을 알아 가며 친해진다는 뜻이다. know는 이미 아는 상태이고 get to know는 알아 가는 과정이다. meet(처음 만나다)과도 구분된다."
     },
     {
      "w": "ask out",
@@ -2526,7 +2767,8 @@
       "He asked her out to dinner.",
       "그는 그녀에게 저녁 데이트를 신청했어요."
      ],
-     "u": "asked her out"
+     "u": "asked her out",
+     "nu": "데이트를 신청한다는 구동사로, 목적어는 ask 뒤가 아닌 사이에 들어간다(ask her out). 'ask someone out to dinner'처럼 장소를 붙인다. 직접적인 고백보다는 가벼운 제안이다."
     },
     {
      "w": "count on",
@@ -2536,7 +2778,8 @@
       "You can count on me.",
       "저를 믿으셔도 돼요."
      ],
-     "u": "count on"
+     "u": "count on",
+     "nu": "필요할 때 도와줄 것이라 믿고 의지한다는 뜻이다. 'count on 사람 to + 동사'나 'count on 명사' 형태로 쓴다. 'You can count on me.'는 믿어도 된다는 약속의 말이다."
     },
     {
      "w": "get together",
@@ -2546,7 +2789,8 @@
       "Let's get together for lunch sometime.",
       "언제 점심 먹으러 만나요."
      ],
-     "u": "get together"
+     "u": "get together",
+     "nu": "사람들이 모여 만난다는 편한 구어체 구동사로 명사 get-together는 '친목 모임'이다. 일정이 있는 공식 만남보다는 가벼운 약속에 어울린다. meet보다 친근한 느낌이다."
     },
     {
      "w": "for ages",
@@ -2556,7 +2800,8 @@
       "I haven't seen her for ages.",
       "그녀를 오랫동안 못 봤어요."
      ],
-     "u": "for ages"
+     "u": "for ages",
+     "nu": "'for ages'는 아주 오랫동안이라는 구어 과장 표현으로 보통 현재완료 부정문과 쓴다. 'I haven't seen you for ages!'가 흔하다. 문자 그대로 몇 세기가 아니다."
     },
     {
      "w": "in the long run",
@@ -2566,7 +2811,8 @@
       "Saving money will help you in the long run.",
       "저축은 장기적으로 도움이 될 거예요."
      ],
-     "u": "in the long run"
+     "u": "in the long run",
+     "nu": "당장보다 시간이 지난 뒤 결과를 말할 때 쓰는 표현으로 문장 앞뒤에 놓는다. 반대는 in the short run(단기적으로). 'run'을 '결국'의 뜻으로 이해하면 된다."
     },
     {
      "w": "ahead of time",
@@ -2576,7 +2822,8 @@
       "Please send me the report ahead of time.",
       "보고서를 미리 보내 주세요."
      ],
-     "u": "ahead of time"
+     "u": "ahead of time",
+     "nu": "어떤 일이 있기 전에 미리 한다는 뜻으로 'in advance'와 비슷하고 약간 더 일상적이다. 시간 표현이라 'ahead of time'을 문장 뒤에 붙인다. ahead of schedule(일정보다 앞선)과 구분한다."
     },
     {
      "w": "behind schedule",
@@ -2586,7 +2833,8 @@
       "The project is behind schedule.",
       "그 프로젝트는 일정보다 늦어지고 있어요."
      ],
-     "u": "behind schedule"
+     "u": "behind schedule",
+     "nu": "일정보다 늦어졌다는 뜻으로 계획이나 프로젝트에 쓴다. 반대는 ahead of schedule이고, 제때는 on schedule이다. be behind schedule 형태이며 schedule에 관사가 없다."
     },
     {
      "w": "just in case",
@@ -2596,7 +2844,8 @@
       "Take an umbrella just in case.",
       "만일을 대비해 우산을 가져가세요."
      ],
-     "u": "just in case"
+     "u": "just in case",
+     "nu": "혹시 모를 상황에 대비한다는 뜻으로 문장 끝에 붙여 쓰는 일이 많다. in case of(~의 경우에는)와 헷갈리기 쉽다. 'just in case'는 독립된 부사구다."
     },
     {
      "w": "around the clock",
@@ -2606,7 +2855,8 @@
       "The hospital is open around the clock.",
       "그 병원은 24시간 내내 열려 있어요."
      ],
-     "u": "around the clock"
+     "u": "around the clock",
+     "nu": "하루 24시간 쉬지 않고 계속된다는 뜻으로 서비스·간호·감시 등에 쓴다. 'work around the clock'은 밤낮없이 일한다는 뜻이다. 한국어 '24시간 내내'에 해당한다."
     },
     {
      "w": "day by day",
@@ -2616,7 +2866,8 @@
       "Her English is getting better day by day.",
       "그녀의 영어는 나날이 좋아지고 있어요."
      ],
-     "u": "day by day"
+     "u": "day by day",
+     "nu": "조금씩 꾸준히 변화한다는 뜻으로 비교급과 자주 쓴다(better day by day). 한국어 '날마다'와 비슷하며 day 앞에 관사가 없다. step by step 같은 반복 구조의 표현이다."
     },
     {
      "w": "the other day",
@@ -2626,7 +2877,8 @@
       "I met your sister the other day.",
       "요전 날 당신 여동생을 만났어요."
      ],
-     "u": "the other day"
+     "u": "the other day",
+     "nu": "정확한 날짜는 말하지 않고 며칠 전 가까운 과거를 가리킬 때 쓰며 과거 시제와 어울린다. 'the other day'는 '다른 날'이 아니라 '요전 날'이다. 미래에는 쓰지 않는다."
     },
     {
      "w": "for good",
@@ -2636,7 +2888,8 @@
       "He left the country for good.",
       "그는 영영 그 나라를 떠났어요."
      ],
-     "u": "for good"
+     "u": "for good",
+     "nu": "한 번 떠나거나 정하면 되돌릴 수 없다는 뜻이다. '좋게'로 오해하기 쉬운 표현이다. leave/move/quit 같은 동사와 쓰는 일이 많다. 일시적인 것은 아니라는 뉘앙스다."
     }
    ]
   },
@@ -2653,7 +2906,8 @@
       "The team carried out a survey last month.",
       "그 팀은 지난달에 설문 조사를 실시했어요."
      ],
-     "u": "carried out"
+     "u": "carried out",
+     "nu": "계획·조사·명령을 실제로 해낸다는 뜻이며 do보다 격식 있는 느낌이다. 연구·실험·조사 같은 업무에 자주 쓴다. 'carry out a plan/survey/order'가 흔한 조합이다."
     },
     {
      "w": "look into",
@@ -2663,7 +2917,8 @@
       "The police are looking into the case.",
       "경찰이 그 사건을 조사하고 있어요."
      ],
-     "u": "looking into"
+     "u": "looking into",
+     "nu": "사건·문제를 자세히 알아보는 조사라는 뜻이며 into 뒤에 대상이 온다. 경찰·회사의 공식 조사에도, 개인이 알아보는 일에도 쓴다. investigate보다 구어체이다."
     },
     {
      "w": "come up with",
@@ -2673,7 +2928,8 @@
       "She came up with a brilliant solution.",
       "그녀는 훌륭한 해결책을 떠올렸어요."
      ],
-     "u": "came up with"
+     "u": "came up with",
+     "nu": "아이디어·해결책·계획을 생각해 낸다는 뜻으로 with를 반드시 쓴다. 'come up with an idea/plan/excuse'가 흔하다. 상대가 낸 아이디어를 인정하는 맥락에서도 쓰인다."
     },
     {
      "w": "fall apart",
@@ -2683,7 +2939,8 @@
       "Their plan fell apart at the last minute.",
       "그들의 계획은 마지막 순간에 무산됐어요."
      ],
-     "u": "fell apart"
+     "u": "fell apart",
+     "nu": "물건이 낡아 분해되거나 계획·관계·사람이 무너진다는 뜻이다. 목적어를 쓰지 않는 자동사다. 감정적으로 무너지는 사람에게도 쓸 수 있다."
     },
     {
      "w": "make up for",
@@ -2693,7 +2950,8 @@
       "He worked extra hours to make up for his mistake.",
       "그는 실수를 만회하려고 초과 근무를 했어요."
      ],
-     "u": "make up for"
+     "u": "make up for",
+     "nu": "실수·부족한 점을 다른 노력으로 메운다는 뜻으로 for 뒤에 메우는 대상이 온다. 'make up for lost time'은 잃은 시간을 만회한다는 흔한 문구다. 화해의 make up(화해하다)과 다르다."
     },
     {
      "w": "pull off",
@@ -2703,7 +2961,8 @@
       "Nobody thought they could pull it off, but they did.",
       "아무도 그들이 해낼 거라 생각하지 않았지만 해냈어요."
      ],
-     "u": "pull it off"
+     "u": "pull it off",
+     "nu": "어려워 보이던 일을 성공시킨다는 구어 표현이다. 목적어가 대명사면 pull it off처럼 사이에 들어간다. 옷을 '벗다'라는 뜻도 있으나 여기서는 성공의 의미다."
     },
     {
      "w": "rule out",
@@ -2713,7 +2972,8 @@
       "Doctors have ruled out a serious illness.",
       "의사들은 심각한 질병의 가능성을 배제했어요."
      ],
-     "u": "ruled out"
+     "u": "ruled out",
+     "nu": "가능성·선택지·의심을 따져 보고 제외한다는 뜻이다. 의학·수사·계획에서 자주 쓴다. 'rule out 가능성'처럼 목적어를 사이에 둘 수 있다. 확정적으로 배제한다는 느낌이다."
     }
    ]
   },
@@ -2730,7 +2990,8 @@
       "We need to sort out this problem today.",
       "우리는 오늘 이 문제를 해결해야 해요."
      ],
-     "u": "sort out"
+     "u": "sort out",
+     "nu": "문제를 풀거나 어수선한 것을 정리할 때 쓰는 구동사다. 서류·일정·분쟁에 모두 어울리고 구어체다. 목적어가 대명사면 sort it out처럼 사이에 넣는다."
     },
     {
      "w": "turn out",
@@ -2740,7 +3001,8 @@
       "The movie turned out to be much better than I expected.",
       "그 영화는 기대보다 훨씬 좋은 것으로 드러났어요."
      ],
-     "u": "turned out"
+     "u": "turned out",
+     "nu": "예상과 달리 결과가 어떠했다고 드러날 때 쓰며 'turn out to be 명사/형용사'나 'turn out that 절'이 흔하다. 결과를 나중에 알게 되었다는 느낌이다. 모임에 '나오다'로도 쓴다."
     },
     {
      "w": "fill in for",
@@ -2750,7 +3012,8 @@
       "Could you fill in for me on Monday?",
       "월요일에 제 대신 근무해 줄 수 있나요?"
      ],
-     "u": "fill in for"
+     "u": "fill in for",
+     "nu": "자리를 비운 사람을 임시로 대신해서 일한다는 뜻이다. 'fill in for 사람'으로 쓴다. 'fill in'만 쓰면 서류를 채우거나 상황을 알려 준다는 다른 뜻이 된다."
     },
     {
      "w": "get away with",
@@ -2760,7 +3023,8 @@
       "He got away with cheating on the test.",
       "그는 시험에서 부정행위를 하고도 무사히 넘어갔어요."
      ],
-     "u": "got away with"
+     "u": "got away with",
+     "nu": "잘못을 하고도 처벌이나 비난 없이 넘어간다는 뜻으로 with 뒤에 잘못된 행동이 온다. 부정적인 맥락이고 구어체다. 'get away with murder'는 아주 큰 잘못에도 벌받지 않는 상황을 말한다."
     },
     {
      "w": "hold back",
@@ -2770,7 +3034,8 @@
       "She couldn't hold back her tears.",
       "그녀는 눈물을 참을 수 없었어요."
      ],
-     "u": "hold back"
+     "u": "hold back",
+     "nu": "눈물·웃음·분노 같은 감정을 억누른다는 뜻이다. 'hold back tears'가 자주 쓰인다. 정보를 말하지 않는다는 뜻이나 진행을 막는다는 뜻으로도 쓴다."
     },
     {
      "w": "look up to",
@@ -2780,7 +3045,8 @@
       "Many young players look up to him.",
       "많은 젊은 선수들이 그를 존경해요."
      ],
-     "u": "look up to"
+     "u": "look up to",
+     "nu": "사람을 우러러보고 존경한다는 뜻으로 to가 붙으며 반대는 look down on이다. respect보다 롤모델로 삼는 느낌이 있다. 나이나 지위가 아래인 쪽이 주어일 때가 많다."
     },
     {
      "w": "look down on",
@@ -2790,7 +3056,8 @@
       "She never looks down on anyone.",
       "그녀는 누구도 깔보지 않아요."
      ],
-     "u": "looks down on"
+     "u": "looks down on",
+     "nu": "자신보다 못하다고 여겨 업신여긴다는 부정적인 표현으로 on 뒤에 대상이 온다. 반대는 look up to. 예문처럼 never와 함께 '누구도 깔보지 않는다'고 칭찬으로 쓰기도 한다."
     },
     {
      "w": "stand out",
@@ -2800,7 +3067,8 @@
       "Her red coat made her stand out in the crowd.",
       "빨간 코트 덕분에 그녀는 군중 속에서 눈에 띄었어요."
      ],
-     "u": "stand out"
+     "u": "stand out",
+     "nu": "주변과 달라서 눈에 띄거나 뛰어나 보인다는 뜻으로 긍정적일 때가 많다. 'stand out from the crowd'가 자주 쓰이는 조합이다. 형용사 outstanding(뛰어난)과 연결된다."
     },
     {
      "w": "stand for",
@@ -2810,7 +3078,8 @@
       "What does this abbreviation stand for?",
       "이 약어는 무엇을 의미하나요?"
      ],
-     "u": "stand for"
+     "u": "stand for",
+     "nu": "약어나 기호가 무엇을 의미하는지 말할 때 쓴다. 'What does ~ stand for?'가 대표 질문이다. 신념·가치를 지지한다는 뜻도 있다('I stand for equality')."
     },
     {
      "w": "take on",
@@ -2820,7 +3089,8 @@
       "I don't want to take on any more work.",
       "저는 더 이상 일을 맡고 싶지 않아요."
      ],
-     "u": "take on"
+     "u": "take on",
+     "nu": "책임·일·도전을 맡는다는 뜻으로 부담스러운 느낌이 있다. 사람을 고용한다는 뜻도 있다. 예문처럼 부정문에서 '더 맡기 싫다'고 한계를 말할 때 흔하다."
     },
     {
      "w": "wear out",
@@ -2830,7 +3100,8 @@
       "These shoes wore out after one year.",
       "이 신발은 1년 만에 닳아 버렸어요."
      ],
-     "u": "wore out"
+     "u": "wore out",
+     "nu": "오래 써서 닳거나 못 쓰게 되는 자동사 용법, 사람을 몹시 지치게 한다는 타동사 용법이 있다. 후자는 be worn out(녹초가 되다) 형태로 자주 쓴다. 옷·신발·기계에 흔하다."
     },
     {
      "w": "step down",
@@ -2840,7 +3111,8 @@
       "The director will step down next year.",
       "그 이사는 내년에 물러날 거예요."
      ],
-     "u": "step down"
+     "u": "step down",
+     "nu": "직책이나 지위에서 스스로 물러난다는 뜻으로 사임·퇴임 소식에서 자주 쓴다. resign보다 가볍고 자연스러운 표현이다. 해임이 아니라 본인의 결정이라는 느낌이다."
     },
     {
      "w": "sum up",
@@ -2850,7 +3122,8 @@
       "Let me sum up the main points.",
       "주요 요점을 요약해 볼게요."
      ],
-     "u": "sum up"
+     "u": "sum up",
+     "nu": "긴 내용을 핵심만 짧게 정리한다는 뜻으로 summarize와 비슷하나 더 구어적이다. 발표·회의 끝에 'Let me sum up'으로 자주 쓴다. 명사는 summary다."
     }
    ]
   },
@@ -2867,7 +3140,8 @@
       "The company has been in the red for three years.",
       "그 회사는 3년째 적자예요."
      ],
-     "u": "in the red"
+     "u": "in the red",
+     "nu": "적자를 뜻하는 회계 용어에서 온 표현으로 장부에 빨간 글씨로 적은 데서 나왔다. 회사·계좌 등 돈이 마이너스일 때 쓴다. 반대는 in the black이다."
     },
     {
      "w": "in the black",
@@ -2877,7 +3151,8 @@
       "We finally got back in the black this quarter.",
       "우리는 이번 분기에 마침내 흑자로 돌아섰어요."
      ],
-     "u": "in the black"
+     "u": "in the black",
+     "nu": "흑자 상태, 즉 수입이 지출보다 많다는 뜻이다. 'get back in the black'은 적자에서 흑자로 돌아섰다는 뜻이다. 반대는 in the red이다. 회사·가계 모두에 쓴다."
     },
     {
      "w": "break even",
@@ -2887,7 +3162,8 @@
       "The shop only just broke even last year.",
       "그 가게는 작년에 겨우 본전을 맞췄어요."
      ],
-     "u": "broke even"
+     "u": "broke even",
+     "nu": "이익도 손해도 없이 수입과 비용이 같아지는 상태를 말한다. 창업·가게 운영 이야기에서 자주 쓴다. 'break-even point'는 손익분기점이다. 동사구는 하이픈 없이 쓴다."
     },
     {
      "w": "make ends meet",
@@ -2897,7 +3173,8 @@
       "It's hard to make ends meet on a low salary.",
       "낮은 월급으로 먹고살기는 힘들어요."
      ],
-     "u": "make ends meet"
+     "u": "make ends meet",
+     "nu": "수입이 빠듯해서 생활비를 겨우 맞춘다는 뜻이다. 부정문이나 'hard to'와 함께 쓰는 일이 많다. 돈이 모자라 힘들다는 안쓰러운 느낌이 담겨 있다."
     },
     {
      "w": "cost an arm and a leg",
@@ -2907,7 +3184,8 @@
       "The repairs cost an arm and a leg.",
       "수리비가 엄청나게 비쌌어요."
      ],
-     "u": "cost an arm and a leg"
+     "u": "cost an arm and a leg",
+     "nu": "팔과 다리를 내줄 만큼 매우 비싸다는 구어 과장 표현이다. expensive보다 강한 부담감을 담는다. 'cost a fortune'과 비슷하다. 보통 cost 뒤에 목적어는 붙이지 않는다."
     },
     {
      "w": "on a tight budget",
@@ -2917,7 +3195,8 @@
       "We are traveling on a tight budget.",
       "우리는 빠듯한 예산으로 여행하고 있어요."
      ],
-     "u": "on a tight budget"
+     "u": "on a tight budget",
+     "nu": "돈이 넉넉지 않아 아껴 써야 하는 형편을 말한다. 'on a budget'으로 줄여 쓰기도 한다. 전치사 on과 관사 a를 지킨다. 여행·결혼·인테리어 이야기에 흔하다."
     },
     {
      "w": "the bottom line",
@@ -2927,7 +3206,8 @@
       "The bottom line is that we need more customers.",
       "핵심은 우리에게 더 많은 고객이 필요하다는 거예요."
      ],
-     "u": "The bottom line"
+     "u": "The bottom line",
+     "nu": "원래 회계 장부 맨 아래 줄, 즉 순이익이라는 뜻에서 '결국 가장 중요한 점'으로 확장되었다. 비즈니스 대화에서 결론을 짚을 때 쓴다. 문장 앞에 'The bottom line is'로 자주 시작한다."
     },
     {
      "w": "cut corners",
@@ -2937,7 +3217,8 @@
       "They cut corners to save money.",
       "그들은 돈을 아끼려고 절차를 생략했어요."
      ],
-     "u": "cut corners"
+     "u": "cut corners",
+     "nu": "돈·시간을 아끼려고 절차나 품질을 소홀히 한다는 부정적인 뜻이다. 모서리를 질러가는 이미지에서 왔다. 안전·품질 문제에서 비난하는 어조로 쓴다."
     },
     {
      "w": "red tape",
@@ -2947,7 +3228,8 @@
       "Starting a business involves a lot of red tape.",
       "사업을 시작하려면 번거로운 행정 절차가 많아요."
      ],
-     "u": "red tape"
+     "u": "red tape",
+     "nu": "복잡한 서류와 절차 때문에 일이 지연되는 관료주의를 비판적으로 말할 때 쓴다. 불가산명사로 a red tape라 하지 않는다. 정부·공공기관 이야기에 자주 나온다."
     },
     {
      "w": "pull strings",
@@ -2957,7 +3239,8 @@
       "He pulled strings to get her the job.",
       "그는 연줄을 이용해 그녀에게 일자리를 구해 줬어요."
      ],
-     "u": "pulled strings"
+     "u": "pulled strings",
+     "nu": "인맥·영향력을 이용해 은근히 유리하게 일을 돌리는 것을 말한다. 공정하지 않다는 부정적인 느낌이 있다. strings는 항상 복수형으로 쓴다. 'pull some strings'도 흔하다."
     },
     {
      "w": "get the ball rolling",
@@ -2967,7 +3250,8 @@
       "Let's get the ball rolling with a quick meeting.",
       "짧은 회의로 일을 시작해 봅시다."
      ],
-     "u": "get the ball rolling"
+     "u": "get the ball rolling",
+     "nu": "공 굴리듯 일을 시작해 움직이게 만든다는 뜻이다. 회의나 프로젝트를 시작할 때 쓴다. 'get the ball rolling'은 start보다 구어체이고 '시동을 걸다'에 가깝다."
     },
     {
      "w": "call it a day",
@@ -2977,7 +3261,8 @@
       "It's late, so let's call it a day.",
       "늦었으니 오늘은 여기까지 합시다."
      ],
-     "u": "call it a day"
+     "u": "call it a day",
+     "nu": "오늘 일은 여기까지 하자는 뜻으로 퇴근·마무리를 제안할 때 쓰며 'Let's call it a day.'가 대표형이다. 하루 일과뿐 아니라 어떤 활동을 접을 때도 쓴다. 'day'를 'a day'로 쓴다."
     },
     {
      "w": "learn the ropes",
@@ -2987,7 +3272,8 @@
       "It takes a few weeks to learn the ropes here.",
       "여기서 요령을 익히려면 몇 주가 걸려요."
      ],
-     "u": "learn the ropes"
+     "u": "learn the ropes",
+     "nu": "새로운 일에서 요령과 규칙을 익힌다는 뜻으로 신입에게 많이 쓰는 표현이다. 'show someone the ropes'는 요령을 가르쳐 준다는 뜻이다. ropes는 복수형이고 배의 밧줄 다루기에서 왔다."
     },
     {
      "w": "go the extra mile",
@@ -2997,7 +3283,8 @@
       "She always goes the extra mile for her clients.",
       "그녀는 항상 고객을 위해 한층 더 노력해요."
      ],
-     "u": "goes the extra mile"
+     "u": "goes the extra mile",
+     "nu": "요구받은 것 이상으로 노력한다는 긍정적인 칭찬이다. 직장·서비스 업무 이야기에서 자주 쓴다. 'go the extra mile for 사람'처럼 쓰며 extra 앞에는 the를 붙인다."
     },
     {
      "w": "think outside the box",
@@ -3007,7 +3294,8 @@
       "We need to think outside the box to solve this.",
       "이걸 해결하려면 틀에서 벗어나 생각해야 해요."
      ],
-     "u": "think outside the box"
+     "u": "think outside the box",
+     "nu": "통념에서 벗어난 창의적인 방식으로 생각한다는 뜻으로 회의·기획에서 흔하다. 보통 긍정적인 권유로 쓰며 'out-of-the-box thinking'처럼 형용사로도 쓴다. 'box'는 틀을 비유한다."
     },
     {
      "w": "ahead of schedule",
@@ -3017,7 +3305,8 @@
       "We finished the work ahead of schedule.",
       "우리는 일정보다 일찍 작업을 끝냈어요."
      ],
-     "u": "ahead of schedule"
+     "u": "ahead of schedule",
+     "nu": "계획보다 일찍 진행되거나 끝났다는 뜻이다. 반대는 behind schedule이고 제때는 on schedule이다. ahead of time(미리)과 비슷하나 schedule은 일정 자체를 기준으로 삼는다."
     },
     {
      "w": "on behalf of",
@@ -3027,7 +3316,8 @@
       "I'm writing on behalf of the whole team.",
       "팀 전체를 대표해서 글을 씁니다."
      ],
-     "u": "on behalf of"
+     "u": "on behalf of",
+     "nu": "다른 사람이나 단체를 대신해 말하거나 행동한다는 격식 있는 표현이다. 편지·공식 인사말에서 'on behalf of the company'처럼 쓴다. 미국에서는 in behalf of와 구분하기도 한다."
     },
     {
      "w": "keep track of",
@@ -3037,7 +3327,8 @@
       "It's hard to keep track of every expense.",
       "모든 지출을 계속 파악하기는 어려워요."
      ],
-     "u": "keep track of"
+     "u": "keep track of",
+     "nu": "변화하는 것을 놓치지 않고 계속 파악한다는 뜻이다. 'keep track of time/expenses/progress'가 흔하고 반대는 lose track of(놓치다)이다. track 앞에 관사를 쓰지 않는다."
     },
     {
      "w": "take advantage of",
@@ -3047,7 +3338,8 @@
       "You should take advantage of this offer.",
       "이 혜택을 활용하시는 게 좋아요."
      ],
-     "u": "take advantage of"
+     "u": "take advantage of",
+     "nu": "기회·상황을 잘 활용한다는 긍정적인 뜻과, 사람을 이용해 먹는다는 부정적인 뜻이 있다. 사물이 대상이면 대체로 긍정이고 사람이면 부정이다. of 뒤에 대상이 온다."
     },
     {
      "w": "a win-win situation",
@@ -3057,7 +3349,8 @@
       "The deal is a win-win situation for both sides.",
       "그 거래는 양측 모두에게 이득이 되는 상황이에요."
      ],
-     "u": "a win-win situation"
+     "u": "a win-win situation",
+     "nu": "양쪽 모두가 이익을 얻는 상황이나 거래를 말한다. 협상·비즈니스에서 긍정적으로 쓰는 말이다. 하이픈을 붙여 쓰며 'win-win'만으로 형용사처럼도 쓴다. 반대는 lose-lose다."
     }
    ]
   },
@@ -3074,7 +3367,8 @@
       "These complaints are just the tip of the iceberg.",
       "이 불만들은 빙산의 일각일 뿐이에요."
      ],
-     "u": "the tip of the iceberg"
+     "u": "the tip of the iceberg",
+     "nu": "눈에 보이는 것은 전체의 아주 작은 부분일 뿐이라는 뜻이다. 보통 문제의 드러난 일부를 말할 때 쓴다. 한국어 '빙산의 일각'과 거의 같은 비유라 이해하기 쉽다. 정관사 the를 쓴다."
     },
     {
      "w": "beat around the bush",
@@ -3084,7 +3378,8 @@
       "Stop beating around the bush and tell me the truth.",
       "돌려 말하지 말고 사실대로 말해 주세요."
      ],
-     "u": "beating around the bush"
+     "u": "beating around the bush",
+     "nu": "본론을 피하고 빙빙 돌려 말한다는 뜻이다. 보통 'Stop beating around the bush.'처럼 재촉하는 명령문에서 쓴다. 수풀 주변만 두드린다는 사냥 이미지에서 온 표현이다."
     },
     {
      "w": "hit the nail on the head",
@@ -3094,7 +3389,8 @@
       "You hit the nail on the head with that comment.",
       "그 말씀이 정확히 핵심을 짚었어요."
      ],
-     "u": "hit the nail on the head"
+     "u": "hit the nail on the head",
+     "nu": "문제의 핵심을 정확하게 짚었다는 칭찬이다. 상대의 말에 동의하며 'You hit the nail on the head.'라고 한다. 못의 머리를 정확히 친다는 이미지에서 왔다."
     },
     {
      "w": "agree to disagree",
@@ -3104,7 +3400,8 @@
       "We agreed to disagree and moved on.",
       "우리는 서로 의견이 다름을 인정하고 넘어갔어요."
      ],
-     "u": "agreed to disagree"
+     "u": "agreed to disagree",
+     "nu": "합의에 이르지 못해도 서로의 입장을 인정하고 논쟁을 끝낸다는 뜻이다. 'Let's agree to disagree.'로 토론을 정리할 때 쓴다. 상대 의견이 옳다고 인정하는 것은 아니다."
     },
     {
      "w": "play devil's advocate",
@@ -3114,7 +3411,8 @@
       "Let me play devil's advocate for a moment.",
       "잠깐 일부러 반대 입장에서 말해 볼게요."
      ],
-     "u": "play devil's advocate"
+     "u": "play devil's advocate",
+     "nu": "자신의 생각과 상관없이 토론을 위해 일부러 반대 입장에서 말해 본다는 뜻이다. devil's에 아포스트로피를 붙인다. 상대 주장을 검증하려는 건설적인 의도로 쓴다."
     },
     {
      "w": "take with a grain of salt",
@@ -3124,7 +3422,8 @@
       "You should take his stories with a grain of salt.",
       "그의 이야기는 에누리해서 들어야 해요."
      ],
-     "u": "take his stories with a grain of salt"
+     "u": "take his stories with a grain of salt",
+     "nu": "들은 말을 그대로 믿지 않고 어느 정도 걸러서 듣는다는 뜻이다. 과장이 있을 법한 이야기나 정보에 쓴다. 'take it with a grain of salt'로 자주 쓰고 소금은 약간이라는 뜻이다."
     },
     {
      "w": "in a nutshell",
@@ -3134,7 +3433,8 @@
       "In a nutshell, the plan failed.",
       "간단히 말해서 그 계획은 실패했어요."
      ],
-     "u": "In a nutshell"
+     "u": "In a nutshell",
+     "nu": "긴 설명을 호두 껍데기에 담듯 짧게 요약해 말한다는 뜻이다. 문장 맨 앞에 두어 결론을 먼저 알려 주는 말머리로 쓴다. 'to sum up'과 비슷하지만 더 구어적이다."
     },
     {
      "w": "speak one's mind",
@@ -3144,7 +3444,8 @@
       "She is not afraid to speak her mind.",
       "그녀는 솔직하게 말하기를 두려워하지 않아요."
      ],
-     "u": "speak her mind"
+     "u": "speak her mind",
+     "nu": "하고 싶은 말을 돌려 말하지 않고 그대로 한다는 뜻으로, 대체로 긍정적이다. speak one's mind는 주어에 맞춰 speak my/her mind처럼 소유격을 바꿔 쓴다."
     },
     {
      "w": "stick to one's guns",
@@ -3154,7 +3455,8 @@
       "He stuck to his guns despite the criticism.",
       "그는 비판에도 입장을 굽히지 않았어요."
      ],
-     "u": "stuck to his guns"
+     "u": "stuck to his guns",
+     "nu": "비판이나 압박이 있어도 자기 입장을 지킨다는 뜻이다. 끈기 있다는 칭찬일 수도, 고집스럽다는 불만일 수도 있어 문맥이 중요하다. 소유격은 주어에 맞춘다."
     },
     {
      "w": "split hairs",
@@ -3164,7 +3466,8 @@
       "Let's not split hairs over a few dollars.",
       "몇 달러 가지고 시시콜콜 따지지 맙시다."
      ],
-     "u": "split hairs"
+     "u": "split hairs",
+     "nu": "중요하지 않은 차이를 두고 따지고 드는 것을 가리키며, 다소 부정적이다. 대개 Let's not split hairs처럼 '사소한 걸로 다투지 말자'는 권유에 쓴다."
     },
     {
      "w": "jump to conclusions",
@@ -3174,7 +3477,8 @@
       "Don't jump to conclusions before you hear the facts.",
       "사실을 듣기 전에 성급하게 결론 내리지 마세요."
      ],
-     "u": "jump to conclusions"
+     "u": "jump to conclusions",
+     "nu": "사실을 충분히 알기 전에 섣불리 판단한다는 뜻이다. jump to a conclusion이 아니라 복수형 conclusions를 쓰는 것이 보통이고, Don't jump to conclusions 형태로 자주 나온다."
     },
     {
      "w": "on the same page",
@@ -3184,7 +3488,8 @@
       "We need to make sure everyone is on the same page.",
       "모두가 같은 생각인지 확인해야 해요."
      ],
-     "u": "on the same page"
+     "u": "on the same page",
+     "nu": "서로 이해와 계획이 같아 생각이 어긋나지 않는다는 뜻으로, 업무 회의에서 특히 많이 쓴다. get/be on the same page 형태로 쓰고, 부정은 not on the same page다."
     },
     {
      "w": "put it bluntly",
@@ -3194,7 +3499,8 @@
       "To put it bluntly, the idea won't work.",
       "솔직히 말하면 그 아이디어는 통하지 않을 거예요."
      ],
-     "u": "put it bluntly"
+     "u": "put it bluntly",
+     "nu": "듣기 불편할 수 있는 말을 꾸미지 않고 직설적으로 하겠다고 미리 알리는 말이다. 문장 앞에 To put it bluntly, 하고 붙여 쓰며, 좀 더 부드러운 말은 frankly다."
     },
     {
      "w": "for the sake of argument",
@@ -3204,7 +3510,8 @@
       "For the sake of argument, let's say you are right.",
       "논의를 위해 당신이 옳다고 가정해 봅시다."
      ],
-     "u": "For the sake of argument"
+     "u": "For the sake of argument",
+     "nu": "사실이라고 믿지 않아도 토론을 위해 일단 가정해 보자고 할 때 쓰는 표현이다. 문장 앞에 두어 가정을 끌어내며, 관사 없이 sake of argument 전체를 고정해 쓴다."
     },
     {
      "w": "miss the point",
@@ -3214,7 +3521,8 @@
       "I think you are missing the point of my question.",
       "제 질문의 요점을 놓치고 계신 것 같아요."
      ],
-     "u": "missing the point"
+     "u": "missing the point",
+     "nu": "상대 말이나 질문의 핵심을 이해하지 못한다는 뜻이다. 상대를 살짝 나무라는 느낌이 있어 쓸 때 조심한다. 반대로 요점을 짚는 것은 get the point다."
     },
     {
      "w": "make a case for",
@@ -3224,7 +3532,8 @@
       "She made a strong case for a four-day work week.",
       "그녀는 주 4일 근무제를 강하게 주장했어요."
      ],
-     "u": "made a strong case for"
+     "u": "made a strong case for",
+     "nu": "어떤 입장이나 계획이 타당하다고 근거를 들어 주장한다는 뜻이다. make a case for 뒤에 명사나 -ing가 오고, 반대 입장은 make a case against다. strong을 자주 붙인다."
     },
     {
      "w": "turn a blind eye",
@@ -3234,7 +3543,8 @@
       "The manager turned a blind eye to the mistakes.",
       "관리자는 그 실수들을 눈감아 줬어요."
      ],
-     "u": "turned a blind eye"
+     "u": "turned a blind eye",
+     "nu": "잘못을 알면서도 못 본 척한다는 뜻으로, 봐주는 쪽에 비판적인 뉘앙스가 있다. 전치사 to와 함께 turn a blind eye to the problem처럼 쓴다. blind는 형용사다."
     },
     {
      "w": "draw a conclusion",
@@ -3244,7 +3554,8 @@
       "It is too early to draw a conclusion from the data.",
       "그 자료로 결론을 내리기에는 아직 일러요."
      ],
-     "u": "draw a conclusion"
+     "u": "draw a conclusion",
+     "nu": "자료나 근거를 바탕으로 결론을 이끌어 낸다는 뜻의 격식 있는 표현이다. 동사는 make가 아닌 draw를 쓰고, 근거는 from으로 붙인다. 한국어 직역 '결론을 만들다'는 어색하다."
     },
     {
      "w": "in favor of",
@@ -3254,7 +3565,8 @@
       "Most people voted in favor of the change.",
       "대부분의 사람이 그 변경에 찬성표를 던졌어요."
      ],
-     "u": "in favor of"
+     "u": "in favor of",
+     "nu": "안건이나 사람을 지지·찬성할 때 쓰는 전치사구로, 투표나 토론에 자주 나온다. 반대는 against이며, of를 빠뜨리지 말고 뒤에 명사나 -ing를 붙인다."
     },
     {
      "w": "by and large",
@@ -3264,7 +3576,8 @@
       "By and large, the event was a success.",
       "대체로 그 행사는 성공적이었어요."
      ],
-     "u": "By and large"
+     "u": "By and large",
+     "nu": "예외가 일부 있어도 전체적으로 그렇다는 뜻이다. 평가나 요약을 말할 때 문장 앞이나 뒤에 붙인다. 숫자를 세어 말하는 것이 아니라 인상적으로 일반화하는 표현이다."
     },
     {
      "w": "as far as I'm concerned",
@@ -3274,7 +3587,8 @@
       "As far as I'm concerned, the matter is closed.",
       "제 생각에는 그 문제는 끝났어요."
      ],
-     "u": "As far as I'm concerned"
+     "u": "As far as I'm concerned",
+     "nu": "사실이 아니라 말하는 사람의 관점에서 판단한다는 점을 밝힌다. 보통 as far as I'm concerned는 자기 입장의 단언이며, 단순히 의견만 말하려면 I think가 더 부드럽다."
     }
    ]
   },
@@ -3291,7 +3605,8 @@
       "She has been on cloud nine since the wedding.",
       "그녀는 결혼식 이후로 매우 행복해해요."
      ],
-     "u": "on cloud nine"
+     "u": "on cloud nine",
+     "nu": "구름 위에 있는 듯 더없이 행복하고 들뜬 상태를 나타낸다. 보통 be on cloud nine 형태이며 결혼·합격 같은 큰 기쁨에 쓴다. nine 대신 다른 숫자를 쓰지 않는다."
     },
     {
      "w": "down in the dumps",
@@ -3301,7 +3616,8 @@
       "He's been down in the dumps since he lost his job.",
       "그는 실직한 이후로 우울해해요."
      ],
-     "u": "down in the dumps"
+     "u": "down in the dumps",
+     "nu": "기분이 가라앉고 의욕이 없는 상태를 가볍게 말하는 구어체다. be/feel down in the dumps로 쓰고, 심각한 우울증보다는 일시적으로 침울한 정도를 가리킨다."
     },
     {
      "w": "keep one's cool",
@@ -3311,7 +3627,8 @@
       "She kept her cool during the emergency.",
       "그녀는 비상 상황에서도 침착함을 유지했어요."
      ],
-     "u": "kept her cool"
+     "u": "kept her cool",
+     "nu": "긴박하거나 화날 만한 상황에서도 흥분하지 않고 침착함을 지킨다는 칭찬이다. 반대는 lose one's cool이다. cool 앞의 소유격을 주어에 맞춰 바꿔 쓴다."
     },
     {
      "w": "bite the bullet",
@@ -3321,7 +3638,8 @@
       "I had to bite the bullet and apologize.",
       "저는 이를 악물고 사과해야 했어요."
      ],
-     "u": "bite the bullet"
+     "u": "bite the bullet",
+     "nu": "하기 싫거나 아픈 일을 피하지 않고 각오하고 해낸다는 뜻이다. 주로 어쩔 수 없이 해야 하는 상황에서 쓴다. 숙어이므로 bullet을 총알 그대로 해석하지 않는다."
     },
     {
      "w": "face the music",
@@ -3331,7 +3649,8 @@
       "He broke the window and had to face the music.",
       "그는 창문을 깨서 책임을 져야 했어요."
      ],
-     "u": "face the music"
+     "u": "face the music",
+     "nu": "자신이 한 잘못의 결과나 비난을 피하지 않고 받아들인다는 뜻이다. 보통 벌을 받는다는 느낌이 있다. 음악과는 무관한 관용구이며 face 뒤에 the music을 고정해서 쓴다."
     },
     {
      "w": "the last straw",
@@ -3341,7 +3660,8 @@
       "Being late again was the last straw for his boss.",
       "또 지각한 것이 상사에게는 참을 수 있는 한계를 넘는 일이었어요."
      ],
-     "u": "the last straw"
+     "u": "the last straw",
+     "nu": "짜증이 쌓이다 마침내 참을 수 없게 만드는 마지막 사건을 가리킨다. 흔히 the last straw로 쓰며, 낙타 등에 얹은 마지막 짚 한 오라기라는 속담에서 왔다. 대개 부정적인 일에 쓴다."
     },
     {
      "w": "a blessing in disguise",
@@ -3351,7 +3671,8 @@
       "Losing that job was a blessing in disguise.",
       "그 직장을 잃은 것이 불행 중 다행이었어요."
      ],
-     "u": "a blessing in disguise"
+     "u": "a blessing in disguise",
+     "nu": "처음엔 나쁘게 보였지만 결과적으로 좋은 일이 된 경우를 말한다. 예문처럼 Losing ... was a blessing in disguise 형태가 흔하며, 관사 a를 빠뜨리지 않는다."
     },
     {
      "w": "have a soft spot for",
@@ -3361,7 +3682,8 @@
       "I have a soft spot for old movies.",
       "저는 옛날 영화를 특별히 좋아해요."
      ],
-     "u": "have a soft spot for"
+     "u": "have a soft spot for",
+     "nu": "특정한 사람이나 대상에게 유독 애정이 가서 약해진다는 따뜻한 표현이다. 전치사 for 뒤에 대상이 오며, 취미·음식·사람 모두 가능하다. 의미상 love보다 가볍고 개인적이다."
     },
     {
      "w": "drive someone up the wall",
@@ -3371,7 +3693,8 @@
       "The noise from upstairs drives me up the wall.",
       "위층에서 나는 소음이 저를 몹시 짜증 나게 해요."
      ],
-     "u": "drives me up the wall"
+     "u": "drives me up the wall",
+     "nu": "소음이나 반복되는 행동이 참을 수 없을 만큼 거슬린다는 구어체다. 사람을 목적어로 하며 drive me/him up the wall처럼 쓴다. 비슷한 표현으로 drive someone crazy가 있다."
     },
     {
      "w": "be fed up with",
@@ -3381,7 +3704,8 @@
       "I'm fed up with the long commute.",
       "긴 출퇴근 시간에 진절머리가 나요."
      ],
-     "u": "fed up with"
+     "u": "fed up with",
+     "nu": "오래 겪어 더는 참기 싫을 만큼 지겹다는 뜻이다. be fed up with + 명사로 쓰고, 구어체이며 불만이 담겨 있다. fed는 feed의 과거분사이고 전치사는 with를 쓴다."
     },
     {
      "w": "take it to heart",
@@ -3391,7 +3715,8 @@
       "Don't take his comments to heart.",
       "그의 말을 마음에 담아 두지 마세요."
      ],
-     "u": "take his comments to heart"
+     "u": "take his comments to heart",
+     "nu": "남의 말이나 일을 가볍게 넘기지 못하고 깊이 받아들여 상처받는 것을 뜻한다. 예문처럼 Don't take it to heart로 '너무 마음에 담아 두지 마' 하고 위로할 때 자주 쓴다."
     },
     {
      "w": "keep one's chin up",
@@ -3401,7 +3726,8 @@
       "Keep your chin up, things will get better.",
       "기운 내세요, 상황은 나아질 거예요."
      ],
-     "u": "Keep your chin up"
+     "u": "Keep your chin up",
+     "nu": "힘든 때에 고개를 들고 낙담하지 말라고 격려하는 말이다. 명령문으로 Keep your chin up!이 가장 흔하며, 친근한 위로에 쓴다. 영국식 느낌이 조금 있다."
     },
     {
      "w": "wear one's heart on one's sleeve",
@@ -3411,7 +3737,8 @@
       "He wears his heart on his sleeve.",
       "그는 감정을 숨김없이 드러내요."
      ],
-     "u": "wears his heart on his sleeve"
+     "u": "wears his heart on his sleeve",
+     "nu": "감정을 숨기지 못하고 겉으로 다 드러내는 사람을 가리킨다. 좋고 나쁨보다는 솔직하다는 서술에 가깝고, 소유격은 주어에 맞춘다. 소매에 마음을 단다는 이미지다."
     }
    ]
   },
@@ -3428,7 +3755,8 @@
       "She was offered the job on the spot.",
       "그녀는 그 자리에서 바로 일자리를 제안받았어요."
      ],
-     "u": "on the spot"
+     "u": "on the spot",
+     "nu": "그 자리에서 바로 결정하거나 이루어지는 것을 말하며, 면접 합격이나 현장 처리에 자주 쓴다. 현장에 있다는 뜻으로도 쓰이니 문맥으로 구별한다."
     },
     {
      "w": "get the hang of it",
@@ -3438,7 +3766,8 @@
       "It was hard at first, but I got the hang of it.",
       "처음엔 어려웠지만 요령을 터득했어요."
      ],
-     "u": "got the hang of it"
+     "u": "got the hang of it",
+     "nu": "처음엔 어렵던 일의 요령이나 감을 잡았다는 뜻이다. get the hang of + 명사/-ing 형태로 쓰며 it 대신 구체적인 대상을 넣어도 된다. 구어체다."
     },
     {
      "w": "out of the blue",
@@ -3448,7 +3777,8 @@
       "He called me out of the blue yesterday.",
       "그가 어제 갑자기 저에게 전화했어요."
      ],
-     "u": "out of the blue"
+     "u": "out of the blue",
+     "nu": "예고나 예상 없이 갑자기 일어난 일에 쓰는 구어체다. 보통 연락이나 사건에 쓰고, 부사처럼 문장 끝이나 중간에 놓는다. out of nowhere도 비슷하게 쓴다."
     },
     {
      "w": "once in a blue moon",
@@ -3458,7 +3788,8 @@
       "We eat out only once in a blue moon.",
       "우리는 아주 드물게 외식해요."
      ],
-     "u": "once in a blue moon"
+     "u": "once in a blue moon",
+     "nu": "한 달에 두 번째 보름달이 뜨는 일이 드물다는 데서 온 말로, 거의 일어나지 않는 일에 쓴다. rarely나 hardly ever보다 구어적이고 생생하다. 빈도 부사처럼 쓴다."
     },
     {
      "w": "by far",
@@ -3468,7 +3799,8 @@
       "This is by far the best meal I've had.",
       "이건 제가 먹어 본 중 단연 최고의 식사예요."
      ],
-     "u": "by far"
+     "u": "by far",
+     "nu": "최상급이나 비교급 앞에서 차이가 압도적임을 강조한다. by far the best처럼 the 최상급 앞에 둔다. much보다 의미가 강하고 격식 없이도 글에서도 쓴다."
     },
     {
      "w": "to a large extent",
@@ -3478,7 +3810,8 @@
       "Success depends to a large extent on hard work.",
       "성공은 상당 부분 노력에 달려 있어요."
      ],
-     "u": "to a large extent"
+     "u": "to a large extent",
+     "nu": "어떤 일이 대부분 그 원인이나 조건에 달려 있다고 말하는 다소 격식 있는 표현이다. 글이나 발표에서 쓰기 좋다. 반대로 정도를 낮추면 to some extent를 쓴다."
     },
     {
      "w": "to some extent",
@@ -3488,7 +3821,8 @@
       "To some extent, you are right.",
       "어느 정도는 당신 말이 맞아요."
      ],
-     "u": "To some extent"
+     "u": "To some extent",
+     "nu": "전부는 아니고 부분적으로만 동의하거나 인정할 때 쓴다. 완곡하게 반론을 예고하는 말이라 뒤에 but 절이 이어지는 경우가 많다. to a certain extent도 같은 뜻이다."
     },
     {
      "w": "more or less",
@@ -3498,7 +3832,8 @@
       "The report is more or less finished.",
       "보고서는 거의 끝났어요."
      ],
-     "u": "more or less"
+     "u": "more or less",
+     "nu": "정확하지는 않지만 거의 그렇다는 뜻이다. 상태를 말할 때 finished, done 같은 형용사 앞에 두고, 구어에서 흔하다. almost보다 대충이라는 느낌이 더 있다."
     },
     {
      "w": "in the nick of time",
@@ -3508,7 +3843,8 @@
       "We arrived at the station in the nick of time.",
       "우리는 아슬아슬하게 제때 역에 도착했어요."
      ],
-     "u": "in the nick of time"
+     "u": "in the nick of time",
+     "nu": "늦기 직전의 마지막 순간에 간신히 맞췄다는 뜻이다. 보통 도착하거나 구조되는 장면에 쓴다. 숙어 전체를 통째로 외우고, 도착·구조·제출 같은 장면에 자주 쓴다."
     },
     {
      "w": "at stake",
@@ -3518,7 +3854,8 @@
       "A lot of money is at stake in this deal.",
       "이 거래에는 많은 돈이 걸려 있어요."
      ],
-     "u": "at stake"
+     "u": "at stake",
+     "nu": "돈, 명예, 생명처럼 잃을 수 있는 것이 걸려 있다는 뜻으로, 서술어로 be at stake 형태로 쓴다. 명사 stake는 '위험을 무릅쓰는 몫'이라는 뜻이다."
     },
     {
      "w": "out of control",
@@ -3528,7 +3865,8 @@
       "The fire got out of control quickly.",
       "불길은 순식간에 통제 불능이 됐어요."
      ],
-     "u": "out of control"
+     "u": "out of control",
+     "nu": "더는 사람이 다스릴 수 없는 상태를 말한다. get/go/be out of control 형태로 쓰며 불, 상황, 감정, 아이 등에 쓴다. 반대는 under control이다."
     },
     {
      "w": "on the verge of",
@@ -3538,7 +3876,8 @@
       "The company is on the verge of collapse.",
       "그 회사는 붕괴 직전이에요."
      ],
-     "u": "on the verge of"
+     "u": "on the verge of",
+     "nu": "어떤 큰 일이 곧 일어나기 직전임을 말하며 뒤에 명사나 -ing가 온다. 좋은 일(discovery)에도 나쁜 일(collapse)에도 쓴다. brink보다 약간 더 일반적이다."
     },
     {
      "w": "on the brink of",
@@ -3548,7 +3887,8 @@
       "The two countries were on the brink of war.",
       "두 나라는 전쟁 직전이었어요."
      ],
-     "u": "on the brink of"
+     "u": "on the brink of",
+     "nu": "벼랑 끝에 선 이미지로, 대개 전쟁·파산·붕괴 같은 심각한 일이 닥치기 직전에 쓴다. verge와 거의 같지만 위기감이 더 강하다. 뒤에 of와 명사를 붙인다."
     },
     {
      "w": "from scratch",
@@ -3558,7 +3898,8 @@
       "She built the business from scratch.",
       "그녀는 맨땅에서 그 사업을 일궜어요."
      ],
-     "u": "from scratch"
+     "u": "from scratch",
+     "nu": "기존에 있던 것 없이 완전히 처음부터 시작한다는 뜻이다. build/make/start from scratch로 쓰며, 요리에서는 인스턴트 없이 직접 재료로 만든다는 뜻이다."
     },
     {
      "w": "off the top of one's head",
@@ -3568,7 +3909,8 @@
       "I can't give you the exact figure off the top of my head.",
       "정확한 수치는 지금 바로 말씀드리기 어려워요."
      ],
-     "u": "off the top of my head"
+     "u": "off the top of my head",
+     "nu": "자료를 찾아보지 않고 머릿속에 있는 대로 즉석에서 말할 때 쓴다. 정확성에 확신이 없다는 뉘앙스가 있어 숫자나 사실을 답할 때 자주 나온다. 소유격은 주어에 맞춘다."
     },
     {
      "w": "at all costs",
@@ -3578,7 +3920,8 @@
       "We must avoid a delay at all costs.",
       "우리는 무슨 일이 있어도 지연을 피해야 해요."
      ],
-     "u": "at all costs"
+     "u": "at all costs",
+     "nu": "어떤 희생이 따르더라도 반드시 해야 하거나 피해야 한다는 강한 결의를 나타낸다. 주로 avoid나 achieve 같은 동사와 쓰며 cost는 복수형 costs를 쓴다."
     },
     {
      "w": "far from",
@@ -3588,7 +3931,8 @@
       "The task is far from easy.",
       "그 일은 결코 쉽지 않아요."
      ],
-     "u": "far from"
+     "u": "far from",
+     "nu": "형용사 앞에서 '결코 ~이 아니다'라고 강하게 부정한다. far from easy는 '쉽기는커녕'이라는 뜻으로, not easy보다 강하고 약간 에둘러 말하는 효과도 있다."
     },
     {
      "w": "the other way around",
@@ -3598,7 +3942,8 @@
       "I didn't follow him; it was the other way around.",
       "제가 그를 따라간 게 아니라 반대였어요."
      ],
-     "u": "the other way around"
+     "u": "the other way around",
+     "nu": "방향이나 관계가 뒤바뀌어 반대라는 뜻이다. 앞서 말한 내용을 바로잡을 때 It's the other way around로 쓴다. around 대신 round도 영국식에서 쓴다."
     },
     {
      "w": "all in all",
@@ -3608,7 +3953,8 @@
       "All in all, it was a pleasant trip.",
       "전체적으로 즐거운 여행이었어요."
      ],
-     "u": "All in all"
+     "u": "All in all",
+     "nu": "여러 사정을 따져 본 뒤 전체 평가를 내릴 때 쓰는 말로 문장 앞에 놓는다. 결론을 짓는 표현이며 대개 긍정이나 부정 어느 쪽 요약에도 쓸 수 있다. overall과 비슷하다."
     },
     {
      "w": "a matter of time",
@@ -3618,7 +3964,8 @@
       "It's only a matter of time before he finds out.",
       "그가 알게 되는 건 시간문제예요."
      ],
-     "u": "a matter of time"
+     "u": "a matter of time",
+     "nu": "언젠가는 반드시 일어난다는 확신을 나타낸다. It's only a matter of time before ...의 형태로 흔하고, 뒤에 before 절이 붙는다. 좋은 일에도 나쁜 일에도 쓴다."
     },
     {
      "w": "in the middle of nowhere",
@@ -3628,7 +3975,8 @@
       "Their house is in the middle of nowhere.",
       "그들의 집은 외딴 곳에 있어요."
      ],
-     "u": "in the middle of nowhere"
+     "u": "in the middle of nowhere",
+     "nu": "가까이 아무것도 없는 외진 곳을 과장해서 말할 때 쓰는 구어체다. 약간 불편하다는 뉘앙스가 있다. in the middle of nowhere 전체를 한 덩어리로 외운다."
     },
     {
      "w": "no matter what",
@@ -3638,7 +3986,8 @@
       "I will support you no matter what.",
       "무슨 일이 있어도 당신을 지지할게요."
      ],
-     "u": "no matter what"
+     "u": "no matter what",
+     "nu": "어떤 일이 일어나도 마음이 변하지 않는다는 약속이나 결의를 나타낸다. 문장 끝에 붙이는 경우가 많다. regardless와 비슷하지만 더 구어적이다."
     },
     {
      "w": "at the end of one's rope",
@@ -3648,7 +3997,8 @@
       "After weeks of stress, she was at the end of her rope.",
       "몇 주간의 스트레스로 그녀는 한계에 다다랐어요."
      ],
-     "u": "at the end of her rope"
+     "u": "at the end of her rope",
+     "nu": "오래 버티다 더는 견딜 힘이 없는 상태를 말하며, 스트레스나 인내심이 바닥났다는 뜻이다. 미국식 표현이고 영국식에서는 at the end of one's tether라고도 한다."
     }
    ]
   }
