@@ -65,7 +65,7 @@
       "She has one daughter.",
       "그녀에게는 딸이 한 명 있어요."
      ],
-     "nu": "부모 입장에서 본 '딸'이다. 형제자매와 달리 성별이 단어에 드러난다. 반대말은 son이고, 자식 전체는 children이라고 한다."
+     "nu": "부모 입장에서 본 '딸'이다. 반대말은 son이고, 아들딸을 합쳐 부를 때는 children이라고 한다. 자매는 sister로 따로 부른다."
     },
     {
      "w": "doctor",
@@ -86,7 +86,7 @@
       "오늘은 모두 여기 있어요."
      ],
      "u": "Everyone",
-     "nu": "단수 취급하므로 Everyone is처럼 동사가 단수형이다. 뜻은 everybody와 거의 같고 글에서는 everyone이 더 흔하다. 한 단어이며 every one과 다르다."
+     "nu": "단수 취급하므로 Everyone is처럼 동사가 단수형이다. 뜻은 everybody와 거의 같다. 한 단어이며 두 단어인 every one(각각 하나하나)과 다르다."
     },
     {
      "w": "family",
@@ -445,7 +445,7 @@
       "What is your address?",
       "당신의 주소가 뭐예요?"
      ],
-     "nu": "집 주소, 이메일 주소에도 쓰는 말이다. 동사로는 '연설하다, 다루다'라는 뜻도 있다. 철자에서 d가 두 번 나오는 것을 자주 틀린다. 미국식 발음은 앞음절에 강세가 온다."
+     "nu": "집 주소, 이메일 주소에도 쓰는 말이다. 동사로는 '연설하다, 다루다'라는 뜻도 있다. 철자에서 d와 s가 각각 두 번 나오는 것을 자주 틀린다."
     },
     {
      "w": "apartment",
@@ -722,7 +722,7 @@
       "Take your coat. It is cold.",
       "코트를 가져가세요. 추워요."
      ],
-     "nu": "겉옷으로 입는 코트를 말하며 추울 때 입는 두꺼운 옷이다. 미국에서는 jacket과 달리 길이가 길고 두꺼운 것을 가리킨다. 영국 영어에서는 비옷 raincoat처럼 합성어로도 쓴다."
+     "nu": "추울 때 입는 두꺼운 겉옷이다. jacket보다 길고 두꺼운 것을 주로 가리킨다. raincoat(비옷)처럼 합성어로도 쓴다."
     },
     {
      "w": "dress",
@@ -754,7 +754,7 @@
       "그녀는 초록색 눈을 가졌어요."
      ],
      "u": "eyes",
-     "nu": "신체 부위 '눈'이며 대부분 두 개이므로 eyes로 쓴다. 한국어와 같이 눈 색을 말하며 green eyes처럼 쓴다. 안경 쓴 눈이라는 뜻은 없고 눈 오는 snow와는 철자가 전혀 다르다."
+     "nu": "신체 부위 '눈'이며 대부분 두 개이므로 eyes로 쓴다. 눈 색은 green eyes처럼 말한다. 하늘에서 내리는 '눈'은 snow로 전혀 다른 단어다."
     },
     {
      "w": "face",
@@ -764,7 +764,7 @@
       "Wash your face.",
       "얼굴을 씻으세요."
      ],
-     "nu": "사람 얼굴, 시계 문자판 같은 사물의 앞면을 가리킨다. 동사로 '마주 보다, 직면하다'라는 뜻도 있다. 세수하다는 wash one's face이며 face를 wash라고 한다."
+     "nu": "사람의 얼굴 외에 시계 문자판처럼 사물의 앞면도 가리킨다. 동사로 '마주 보다, 직면하다'라는 뜻도 있다. 세수하다는 wash one's face다."
     },
     {
      "w": "finger",
@@ -774,7 +774,7 @@
       "I cut my finger.",
       "나는 손가락을 베었어요."
      ],
-     "nu": "손가락을 가리키며 엄지는 thumb으로 따로 부른다. 발가락은 toe이다. 영어는 손가락 이름이 따로 없어 index finger(검지)처럼 설명하는 표현을 쓴다."
+     "nu": "손가락을 가리키며 엄지는 thumb으로 따로 부른다. 발가락은 toe다. 나머지 손가락은 index finger(검지), middle finger(중지)처럼 이름을 붙인다."
     },
     {
      "w": "foot",
@@ -825,7 +825,7 @@
       "He wears a red hat.",
       "그는 빨간 모자를 써요."
      ],
-     "nu": "챙이 있거나 있는 모자를 가리키는 일반적인 단어다. 야구 모자는 cap이라고 구분한다. 쓰는 동작은 wear a hat이고 put on a hat은 쓰는 순간의 동작을 말한다."
+     "nu": "챙이 있는 모자를 비롯해 모자를 두루 가리키는 단어다. 야구 모자처럼 챙만 앞에 있는 것은 cap이라고 구분한다. wear a hat은 쓴 상태, put on a hat은 쓰는 동작이다."
     },
     {
      "w": "head",
@@ -1053,7 +1053,7 @@
       "There are a hundred books here.",
       "여기 책이 백 권 있어요."
      ],
-     "nu": "a hundred 또는 one hundred로 쓰며 복수 -s를 붙이지 않는다. 막연히 수백이라고 할 때만 hundreds of를 쓴다. 구어에서 a hundred가 더 일반적이다. 철자 -dred를 주의한다."
+     "nu": "a hundred 또는 one hundred로 쓰며 숫자 뒤에서는 복수 -s를 붙이지 않는다. 막연히 수백이라고 할 때만 hundreds of를 쓴다. 철자 -dred를 주의한다."
     },
     {
      "w": "January",
@@ -1182,7 +1182,7 @@
       "I want to change my shirt.",
       "나는 셔츠를 갈아입고 싶어요."
      ],
-     "nu": "타동사로 '바꾸다'(change my shirt: 옷을 갈아입다), 자동사로 '변하다'. 돈을 거슬러 주다·잔돈의 의미도 있다. 일부만 바뀌면 change, 다른 것으로 교체는 replace."
+     "nu": "타동사로 '바꾸다'(change my shirt: 옷을 갈아입다), 자동사로 '변하다'. 명사로 '잔돈, 거스름돈'의 뜻도 있다. 다른 것으로 통째로 바꿔 넣는 것은 replace가 더 가깝다."
     },
     {
      "w": "close",
@@ -1234,7 +1234,7 @@
       "They dance at the party.",
       "그들은 파티에서 춤춰요."
      ],
-     "nu": "자동사로 쓰여 dance with someone(~와 춤추다), dance to music처럼 전치사와 함께 쓴다. 명사로도 쓰이며 '춤을 추다'는 dance만으로 충분하다."
+     "nu": "자동사로 dance with someone(~와 춤추다), dance to music처럼 전치사와 함께 쓴다. 명사 '춤'으로도 쓰이며 have a dance, go dancing 같은 표현이 있다."
     },
     {
      "w": "do",
@@ -1561,7 +1561,7 @@
       "This question is difficult.",
       "이 질문은 어려워요."
      ],
-     "nu": "사람을 주어로 쓰지 않고 일·문제가 주어다(not I am difficult). hard보다 격식 있는 편이다. 반대말 easy. difficulty는 명사형으로 '어려움'."
+     "nu": "일·문제가 주어로 자연스럽고 It is difficult to + 동사 구조가 흔하다. 사람이 주어이면 He is difficult처럼 '다루기 까다롭다'는 뜻이 된다. 반대말 easy, 명사 difficulty."
     },
     {
      "w": "easy",
@@ -1631,7 +1631,7 @@
       "That is a great idea.",
       "그거 아주 좋은 생각이에요."
      ],
-     "nu": "good보다 강한 칭찬으로 '아주 좋은, 대단한'. 구어에서 'Great!'(좋아!)로 감탄사처럼 쓴다. 크기가 큰 great는 격식 있는 글에서 Great Britain 등에 쓴다."
+     "nu": "good보다 강한 칭찬으로 '아주 좋은, 대단한'. 구어에서 'Great!'(좋아!)로 감탄사처럼 쓴다. '큰'의 뜻도 있어 Great Britain, a great deal of처럼 굳어진 표현에 남아 있다."
     },
     {
      "w": "happy",
@@ -1826,7 +1826,7 @@
       "The bank is near the station.",
       "은행은 역 근처에 있어요."
      ],
-     "nu": "금융 기관 '은행'과 강·호수의 '둑, 강둑'(river bank) 두 뜻이 있다. at the bank(은행에서), bank account(은행 계좌). 의자 모양의 bench와는 다르다."
+     "nu": "금융 기관 '은행'과 강·호수의 '둑, 강둑'(river bank) 두 뜻이 있다. at the bank(은행에서), bank account(은행 계좌)처럼 쓴다."
     },
     {
      "w": "beach",
@@ -1836,7 +1836,7 @@
       "We go to the beach in summer.",
       "우리는 여름에 해변에 가요."
      ],
-     "nu": "모래가 있는 바닷가에 쓰며 go to the beach(해변에 가다)가 흔하다. 해안 전체는 seaside, coast. 철자 beach는 ea이므로 bitch와 혼동하지 않도록 주의."
+     "nu": "모래가 있는 바닷가에 쓰며 go to the beach(해변에 가다)가 흔하다. 해안 전체는 coast, 바닷가 지역은 seaside. 철자는 ea이며 발음은 '비치'."
     },
     {
      "w": "bike",
@@ -1896,7 +1896,7 @@
       "The cat is on the bed.",
       "고양이가 침대 위에 있어요."
      ],
-     "nu": "집고양이를 뜻하며 가산명사다. 한국어 '고양이'의 일반 호칭이며 어린 고양이는 kitten. 개와 대비하여 cats and dogs는 It's raining cats and dogs(폭우)로 유명하다."
+     "nu": "집고양이를 뜻하는 가산명사다. 새끼 고양이는 kitten. 'It's raining cats and dogs'는 폭우가 쏟아진다는 관용 표현이다."
     },
     {
      "w": "cinema",
@@ -1936,7 +1936,7 @@
       "The cow is in the field.",
       "소가 들판에 있어요."
      ],
-     "nu": "암소·젖소를 뜻하며 복수는 cows. 수소는 bull, 송아지는 calf, 고기는 beef로 단어가 다르다. cow는 가축 전반을 가리킬 때는 cattle(집합 명사)을 쓴다."
+     "nu": "암소·젖소를 뜻하며 복수는 cows. 수소는 bull, 송아지는 calf, 고기는 beef로 단어가 다르다. 소 떼나 가축 전반은 cattle(복수 취급)이라 한다."
     },
     {
      "w": "dog",
@@ -2113,7 +2113,7 @@
       "My hobby is dancing.",
       "내 취미는 춤추기예요."
      ],
-     "nu": "여가에 즐기는 활동. 'What are your hobbies?'처럼 가산명사로 쓰고, 동사 앞에 두어 'My hobby is dancing/playing chess'처럼 말한다. 직업이 아니라 즐거움으로 하는 일이다."
+     "nu": "여가에 즐기는 활동. 'What are your hobbies?'처럼 가산명사로 쓰고, 'My hobby is dancing/playing chess'처럼 말한다. 직업이 아니라 즐거움으로 하는 일이다."
     },
     {
      "w": "holiday",
@@ -2153,7 +2153,7 @@
       "English is a useful language.",
       "영어는 유용한 언어예요."
      ],
-     "nu": "English, Korean 같은 말 자체를 가리킨다. 한국어의 '언어'보다 일상적으로 많이 쓰며, 소리·글자 체계를 포함한다. 'foreign language(외국어)', 'speak a language'가 자주 나온다."
+     "nu": "English, Korean 같은 말 자체를 가리키는 가산명사다. 소리·글자 체계를 포함한다. 'foreign language(외국어)', 'speak a language', 'language school'이 자주 나온다."
     },
     {
      "w": "lesson",
@@ -2718,7 +2718,7 @@
       "우리 부모님은 부산에 살아요."
      ],
      "u": "parents",
-     "nu": "한국어와 달리 '부모' 한 사람도 a parent라고 말하며, 둘을 합친 말은 parents다. 아버지와 어머니를 가리키지 않고 '부모 중 한쪽'을 일컫는 점에 주의한다."
+     "nu": "'부모' 중 한 사람(아버지 또는 어머니)도 a parent라고 하고, 둘을 합친 말은 parents다. my parents는 아버지와 어머니를 함께 가리킨다."
     },
     {
      "w": "sister",
@@ -2925,7 +2925,7 @@
       "The road is long.",
       "그 길은 길어요."
      ],
-     "nu": "차가 다니는 일반적인 길이다. 도시의 거리 이름에는 street, 간선 도로는 road, 큰 길은 avenue 등이 있다. road trip처럼 장거리 운전 여행에도 쓴다."
+     "nu": "차가 다니는 일반적인 길이다. 도시의 건물이 이어진 길은 street, 넓은 큰길은 avenue를 쓰기도 한다. road trip처럼 장거리 운전 여행에도 쓴다."
     },
     {
      "w": "room",
@@ -3035,7 +3035,7 @@
       "She studies at a university.",
       "그녀는 대학교에서 공부해요."
      ],
-     "nu": "4년제 종합 대학을 뜻하며 철자 -ity에 주의한다. 발음이 자음 [유]로 시작하므로 an이 아니라 a university다. 영국식은 'at university', 미국식은 'in college'처럼 표현이 다르다."
+     "nu": "종합 대학을 뜻하며 철자 -ity에 주의한다. 발음이 자음 [유]로 시작하므로 an이 아니라 a university다. 영국식은 'at university', 미국식은 'in college'처럼 표현이 다르다."
     },
     {
      "w": "village",
@@ -3192,7 +3192,7 @@
       "He wears a white shirt.",
       "그는 흰 셔츠를 입어요."
      ],
-     "nu": "와이셔츠나 티셔츠 등 상의를 두루 가리키지만 보통 깃과 단추가 있는 옷을 떠올린다. '와이셔츠'는 콩글리시이고 영어로는 shirt 또는 dress shirt라고 한다."
+     "nu": "와이셔츠는 white shirt에서 온 일본식 말이고, 영어로는 shirt 또는 dress shirt라고 한다. shirt는 보통 깃과 단추가 있는 상의를 가리킨다."
     },
     {
      "w": "shoe",
@@ -3300,7 +3300,7 @@
       "She goes shopping on Saturday.",
       "그녀는 토요일에 쇼핑하러 가요."
      ],
-     "nu": "go shopping 형태로 '쇼핑하러 가다'를 말하며 go shopping to ~처럼 전치사를 붙이지 않는다. 셀 수 없는 명사이고, 장소는 go shopping at the mall처럼 따로 붙인다."
+     "nu": "go shopping 형태로 '쇼핑하러 가다'를 뜻하며 go shopping to로 쓰지 않는다. 셀 수 없는 명사이고, 장소는 go shopping at the mall처럼 따로 붙인다."
     },
     {
      "w": "song",
@@ -3310,7 +3310,7 @@
       "This song is very nice.",
       "이 노래는 아주 좋아요."
      ],
-     "nu": "가사가 있는 노래를 가리키고, 가사 없는 연주곡은 piece of music이나 tune이라 한다. sing a song, a pop song처럼 쓴다. 한국어 '송'보다 일상적이다."
+     "nu": "가사가 있는 노래를 가리키고, 가사 없는 연주곡은 piece of music이나 tune이라 한다. sing a song, a pop song처럼 쓴다."
     },
     {
      "w": "sport",
@@ -3340,7 +3340,7 @@
       "I do not know this word.",
       "나는 이 단어를 몰라요."
      ],
-     "nu": "문장 속 낱말 하나를 가리키며, 대화나 말씀은 words로 복수로 쓰기도 한다. know a word, in other words(다시 말해서) 같은 표현이 있다. 약속은 word가 아니라 promise다."
+     "nu": "문장 속 낱말 하나를 가리키며 in other words(다시 말해서)처럼 쓴다. words는 '말'의 뜻도 있다. give my word처럼 '약속'의 뜻으로도 쓰이지만 보통은 promise를 쓴다."
     },
     {
      "w": "world",
@@ -3400,7 +3400,7 @@
       "The sun is hot today.",
       "오늘은 해가 뜨거워요."
      ],
-     "nu": "하늘의 해를 말하며 유일한 것이라 the sun으로 쓴다. in the sun(햇볕 아래서), the sun rises/sets처럼 쓰며 sunshine은 햇빛, sunlight은 햇살이다."
+     "nu": "하늘의 해를 말하며 유일한 것이라 the sun으로 쓴다. in the sun(햇볕 아래서), the sun rises/sets처럼 쓴다."
     },
     {
      "w": "tree",
@@ -3539,7 +3539,7 @@
       "See you soon!",
       "곧 만나요!"
      ],
-     "nu": "가까운 미래를 말하며 See you soon!은 헤어질 때의 흔한 인사다. as soon as(~하자마자) 표현에도 쓰인다. 이미 시작된 일이 곧 끝난다고 말할 때도 쓴다."
+     "nu": "가까운 미래를 말하며 See you soon!은 헤어질 때의 흔한 인사다. as soon as(~하자마자) 표현에도 쓰인다. 비교급 sooner로도 자주 쓴다."
     },
     {
      "w": "spring",
@@ -3650,7 +3650,7 @@
       "It is cold in winter.",
       "겨울에는 추워요."
      ],
-     "nu": "계절 '겨울'이며 in winter로 쓴다. winter break(겨울 방학), winter clothes처럼 복합 표현이 많다. 철자에서 w가 두 번 들어가지 않고 -ter로 끝나는 점에 주의한다."
+     "nu": "계절 '겨울'이며 in winter로 쓴다. winter break(겨울 방학), winter clothes처럼 복합 표현이 많다. 반대는 summer다."
     },
     {
      "w": "year",
@@ -3852,7 +3852,7 @@
       "Please sit here.",
       "여기에 앉으세요."
      ],
-     "nu": "앉는 동작이나 앉아 있는 상태를 가리키며 sit down, sit on a chair처럼 쓴다. sit-sat-sat이다. 앉히다의 뜻인 set과 혼동하기 쉽고, 앉아 있는 상태에는 be sitting을 쓴다."
+     "nu": "앉는 동작이나 앉아 있는 상태를 가리키며 sit down, sit on a chair처럼 쓴다. sit-sat-sat이다. 놓다의 뜻인 set과 혼동하기 쉽고, 앉아 있는 상태에는 be sitting을 쓴다."
     },
     {
      "w": "sleep",
@@ -3941,7 +3941,7 @@
       "I study English every day.",
       "나는 매일 영어를 공부해요."
      ],
-     "nu": "학교나 시험을 위해 '공부하다'에 가장 흔하며 study English처럼 과목을 목적어로 둔다. 직접 배우거나 학교에서 배우는 learn과 비슷하지만, study는 노력하는 과정에 초점이 있다."
+     "nu": "학교나 시험을 위해 '공부하다'에 가장 흔하며 study English처럼 과목을 목적어로 둔다. learn은 배워서 익힘에, study는 공부하는 과정에 초점이 있다."
     },
     {
      "w": "swim",
@@ -4193,7 +4193,7 @@
       "What a nice day!",
       "정말 좋은 날이네요!"
      ],
-     "nu": "사람·날씨·물건을 부드럽게 칭찬하는 아주 흔한 형용사다. 그다지 구체적인 정보가 없는 무난한 표현이며 What a nice day!는 감탄문이다. Nice to meet you.처럼 인사에도 쓴다."
+     "nu": "사람·날씨·물건을 부드럽게 칭찬하는 아주 흔한 형용사다. 무난하고 폭넓게 쓰는 표현이며 What a nice day!는 감탄문이다. Nice to meet you.처럼 인사에도 쓴다."
     },
     {
      "w": "old",
@@ -4263,7 +4263,7 @@
       "We have the same name.",
       "우리는 이름이 같아요."
      ],
-     "nu": "항상 the same으로 the와 함께 쓴다. the same name as처럼 뒤에 as를 붙여 비교 대상을 말한다. '비슷한'은 similar, 한 가지 모양이 똑같으면 same."
+     "nu": "보통 the same으로 the와 함께 쓴다. the same name as처럼 뒤에 as를 붙여 비교 대상을 말한다. 모양이 비슷한 정도면 similar, 완전히 같으면 same."
     },
     {
      "w": "short",
@@ -4303,7 +4303,7 @@
       "I am sorry.",
       "미안해요."
      ],
-     "nu": "I'm sorry.는 사과할 때뿐 아니라 I'm sorry to hear that처럼 안타까움을 전할 때도 쓴다. 가벼운 사과는 Excuse me나 Pardon과 구별한다."
+     "nu": "I'm sorry.는 사과할 때뿐 아니라 I'm sorry to hear that처럼 안타까움을 전할 때도 쓴다. 가벼운 사과로도 쓰이며 Excuse me는 말을 걸거나 양해를 구할 때 쓴다."
     },
     {
      "w": "sunny",
@@ -4393,7 +4393,7 @@
       "She is a young teacher.",
       "그녀는 젊은 선생님이에요."
      ],
-     "nu": "나이가 어린 사람에게 쓰며 old의 반대말이다. 어린이에게는 보통 little이나 small을 쓰고, young people은 청소년·청년을 가리킨다."
+     "nu": "나이가 어린 사람에게 쓰며 old의 반대말이다. young people은 청소년·청년을 가리킨다. 어린아이는 young child처럼 쓰기도 하고 little을 쓰기도 한다."
     }
    ]
   },
@@ -4627,7 +4627,7 @@
       "당신은 아주 친절해요."
      ],
      "u": "You",
-     "nu": "단수와 복수 모두 쓰는 2인칭 대명사로 존댓말 구별이 없다. 동사는 항상 are와 함께 쓴다. 목적격도 you로 같다. 한국어의 '당신'보다 훨씬 평범하다."
+     "nu": "단수와 복수 모두 쓰는 2인칭 대명사로 존댓말 구별이 없다. be동사는 항상 are와 함께 쓴다. 목적격도 you로 같다. 한국어의 '당신'보다 훨씬 평범하다."
     },
     {
      "w": "your",
@@ -4696,7 +4696,7 @@
       "A cup of tea, please.",
       "차 한 잔 주세요."
      ],
-     "nu": "소유뿐 아니라 a cup of tea처럼 수량과 용기를 연결할 때 쓴다. 한국어의 '~의'와 달리 어순이 반대여서 a friend of mine처럼 쓰임이 다양하다."
+     "nu": "소유뿐 아니라 a cup of tea처럼 수량과 용기를 연결할 때 쓴다. a friend of mine처럼 '~ 중 하나'를 나타내기도 해 한국어 '~의'보다 쓰임이 넓다."
     },
     {
      "w": "on",
@@ -4798,7 +4798,7 @@
       "The cat is under the table.",
       "고양이는 탁자 아래에 있어요."
      ],
-     "nu": "수직으로 아래에 있을 때 쓴다. 닿지 않고 바로 밑일 때는 under, 어느 정도 거리를 두고 아래이면 below다. under the age of 18처럼 미만도 나타낸다."
+     "nu": "바로 아래에 있을 때 쓴다. 단순히 더 낮은 위치이면 below를 쓴다. under the age of 18처럼 미만도 나타낸다."
     },
     {
      "w": "up",
@@ -4967,7 +4967,7 @@
       "Use a fork to eat the cake.",
       "케이크는 포크로 드세요."
      ],
-     "nu": "서양 식탁의 기본 식기로 knife and fork처럼 knife와 짝지어 쓴다. 한국어에서 '포크'라 해도 영어는 숟가락 spoon과 나눠 세 가지를 구별한다."
+     "nu": "서양 식탁의 기본 식기로 knife and fork처럼 knife와 짝지어 쓴다. 숟가락은 spoon이라 하여 따로 구별한다."
     },
     {
      "w": "fridge",
@@ -4977,7 +4977,7 @@
       "The milk is in the fridge.",
       "우유는 냉장고에 있어요."
      ],
-     "nu": "refrigerator의 줄임말로 일상 대화에서 훨씬 자주 쓴다. 한국어 '냉장고'는 refrigerator보다 fridge가 더 자연스럽다. 냉동실은 freezer."
+     "nu": "refrigerator의 줄임말로 일상 대화에서 훨씬 자주 쓴다. 냉동실은 freezer. 글이나 격식 있는 상황에서는 refrigerator를 쓴다."
     },
     {
      "w": "fry",
@@ -5094,7 +5094,7 @@
       "It is cold, so take a blanket.",
       "추우니까 담요를 가져가세요."
      ],
-     "nu": "침대나 소파에서 덮는 두꺼운 천으로 a warm blanket처럼 쓴다. 얇은 이불은 sheet, 두툼한 이불은 duvet(영국), comforter(미국)로 나눈다."
+     "nu": "침대나 소파에서 덮는 두꺼운 천으로 a warm blanket처럼 쓴다. 침대 위에 덮는 두툼한 이불은 duvet(영국), comforter(미국)라 한다."
     },
     {
      "w": "carpet",
@@ -5145,7 +5145,7 @@
       "The dog jumped over the fence.",
       "개가 울타리를 뛰어넘었어요."
      ],
-     "nu": "마당이나 밭의 경계를 나누는 나무·철제 구조물이다. 건물 벽인 wall과 구별한다. 가까운 이웃 사이 문제를 말하는 속담에 쓰일 만큼 일상적인 낱말이다."
+     "nu": "마당이나 밭의 경계를 나누는 나무·철제 구조물이다. 건물 벽인 wall과 구별한다. 집 둘레에 두르면 a garden fence처럼 말한다."
     },
     {
      "w": "furniture",
@@ -5332,7 +5332,7 @@
       "The bus driver was very polite.",
       "버스 운전사는 아주 공손했어요."
      ],
-     "nu": "운전을 직업으로 하는 사람이나 운전하는 사람 일반을 말한다. bus driver·taxi driver처럼 앞에 수단을 붙인다. 철자가 drive와 달리 -er로 끝난다."
+     "nu": "운전을 직업으로 하는 사람이나 운전하는 사람 일반을 말한다. bus driver·taxi driver처럼 앞에 수단을 붙인다. 동사 drive에 -er을 붙인 형태이다."
     },
     {
      "w": "fan",
@@ -5583,7 +5583,7 @@
       "He hurt his knee in the game.",
       "그는 경기에서 무릎을 다쳤어요."
      ],
-     "nu": "다리 가운데에 있는 관절이다. 발음할 때 k는 소리 나지 않고 [니]이다. 무릎에 앉을 때처럼 '무릎(lap)'과 달리 관절 자체를 가리킨다."
+     "nu": "다리 가운데에 있는 관절이다. 발음할 때 k는 소리 나지 않고 [니]이다. 앉았을 때 허벅지 윗부분인 lap과 달리 관절 자체를 가리킨다."
     },
     {
      "w": "lip",
@@ -5631,7 +5631,7 @@
       "I have already finished my homework.",
       "나는 벌써 숙제를 끝냈어요."
      ],
-     "nu": "예상보다 빨리 이미 끝났다는 느낌이며 현재완료와 잘 어울린다. 긍정문에 쓰고 의문문·부정문에서는 yet을 쓴다. 의문문의 already는 놀람을 나타낸다."
+     "nu": "예상보다 빨리 이미 끝났다는 느낌이며 현재완료와 잘 어울린다. 주로 긍정문에 쓰고 부정문·의문문에서는 yet이 흔하다. 의문문의 already는 놀람을 나타낸다."
     },
     {
      "w": "anywhere",
@@ -5641,7 +5641,7 @@
       "I cannot find my keys anywhere.",
       "열쇠를 어디에서도 찾을 수 없어요."
      ],
-     "nu": "부정문에서 '어디에도 ~없다'를 나타낸다. 긍정문에서는 '어디든'이라는 뜻이다. 장소를 묻는 somewhere와 쌍으로 기억한다. 미국에서는 anywheres가 구어이다."
+     "nu": "부정문에서 '어디에도 ~없다'를 나타낸다. 긍정문에서는 '어디든'이라는 뜻이다. 장소를 가리키는 somewhere와 짝으로 기억한다."
     },
     {
      "w": "century",
@@ -5762,7 +5762,7 @@
       "I like reading about history.",
       "나는 역사에 관한 책 읽는 걸 좋아해요."
      ],
-     "nu": "과거의 사건 전체나 학문으로서의 역사이다. 개인의 이력은 history가 아니라 background로 한다. 'a history of ~'는 '~의 병력·이력'으로도 쓴다."
+     "nu": "과거의 사건 전체나 학문으로서의 역사이다. 'a history of ~'는 '~의 병력·이력'으로도 쓴다. 형용사는 historic(역사적인)과 historical(역사의)로 나뉜다."
     },
     {
      "w": "hurry",
@@ -5934,7 +5934,7 @@
       "Can you carry this bag?",
       "이 가방 좀 들어 줄래요?"
      ],
-     "nu": "손이나 몸으로 들고 이동한다는 뜻이며 가방·짐·아기에 모두 쓴다. 바퀴로 옮기는 건 take나 bring이 아니라 move 쪽이다. 'carry out'은 '수행하다'이다."
+     "nu": "손이나 몸으로 들고 이동한다는 뜻이며 가방·짐·아기에 모두 쓴다. 들고 오가는 방향에 따라 take, bring과도 구분된다. 'carry out'은 '수행하다'이다."
     },
     {
      "w": "catch",
@@ -6039,7 +6039,7 @@
       "The baby began to cry.",
       "아기가 울기 시작했어요."
      ],
-     "nu": "눈물을 흘리며 운다는 뜻이다. 큰 소리로 외친다는 뜻도 있어 'cry out'이 된다. 소리 내며 우는 것은 cry, 눈물만 보이는 것은 weep이라 하며 후자는 문어체이다."
+     "nu": "눈물을 흘리며 운다는 뜻이다. 큰 소리로 외친다는 뜻도 있어 'cry out'이 된다. weep은 문어적이고 격식 있는 '울다'이다."
     }
    ]
   },
@@ -6088,7 +6088,7 @@
       "그녀는 돈을 많이 벌어요."
      ],
      "u": "earns",
-     "nu": "일을 해서 번다는 뜻이다. 돈을 주고받는 게임이나 도박에서 이기는 win과 구분한다. 한국어 '벌다'의 쓰임과 가장 비슷하며 earn a living은 '생계를 꾸리다'이다."
+     "nu": "일을 해서 번다는 뜻이다. 도박이나 경기에서 따는 것은 win이라 구분한다. 한국어 '벌다'와 가장 비슷하며 earn a living은 '생계를 꾸리다'이다."
     },
     {
      "w": "enter",
@@ -6235,7 +6235,7 @@
       "Let me introduce my friend.",
       "제 친구를 소개할게요."
      ],
-     "nu": "사람을 서로 처음 소개할 때 쓰며 introduce A to B 순서이다. 새로운 제도나 제품을 도입한다는 뜻도 있다. 'introduce me'처럼 자기소개는 introduce myself이다."
+     "nu": "사람을 서로 처음 소개할 때 쓰며 introduce A to B 순서이다. 새로운 제도나 제품을 도입한다는 뜻도 있다. 자기소개는 introduce myself라 한다."
     },
     {
      "w": "invite",
@@ -6346,7 +6346,7 @@
       "The view was amazing.",
       "경치가 놀라웠어요."
      ],
-     "nu": "good보다 훨씬 강한 칭찬으로 감탄할 때 쓴다. 풍경·사람·소식 모두에 쓰지만, 놀랍도록 나쁜 일에도 쓸 수 있어 문맥이 중요하다."
+     "nu": "good보다 훨씬 강한 칭찬으로, 놀라울 만큼 훌륭하다고 감탄할 때 쓴다. 풍경·사람·소식 모두에 쓰며 부사형은 amazingly다."
     },
     {
      "w": "asleep",
@@ -6456,7 +6456,7 @@
       "The soup was delicious.",
       "수프가 아주 맛있었어요."
      ],
-     "nu": "good이나 tasty보다 한층 강한 '아주 맛있는'이다. 이미 강한 뜻이어서 very delicious보다 absolutely delicious가 더 자연스럽다. 음식과 음료에 쓴다."
+     "nu": "good이나 tasty보다 한층 강한 '아주 맛있는'이다. 이미 강한 뜻이라 강조할 때는 absolutely delicious처럼 쓴다. 음식과 음료에 쓴다."
     },
     {
      "w": "dirty",
@@ -6573,7 +6573,7 @@
       "I am glad to see you.",
       "만나서 기뻐요."
      ],
-     "nu": "be glad to, be glad that으로 쓰며 happy보다 '어떤 일이 있어서 기쁘다'는 느낌이 강하다. 주로 서술 자리에 쓰고 a glad man처럼은 잘 안 쓴다."
+     "nu": "be glad to, be glad that으로 쓰며 어떤 일 때문에 기쁘다는 느낌이다. 주로 서술 자리에 쓰고 a glad man처럼은 잘 안 쓴다."
     },
     {
      "w": "heavy",
@@ -6790,7 +6790,7 @@
       "My father works in a factory.",
       "아버지는 공장에서 일하세요."
      ],
-     "nu": "물건을 대량 생산하는 시설이다. work in a factory, car factory처럼 쓴다. 한국어 '공장'보다 일반적으로 plant라고도 하며, 큰 공업 시설에는 plant가 더 흔하다."
+     "nu": "물건을 대량 생산하는 시설이다. work in a factory, car factory처럼 쓴다. 발전소나 큰 공업 시설에는 plant도 쓴다."
     },
     {
      "w": "flight",
@@ -6860,7 +6860,7 @@
       "We swam in the lake.",
       "우리는 호수에서 수영했어요."
      ],
-     "nu": "육지로 둘러싸인 큰 물이다. 이름 앞에는 the Lake District처럼 쓰거나 Lake Geneva처럼 앞에 붙는다. swim in the lake처럼 쓴다."
+     "nu": "육지로 둘러싸인 큰 물이다. 이름에는 Lake Geneva처럼 Lake를 앞에 붙인다. swim in the lake, by the lake처럼 쓴다."
     },
     {
      "w": "luggage",
@@ -6968,7 +6968,7 @@
       "Would you like ice in your drink?",
       "음료에 얼음 넣을까요?"
      ],
-     "nu": "얼린 물이며 불가산명사다. 음료 속 얼음 조각은 ice cubes다. ice cream, on ice처럼 쓰며, 미국에서는 ice를 넣어 마시는 문화를 흔히 말한다."
+     "nu": "얼린 물이며 불가산명사다. 음료 속 얼음 조각은 ice cubes다. ice cream, on ice처럼 쓰며 Ice, please.처럼 음료에 얼음을 달라고도 한다."
     },
     {
      "w": "insect",
@@ -7015,7 +7015,7 @@
       "I saw an advertisement for a new phone.",
       "나는 새 휴대폰 광고를 봤어요."
      ],
-     "nu": "가산명사로 TV, 신문, 온라인의 광고를 말한다. 구어에서는 ad, 영국에서는 advert로 줄여 쓴다. 강세는 -ver-에 있어 '애드버타이즈먼트'가 아니다."
+     "nu": "가산명사로 TV, 신문, 온라인의 광고를 말한다. 구어에서는 ad, 영국에서는 advert로 줄여 쓴다. 동사는 advertise이고 철자 -ise-에 주의한다."
     },
     {
      "w": "article",
@@ -7055,7 +7055,7 @@
       "Do you want to pay by cash or card?",
       "현금으로 내실래요, 카드로 내실래요?"
      ],
-     "nu": "지폐와 동전 같은 현금이다. pay in cash, pay by card에서 보듯 cash 앞에는 in을 쓴다. 불가산이며, 예문은 by cash지만 보통 in cash라고 한다."
+     "nu": "지폐와 동전 같은 현금이며 불가산명사다. 지불할 때는 pay in cash 또는 pay cash라고 하고, 카드는 pay by card다."
     },
     {
      "w": "college",
@@ -7075,7 +7075,7 @@
       "He works for a big company.",
       "그는 큰 회사에서 일해요."
      ],
-     "nu": "일을 하는 조직인 회사를 가리키는 일반적인 말이다. 함께 있는 사람이라는 뜻의 '동행'(keep someone company)도 있다. firm은 더 격식 있는 회사 표현이다."
+     "nu": "일을 하는 조직인 회사를 가리키는 일반적인 말이다. 함께 있는 사람이라는 뜻의 '동행'(keep someone company)도 있다."
     },
     {
      "w": "course",
@@ -7147,7 +7147,7 @@
       "지리는 내가 가장 좋아하는 과목이에요."
      ],
      "u": "Geography",
-     "nu": "학문 이름이라 불가산이고 대문자로 쓰지 않는다(언어명 제외). 철자가 어려워 geo-gra-phy로 끊어 외운다. 형용사는 geographical이다."
+     "nu": "학문 이름이라 불가산명사이고 문장 중간에서는 소문자로 쓴다. 철자가 어려워 geo-gra-phy로 끊어 외운다. 형용사는 geographical이다."
     },
     {
      "w": "gift",
@@ -7306,7 +7306,7 @@
       "The event starts at seven.",
       "행사는 7시에 시작해요."
      ],
-     "nu": "계획된 행사부터 일어난 사건까지 폭넓게 쓰인다. 공식적인 모임에는 event, 개인 모임에는 party를 쓴다. current events는 '시사 문제'다."
+     "nu": "계획된 행사부터 일어난 사건까지 폭넓게 쓰인다. a sporting event, a big event처럼 쓴다. current events는 '시사 문제'다."
     },
     {
      "w": "festival",
@@ -7403,7 +7403,7 @@
       "Look at the bottom of the page.",
       "페이지 맨 아래를 보세요."
      ],
-     "nu": "top의 반대말로 the bottom of the page·the sea처럼 'of ~' 와 함께 쓴다. 신체의 '엉덩이'를 뜻하는 구어로도 쓰인다. 단어 중간의 b는 겹쳐 쓰고 발음은 [바텀]에 가깝다."
+     "nu": "top의 반대말로 the bottom of the page·the sea처럼 'of ~'와 함께 쓴다. 신체의 '엉덩이'를 뜻하는 구어로도 쓰인다. 철자에서 t를 겹쳐 쓰고 발음은 [바텀]에 가깝다."
     },
     {
      "w": "chance",
@@ -7503,7 +7503,7 @@
       "My goal is to speak English well.",
       "내 목표는 영어를 잘하는 거예요."
      ],
-     "nu": "장기적으로 이루려는 '목표'와 축구·농구 등의 '골(득점)'을 모두 뜻한다. aim이나 target보다 일상적이다. set a goal, achieve a goal, score a goal로 많이 쓴다."
+     "nu": "장기적으로 이루려는 '목표'와 축구·농구 등의 '골(득점)'을 모두 뜻한다. set a goal, achieve a goal, score a goal로 많이 쓴다."
     },
     {
      "w": "habit",
@@ -7550,7 +7550,7 @@
       "The picture is above the sofa.",
       "그림은 소파 위에 있어요."
      ],
-     "nu": "어떤 것보다 높은 위치를 말하며 접촉 여부는 상관없다. 같은 방향에서 맞닿아 있으면 on, 바로 위가 아닌 '뒤덮는 느낌'은 over를 쓴다. 반대말은 below다. 수치가 '넘는' 것에도 쓴다."
+     "nu": "어떤 것보다 높은 위치를 말하며 접촉 여부는 상관없다. 맞닿아 있으면 on, 바로 위에서 덮거나 걸치는 느낌이면 over를 쓴다. 반대말은 below다. 수치가 '넘는' 것에도 쓴다."
     },
     {
      "w": "across",
@@ -7781,7 +7781,7 @@
       "My uncle is a pilot.",
       "우리 삼촌은 조종사예요."
      ],
-     "nu": "주로 비행기 조종사를 가리키며, 배의 도선사를 뜻하기도 한다. 한국어 '파일럿'과 같다. 비행기 조종사의 격식 있는 표현은 aircraft pilot이다."
+     "nu": "주로 비행기 조종사를 가리키며, 배의 도선사를 뜻하기도 한다. 한국어 '파일럿'과 같다. 소속·종류를 붙여 airline pilot, fighter pilot처럼 말하기도 한다."
     },
     {
      "w": "president",
@@ -7811,7 +7811,7 @@
       "The reporter asked him three questions.",
       "기자가 그에게 질문 세 개를 했어요."
      ],
-     "nu": "신문·방송 등에서 뉴스를 취재해 전하는 사람. 한국어 '리포터'와 달리 '기자' 전반을 말한다. 신문 기자는 journalist, 보도 담당은 newspaper reporter라고도 한다. 동사 report에서 나왔다."
+     "nu": "신문·방송 등에서 뉴스를 취재해 전하는 사람. 한국어 '리포터'와 달리 '기자' 전반을 말한다. journalist도 기자를 뜻하며 언론인 전반을 더 넓게 가리킨다. 동사 report에서 나왔다."
     },
     {
      "w": "scientist",
@@ -7932,7 +7932,7 @@
       "He is the best player on the team.",
       "그는 팀에서 가장 뛰어난 선수예요."
      ],
-     "nu": "스포츠 선수와 악기 연주자를 모두 뜻하며 football player, piano player처럼 앞에 종목·악기를 붙인다. 한국어 '플레이어'(재생기)와 달리 사람을 말한다. 기기를 가리킬 땐 CD player처럼 쓴다."
+     "nu": "스포츠 선수와 악기 연주자를 모두 뜻하며 football player, piano player처럼 앞에 종목·악기를 붙인다. 기기를 가리킬 땐 CD player처럼 쓴다. 한국어 '플레이어'는 기기만 떠올리기 쉬우니 주의한다."
     }
    ]
   },
@@ -7959,7 +7959,7 @@
       "Cut the onion into small pieces.",
       "양파를 작게 썰어 주세요."
      ],
-     "nu": "요리의 기본 채소로 cut the onion, chop onions처럼 쓴다. 썰다가 눈물이 난다는 점은 'cry like cutting onions'로 비유하기도 한다. 발음은 [어니언]에 가깝고 o는 [어]로 읽는다."
+     "nu": "요리의 기본 채소로 cut the onion, chop onions처럼 쓴다. 발음은 [어니언]에 가깝고 o는 [어]로 읽는다. 철자의 -io-가 [이어]로 소리 나는 점도 외워 둔다."
     },
     {
      "w": "pepper",
@@ -8030,7 +8030,7 @@
       "Use a spoon to eat the soup.",
       "수프는 숟가락으로 드세요."
      ],
-     "nu": "국·밥·디저트를 뜨는 도구다. 포크·나이프와 함께 spoon을 하나로 묶어 말한다. 숟가락 한 숟갈의 양은 a spoonful of ~로 말한다. 서양에서는 수프와 시리얼에 쓰는 것이 기본이다."
+     "nu": "국·시리얼·디저트를 뜨는 숟가락이다. 한 숟갈의 양은 a spoonful of ~로 말한다. 크기별로 teaspoon(티스푼), tablespoon(큰 숟가락)처럼 앞에 붙여 구분한다."
     },
     {
      "w": "strawberry",
@@ -8068,7 +8068,7 @@
       "The door is made of metal.",
       "그 문은 금속으로 만들어졌어요."
      ],
-     "nu": "철·구리 같은 금속 물질을 가리키며 불가산명사로 쓰기 쉽다. made of metal처럼 소재를 말할 때 많이 쓴다. 형용사 metallic은 '금속성의'라는 뜻으로 소리·색에 쓴다."
+     "nu": "철·구리 같은 금속 물질을 가리키며 물질 일반은 불가산, 종류를 말할 땐 가산으로도 쓴다. made of metal처럼 소재를 말할 때 많이 쓴다. 형용사 metallic은 '금속성의'라는 뜻이다."
     },
     {
      "w": "mirror",
@@ -8178,7 +8178,7 @@
       "The dog is sleeping on the sofa.",
       "개가 소파에서 자고 있어요."
      ],
-     "nu": "여럿이 앉는 푹신한 긴 의자다. 영국에서는 couch와 같은 뜻으로 쓰이며 sofa가 약간 더 흔하다. 발음 [소우파]에 주의한다. 한 사람용은 armchair다."
+     "nu": "여럿이 앉는 푹신한 긴 의자다. couch와 거의 같은 뜻으로 쓴다. 발음 [소우파]에 주의한다. 한 사람용은 armchair다."
     },
     {
      "w": "soap",
@@ -8457,7 +8457,7 @@
       "We saw a whale from the boat.",
       "우리는 배에서 고래를 봤어요."
      ],
-     "nu": "바다에 사는 포유류이며 물고기(fish)가 아니다. 한국어의 '고래 싸움에 새우 등 터진다'와 달리 영어 관용구에는 잘 쓰이지 않는다. 복수는 whales."
+     "nu": "바다에 사는 포유류이며 물고기(fish)가 아니다. 복수는 whales이고, a whale of a time은 '아주 즐거운 시간'이라는 구어 표현이다."
     }
    ]
   },
@@ -8621,7 +8621,7 @@
       "Take this medicine twice a day.",
       "이 약을 하루에 두 번 드세요."
      ],
-     "nu": "약 전체를 가리키는 불가산 명사이며 알약은 pill, tablet이라 한다. 약을 먹다는 eat가 아니라 take medicine으로 말한다. 의학은 뜻도 있다."
+     "nu": "약 전체를 가리키는 불가산 명사이며 알약은 pill, tablet이라 한다. 약을 먹다는 eat가 아니라 take medicine으로 말한다. '의학'이라는 뜻도 있다."
     },
     {
      "w": "neck",
@@ -8691,7 +8691,7 @@
       "The temperature is very low today.",
       "오늘은 기온이 아주 낮아요."
      ],
-     "nu": "날씨 온도와 체온 모두에 쓴다. 체온이 높다는 have a temperature처럼 말하는데 열이 있다는 뜻이다. 한국식으로 high temperature라고만 하지는 않는다."
+     "nu": "날씨 온도와 체온 모두에 쓴다. have a temperature는 열이 있다는 뜻이고, 영국에서는 have a high temperature도 쓴다. take one's temperature는 체온을 재다이다."
     },
     {
      "w": "pain",
@@ -8772,7 +8772,7 @@
       "The doctor is seeing a patient.",
       "의사가 환자를 진찰하고 있어요."
      ],
-     "nu": "병원에서 치료받는 환자를 말하며 병을 앓는 사람 자체에는 쓰지 않는다. 형용사 patient는 '참을성 있는'이라는 뜻으로 철자와 발음이 같다."
+     "nu": "병원에서 치료받는 환자를 말하며 가산명사다. 형용사 patient는 '참을성 있는'이라는 뜻으로 철자와 발음이 같다. 반대말은 impatient다."
     },
     {
      "w": "scarf",
@@ -8849,7 +8849,7 @@
       "What is your opinion?",
       "당신의 의견은 어때요?"
      ],
-     "nu": "개인의 생각이나 판단. in my opinion은 '제 생각에는'이라는 정중한 표현이다. 전치사는 of가 아니라 about이나 on을 쓴다. 가산명사다."
+     "nu": "개인의 생각이나 판단. in my opinion은 '제 생각에는'이라는 뜻이다. 가산명사이며 opinion about/on ~, opinion of ~ 형태로 쓴다."
     },
     {
      "w": "pair",
@@ -8859,7 +8859,7 @@
       "I bought a new pair of shoes.",
       "나는 새 신발 한 켤레를 샀어요."
      ],
-     "nu": "신발, 양말, 장갑, 바지처럼 두 개가 한 벌인 물건을 세는 단위다. a pair of shoes처럼 쓰고 동사는 pair가 아니라 뒤의 복수를 따른다."
+     "nu": "신발, 양말, 장갑, 바지처럼 두 개가 한 벌인 물건을 세는 단위다. a pair of shoes처럼 쓰고, two pairs of shoes처럼 pair에 복수형 s를 붙인다."
     },
     {
      "w": "piece",
@@ -9349,7 +9349,7 @@
       "그는 나에게 차 한 잔을 권했어요."
      ],
      "u": "offered",
-     "nu": "상대가 받을지 선택하도록 내미는 것. offer + 사람 + 물건 또는 offer to ~로 쓴다. 도와주겠다고 제안할 때는 'Can I help?'보다 offer가 더 격식 있다."
+     "nu": "상대가 받을지 선택하도록 내미는 것. offer + 사람 + 물건 또는 offer to ~로 쓴다. 도움을 offer to help로 제안하면 'Can I help?'보다 격식 있게 들린다."
     },
     {
      "w": "order",
@@ -9463,7 +9463,7 @@
       "빨간 버튼을 누르세요."
      ],
      "u": "Press",
-     "nu": "버튼이나 키를 눌러 힘을 가하는 일. 스위치와 초인종에는 push보다 press를 쓰는 편이다. 명사로는 the press처럼 '언론, 신문 기자들'을 가리키기도 한다."
+     "nu": "버튼이나 키를 눌러 힘을 가하는 일. 스위치와 초인종에는 push와 press를 모두 쓴다. 명사로는 the press처럼 '언론, 신문 기자들'을 가리키기도 한다."
     },
     {
      "w": "promise",
@@ -9620,7 +9620,7 @@
       "I ride my bike to school.",
       "나는 자전거를 타고 학교에 가요."
      ],
-     "nu": "말·자전거·오토바이처럼 올라타는 것에는 ride를 쓰고 버스·기차도 ride a bus로 쓴다. 자동차는 보통 drive하고, 승객으로 타면 ride 또는 take를 쓴다."
+     "nu": "말·자전거·오토바이처럼 올라타는 것에는 ride를 쓰고 버스·기차도 ride a bus로 쓴다. 자동차는 운전하면 drive, 승객으로 타면 ride in a car처럼 쓴다."
     },
     {
      "w": "ring",
@@ -9713,7 +9713,7 @@
       "Please shut the window.",
       "창문을 닫아 주세요."
      ],
-     "nu": "문·창문·눈을 닫을 때 쓰며 close와 비슷하지만 좀 더 힘 있게 닫는 느낌이다. 활용은 shut-shut-shut로 형태가 변하지 않는다. shut up은 무례한 말이니 주의한다."
+     "nu": "문·창문·눈·가게 등을 닫을 때 쓰며 close와 바꿔 쓸 수 있다. 활용은 shut-shut-shut로 형태가 변하지 않는다. shut up은 무례한 말이니 주의한다."
     },
     {
      "w": "sign",
@@ -9773,7 +9773,7 @@
       "I suggest we take a taxi.",
       "택시를 타자고 제안해요."
      ],
-     "nu": "suggest (that) we ~ / suggest -ing 형태로 쓴다. suggest to do는 어색하므로 주의한다. propose보다 가벼운 제안이고 recommend보다는 덜 강하게 권유한다."
+     "nu": "suggest (that) we ~ / suggest -ing 형태로 쓴다. suggest to do 형태는 쓰지 않으므로 주의한다. 명사는 suggestion이다."
     },
     {
      "w": "taste",
@@ -9856,7 +9856,7 @@
       "I wonder what time it is.",
       "지금 몇 시일까요."
      ],
-     "nu": "궁금해하며 혼잣말하듯 묻는다. I wonder if/what ~ 형태로 쓰고 Could you tell me ~ 보다 가볍고 부드럽다. 명사로 쓰면 놀라운 일이라는 뜻이다."
+     "nu": "궁금해하며 혼잣말하듯 말할 때 쓴다. I wonder if/what ~ 형태로 쓰며 상대에게 직접 묻지 않고 궁금함을 간접적으로 드러낸다. 명사로 쓰면 놀라운 일이라는 뜻이다."
     },
     {
      "w": "worry",
@@ -9955,7 +9955,7 @@
       "I'm nervous about the exam.",
       "나는 시험 때문에 긴장돼요."
      ],
-     "nu": "시험·발표 전의 불안과 긴장을 나타낸다. be nervous about ~ 형태로 쓴다. 불안과 걱정이 큰 worried나 anxious보다 일시적인 긴장 느낌이 강하다."
+     "nu": "시험·발표 전의 불안과 긴장을 나타낸다. be nervous about ~ 형태로 쓴다. 걱정을 뜻하는 worried와 비슷하지만 긴장해서 떨리는 느낌이 더 강하다."
     },
     {
      "w": "noisy",
@@ -10182,7 +10182,7 @@
       "I need a single room.",
       "1인실이 필요해요."
      ],
-     "nu": "a single room(1인실)처럼 하나뿐인 것과, 결혼하지 않은 독신 상태를 말한다. not a single ~ 는 '하나도 ~없다'로 강조한다. 단일 서비스 편도표는 single ticket이다."
+     "nu": "a single room(1인실)처럼 하나뿐인 것과, 결혼하지 않은 독신 상태를 말한다. not a single ~ 는 '하나도 ~없다'로 강조한다. 영국식으로 편도 표는 single ticket이다."
     },
     {
      "w": "smooth",
@@ -10222,7 +10222,7 @@
       "I don't like spicy food.",
       "나는 매운 음식을 좋아하지 않아요."
      ],
-     "nu": "고추처럼 얼얼하게 매운 맛을 말한다. 맛이 자극적으로 매운 것은 hot이라고 하기도 하지만 hot은 뜨겁다는 뜻도 있어 spicy가 더 분명하다. 스파이시와 달리 철자는 spicy이다."
+     "nu": "고추처럼 얼얼하게 매운 맛을 말한다. 매운 음식은 hot이라고도 하지만 hot은 뜨겁다는 뜻도 있어 맵다는 뜻은 spicy가 더 분명하다. 명사 spice(향신료)에서 나왔다."
     },
     {
      "w": "successful",
@@ -10282,7 +10282,7 @@
       "They live in a tiny flat.",
       "그들은 아주 작은 아파트에 살아요."
      ],
-     "nu": "매우 작은 것을 강조하는 말로 small보다 훨씬 작다. 귀엽거나 불편한 느낌 모두 가능하며 문맥으로 구분한다. little과 같이 비교급이 거의 쓰이지 않는다."
+     "nu": "매우 작은 것을 강조하는 말로 small보다 훨씬 작은 느낌이다. 귀엽다는 느낌이나 불편하다는 느낌 모두 가능하며 문맥으로 구분한다."
     },
     {
      "w": "traditional",
@@ -10441,7 +10441,7 @@
       "아마 그는 집에 있을 거예요."
      ],
      "u": "Perhaps",
-     "nu": "perhaps는 maybe보다 약간 격식 있고 글에서도 쓴다. 정중한 제안에도 Perhaps you could ~ 처럼 쓴다. 가능성은 정해지지 않은 정도로 약 50% 안팎의 느낌이다."
+     "nu": "perhaps는 maybe보다 약간 격식 있고 글에서도 쓴다. 정중한 제안에도 Perhaps you could ~ 처럼 쓴다. 가능성이 반반쯤인 막연한 추측이다."
     },
     {
      "w": "probably",
@@ -10451,7 +10451,7 @@
       "It will probably rain tomorrow.",
       "내일은 아마 비가 올 거예요."
      ],
-     "nu": "가능성이 높다고 생각할 때 쓰며 maybe보다 확신이 높다. 위치는 조동사 뒤, 일반 동사 앞이 일반적이다(It will probably rain). 철자 probably(b가 두 번 아님)에 주의한다."
+     "nu": "가능성이 높다고 생각할 때 쓰며 maybe보다 확신이 높다. 위치는 조동사 뒤, 일반 동사 앞이 일반적이다(It will probably rain). 철자 probably에서 b가 두 번 들어가는 점에 주의한다."
     },
     {
      "w": "quickly",
@@ -10461,7 +10461,7 @@
       "He ate his lunch quickly.",
       "그는 점심을 빨리 먹었어요."
      ],
-     "nu": "속도가 빠르게 라는 일반적인 부사로 형용사 quick에 -ly가 붙었다. fast는 형용사·부사 둘 다 되므로 fast quickly를 혼동하지 말자(He runs fast). 동작이 짧은 시간에 끝나는 느낌이다."
+     "nu": "속도가 빠르게라는 일반적인 부사로 형용사 quick에 -ly가 붙었다. fast는 형용사·부사 둘 다 되므로 He runs fast처럼 -ly 없이 쓴다. 동작이 짧은 시간에 끝나는 느낌이다."
     },
     {
      "w": "quietly",
@@ -10511,7 +10511,7 @@
       "I left my keys somewhere.",
       "열쇠를 어딘가에 두고 왔어요."
      ],
-     "nu": "정확한 곳은 모르지만 어딘가를 말한다. 미국식은 somewhere이고 부정문·의문문에서는 anywhere를 쓰는 것이 일반적이다. 반대는 nowhere이고 어딘가 사이 떨어진 곳은 somewhere else이다."
+     "nu": "정확한 곳은 모르지만 어딘가를 말한다. 긍정문에서 쓰며 부정문·의문문에서는 anywhere를 쓰는 것이 일반적이다. 반대는 nowhere이고 다른 어딘가는 somewhere else이다."
     },
     {
      "w": "suddenly",
@@ -10562,7 +10562,7 @@
       "The film was quite good.",
       "그 영화는 꽤 좋았어요."
      ],
-     "nu": "very보다 약하고 fairly·pretty와 비슷한 정도를 나타낸다. 영국 영어에서는 '꽤', 미국 영어에서는 '매우'에 가깝게 쓰이기도 한다. quite a lot, quite a few처럼 수량 표현에도 붙는다."
+     "nu": "very보다 약하고 fairly·pretty와 비슷한 정도를 나타낸다. 형용사·부사 앞에 두며 quite a lot, quite a few처럼 수량 표현에도 붙는다. 문맥에 따라 '꽤'보다 강한 '완전히'의 뜻도 있다."
     },
     {
      "w": "twice",
@@ -10639,7 +10639,7 @@
       "I can't live without my phone.",
       "나는 휴대폰 없이는 못 살아요."
      ],
-     "nu": "with의 반대 개념이며 뒤에 명사나 -ing가 온다(without saying). 한국어의 '~없이'보다 쓰임이 넓다. 부정문과 함께 쓰는 이중부정을 피하려고 without any ~도 자주 쓴다."
+     "nu": "with의 반대 개념이며 뒤에 명사나 -ing가 온다(without saying). without no처럼 부정어를 겹치지 않고 without any ~로 쓴다. 한국어 '~없이'와 달리 '~하지 않고'로도 옮긴다."
     },
     {
      "w": "towards",
@@ -10903,7 +10903,7 @@
       "그는 시험에서 부정행위를 하다 걸렸어요."
      ],
      "u": "cheating",
-     "nu": "시험에서의 부정행위와 연애에서의 바람을 피우는 것 모두에 쓴다. cheat on a test, cheat on someone처럼 전치사에 따라 뜻이 달라진다. 사람을 속이는 것은 cheat someone이다."
+     "nu": "시험에서의 부정행위와 연애에서 바람을 피우는 것 모두에 쓴다. cheat on a test, cheat on someone처럼 쓴다. 사람을 속여 돈 등을 빼앗는 것은 cheat someone이다."
     },
     {
      "w": "claim",
@@ -11108,7 +11108,7 @@
       "그 회사는 모바일 게임을 개발해요."
      ],
      "u": "develops",
-     "nu": "능력·제품·계획을 점차 키우거나 새로 개발한다는 뜻이다. 사진을 현상한다는 뜻도 있다. 명사 development와 함께 쓰며 철자에 e가 하나이고 끝에 -pe로 끝나지 않는다."
+     "nu": "능력·제품·계획을 점차 키우거나 새로 개발한다는 뜻이다. 사진을 현상한다는 뜻도 있다. 명사는 development이고 철자 develop에는 e가 두 개 들어가며 끝에 e가 붙지 않는다."
     },
     {
      "w": "discover",
@@ -11258,7 +11258,7 @@
       "그들은 새 매니저를 고용했어요."
      ],
      "u": "hired",
-     "nu": "미국 영어에서는 사람을 고용한다는 뜻이고, 영국 영어에서는 차·장비를 잠깐 빌린다는 뜻도 있다. 같은 뜻의 employ보다 구어적이다. 반대말은 fire이다."
+     "nu": "사람을 고용한다는 뜻이다. 영국 영어에서는 차·장비를 잠깐 빌린다는 뜻으로도 쓴다. 같은 뜻의 employ보다 구어적이다. 반대말은 fire이다."
     },
     {
      "w": "ignore",
@@ -11437,7 +11437,7 @@
       "I have a doctor's appointment today.",
       "나는 오늘 병원 예약이 있어요."
      ],
-     "nu": "병원·미용실·업무처럼 시간을 정해 만나는 공식적인 약속이다. 친구와의 약속은 plan이나 date라고 하고 appointment는 쓰지 않는다. make/have/cancel an appointment 형태로 쓴다."
+     "nu": "병원·미용실·업무처럼 시간을 정해 만나는 공식적인 약속이다. 친구와 놀기로 한 약속에는 보통 appointment를 쓰지 않고 plan 등을 쓴다. make/have/cancel an appointment 형태로 쓴다."
     },
     {
      "w": "argument",
@@ -11517,7 +11517,7 @@
       "There is a spider on the ceiling.",
       "천장에 거미가 있어요."
      ],
-     "nu": "방의 윗면을 말하며 floor(바닥), wall(벽)과 함께 쓴다. 철자가 -ei-로 헷갈리기 쉽다(receive와 같은 규칙). on the ceiling 전치사 on을 쓰며 영어 전문 용어로 '상한선'이라는 뜻도 있다."
+     "nu": "방의 윗면을 말하며 floor(바닥), wall(벽)과 함께 쓴다. 철자가 -ei-로 헷갈리기 쉽다(receive와 같은 규칙). on the ceiling처럼 on을 쓰며, '상한선'이라는 비유적 뜻도 있다."
     },
     {
      "w": "chain",
@@ -11654,7 +11654,7 @@
       "He is attending a conference in Paris.",
       "그는 파리에서 열리는 회의에 참석해요."
      ],
-     "nu": "규모 있는 공식 회의나 학회에 쓴다. 일상적인 업무 회의는 meeting이 자연스럽다. attend a conference처럼 attend와 짝을 이루고, 화상 회의는 conference call이라고 한다."
+     "nu": "규모 있는 공식 회의나 학회에 쓴다. 일상적인 업무 회의는 meeting이 자연스럽다. attend a conference처럼 attend와 짝을 이루고, 전화 회의는 conference call이라고 한다."
     },
     {
      "w": "connection",
@@ -11664,7 +11664,7 @@
       "I have a bad internet connection.",
       "인터넷 연결이 좋지 않아요."
      ],
-     "nu": "전기·네트워크·교통 등의 '연결'이나 사람 사이의 인맥·관계에 쓴다. internet connection, a connection between A and B 형태로 쓴다. 철자가 connexion이 아니라 connection임에 주의한다."
+     "nu": "전기·네트워크·교통 등의 '연결'이나 사람 사이의 인맥·관계에 쓴다. internet connection, a connection between A and B 형태로 쓴다. 철자는 -nn-과 -ction에 주의한다."
     },
     {
      "w": "control",
@@ -11715,7 +11715,7 @@
       "The storm caused serious damage.",
       "폭풍이 심각한 피해를 일으켰어요."
      ],
-     "nu": "물건·건물·몸에 입은 손해에 쓰며 불가산이라 a damages처럼 쓰지 않는다. cause damage, serious damage가 자주 쓰는 조합이다. 복수 damages는 '손해 배상금'이라는 법률 용어다."
+     "nu": "물건·건물·몸에 입은 손해에 쓰며 불가산이라 a damage처럼 쓰지 않는다. cause damage, serious damage가 자주 쓰는 조합이다. 복수 damages는 '손해 배상금'이라는 법률 용어다."
     },
     {
      "w": "debate",
@@ -11755,7 +11755,7 @@
       "He works in the sales department.",
       "그는 영업 부서에서 일해요."
      ],
-     "nu": "회사나 관공서의 '부서', 대학의 '학과'를 뜻한다. 백화점의 department store(백화점)에서도 쓴다. 일반 회사 부서는 team이나 division과 구분해 쓰기도 한다."
+     "nu": "회사나 관공서의 '부서', 대학의 '학과'를 뜻한다. department store(백화점)에도 쓴다. 회사에서는 sales department, HR department처럼 부서명과 함께 쓴다."
     },
     {
      "w": "design",
@@ -11883,7 +11883,7 @@
       "The car engine is making a strange noise.",
       "자동차 엔진에서 이상한 소리가 나요."
      ],
-     "nu": "자동차나 기계의 동력 장치다. engine trouble(엔진 고장)처럼 쓴다. 한국어 '엔진'과 같지만 철자와 발음이 [엔진]에 가깝다. 영어의 engineer(기술자)와 같은 어원이다."
+     "nu": "자동차나 기계의 동력 장치다. car engine, engine trouble(엔진 고장)처럼 쓴다. 검색 엔진도 search engine이라 한다. 철자 -gine에 주의하며 engineer(기술자)와 어원이 같다."
     },
     {
      "w": "entrance",
@@ -11893,7 +11893,7 @@
       "Meet me at the entrance.",
       "입구에서 만나요."
      ],
-     "nu": "건물이나 장소로 들어가는 '입구'이며 반대는 exit다. 같은 뜻의 단어로 way in도 있다. 철자 -ance에 주의하고, 동사 enter(들어가다)와 강세 위치가 다르다."
+     "nu": "건물이나 장소로 들어가는 '입구'이며 반대는 exit다. 같은 뜻의 단어로 way in도 있다. 철자 -ance에 주의한다. 동사 enter(들어가다)와 어근이 같지만 품사와 형태가 다르다."
     },
     {
      "w": "environment",
@@ -11953,7 +11953,7 @@
       "She is an expert on birds.",
       "그녀는 새 전문가예요."
      ],
-     "nu": "특정 분야에 깊은 지식이 있는 사람이다. expert on(about) birds처럼 분야를 on/in으로 잇는다. 형용사로도 쓰며 an expert guide처럼 숙련됐다는 뜻이다. 가장 일반적인 단어는 specialist보다 expert다."
+     "nu": "특정 분야에 깊은 지식이 있는 사람이다. expert on(about) birds처럼 분야를 on/in으로 잇는다. 형용사로도 쓰며 an expert guide처럼 숙련됐다는 뜻이다. specialist는 전문 분야를 강조한다."
     },
     {
      "w": "experience",
@@ -11963,7 +11963,7 @@
       "He has ten years of experience.",
       "그는 10년의 경력이 있어요."
      ],
-     "nu": "경험은 불가산 용법의 '경력'(ten years of experience)이 일반적이고, 개별 체험은 a good experience처럼 가산이다. 한국어 '경험'과 달리 일의 경력에 자주 쓰며 work experience가 이력서에 흔하다."
+     "nu": "일을 하며 쌓은 '경력'(ten years of experience)은 불가산으로 쓰고, 개별 체험은 a good experience처럼 가산이다. work experience가 이력서에 흔하다. 동사로 '겪다'도 된다."
     },
     {
      "w": "facility",
@@ -12023,7 +12023,7 @@
       "He made a fortune in business.",
       "그는 사업으로 큰 재산을 모았어요."
      ],
-     "nu": "큰 재산을 뜻하는 뜻과 운(fortune)이라는 뜻이 있다. make a fortune은 '큰돈을 벌다'로 자주 나오는 표현이다. 형용사 fortunate와 부사 fortunately는 '운이 좋은'이라는 뜻이다."
+     "nu": "'큰 재산'을 뜻하며 make a fortune은 '큰돈을 벌다'로 자주 나오는 표현이다. '운, 행운'이라는 뜻도 있다. 형용사 fortunate와 부사 fortunately는 '운이 좋은', '다행히'다."
     },
     {
      "w": "frame",
@@ -12154,7 +12154,7 @@
       "The image on the screen is clear.",
       "화면의 이미지가 선명해요."
      ],
-     "nu": "화면·사진 같은 시각적 이미지와, 사람이나 회사가 남에게 주는 인상(public image)을 모두 뜻한다. 한국어 '이미지'보다 시각 자료라는 의미가 강하다. 상상 속 그림은 picture나 mental image다."
+     "nu": "화면·사진 같은 시각적 이미지와, 사람이나 회사가 남에게 주는 인상(public image)을 모두 뜻한다. 한국어 '이미지'처럼 인상의 뜻도 있지만 시각 자료를 가리킬 때도 많다."
     },
     {
      "w": "impact",
@@ -12174,7 +12174,7 @@
       "Her income is low.",
       "그녀의 소득은 낮아요."
      ],
-     "nu": "일이나 투자로 정기적으로 얻는 돈이다. low income, annual income처럼 쓰며 가산 여부를 따지지 않는 불가산 명사다. salary는 급여, wage는 시급 같은 구체적 보수를 말한다."
+     "nu": "일이나 투자로 얻는 돈이다. low income, annual income처럼 쓰며 보통 불가산 명사로 쓴다. salary는 급여, wage는 시급 같은 구체적 보수를 말한다."
     },
     {
      "w": "industry",
@@ -12221,7 +12221,7 @@
       "Please check each item on the list.",
       "목록의 각 항목을 확인해 주세요."
      ],
-     "nu": "목록에 있는 하나하나의 '품목'이나 물품이다. 쇼핑 목록의 한 줄, 뉴스의 한 항목에도 쓴다. 불가산인 things보다 구체적으로 하나씩 센다는 느낌이 있다. an item on the list가 전형적이다."
+     "nu": "목록에 있는 하나하나의 '품목'이나 물품이다. 쇼핑 목록의 한 줄, 뉴스의 한 항목에도 쓴다. things보다 구체적으로 하나씩 센다는 느낌이 있다. an item on the list가 전형적이다."
     },
     {
      "w": "justice",
@@ -12322,7 +12322,7 @@
       "I study at the library.",
       "나는 도서관에서 공부해요."
      ],
-     "nu": "책을 빌리고 읽는 도서관이다. 한국어와 달리 서점은 bookstore이고 library는 서점이 아니다. 철자가 librairie 같은 프랑스어가 아니라 library이고, 발음은 [라이브러리]처럼 r을 두 번 낸다."
+     "nu": "책을 빌리고 읽는 도서관이다. 서점은 bookstore(영국은 bookshop)이므로 library와 혼동하지 않는다. 철자 -ry로 끝나며 발음은 [라이브러리]처럼 r이 두 번 난다."
     }
    ]
   },
@@ -12349,7 +12349,7 @@
       "The actual price was lower.",
       "실제 가격은 더 낮았어요."
      ],
-     "nu": "겉으로 보이는 것이 아닌 '실제의'를 뜻한다. 한국어 '액추얼'과 달리 '현재의'라는 뜻이 아니다. 현재의 뜻은 current·present로 쓴다. 부사 actually는 '사실은'이라는 뜻이다."
+     "nu": "겉으로 보이는 것이 아닌 '실제의'를 뜻한다. '현재의'라는 뜻이 아니므로 현재의는 current·present로 쓴다. 부사 actually는 '사실은'이라는 뜻이다."
     },
     {
      "w": "ancient",
@@ -12479,7 +12479,7 @@
       "He felt confident about the test.",
       "그는 시험에 자신이 있었어요."
      ],
-     "nu": "자신의 능력이나 결과를 믿는 긍정적인 상태다. confident about(of) ~로 쓴다. 너무 지나치면 arrogant라서 거만해 보일 수 있는데 confident 자체는 칭찬이다. 명사는 confidence다."
+     "nu": "자신의 능력이나 결과를 믿는 긍정적인 상태다. confident about(of) ~로 쓴다. 지나치면 거만해 보일 수 있지만 confident 자체는 칭찬이다. 명사는 confidence다."
     },
     {
      "w": "confused",
@@ -12529,7 +12529,7 @@
       "What is your current address?",
       "현재 주소가 어떻게 되세요?"
      ],
-     "nu": "지금 시점의 상태에 쓰는 '현재의'이다. current address, current job처럼 쓰며 present보다 구어에서 자주 쓴다. 명사로 '전류, 해류'(electric current)도 되므로 문맥으로 구별한다."
+     "nu": "지금 시점의 상태에 쓰는 '현재의'이다. current address, current job처럼 쓴다. 명사로 '전류, 해류'(electric current)도 되므로 문맥으로 구별한다."
     }
    ]
   },
@@ -12606,7 +12606,7 @@
       "The film was dull.",
       "그 영화는 지루했어요."
      ],
-     "nu": "재미가 없어 지루한 것과 색·빛이 선명하지 않은 흐릿함에 쓴다. boring과 비슷하지만 더 활기·재미가 없는 느낌이다. 날이 무디다는 뜻도 있고, 문제 없는 일상에는 쓰지 않는다."
+     "nu": "재미가 없어 지루한 것과 색·빛이 선명하지 않은 흐릿함에 쓴다. boring과 비슷하지만 활기가 없다는 느낌이 더 크다. 날이 무디다는 뜻도 있다."
     },
     {
      "w": "electric",
@@ -12656,7 +12656,7 @@
       "Men and women should have equal rights.",
       "남자와 여자는 동등한 권리를 가져야 해요."
      ],
-     "nu": "크기·가치·권리가 서로 같다는 뜻으로 equal rights(평등권)가 자주 쓰인다. 동사로 '~와 같다'(Two plus two equals four.)도 된다. 같은 형태가 같은 것은 same이다."
+     "nu": "크기·가치·권리가 서로 같다는 뜻으로 equal rights(평등권)가 자주 쓰인다. 동사로 '~와 같다'(Two plus two equals four.)도 된다. same은 똑같은 것, equal은 양·가치가 같은 것이다."
     },
     {
      "w": "exact",
@@ -12753,7 +12753,7 @@
       "He is generous with his money.",
       "그는 돈에 너그러워요."
      ],
-     "nu": "돈·시간·마음을 아낌없이 내놓는 좋은 성격을 칭찬하는 말이다. be generous with/to ~로 쓰며, 반대는 mean(인색한)이다. 철자는 generous이다."
+     "nu": "돈·시간·마음을 아낌없이 내놓는 좋은 성격을 칭찬하는 말이다. be generous with/to ~로 쓰며, 반대는 mean(인색한)이다. 양이 넉넉하다는 뜻으로 a generous portion처럼도 쓴다."
     },
     {
      "w": "gentle",
@@ -12763,7 +12763,7 @@
       "The dog is very gentle.",
       "그 개는 아주 순해요."
      ],
-     "nu": "사람·동물의 성격이 순하거나, 손길·바람·말투가 거칠지 않다는 뜻이다. 발음은 '젠틀'이고 g를 '젠'으로 읽는다. gentle with children처럼 쓴다."
+     "nu": "사람·동물의 성격이 순하거나, 손길·바람·말투가 거칠지 않다는 뜻이다. gentle with children처럼 쓰고, 반대는 rough이다. 명사는 gentleness이다."
     },
     {
      "w": "global",
@@ -12844,7 +12844,7 @@
       "It's impossible to finish by tomorrow.",
       "내일까지 끝내는 것은 불가능해요."
      ],
-     "nu": "주어가 사람이 아니라 일이다. It's impossible to + 동사로 쓰고, I am impossible처럼 쓰면 '다루기 힘든 사람'이라는 전혀 다른 뜻이 된다. 반대는 possible이다."
+     "nu": "주어는 보통 사람이 아니라 일이다. It's impossible to + 동사로 쓴다. 사람에게 쓰면 He is impossible처럼 '다루기 힘든 사람'이라는 다른 뜻이 된다. 반대는 possible이다."
     },
     {
      "w": "impressed",
@@ -12894,7 +12894,7 @@
       "He was jealous of his brother.",
       "그는 형을 질투했어요."
      ],
-     "nu": "남이 가진 것을 부러워하며 샘내는 부정적 느낌이다. be jealous of someone으로 쓴다. envious는 더 격식 있고 약한 '부러움'이며, 연인에 대한 질투에도 흔히 쓴다."
+     "nu": "남이 가진 것을 부러워하며 샘내는 부정적 느낌이다. be jealous of someone으로 쓰며 연인에 대한 질투에도 흔히 쓴다. envious는 '부러워하는'에 가깝다."
     },
     {
      "w": "junior",
@@ -13471,7 +13471,7 @@
       "나는 부산에 있는 친척들을 방문했어요."
      ],
      "u": "relatives",
-     "nu": "혈연·결혼으로 이어진 가족이 아닌 일가친척을 말한다. relative와 relation은 철자가 비슷하지만 relative가 사람을 가리키는 일반 단어다. 형용사로는 '상대적인'이다."
+     "nu": "혈연이나 결혼으로 이어진 친척 한 사람을 가리키며 보통 relatives로 쓴다. 형용사로는 '상대적인'이라는 뜻이다. 가족이 아닌 사람을 뜻하지 않는다."
     },
     {
      "w": "resident",
@@ -13746,7 +13746,7 @@
       "You need a qualification for this job.",
       "이 일에는 자격이 필요해요."
      ],
-     "nu": "자격증·학위·이수 증명처럼 일을 할 자격을 주는 것. 보통 가산명사로 have a qualification, qualifications for a job 식으로 쓴다. 영국식에서 특히 흔한 말이다."
+     "nu": "자격증·학위·이수 증명처럼 일을 할 자격을 주는 것. 보통 가산명사로 have a qualification, qualifications for a job 식으로 쓴다."
     },
     {
      "w": "performance",
@@ -13817,7 +13817,7 @@
       "Keep the receipt in case you need to return it.",
       "반품할 수도 있으니 영수증을 보관하세요."
      ],
-     "nu": "발음에서 p는 소리 나지 않아 '리싯'에 가깝다. 철자에 주의한다. 영국에서는 소매점 영수증을 흔히 receipt라 하고, 미국에서도 같은 뜻으로 쓴다. 반품·환불 때 필요한 증빙이다."
+     "nu": "발음에서 p는 소리 나지 않아 '리싯'에 가깝다. 철자에 주의한다. 산 물건의 대금을 냈다는 증빙이며 반품·환불 때 필요하다. keep the receipt로 자주 쓴다."
     },
     {
      "w": "refund",
@@ -13827,7 +13827,7 @@
       "I asked the shop for a refund.",
       "나는 가게에 환불을 요청했어요."
      ],
-     "nu": "산 물건이나 서비스의 돈을 돌려받는 것. get a refund, ask for a refund, full refund 같은 조합이 흔하다. 동사로도 쓰이며 refund는 강세가 앞 또는 뒤로 달라진다."
+     "nu": "산 물건이나 서비스의 돈을 돌려받는 것. get a refund, ask for a refund, full refund 같은 조합이 흔하다. 동사로도 쓰며 명사는 앞(리펀드), 동사는 뒤(리펀드)에 강세가 온다."
     },
     {
      "w": "value",
@@ -13905,7 +13905,7 @@
       "Can you solve this problem?",
       "이 문제를 풀 수 있어요?"
      ],
-     "nu": "문제·수수께끼·수학 문제를 풀어 해결할 때 쓴다. solve a problem, solve a puzzle이 대표적이다. 사람·갈등이 목적어면 resolve가 더 어울리고 명사는 solution이다."
+     "nu": "문제·수수께끼·수학 문제를 풀어 해결할 때 쓴다. solve a problem, solve a puzzle이 대표적이다. 갈등·분쟁을 매듭짓는 느낌이면 resolve를 쓰고 명사는 solution이다."
     },
     {
      "w": "solution",
@@ -13976,7 +13976,7 @@
       "How do you pronounce this word?",
       "이 단어는 어떻게 발음해요?"
      ],
-     "nu": "철자가 pronounce 이지만 명사는 pronunciation으로 가운데 o가 빠진다(pronounce-ation 아님). 흔한 철자 실수다. '단어를 소리 내다'에 쓰고 say보다 발음 방식에 초점이 있다."
+     "nu": "명사 pronunciation은 pronounce와 달리 가운데가 -nun-으로 바뀐다(pronounce-ation 아님). 흔한 철자 실수다. '단어를 소리 내다'에 쓰고 say보다 발음 방식에 초점이 있다."
     },
     {
      "w": "pronunciation",
@@ -14183,7 +14183,7 @@
       "He is willing to help.",
       "그는 기꺼이 도와줄 거예요."
      ],
-     "nu": "be willing to + 동사로 '기꺼이 ~할 마음이 있다'는 뜻이다. 적극적이라기보다 반대하지 않고 응한다는 느낌에 가깝다. 한국어 '의지'와 달라 will과는 다른 뉘앙스다."
+     "nu": "be willing to + 동사로 '기꺼이 ~할 마음이 있다'는 뜻이다. 적극적으로 나선다기보다 요청이 있으면 응한다는 느낌에 가깝다. 명사는 willingness다."
     },
     {
      "w": "wise",
@@ -14253,7 +14253,7 @@
       "He is in a good mood today.",
       "그는 오늘 기분이 좋아요."
      ],
-     "nu": "일시적인 기분을 말하며 in a good/bad mood처럼 전치사 in과 쓴다. feeling보다 하루 정도 이어지는 기분에 가깝다. 짜증난 상태는 in a bad mood, 일부러 분위기를 맞추려면 in the mood for ~라 한다."
+     "nu": "일시적인 기분을 말하며 in a good/bad mood처럼 전치사 in과 쓴다. 성격이 아니라 그때그때의 상태다. in the mood for ~는 '~할 기분이 나다'라는 표현이다."
     },
     {
      "w": "regret",
@@ -14354,7 +14354,7 @@
       "그녀는 찻잔에 차를 따랐어요."
      ],
      "u": "poured",
-     "nu": "액체를 용기에 흘려 넣거나 따르다. pour tea, pour water처럼 쓰며 비가 쏟아질 때 It's pouring.도 쓴다. 가루나 조금씩 담을 때는 쓰지 않는다. 철자는 pour(포-)이다."
+     "nu": "액체를 용기에 흘려 넣거나 따르다. pour tea, pour water처럼 쓰며 비가 쏟아질 때 It's pouring.도 쓴다. 가루나 알갱이를 쏟아 붓는 데도 쓴다. 철자는 pour(포-)이다."
     },
     {
      "w": "predict",
@@ -14791,7 +14791,7 @@
       "천으로 식탁을 닦으세요."
      ],
      "u": "Wipe",
-     "nu": "천이나 휴지로 표면의 물기·먼지를 닦다. wipe the table, wipe your feet처럼 쓴다. 문질러 닦아 내는 clean보다 가볍고, 지울 때는 wipe out/off와 짝지어 쓴다. w는 읽지 않는다."
+     "nu": "천이나 휴지로 표면의 물기·먼지를 쓱 닦다. wipe the table, wipe your feet처럼 쓴다. clean보다 가벼운 동작이고, 지워 없앨 때는 wipe out/off와 짝지어 쓴다. w는 읽지 않는다."
     },
     {
      "w": "tear",
@@ -14859,7 +14859,7 @@
       "The noise from the street woke me up.",
       "길거리 소음에 나는 잠에서 깼어요."
      ],
-     "nu": "원치 않는 시끄러운 소리라는 부정적 느낌이 있다. 불가산으로 쓰는 일이 많고 make noise, a loud noise처럼 말한다. 좋은 소리에는 sound를 쓰고, 중립적인 소리와 구별한다."
+     "nu": "원치 않는 시끄러운 소리라는 부정적 느낌이 있다. 불가산으로 쓰는 일이 많고 make noise, a loud noise처럼 말한다. 듣기 좋거나 중립적인 소리는 sound를 쓴다."
     },
     {
      "w": "object",
@@ -14980,7 +14980,7 @@
       "It was a pleasure to meet you.",
       "만나서 즐거웠어요."
      ],
-     "nu": "기쁨과 즐거움을 나타내며 불가산이다. It's a pleasure to meet you, My pleasure.(천만에요)는 정중한 인사 표현이다. 반대는 pain이 아니라 displeasure이고, 형용사는 pleasant다."
+     "nu": "기쁨과 즐거움을 나타내며 불가산이다. It's a pleasure to meet you는 정중한 인사 표현이고, My pleasure.는 '천만에요'라는 뜻이다. 형용사는 pleasant다."
     }
    ]
   },
@@ -15088,7 +15088,7 @@
       "What is the purpose of your visit?",
       "방문 목적이 무엇인가요?"
      ],
-     "nu": "무엇을 하는 이유나 목적. the purpose of ~, for the purpose of처럼 쓰며, on purpose는 '일부러'라는 뜻이다. aim·goal보다 '용도·이유'의 느낌이 강하다."
+     "nu": "무엇을 하는 이유나 목적. the purpose of ~, for the purpose of처럼 쓰며, on purpose는 '일부러'라는 뜻이다. 예문처럼 방문·사용의 목적을 물을 때도 자주 쓴다."
     },
     {
      "w": "quality",
@@ -15159,7 +15159,7 @@
       "I read a review of the film.",
       "나는 그 영화의 후기를 읽었어요."
      ],
-     "nu": "영화·책·제품에 대한 평가 글이나 후기. 시험 전에 내용을 다시 훑는 '복습'의 뜻도 있다. 동사 review는 '검토하다·복습하다'의 뜻이며 read a review처럼 쓴다."
+     "nu": "영화·책·제품에 대한 평가 글이나 후기. 시험 전에 내용을 다시 훑는 '복습'의 뜻도 있다. 동사 review는 '검토하다·복습하다'의 뜻이다."
     },
     {
      "w": "risk",
@@ -15217,7 +15217,7 @@
       "He has a good sense of humour.",
       "그는 유머 감각이 좋아요."
      ],
-     "nu": "감각(sense of smell)부터 센스·판단력(common sense), 단어의 의미까지 폭넓다. 예문의 sense of humour처럼 '~을 느끼는 능력'에 쓰고, 한국어 '센스 있다'는 have good sense 정도로 쓴다."
+     "nu": "감각(sense of smell)부터 센스·판단력(common sense), 단어의 의미까지 폭넓다. 예문의 sense of humour처럼 '~을 느끼는 능력'에 쓴다. sense of direction(방향 감각)도 자주 쓴다."
     },
     {
      "w": "series",
@@ -15661,7 +15661,7 @@
       "신체 운동은 몸에 좋아요."
      ],
      "u": "Physical",
-     "nu": "정신이 아닌 몸에 관한 것. physical exercise/health/contact처럼 쓰고 mental과 대비된다. 건강검진 의 physical은 명사로 쓰며, physics(물리학)는 철자가 비슷한 다른 단어다."
+     "nu": "정신이 아닌 몸에 관한 것. physical exercise/health/contact처럼 쓰고 mental과 대비된다. 건강검진을 뜻하는 physical은 명사로 쓰며, physics(물리학)는 철자가 비슷한 다른 단어다."
     },
     {
      "w": "pure",
@@ -15761,7 +15761,7 @@
       "There was a sudden noise.",
       "갑작스러운 소리가 났어요."
      ],
-     "nu": "예상치 못하게 갑자기 일어난 일에 쓴다. all of a sudden(갑자기)이라는 관용구와, suddenly(부사)로 바꿔 쓸 수 있다는 점을 알아 두자. sudden은 형용사이므로 명사를 수식한다."
+     "nu": "예상치 못하게 갑자기 일어난 일에 쓴다. all of a sudden(갑자기) 관용구로 자주 나온다. sudden은 형용사라 명사를 수식하고, 동사를 꾸밀 때는 부사 suddenly를 쓴다."
     },
     {
      "w": "suitable",
@@ -15872,7 +15872,7 @@
       "She gave me some practical advice.",
       "그녀는 나에게 실용적인 조언을 해 줬어요."
      ],
-     "nu": "이론이 아니라 실제로 써먹을 수 있다는 뜻이다. practical advice·practical skills처럼 쓰고, 반대말은 theoretical이다. 사람에게 쓰면 현실적이고 손재주 있는 사람을 말한다."
+     "nu": "이론이 아니라 실제로 써먹을 수 있다는 뜻이다. practical advice·practical skills처럼 쓰고, 반대말은 theoretical이다. 사람에게 쓰면 현실적이고 실용을 따지는 사람을 말한다."
     },
     {
      "w": "previous",
@@ -15882,7 +15882,7 @@
       "I lived in London in my previous job.",
       "나는 이전 직장에서 런던에 살았어요."
      ],
-     "nu": "시간·순서상 바로 앞의 것을 가리키는 격식 있는 말이다. previous job, previous page처럼 명사 앞에 쓴다. 일상 대화에서는 last나 old가 더 흔하다."
+     "nu": "시간·순서상 바로 앞의 것을 가리키는 말이다. previous job, previous page처럼 명사 앞에 쓴다. 비교적 격식 있는 글에서 자주 보이고, 반대는 next다."
     },
     {
      "w": "proper",
@@ -15929,7 +15929,7 @@
       "He could possibly win.",
       "그가 어쩌면 이길 수도 있어요."
      ],
-     "nu": "can, could와 함께 쓰여 '혹시라도 ~할 수 있다'는 약한 가능성을 나타낸다. Could you possibly ~?처럼 정중한 부탁에도 쓴다. 확신이 큰 maybe·probably와는 쓰임이 다르다."
+     "nu": "can, could와 함께 쓰여 '혹시라도 ~할 수 있다'는 약한 가능성을 나타낸다. Could you possibly ~?처럼 정중한 부탁에도 쓴다. 단독 추측은 maybe나 perhaps를 쓴다."
     },
     {
      "w": "properly",
@@ -15939,7 +15939,7 @@
       "You are not holding it properly.",
       "당신은 그것을 제대로 잡고 있지 않아요."
      ],
-     "nu": "올바른 방식이나 기준대로 한다는 뜻이다. 동사 뒤에 두어 not ... properly로 '제대로 못 하다'를 자주 말한다. 형용사 proper의 부사형이고, 철자의 p-e-r-l-y에 주의한다."
+     "nu": "올바른 방식이나 기준대로 한다는 뜻이다. 동사 뒤에 두어 not ... properly로 '제대로 못 하다'를 자주 말한다. 형용사 proper의 부사형이고, 철자는 p-r-o-p-e-r-l-y다."
     },
     {
      "w": "regularly",
@@ -15970,7 +15970,7 @@
       "그를 분명 기억하시죠?"
      ],
      "u": "Surely",
-     "nu": "상대도 알 것이라는 확신을 담아 '설마 ~ 아니겠지/분명 ~이지?'처럼 말한다. 문장 앞에 두면 놀람이나 반박의 느낌이 생긴다. 확신이 전혀 없으면 쓰지 않는다."
+     "nu": "말하는 이가 그렇다고 믿으며 상대의 동의를 구하는 느낌이다. Surely you remember him?은 '설마 기억 못 하는 건 아니겠지?'에 가깝다. 문장 앞에 두면 놀람이나 반박의 느낌이 생긴다."
     },
     {
      "w": "totally",
@@ -15991,7 +15991,7 @@
       "안타깝게도 나는 갈 수 없어요."
      ],
      "u": "Unfortunately",
-     "nu": "아쉬운 소식이나 거절을 꺼낼 때 문장 앞에 두는 말이다. 철자 -tunate-의 t, u 순서와 발음에 주의한다. 반대는 Fortunately이고, 사과의 느낌이 있어 거절 메일에 자주 쓴다."
+     "nu": "아쉬운 소식이나 거절을 꺼낼 때 문장 앞에 두는 말이다. 반대는 Fortunately이다. 나쁜 소식을 부드럽게 전하는 느낌이라 거절 메일에 자주 쓴다."
     },
     {
      "w": "mostly",
@@ -16201,7 +16201,7 @@
       "The police are looking into the murder.",
       "경찰이 그 살인 사건을 조사하고 있어요."
      ],
-     "nu": "의도적으로 사람을 죽이는 범죄를 가리키는 법률 용어다. 사고에 의한 죽음에는 쓰지 않고, 가볍게 '죽을 지경'이라는 과장 표현(I'll murder him!)도 있다. 동사로도 쓴다."
+     "nu": "의도적으로 사람을 죽이는 범죄를 가리키는 법률 용어다. 사고에 의한 죽음에는 쓰지 않고, 과장해서 '혼내 주겠다'는 I'll murder him!이라는 표현도 있다. 동사로도 쓴다."
     },
     {
      "w": "tourism",
@@ -16289,7 +16289,7 @@
       "We need to find an alternative.",
       "우리는 대안을 찾아야 해요."
      ],
-     "nu": "지금 것을 대체할 수 있는 다른 선택지를 말하고, 가산명사다. alternative to ~로 대상을 잇는다. 형용사로는 '대체의'이고 alternative medicine처럼 쓴다. 보통 둘 중 하나보다 '다른 방법'에 가깝다."
+     "nu": "지금 것을 대체할 수 있는 다른 선택지를 말하고, 가산명사다. alternative to ~로 대상을 잇는다. 형용사로는 '대체의'이고 alternative medicine처럼 쓴다."
     },
     {
      "w": "basis",
@@ -16299,7 +16299,7 @@
       "The decision has no basis in fact.",
       "그 결정은 사실에 근거가 없어요."
      ],
-     "nu": "어떤 것이 서 있는 바탕이나 이유를 말하고, 복수는 bases와 철자가 같은 bases[베이시즈]다. on a regular basis(정기적으로), on the basis of(~을 근거로)처럼 구문에 많이 나온다."
+     "nu": "어떤 것이 서 있는 바탕이나 이유를 말하고, 복수형은 bases[베이시즈]다. on a regular basis(정기적으로), on the basis of(~을 근거로)처럼 구문에 많이 나온다."
     },
     {
      "w": "concept",
@@ -16389,7 +16389,7 @@
       "Scientists tested the hypothesis.",
       "과학자들은 그 가설을 검증했어요."
      ],
-     "nu": "검증하기 전의 설명이나 추측이며 과학 글에 많이 나온다. 복수형은 hypotheses[하이포써시즈]이다. 발음은 [하이팟서시스]이고, test/prove a hypothesis처럼 쓴다. theory보다 가볍고 증명 이전 단계다."
+     "nu": "검증하기 전의 설명이나 추측이며 과학 글에 많이 나온다. 복수형은 hypotheses이고 발음은 [하이팟서시스]다. test/prove a hypothesis처럼 쓴다. theory보다 증명 이전 단계다."
     },
     {
      "w": "concern",
@@ -16429,7 +16429,7 @@
       "Change is inevitable.",
       "변화는 불가피해요."
      ],
-     "nu": "피할 수 없고 반드시 일어날 일을 말하며 대개 부정적이나 체념의 어감이다. It is inevitable that ~, the inevitable처럼 쓴다. 비슷한 unavoidable은 노력하면 피할 수 있었을 것 같은 느낌이 있다."
+     "nu": "피할 수 없고 반드시 일어날 일을 말하며 대개 부정적이나 체념의 어감이다. It is inevitable that ~, the inevitable처럼 쓴다. 비슷한 unavoidable과 뜻이 가깝다."
     },
     {
      "w": "genuine",
@@ -16610,7 +16610,7 @@
       "그 정당은 10년 동안 통치해 왔어요."
      ],
      "u": "governed",
-     "nu": "나라나 지역을 공식적으로 다스리는 격식 있는 동사로 타동사다. 조직에는 run·manage를, 나라에는 rule이나 govern을 쓴다. 명사 government, 동명사 governing body도 함께 알아 둔다."
+     "nu": "나라나 지역을 공식적으로 다스리는 격식 있는 동사로 타동사·자동사 모두 쓴다. 조직에는 run·manage를 흔히 쓴다. 명사는 government이고 governing body는 '운영 기구'다."
     },
     {
      "w": "immigration",
@@ -16631,7 +16631,7 @@
       "He works at a research institute.",
       "그는 연구소에서 일해요."
      ],
-     "nu": "연구·교육·전문 활동을 하는 기관이다. 이름에 많이 쓰이며 institute of technology가 그 예다. university보다 규모가 작고 전문적이며, 동사로는 '제도를 도입하다'라는 격식어다."
+     "nu": "연구·교육·전문 활동을 하는 기관이다. 이름에 많이 쓰이며 institute of technology가 그 예다. 동사로는 '제도를 도입하다'라는 격식어다."
     },
     {
      "w": "legal",
@@ -16840,7 +16840,7 @@
       "The country faces economic problems.",
       "그 나라는 경제 문제에 직면해 있어요."
      ],
-     "nu": "경제 활동·제도에 관한 것을 가리킨다. economic growth, economic crisis처럼 쓴다. 이익이 되는 '경제적인'을 뜻하는 economical(절약하는)과 구분해야 한다. economic은 경제 분야 관련이다."
+     "nu": "경제 활동·제도에 관한 것을 가리킨다. economic growth, economic crisis처럼 쓴다. economical은 '절약되는, 알뜰한'이라는 뜻이니 구분해야 한다."
     },
     {
      "w": "executive",
@@ -16949,7 +16949,7 @@
       "She has strong academic skills.",
       "그녀는 학업 능력이 뛰어나요."
      ],
-     "nu": "학교·학문 분야와 관련된 것에 쓰는 형용사다. academic skills, academic year, academic writing처럼 쓴다. '학원'은 academy가 아니라 보통 cram school 계열 표현이니 혼동하지 않는다."
+     "nu": "학교·학문 분야와 관련된 것에 쓰는 형용사다. academic skills, academic year, academic writing처럼 쓴다. 명사로는 '대학 교수·연구자'를 뜻하기도 한다."
     },
     {
      "w": "analyse",
@@ -17044,7 +17044,7 @@
       "그 단어는 라틴어에서 유래해요."
      ],
      "u": "derives",
-     "nu": "derive from + 출처 형태로 어원·기원을 말할 때 자주 쓴다. 수동·진행에서 be derived from도 많이 쓴다. 이득이나 즐거움을 얻는다는 뜻도 있다(derive pleasure from). 격식체다."
+     "nu": "derive from + 출처 형태로 어원·기원을 말할 때 자주 쓴다. 수동태 be derived from도 많이 쓴다. 이득이나 즐거움을 얻는다는 뜻도 있다(derive pleasure from). 격식체다."
     },
     {
      "w": "detect",
@@ -17085,7 +17085,7 @@
       "비용이 우리의 예상을 초과했어요."
      ],
      "u": "exceeded",
-     "nu": "한도·기대·속도·예상치를 넘는다는 뜻의 타동사로 전치사 없이 목적어를 받는다. exceed the speed limit이 대표적이다. 철자는 ee 다음 c 순서(ex-ceed)에 주의하고 명사는 excess다."
+     "nu": "한도·기대·속도·예상치를 넘는다는 뜻의 타동사로 전치사 없이 목적어를 받는다. exceed the speed limit이 대표적이다. 철자는 ex 다음에 c, 이어서 ee가 온다. 명사는 excess다."
     },
     {
      "w": "estimate",
@@ -17372,7 +17372,7 @@
       "Exercise can boost your mood.",
       "운동은 기분을 북돋울 수 있어요."
      ],
-     "nu": "기분·판매·자신감 등이 올라가도록 힘을 더한다는 긍정적인 말이다. 명사로는 '부양책'이라는 뜻이다. boost the economy, boost confidence가 흔한 조합이다. raise보다 활기를 준다는 느낌이다."
+     "nu": "기분·판매·자신감 등이 올라가도록 힘을 더한다는 긍정적인 말이다. 명사로는 '증가, 북돋움'이라는 뜻이다. boost the economy, boost confidence가 흔한 조합이다."
     },
     {
      "w": "bully",
@@ -17559,7 +17559,7 @@
       "Soldiers defend the border.",
       "군인들은 국경을 방어해요."
      ],
-     "nu": "공격으로부터 지킨다는 뜻과 비판받는 사람·의견을 편들어 변호한다는 뜻이 있다. defend A against/from B 형태다. 명사는 defence(미국 defense), 방어하는 쪽 변호인은 defender 등이다."
+     "nu": "공격으로부터 지킨다는 뜻과 비판받는 사람·의견을 편들어 변호한다는 뜻이 있다. defend A against/from B 형태다. 명사는 defence(미국 defense), 방어하는 사람은 defender다."
     },
     {
      "w": "deny",
@@ -17731,7 +17731,7 @@
       "Please ensure the door is locked.",
       "문이 잠겼는지 확실히 해 주세요."
      ],
-     "nu": "어떤 일이 꼭 이루어지거나 사실이도록 확실히 해 둔다는 뜻이다. ensure that절이 흔하다. insure(보험), assure(안심시키다)와 철자가 비슷해 혼동하기 쉽다. 격식 있는 단어다."
+     "nu": "어떤 일이 꼭 이루어지도록 또는 사실이 되도록 확실히 해 둔다는 뜻이다. ensure that절이 흔하다. insure(보험), assure(안심시키다)와 철자가 비슷해 혼동하기 쉽다. 격식 있는 단어다."
     }
    ]
   },
@@ -18026,7 +18026,7 @@
       "Nothing can justify violence.",
       "무엇도 폭력을 정당화할 수 없어요."
      ],
-     "nu": "행동이나 결정에 대해 타당한 이유를 대 변호할 때 쓰는 동사. 주어가 이유·사정이고 목적어가 행동인 문장이 자연스럽다. 한국어 '정당화'보다 변명하는 뉘앙스가 약하다."
+     "nu": "행동이나 결정에 대해 타당한 이유를 대 변호할 때 쓰는 동사. 주어가 이유·사정이고 목적어가 행동인 문장이 자연스럽다. justify oneself 는 '자신의 행동을 해명하다'이다."
     },
     {
      "w": "launch",
@@ -18074,7 +18074,7 @@
       "She takes advanced math classes.",
       "그녀는 고급 수학 수업을 들어요."
      ],
-     "nu": "수준·단계가 높은 것을 말한다(advanced course, advanced technology). 나이 든 것은 advanced age 처럼 쓰지만 사람에게 그냥 advanced 라 하지는 않는다."
+     "nu": "수준·단계가 높은 것을 말한다(advanced course, advanced technology). 사람에게도 advanced student 처럼 '상급의' 뜻으로 쓰며, advanced age 는 '고령'이다."
     },
     {
      "w": "aggressive",
@@ -18094,7 +18094,7 @@
       "Wear appropriate clothes for the interview.",
       "면접에는 적절한 옷을 입으세요."
      ],
-     "nu": "상황·목적·장소에 어울리고 알맞다는 뜻이며 suitable 보다 격식과 예절의 느낌이 강하다. 뒤에 for 나 to 를 붙이고, 반대말은 inappropriate 이다."
+     "nu": "상황·목적·장소에 어울리고 알맞다는 뜻이며 격식 있는 글과 말에서 자주 쓴다. 뒤에 for 나 to 를 붙이고, 반대말은 inappropriate 이다."
     },
     {
      "w": "armed",
@@ -18115,7 +18115,7 @@
       "The door is automatic.",
       "그 문은 자동이에요."
      ],
-     "nu": "기계가 사람 손 없이 저절로 작동한다는 뜻이다. 발음은 [오토매틱]이 아니라 [오러매릭]에 가깝다. 비유적으로 '당연히, 자동적으로 따라오는'에도 쓴다."
+     "nu": "기계가 사람 손 없이 저절로 작동한다는 뜻이다. 비유적으로 '당연히 따라오는, 자동적인'의 뜻으로도 쓴다. 명사로 '자동 소총, 자동 변속 차'를 뜻하기도 한다."
     },
     {
      "w": "brief",
@@ -18165,7 +18165,7 @@
       "It is a complex problem.",
       "그것은 복잡한 문제예요."
      ],
-     "nu": "여러 부분이 얽혀 이해하기 어렵다는 뜻이며 어렵다는 점에서 difficult 와 달리 구조가 복잡함을 말한다. 명사로 쓰면 '단지, 건물군'이라는 뜻도 있다."
+     "nu": "여러 부분이 얽혀 이해하기 어렵다는 뜻이다. difficult 가 '하기 힘들다'라면 complex 는 구조가 복잡하다는 점을 말한다. 명사로 쓰면 '단지, 건물군'이라는 뜻도 있다."
     },
     {
      "w": "conscious",
@@ -18670,7 +18670,7 @@
       "It was just a coincidence.",
       "그건 그저 우연의 일치였어요."
      ],
-     "nu": "서로 관계없는 일이 같은 때 우연히 겹친 것을 말한다. by coincidence 나 What a coincidence! 로 쓴다. 한국어 '우연'과 달리 겹쳐 일어난다는 점이 핵심이며 철자는 coincidence 이다."
+     "nu": "서로 관계없는 일이 같은 때 우연히 겹친 것을 말한다. by coincidence 나 What a coincidence! 로 쓴다. 한국어 '우연'과 달리 일이 겹쳐 일어난다는 점이 핵심이며 형용사는 coincidental 이다."
     },
     {
      "w": "convention",
@@ -18700,7 +18700,7 @@
       "She lived abroad for a decade.",
       "그녀는 10년 동안 해외에서 살았어요."
      ],
-     "nu": "10년을 가리키며 for a decade, over the past decade 처럼 쓴다. the 1990s 처럼 연대를 말할 때도 쓴다. 철자는 decade 이고 발음은 [데케이드]로 첫 음절에 강세가 있다."
+     "nu": "10년을 가리키며 for a decade, over the past decade 처럼 쓴다. the 1990s 처럼 연대를 말할 때도 쓴다. 발음은 [데케이드]로 첫 음절에 강세가 있다."
     },
     {
      "w": "disability",
@@ -18747,7 +18747,7 @@
       "I wrote the first draft yesterday.",
       "나는 어제 초안을 썼어요."
      ],
-     "nu": "글·계획·계약서의 첫 번째 거친 원고를 말한다. a first draft, final draft 가 흔하다. 동사로 '초안을 쓰다', 영국식으로 draft 와 같은 철자인 draught(외풍) 와는 다르다."
+     "nu": "글·계획·계약서의 첫 번째 거친 원고를 말한다. a first draft, final draft 가 흔하다. 동사로 '초안을 쓰다'이다. 영국식 draught(외풍, 생맥주)는 발음이 같지만 다른 단어로 쓴다."
     },
     {
      "w": "emphasis",
@@ -18956,7 +18956,7 @@
       "Many refugees crossed the border last year.",
       "작년에 많은 난민이 국경을 넘었어요."
      ],
-     "nu": "전쟁·박해·재난을 피해 나라를 떠난 사람이다. 경제적 이유로 이주한 migrant 와는 구별한다. a refugee camp, refugee crisis 가 흔하며 강세는 뒤 음절 [레퓨지]에 가깝다."
+     "nu": "전쟁·박해·재난을 피해 나라를 떠난 사람이다. 경제적 이유로 이주한 migrant 와는 구별한다. a refugee camp, refugee crisis 가 흔하며 강세는 마지막 음절(refugee)에 온다."
     },
     {
      "w": "regulation",
@@ -18986,7 +18986,7 @@
       "The scandal damaged the company's reputation.",
       "그 스캔들은 회사의 평판에 타격을 주었어요."
      ],
-     "nu": "유명인·기관의 부도덕한 행동이 알려져 일으킨 큰 파문이다. 스캔들에 연루되거나 폭로될 때 쓰며 a political scandal 이 흔하다. 한국어 스캔들보다 부정행위라는 의미가 강하다."
+     "nu": "유명인·기관의 부도덕한 행동이 알려져 일으킨 큰 파문이다. 폭로되거나 연루될 때 쓰며 a political scandal 이 흔하다. 한국어 '스캔들'처럼 연애 문제에만 한정되지 않는다."
     },
     {
      "w": "security",
@@ -19047,7 +19047,7 @@
       "The government spends money on child welfare.",
       "정부는 아동 복지에 돈을 써요."
      ],
-     "nu": "사회적 복지나 국민의 안녕을 말하는 불가산명사로 child welfare, welfare state가 대표적이다. 편의시설을 뜻하는 한국어 '복지'보다 정부·제도 쪽에 치우친다."
+     "nu": "사회 구성원의 행복과 건강을 위한 제도·지원을 말하는 불가산명사로 child welfare, welfare state가 대표적이다. 한국어 '복지'와 거의 같고 정부·제도 쪽 맥락에서 자주 쓴다."
     },
     {
      "w": "wealth",
@@ -19094,7 +19094,7 @@
       "The prisoner was released after five years.",
       "그 죄수는 5년 후에 풀려났어요."
      ],
-     "nu": "감옥에 갇힌 사람을 말하며, 전쟁 포로는 prisoner of war라고 한다. 자유를 빼앗긴 사람 전반에 쓰이고, 형용사 prison과 헷갈리지 않게 주의한다. take someone prisoner는 '포로로 잡다'."
+     "nu": "감옥에 갇힌 사람을 말하며, 전쟁 포로는 prisoner of war라고 한다. 자유를 빼앗긴 사람 전반에 쓰이고, 감옥을 뜻하는 prison과 구별한다. take someone prisoner는 '포로로 잡다'."
     },
     {
      "w": "punishment",
@@ -19252,7 +19252,7 @@
       "She is studying overseas this year.",
       "그녀는 올해 해외에서 공부하고 있어요."
      ],
-     "nu": "바다 건너 다른 나라를 가리키며 go overseas, study overseas처럼 전치사 없이 부사로 쓴다. 형용사로도 쓰이고(overseas students) abroad와 뜻이 비슷하지만 overseas가 약간 격식 있고 사업적이다."
+     "nu": "바다 건너 다른 나라를 가리키며 go overseas, study overseas처럼 전치사 없이 부사로 쓴다. 형용사로도 쓰이고(overseas students) abroad와 뜻이 비슷하다."
     },
     {
      "w": "ownership",
@@ -19322,7 +19322,7 @@
       "The hotel has a good reputation.",
       "그 호텔은 평판이 좋아요."
      ],
-     "nu": "사람·장소·회사에 대해 사회에 퍼진 평가를 말하며 good reputation, bad reputation처럼 형용사와 쓴다. 한국어 '평판'과 거의 같고, 좋은 쪽만 뜻하는 fame과 달리 중립적이다."
+     "nu": "사람·장소·회사에 대해 사회에 퍼진 평가를 말하며 good reputation, bad reputation처럼 형용사와 쓴다. 한국어 '평판'과 거의 같고 좋고 나쁨 모두 가리킬 수 있다."
     },
     {
      "w": "retail",
@@ -19583,7 +19583,7 @@
       "She is writing her thesis on art history.",
       "그녀는 미술사에 관한 학위 논문을 쓰고 있어요."
      ],
-     "nu": "대학·대학원에서 쓰는 학위 논문을 말한다. 박사 논문은 doctoral thesis, 석사는 master's thesis로 보통 말한다. 복수형은 theses로 불규칙이고 발음은 [띠시스]다. 한 학기 과제인 paper와는 다르다."
+     "nu": "대학·대학원에서 쓰는 학위 논문을 말한다. 박사 논문은 doctoral thesis, 석사는 master's thesis로 보통 말한다. 복수형은 theses로 불규칙이다. 한 학기 과제인 paper와는 다르다."
     },
     {
      "w": "trend",
@@ -19593,7 +19593,7 @@
       "There is a trend toward working from home.",
       "재택근무 쪽으로 가는 추세가 있어요."
      ],
-     "nu": "시간이 지나며 나타나는 일반적인 방향이나 유행을 가리킨다. a trend toward(~로의 경향), fashion trend처럼 쓴다. 방향성이 있다는 점이 fashion보다 넓다. 현재 상황은 current trend라 한다."
+     "nu": "시간이 지나며 나타나는 일반적인 방향이나 유행을 가리킨다. a trend toward(~로의 경향), fashion trend처럼 쓴다. 한 방향으로 흘러가는 움직임이라는 점에서 단발성 유행과 다르다."
     },
     {
      "w": "valid",
@@ -19603,7 +19603,7 @@
       "Your passport must be valid for six months.",
       "여권은 6개월간 유효해야 해요."
      ],
-     "nu": "법적·공식적으로 효력이 있다는 뜻과 논리적으로 타당하다는 뜻이 있다. 여권·표 같은 서류에 valid ticket, valid for six months처럼 기간 앞에서 쓴다. 반대말은 invalid이며 발음도 다르다."
+     "nu": "법적·공식적으로 효력이 있다는 뜻과 논리적으로 타당하다는 뜻이 있다. 여권·표 같은 서류에 valid ticket, valid for six months처럼 쓴다. 반대말은 invalid다."
     },
     {
      "w": "variable",
@@ -19847,7 +19847,7 @@
       "He felt miserable after losing his job.",
       "그는 직장을 잃고 비참함을 느꼈어요."
      ],
-     "nu": "몹시 불행하거나 기분이 아주 안 좋을 때 쓰는 강한 표현이다. 날씨나 상황이 비참할 때도 쓰며 unhappy보다 정도가 훨씬 세다. 한국어 '미저러블'은 자주 쓰지 않으니 철자 -able에 주의한다."
+     "nu": "몹시 불행하거나 기분이 아주 안 좋을 때 쓰는 강한 표현이다. 날씨나 상황이 비참할 때도 쓰며 unhappy보다 정도가 훨씬 세다. 철자 -able에 주의한다."
     },
     {
      "w": "mature",
@@ -19887,7 +19887,7 @@
       "He is passionate about music.",
       "그는 음악에 열정적이에요."
      ],
-     "nu": "어떤 일에 강한 애정이나 열정을 가진 상태로 passionate about 명사를 자주 쓴다. enthusiastic보다 감정의 깊이가 더 크다. 사랑이나 논쟁 같은 격한 감정에도 쓰고 명사는 passion이다."
+     "nu": "어떤 일에 강한 애정이나 열정을 가진 상태로 passionate about 명사를 자주 쓴다. enthusiastic보다 강렬한 느낌이 있다. 사랑이나 논쟁 같은 격한 감정에도 쓰고 명사는 passion이다."
     },
     {
      "w": "reluctant",
@@ -19947,7 +19947,7 @@
       "She was very sympathetic when I told her my problem.",
       "내가 문제를 말하자 그녀는 매우 공감해 주었어요."
      ],
-     "nu": "남의 어려움을 이해하고 마음 써 주는 태도를 말하며 sympathetic to/towards 형태로 쓴다. 흔한 오해로, 한국어 '동정적'과 달리 영어 sympathetic에 '불쌍히 여긴다'는 느낌은 약하고 공감·이해에 가깝다."
+     "nu": "남의 어려움을 이해하고 마음 써 주는 태도를 말하며 sympathetic to/towards 형태로 쓴다. 불쌍히 여긴다는 느낌보다 공감·이해에 가깝다."
     },
     {
      "w": "tender",
@@ -20024,7 +20024,7 @@
       "The weather will be moderate this week.",
       "이번 주 날씨는 온화할 거예요."
      ],
-     "nu": "지나치지 않고 알맞은 정도를 말한다. 기온·가격·의견 모두에 쓰고 moderate climate(온난한 기후)가 흔한 표현이다. 동사·명사 발음은 [모더레이트]와 [모더럿]처럼 다르다. 정치에서 '온건한'의 뜻도 있다."
+     "nu": "지나치지 않고 알맞은 정도를 말한다. 기온·가격·의견 모두에 쓰고 moderate climate(온난한 기후)가 흔한 표현이다. 형용사는 [모더럿], 동사는 [모더레이트]로 발음이 다르다. 정치에서 '온건한'의 뜻도 있다."
     },
     {
      "w": "mutual",
@@ -20211,7 +20211,7 @@
       "Every snowflake is unique.",
       "모든 눈송이는 유일해요."
      ],
-     "nu": "하나뿐이라 다른 것과 같지 않다는 뜻이라 칭찬하는 느낌이 있다. 엄밀히는 정도를 나타내는 very unique보다 그냥 unique라고 쓰는 것이 낫다고 여긴다. a unique chance에서 a를 쓰며 발음은 '유니크'다."
+     "nu": "하나뿐이라 다른 것과 같지 않다는 뜻이며 칭찬하는 느낌이 있다. 엄밀히는 정도를 따질 수 없는 말이라 very unique는 피하는 편이 안전하다. 발음이 '유'로 시작해 a unique chance처럼 a를 쓴다."
     },
     {
      "w": "vague",
@@ -20340,7 +20340,7 @@
       "의사들은 그녀의 상태를 면밀히 관찰해요."
      ],
      "u": "monitor",
-     "nu": "일정 기간 계속 지켜보며 변화를 확인하는 것이다. 한 번 보는 watch와 달리 상태 점검의 뜻이 있다. monitor a patient, monitor progress가 흔하다. 명사로는 '모니터, 화면'이다."
+     "nu": "일정 기간 계속 지켜보며 변화를 확인하는 것이다. 단순히 보는 것이 아니라 상태 점검의 뜻이 있다. monitor a patient, monitor progress가 흔하다. 명사로는 '모니터, 화면'이다."
     },
     {
      "w": "motivate",
@@ -20504,7 +20504,7 @@
       "회사는 내 제안을 거절했어요."
      ],
      "u": "rejected",
-     "nu": "제안·신청·요구를 받아들이지 않는다는 뜻으로 refuse보다 대상이 분명하다. reject는 보통 제안 같은 것을 목적어로 받고, refuse는 to부정사를 쓴다. 명사는 rejection이다."
+     "nu": "제안·신청·요구를 받아들이지 않는다는 뜻이다. reject an offer처럼 명사를 목적어로 받는다. refuse는 refuse to do 형태로도 쓴다. 명사는 rejection이다."
     },
     {
      "w": "relate",
@@ -20711,7 +20711,7 @@
       "나는 다른 은행으로 바꿨어요."
      ],
      "u": "switched",
-     "nu": "하나에서 다른 하나로 바꿀 때 쓴다. switch to 형태가 흔하고, 불을 켜고 끄는 switch on/off도 있다. change보다 전환이 빠르고 대체재로 갈아탄다는 느낌이다."
+     "nu": "하나에서 다른 하나로 바꿀 때 쓴다. switch to 형태가 흔하고, 불을 켜고 끄는 switch on/off도 있다. 쓰던 것을 다른 것으로 갈아탄다는 느낌이 있다."
     },
     {
      "w": "tackle",
@@ -21244,7 +21244,7 @@
       "The sequel is better than the first film.",
       "속편이 1편보다 더 좋아요."
      ],
-     "nu": "영화·소설 등 앞 작품의 뒷이야기를 다룬 작품이다. 앞 작품은 the original, 앞뒤 사건을 이어 만든 앞선 이야기는 prequel이라고 한다. a sequel to ~ 형태로 쓴다."
+     "nu": "영화·소설 등 앞 작품에 이어지는 뒷이야기 작품이다. 앞 작품은 the original, 앞 작품보다 이전 사건을 다룬 작품은 prequel이라고 한다. a sequel to ~ 형태로 쓴다."
     },
     {
      "w": "soundtrack",
@@ -21304,7 +21304,7 @@
       "The show is a satire of modern politics.",
       "그 쇼는 현대 정치를 풍자해요."
      ],
-     "nu": "정치나 사회의 어리석음을 웃음으로 비꼬는 표현 방식이나 작품을 말한다. 가벼운 개그인 parody와 달리 비판 의도가 강하고, a satire of(on) ~ 형태로 쓴다. 형용사는 satirical이다."
+     "nu": "정치나 사회의 어리석음을 웃음으로 비꼬는 표현 방식이나 작품을 말한다. 비판 의도가 담겨 있으며 a satire of(on) ~ 형태로 쓴다. 형용사는 satirical이다."
     },
     {
      "w": "tune",
@@ -21441,7 +21441,7 @@
       "They live in a suburb of Seoul.",
       "그들은 서울 교외에 살아요."
      ],
-     "nu": "도시 중심에서 떨어진 주거 지역을 가리킨다. 위성도시나 신도시처럼 서울 근처의 도시를 부르기에 자연스럽고, in the suburbs로 쓴다. 한국의 교외보다 주택가 느낌이 강하다."
+     "nu": "도시 중심에서 떨어진 주거 지역을 가리킨다. 보통 in the suburbs 또는 a suburb of ~ 형태로 쓰며, 형용사는 suburban이다."
     },
     {
      "w": "urban",
@@ -21550,7 +21550,7 @@
       "The task was hard, but she finished nonetheless.",
       "일은 어려웠지만 그녀는 그래도 끝냈어요."
      ],
-     "nu": "nevertheless와 거의 같은 뜻이지만 문장 끝에 붙이는 위치도 가능하다. 예문처럼 but과 함께 써서 '그래도 그렇게 했다'를 나타내며 글에서 격식 있게 쓴다. 한 단어로 붙여 쓴다."
+     "nu": "nevertheless와 거의 같은 뜻의 격식체 부사다. 예문처럼 but과 함께 써서 '그래도 그렇게 했다'를 나타내며, 문장 끝에 두기도 한다. 한 단어로 붙여 쓴다."
     },
     {
      "w": "notably",
@@ -21703,7 +21703,7 @@
       "I was somewhat surprised.",
       "나는 다소 놀랐어요."
      ],
-     "nu": "완전히는 아니지만 어느 정도라는 뜻으로 slightly보다 조금 더 정도가 크고 형용사·동사 앞에 둔다. somewhat surprised처럼 부드럽게 완곡하게 표현할 때 쓰고 상대의 반응을 누그러뜨린다."
+     "nu": "완전히는 아니지만 어느 정도라는 뜻으로 형용사·동사 앞에 둔다. somewhat surprised처럼 단정을 부드럽게 누그러뜨려 말할 때 쓰며 격식 있는 글에도 어울린다."
     },
     {
      "w": "subsequently",
@@ -21774,7 +21774,7 @@
       "He likes tea, whereas she likes coffee.",
       "그는 차를 좋아하는 반면 그녀는 커피를 좋아해요."
      ],
-     "nu": "접속사로 두 사실을 대비시킬 때 쓰며 while과 비슷하지만 더 격식 있다. 앞뒤로 절이 온다. whereas 앞에 쉼표를 두는 경우가 많고, 문법적으로 but과 달리 한 문장 안에서 두 절을 묶는다."
+     "nu": "접속사로 두 사실을 대비시킬 때 쓰며 while과 비슷하지만 더 격식 있다. 뒤에 절이 오고 앞에 쉼표를 두는 경우가 많다. 글에서 주로 쓰며 '반면에' 정도의 뜻이다."
     },
     {
      "w": "unlike",
