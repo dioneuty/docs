@@ -3147,6 +3147,2898 @@
    ]
   },
   {
+   "id": "ib1c1-1",
+   "grp": "B1 · 중급",
+   "title": "B1 · 구동사 — go·come 계열 이동",
+   "words": [
+    {
+     "w": "go ahead",
+     "r": "구동사",
+     "m": "이어서 하다, 먼저 하다",
+     "ex": [
+      "Go ahead and start eating without me.",
+      "식사는 저 기다리지 말고 먼저 시작하세요."
+     ],
+     "u": "Go ahead",
+     "nu": "허락·권유 표현으로 자주 쓴다. 'Go ahead.' 한마디로 '그렇게 하세요'라는 뜻이 된다.",
+     "ipa": "ɡoʊ əˈhɛd"
+    },
+    {
+     "w": "go on",
+     "r": "구동사",
+     "m": "계속하다, 일어나다",
+     "ex": [
+      "Please go on with your story.",
+      "이야기를 계속해 주세요."
+     ],
+     "u": "go on",
+     "nu": "go on with + 명사, go on -ing 모두 가능하다. 'What's going on?'은 '무슨 일이야?'라는 뜻이다.",
+     "ipa": "ɡoʊ ɑn"
+    },
+    {
+     "w": "go away",
+     "r": "구동사",
+     "m": "떠나다, 사라지다",
+     "ex": [
+      "My headache will not go away.",
+      "두통이 사라지지 않아요."
+     ],
+     "u": "go away",
+     "nu": "사람에게 'Go away!'는 매우 무례한 명령이다. 증상이나 문제가 사라진다는 뜻으로도 쓴다.",
+     "ipa": "ɡoʊ əˈweɪ"
+    },
+    {
+     "w": "go off",
+     "r": "구동사",
+     "m": "울리다, 터지다",
+     "ex": [
+      "My alarm went off at six.",
+      "내 알람이 6시에 울렸어요."
+     ],
+     "u": "went off",
+     "nu": "알람·경보·폭탄이 울리거나 터질 때 쓴다. 음식이 상했다는 뜻으로도 쓰지만 영국식 표현이다.",
+     "ipa": "ɡoʊ ɔf"
+    },
+    {
+     "w": "go up",
+     "r": "구동사",
+     "m": "오르다, 올라가다",
+     "ex": [
+      "Prices keep going up every year.",
+      "물가가 해마다 계속 올라요."
+     ],
+     "u": "going up",
+     "nu": "가격·온도·수치가 오를 때 흔하다. 반대말은 go down이다. rise보다 구어적이다.",
+     "ipa": "ɡoʊ ʌp"
+    },
+    {
+     "w": "go down",
+     "r": "구동사",
+     "m": "내려가다, 줄다",
+     "ex": [
+      "The temperature went down at night.",
+      "밤에는 기온이 내려갔어요."
+     ],
+     "u": "went down",
+     "nu": "수치가 줄거나 해가 질 때, 컴퓨터가 멈출 때도 쓴다. 문맥으로 뜻을 구분한다.",
+     "ipa": "ɡoʊ daʊn"
+    },
+    {
+     "w": "go over",
+     "r": "구동사",
+     "m": "검토하다, 건너가다",
+     "ex": [
+      "Let's go over the plan once more.",
+      "계획을 한 번 더 검토해 봐요."
+     ],
+     "u": "go over",
+     "nu": "자료를 꼼꼼히 훑어볼 때 쓴다. check보다 '처음부터 차근차근 살핀다'는 느낌이 있다.",
+     "ipa": "ɡoʊ ˈoʊvɚ"
+    },
+    {
+     "w": "go along with",
+     "r": "구동사",
+     "m": "따르다, 동의하다",
+     "ex": [
+      "I will go along with your idea.",
+      "저는 당신의 생각에 따를게요."
+     ],
+     "u": "go along with",
+     "nu": "내키지 않아도 받아들이는 느낌이 들 수 있다. 적극적 찬성은 agree with가 더 맞다.",
+     "ipa": "ɡoʊ əˈlɔŋ wɪð"
+    },
+    {
+     "w": "go without",
+     "r": "구동사",
+     "m": "없이 지내다",
+     "ex": [
+      "We had to go without water all day.",
+      "우리는 하루 종일 물 없이 지내야 했어요."
+     ],
+     "u": "go without",
+     "nu": "필요한 것이 없는 상태를 견딘다는 뜻이다. 목적어를 바로 붙이며 전치사를 더 쓰지 않는다.",
+     "ipa": "ɡoʊ wɪˈθaʊt"
+    },
+    {
+     "w": "go by",
+     "r": "구동사",
+     "m": "지나가다",
+     "ex": [
+      "Time goes by so quickly here.",
+      "여기서는 시간이 정말 빨리 지나가요."
+     ],
+     "u": "goes by",
+     "nu": "시간이 흐르거나 사람·차가 곁을 지나갈 때 쓴다. 'as time goes by'는 흔한 구문이다.",
+     "ipa": "ɡoʊ baɪ"
+    },
+    {
+     "w": "go around",
+     "r": "구동사",
+     "m": "돌아다니다, 퍼지다",
+     "ex": [
+      "A strange rumor is going around school.",
+      "이상한 소문이 학교에 퍼지고 있어요."
+     ],
+     "u": "going around",
+     "nu": "소문·병이 퍼질 때 자주 쓴다. 영국식 round를 써서 go round라고도 한다.",
+     "ipa": "ɡoʊ ɚˈaʊnd"
+    },
+    {
+     "w": "come on",
+     "r": "구동사",
+     "m": "서둘러, 힘내",
+     "ex": [
+      "Come on, we will be late!",
+      "서둘러, 우리 늦겠어!"
+     ],
+     "u": "Come on",
+     "nu": "재촉·격려·불신 등 문맥에 따라 뜻이 바뀌는 구어체다. 격식 있는 자리에서는 쓰지 않는다.",
+     "ipa": "kʌm ɑn"
+    },
+    {
+     "w": "come out",
+     "r": "구동사",
+     "m": "나오다, 출간되다",
+     "ex": [
+      "The new movie comes out next month.",
+      "새 영화는 다음 달에 개봉해요."
+     ],
+     "u": "comes out",
+     "nu": "영화·책·제품이 공개될 때 쓴다. 꽃이 피거나 해가 나올 때도 쓴다.",
+     "ipa": "kʌm aʊt"
+    },
+    {
+     "w": "come down",
+     "r": "구동사",
+     "m": "내려오다",
+     "ex": [
+      "Can you come down for dinner now?",
+      "지금 저녁 먹으러 내려올 수 있어요?"
+     ],
+     "u": "come down",
+     "nu": "위층·높은 곳에서 아래로 올 때 쓴다. 'come down with + 병'은 병에 걸린다는 다른 표현이다.",
+     "ipa": "kʌm daʊn"
+    },
+    {
+     "w": "come along",
+     "r": "구동사",
+     "m": "함께 가다, 진행되다",
+     "ex": [
+      "Why don't you come along with us?",
+      "우리랑 같이 가는 게 어때요?"
+     ],
+     "u": "come along",
+     "nu": "권유할 때 자주 쓴다. 'How is it coming along?'처럼 진행 상황을 물을 때도 쓴다.",
+     "ipa": "kʌm əˈlɔŋ"
+    },
+    {
+     "w": "come round",
+     "r": "구동사",
+     "m": "들르다, 정신 차리다",
+     "ex": [
+      "Please come round to my house tomorrow.",
+      "내일 우리 집에 들러 주세요."
+     ],
+     "u": "come round",
+     "nu": "영국식 구어에서 come over처럼 쓴다. 미국식은 come around이다. 의식을 되찾을 때도 쓴다.",
+     "ipa": "kʌm raʊnd"
+    },
+    {
+     "w": "come off",
+     "r": "구동사",
+     "m": "떨어지다, 성공하다",
+     "ex": [
+      "The button came off my coat.",
+      "내 코트에서 단추가 떨어졌어요."
+     ],
+     "u": "came off",
+     "nu": "붙어 있던 것이 떨어질 때 쓴다. 계획이 성공했다는 뜻으로 쓰기도 하지만 문맥이 필요하다.",
+     "ipa": "kʌm ɔf"
+    },
+    {
+     "w": "pass by",
+     "r": "구동사",
+     "m": "지나가다",
+     "ex": [
+      "I pass by the bakery every morning.",
+      "저는 매일 아침 빵집 옆을 지나가요."
+     ],
+     "u": "pass by",
+     "nu": "어떤 곳 옆을 지나갈 때 쓴다. 목적어를 바로 붙일 수 있고 drop by보다 의도가 약하다.",
+     "ipa": "pæs baɪ"
+    },
+    {
+     "w": "drop by",
+     "r": "구동사",
+     "m": "잠깐 들르다",
+     "ex": [
+      "Please drop by my office tomorrow.",
+      "내일 제 사무실에 잠깐 들러 주세요."
+     ],
+     "u": "drop by",
+     "nu": "미리 약속하지 않고 가볍게 들를 때 쓴다. stop by, swing by와 비슷한 구어체다.",
+     "ipa": "drɑp baɪ"
+    },
+    {
+     "w": "hold up",
+     "r": "구동사",
+     "m": "지연시키다, 들어올리다",
+     "ex": [
+      "An accident held up the traffic.",
+      "사고 때문에 교통이 지연됐어요."
+     ],
+     "u": "held up",
+     "nu": "수동형 'be held up'은 '늦어지다'라는 뜻이다. 무장 강도 뜻의 hold-up은 명사로 쓴다.",
+     "ipa": "hoʊld ʌp"
+    }
+   ]
+  },
+  {
+   "id": "ib1c1-2",
+   "grp": "B1 · 중급",
+   "title": "B1 · 구동사 — get·take 계열 이동",
+   "words": [
+    {
+     "w": "get in",
+     "r": "구동사",
+     "m": "타다, 들어가다",
+     "ex": [
+      "We got in the car and left.",
+      "우리는 차에 타고 떠났어요."
+     ],
+     "u": "got in",
+     "nu": "승용차·택시처럼 몸을 구부려 타는 탈것에 쓴다. 버스·기차는 get on을 쓴다.",
+     "ipa": "ɡɛt ɪn"
+    },
+    {
+     "w": "get out",
+     "r": "구동사",
+     "m": "나가다, 내리다",
+     "ex": [
+      "Everyone must get out of the building.",
+      "모두 건물에서 나가야 해요."
+     ],
+     "u": "get out",
+     "nu": "get out of + 장소/차 형태가 흔하다. 승용차에서 내릴 때도 쓴다. 'Get out!'은 거친 명령이다.",
+     "ipa": "ɡɛt aʊt"
+    },
+    {
+     "w": "get away",
+     "r": "구동사",
+     "m": "도망치다, 벗어나다",
+     "ex": [
+      "The thief got away through the window.",
+      "도둑이 창문으로 도망쳤어요."
+     ],
+     "u": "got away",
+     "nu": "추격이나 상황에서 벗어난다는 느낌이다. 휴가를 간다는 뜻으로 'get away for a weekend'도 쓴다.",
+     "ipa": "ɡɛt əˈweɪ"
+    },
+    {
+     "w": "get around",
+     "r": "구동사",
+     "m": "돌아다니다",
+     "ex": [
+      "It is easy to get around by bus.",
+      "버스로 돌아다니기는 쉬워요."
+     ],
+     "u": "get around",
+     "nu": "도시 안 이동이나 소문이 퍼지는 것에 쓴다. 'get around to'는 마침내 하다라는 별개 표현이다.",
+     "ipa": "ɡɛt ɚˈaʊnd"
+    },
+    {
+     "w": "get by",
+     "r": "구동사",
+     "m": "그럭저럭 살아가다",
+     "ex": [
+      "I can get by with simple English.",
+      "저는 간단한 영어로 그럭저럭 해 나갈 수 있어요."
+     ],
+     "u": "get by",
+     "nu": "최소한으로 버틴다는 뜻이다. get by on/with + 수단 형태로 쓴다.",
+     "ipa": "ɡɛt baɪ"
+    },
+    {
+     "w": "get through",
+     "r": "구동사",
+     "m": "끝내다, 통과하다",
+     "ex": [
+      "I need coffee to get through today.",
+      "오늘을 버티려면 커피가 필요해요."
+     ],
+     "u": "get through",
+     "nu": "어렵거나 힘든 시기·일을 견뎌 낼 때 쓴다. 전화가 연결된다는 뜻으로도 쓴다.",
+     "ipa": "ɡɛt θru"
+    },
+    {
+     "w": "get down",
+     "r": "구동사",
+     "m": "내려오다, 적어 두다",
+     "ex": [
+      "The cat got down from the tree.",
+      "고양이가 나무에서 내려왔어요."
+     ],
+     "u": "got down",
+     "nu": "높은 곳에서 내려올 때 쓴다. get something down은 '받아 적다'라는 별개 뜻이다.",
+     "ipa": "ɡɛt daʊn"
+    },
+    {
+     "w": "get into",
+     "r": "구동사",
+     "m": "들어가다, 빠져들다",
+     "ex": [
+      "She got into the taxi quickly.",
+      "그녀는 재빨리 택시에 탔어요."
+     ],
+     "u": "got into",
+     "nu": "차에 타거나 학교에 입학할 때, 취미에 빠질 때도 쓴다. 'get into trouble'은 곤경에 처한다는 뜻이다.",
+     "ipa": "ɡɛt ˈɪntu"
+    },
+    {
+     "w": "get out of",
+     "r": "구동사",
+     "m": "피하다, 벗어나다",
+     "ex": [
+      "I could not get out of the meeting.",
+      "저는 그 회의를 빠질 수 없었어요."
+     ],
+     "u": "get out of",
+     "nu": "책임·의무를 피할 때 쓴다. 장소에서 나올 때도 쓰지만 이 뜻은 피함의 느낌이 있다.",
+     "ipa": "ɡɛt aʊt ʌv"
+    },
+    {
+     "w": "get across",
+     "r": "구동사",
+     "m": "이해시키다",
+     "ex": [
+      "It was hard to get my point across.",
+      "내 요점을 이해시키기가 어려웠어요."
+     ],
+     "u": "get my point across",
+     "nu": "생각이나 요점을 상대에게 잘 전달한다는 뜻이다. get A across 형태로 목적어를 사이에 넣는다.",
+     "ipa": "ɡɛt əˈkrɔs"
+    },
+    {
+     "w": "take out",
+     "r": "구동사",
+     "m": "꺼내다, 데리고 나가다",
+     "ex": [
+      "She took out her phone and called.",
+      "그녀는 휴대폰을 꺼내 전화했어요."
+     ],
+     "u": "took out",
+     "nu": "물건을 꺼내거나 사람을 데이트·식사에 데려갈 때 쓴다. 쓰레기를 내다 버릴 때도 쓴다.",
+     "ipa": "teɪk aʊt"
+    },
+    {
+     "w": "take away",
+     "r": "구동사",
+     "m": "치우다, 빼앗다",
+     "ex": [
+      "Please take away these dirty plates.",
+      "이 더러운 접시들을 치워 주세요."
+     ],
+     "u": "take away",
+     "nu": "눈앞의 물건을 치우거나 빼앗을 때 쓴다. 영국식 포장 음식은 takeaway, 미국식은 take-out이다.",
+     "ipa": "teɪk əˈweɪ"
+    },
+    {
+     "w": "take back",
+     "r": "구동사",
+     "m": "돌려주다, 취소하다",
+     "ex": [
+      "I want to take back what I said.",
+      "제가 한 말을 취소하고 싶어요."
+     ],
+     "u": "take back",
+     "nu": "산 물건을 환불하러 가져갈 때와 말을 철회할 때 모두 쓴다.",
+     "ipa": "teɪk bæk"
+    },
+    {
+     "w": "take apart",
+     "r": "구동사",
+     "m": "분해하다",
+     "ex": [
+      "He took apart the old radio.",
+      "그는 낡은 라디오를 분해했어요."
+     ],
+     "u": "took apart",
+     "nu": "기계·장치를 부품별로 나눌 때 쓴다. 반대말은 put together다.",
+     "ipa": "teɪk əˈpɑrt"
+    },
+    {
+     "w": "take down",
+     "r": "구동사",
+     "m": "적어 두다, 내리다",
+     "ex": [
+      "Please take down my phone number.",
+      "제 전화번호를 적어 주세요."
+     ],
+     "u": "take down",
+     "nu": "받아 적거나 벽에서 떼어 낼 때 쓴다. 받아 적는 뜻은 write down과 거의 같다.",
+     "ipa": "teɪk daʊn"
+    },
+    {
+     "w": "take up",
+     "r": "구동사",
+     "m": "시작하다, 차지하다",
+     "ex": [
+      "She took up swimming last year.",
+      "그녀는 작년에 수영을 시작했어요."
+     ],
+     "u": "took up",
+     "nu": "취미를 새로 배우거나 공간·시간을 차지할 때 쓴다. 'take up space'가 대표적이다.",
+     "ipa": "teɪk ʌp"
+    },
+    {
+     "w": "pull over",
+     "r": "구동사",
+     "m": "차를 세우다",
+     "ex": [
+      "The police told him to pull over.",
+      "경찰이 그에게 차를 세우라고 했어요."
+     ],
+     "u": "pull over",
+     "nu": "차를 길가에 대고 멈출 때 쓴다. 경찰의 지시로 자주 등장한다.",
+     "ipa": "pʊl ˈoʊvɚ"
+    },
+    {
+     "w": "hang up",
+     "r": "구동사",
+     "m": "전화를 끊다",
+     "ex": [
+      "Please do not hang up yet.",
+      "아직 끊지 마세요."
+     ],
+     "u": "hang up",
+     "nu": "통화를 끝낼 때 쓴다. 옷을 걸 때도 쓴다. 반대로 상대가 끊으면 'hang up on'이라 한다.",
+     "ipa": "hæŋ ʌp"
+    },
+    {
+     "w": "look out",
+     "r": "구동사",
+     "m": "조심하다",
+     "ex": [
+      "Look out! A car is coming!",
+      "조심해! 차가 오고 있어!"
+     ],
+     "u": "Look out",
+     "nu": "위험을 급히 알리는 외침으로 쓴다. 'look out for'는 '살피다'라는 다른 뜻이다.",
+     "ipa": "lʊk aʊt"
+    },
+    {
+     "w": "look around",
+     "r": "구동사",
+     "m": "둘러보다",
+     "ex": [
+      "We just want to look around the shop.",
+      "저희는 가게를 그냥 둘러보고 싶어요."
+     ],
+     "u": "look around",
+     "nu": "가게에서 점원에게 '그냥 구경 중'이라고 말할 때 자주 쓴다. look round도 가능하다.",
+     "ipa": "lʊk ɚˈaʊnd"
+    }
+   ]
+  },
+  {
+   "id": "ib1c1-3",
+   "grp": "B1 · 중급",
+   "title": "B1 · 구동사 — put·turn·기타 위치 변화",
+   "words": [
+    {
+     "w": "put away",
+     "r": "구동사",
+     "m": "치우다, 넣어 두다",
+     "ex": [
+      "Please put away your toys now.",
+      "이제 장난감을 치워 주세요."
+     ],
+     "u": "put away",
+     "nu": "물건을 제자리나 보관 장소에 넣는 것이다. 정리 정돈의 뉘앙스가 있다.",
+     "ipa": "pʊt əˈweɪ"
+    },
+    {
+     "w": "put back",
+     "r": "구동사",
+     "m": "제자리에 두다",
+     "ex": [
+      "Put the book back on the shelf.",
+      "그 책을 선반에 다시 놓아 주세요."
+     ],
+     "u": "Put the book back",
+     "nu": "쓰던 것을 원래 자리에 돌려놓는다. 목적어가 사이에 오면 예문처럼 나눠 쓴다.",
+     "ipa": "pʊt bæk"
+    },
+    {
+     "w": "put down",
+     "r": "구동사",
+     "m": "내려놓다",
+     "ex": [
+      "He put down his bag and sat.",
+      "그는 가방을 내려놓고 앉았어요."
+     ],
+     "u": "put down",
+     "nu": "물건을 아래에 내려놓을 때 쓴다. 남을 깎아내릴 때도 쓰지만 이때는 비하의 느낌이다.",
+     "ipa": "pʊt daʊn"
+    },
+    {
+     "w": "put in",
+     "r": "구동사",
+     "m": "설치하다, 넣다",
+     "ex": [
+      "They put in a new kitchen last year.",
+      "그들은 작년에 새 주방을 설치했어요."
+     ],
+     "u": "put in",
+     "nu": "장비를 설치하거나 시간·노력을 들일 때 쓴다. 'put in effort'가 흔하다.",
+     "ipa": "pʊt ɪn"
+    },
+    {
+     "w": "put out",
+     "r": "구동사",
+     "m": "끄다, 내놓다",
+     "ex": [
+      "Firefighters put out the fire quickly.",
+      "소방관들이 불을 재빨리 껐어요."
+     ],
+     "u": "put out",
+     "nu": "불·담배를 끌 때 쓴다. 쓰레기나 물건을 밖에 내놓을 때도 쓴다.",
+     "ipa": "pʊt aʊt"
+    },
+    {
+     "w": "put together",
+     "r": "구동사",
+     "m": "조립하다, 만들다",
+     "ex": [
+      "It took an hour to put together the desk.",
+      "그 책상을 조립하는 데 한 시간이 걸렸어요."
+     ],
+     "u": "put together",
+     "nu": "부품을 맞추거나 계획·팀을 구성할 때 쓴다. 반대말은 take apart이다.",
+     "ipa": "pʊt təˈɡɛðɚ"
+    },
+    {
+     "w": "put up",
+     "r": "구동사",
+     "m": "세우다, 걸다",
+     "ex": [
+      "We put up a tent by the lake.",
+      "우리는 호숫가에 텐트를 쳤어요."
+     ],
+     "u": "put up",
+     "nu": "텐트·선반·포스터를 세우거나 붙일 때 쓴다. 숙박을 제공할 때도 쓴다.",
+     "ipa": "pʊt ʌp"
+    },
+    {
+     "w": "turn around",
+     "r": "구동사",
+     "m": "돌아서다",
+     "ex": [
+      "Please turn around and look at me.",
+      "돌아서서 저를 봐 주세요."
+     ],
+     "u": "turn around",
+     "nu": "몸이나 차의 방향을 반대로 바꾼다. 영국식으로 turn round도 쓴다.",
+     "ipa": "tɝn ɚˈaʊnd"
+    },
+    {
+     "w": "turn up",
+     "r": "구동사",
+     "m": "나타나다, 올리다",
+     "ex": [
+      "He turned up an hour late.",
+      "그는 한 시간 늦게 나타났어요."
+     ],
+     "u": "turned up",
+     "nu": "show up보다 가볍고 예기치 않은 느낌이 있다. 소리를 키울 때도 쓴다.",
+     "ipa": "tɝn ʌp"
+    },
+    {
+     "w": "turn into",
+     "r": "구동사",
+     "m": "변하다",
+     "ex": [
+      "The rain turned into snow.",
+      "비가 눈으로 변했어요."
+     ],
+     "u": "turned into",
+     "nu": "상태·모습이 완전히 달라질 때 쓴다. become보다 변화가 눈에 띈다는 느낌이다.",
+     "ipa": "tɝn ˈɪntu"
+    },
+    {
+     "w": "turn over",
+     "r": "구동사",
+     "m": "뒤집다",
+     "ex": [
+      "Please turn over the page now.",
+      "이제 페이지를 넘겨 주세요."
+     ],
+     "u": "turn over",
+     "nu": "종이·카드를 뒤집을 때 쓴다. 시험 지시문에서 흔하다. 침대에서 몸을 뒤척일 때도 쓴다.",
+     "ipa": "tɝn ˈoʊvɚ"
+    },
+    {
+     "w": "pick out",
+     "r": "구동사",
+     "m": "고르다",
+     "ex": [
+      "She picked out a blue dress.",
+      "그녀는 파란색 드레스를 골랐어요."
+     ],
+     "u": "picked out",
+     "nu": "여러 개 중에서 신중히 고를 때 쓴다. choose보다 구체적으로 골라낸다는 느낌이다.",
+     "ipa": "pɪk aʊt"
+    },
+    {
+     "w": "set off",
+     "r": "구동사",
+     "m": "출발하다, 울리다",
+     "ex": [
+      "We set off early in the morning.",
+      "우리는 이른 아침에 출발했어요."
+     ],
+     "u": "set off",
+     "nu": "여행을 시작할 때 쓴다. 알람이나 폭죽을 울릴 때도 쓴다. 'set out'과 뜻이 겹친다.",
+     "ipa": "sɛt ɔf"
+    },
+    {
+     "w": "set out",
+     "r": "구동사",
+     "m": "출발하다, 시작하다",
+     "ex": [
+      "They set out for the mountains at dawn.",
+      "그들은 새벽에 산을 향해 출발했어요."
+     ],
+     "u": "set out",
+     "nu": "set off보다 목표를 가지고 길을 나선다는 느낌이 있다. set out to + 동사는 '~하려고 마음먹다'이다.",
+     "ipa": "sɛt aʊt"
+    },
+    {
+     "w": "bring back",
+     "r": "구동사",
+     "m": "되돌려 가져오다",
+     "ex": [
+      "Please bring back my book tomorrow.",
+      "내일 제 책을 가져다주세요."
+     ],
+     "u": "bring back",
+     "nu": "빌린 것을 돌려줄 때 쓴다. 추억을 떠올리게 한다는 뜻도 있다.",
+     "ipa": "brɪŋ bæk"
+    },
+    {
+     "w": "move out",
+     "r": "구동사",
+     "m": "이사 나가다",
+     "ex": [
+      "They moved out last week.",
+      "그들은 지난주에 이사를 나갔어요."
+     ],
+     "u": "moved out",
+     "nu": "살던 집에서 나갈 때 쓴다. 반대말은 move in이다. 새 집으로 간다면 move to를 쓴다.",
+     "ipa": "muv aʊt"
+    },
+    {
+     "w": "move on",
+     "r": "구동사",
+     "m": "넘어가다, 나아가다",
+     "ex": [
+      "Let's move on to the next topic.",
+      "다음 주제로 넘어가요."
+     ],
+     "u": "move on",
+     "nu": "화제를 바꾸거나 과거를 잊고 나아갈 때 쓴다. 'Move on!'은 명령으로 쓰면 퉁명스럽다.",
+     "ipa": "muv ɑn"
+    },
+    {
+     "w": "move away",
+     "r": "구동사",
+     "m": "멀어지다, 이사 가다",
+     "ex": [
+      "Her best friend moved away last year.",
+      "그녀의 가장 친한 친구는 작년에 멀리 이사 갔어요."
+     ],
+     "u": "moved away",
+     "nu": "살던 동네나 도시를 떠나 다른 곳으로 갈 때 쓴다. move out은 살던 집을 나온다는 점에 초점이 있다.",
+     "ipa": "muv əˈweɪ"
+    },
+    {
+     "w": "walk away",
+     "r": "구동사",
+     "m": "떠나 버리다",
+     "ex": [
+      "He just walked away without a word.",
+      "그는 말 한마디 없이 그냥 가 버렸어요."
+     ],
+     "u": "walked away",
+     "nu": "어려움이나 사람을 외면하고 떠난다는 느낌이 있다. 문제를 포기하고 떠날 때도 쓴다.",
+     "ipa": "wɔk əˈweɪ"
+    },
+    {
+     "w": "run away",
+     "r": "구동사",
+     "m": "도망치다",
+     "ex": [
+      "The dog ran away from home.",
+      "그 개는 집에서 도망쳤어요."
+     ],
+     "u": "ran away",
+     "nu": "위험이나 집에서 달아날 때 쓴다. 'run away from home'은 가출을 뜻한다.",
+     "ipa": "rʌn əˈweɪ"
+    }
+   ]
+  },
+  {
+   "id": "ib1c2-1",
+   "grp": "B1 · 중급",
+   "title": "B1 · 생각과 소통",
+   "words": [
+    {
+     "w": "talk over",
+     "r": "구동사",
+     "m": "~을 상의하다",
+     "ex": [
+      "Let's talk over the plan before we decide anything.",
+      "결정하기 전에 계획을 먼저 상의해 봐요."
+     ],
+     "u": "talk over",
+     "nu": "문제나 계획을 상대와 충분히 이야기해 본다는 뜻이다. discuss보다 구어적이다.",
+     "ipa": "tɔk ˈoʊvɚ"
+    },
+    {
+     "w": "talk into",
+     "r": "구동사",
+     "m": "~을 설득해 하게 하다",
+     "ex": [
+      "My friends talked me into joining the choir last year.",
+      "친구들이 작년에 나를 설득해서 합창단에 들어가게 했어요."
+     ],
+     "u": "talked me into",
+     "nu": "'talk 사람 into 동명사' 형태로 쓴다. 약간 마지못해 한 느낌이 있어 자발적 결정과는 다르다.",
+     "ipa": "tɔk ˈɪntu"
+    },
+    {
+     "w": "talk out of",
+     "r": "구동사",
+     "m": "~을 설득해 말리다",
+     "ex": [
+      "She tried to talk him out of quitting his job.",
+      "그녀는 그가 일을 그만두지 못하게 말리려 했어요."
+     ],
+     "u": "talk him out of",
+     "nu": "talk into의 반대 구조로 'talk 사람 out of 동명사'를 쓴다. 상대의 계획을 접게 한다는 뜻.",
+     "ipa": "tɔk aʊt ʌv"
+    },
+    {
+     "w": "think over",
+     "r": "구동사",
+     "m": "~을 곰곰이 생각하다",
+     "ex": [
+      "I need some time to think over your offer.",
+      "당신의 제안을 곰곰이 생각할 시간이 필요해요."
+     ],
+     "u": "think over",
+     "nu": "결정 전에 신중히 따져 보는 표현. think about보다 결정을 앞둔 상황에 어울린다.",
+     "ipa": "θɪŋk ˈoʊvɚ"
+    },
+    {
+     "w": "think through",
+     "r": "구동사",
+     "m": "~을 끝까지 따져 보다",
+     "ex": [
+      "You should think through the risks before investing.",
+      "투자하기 전에 위험을 끝까지 따져 봐야 해요."
+     ],
+     "u": "think through",
+     "nu": "결과와 영향까지 단계별로 검토한다는 점이 think over보다 분석적이다.",
+     "ipa": "θɪŋk θru"
+    },
+    {
+     "w": "open up",
+     "r": "구동사",
+     "m": "마음을 터놓다",
+     "ex": [
+      "He finally opened up to me about his fears.",
+      "그는 마침내 자신의 두려움에 대해 내게 마음을 터놓았어요."
+     ],
+     "u": "opened up",
+     "nu": "감정이나 비밀을 말하는 뜻일 때 전치사 to 뒤에 듣는 사람이 온다. 문을 여는 뜻과 구분한다.",
+     "ipa": "ˈoʊpən ʌp"
+    },
+    {
+     "w": "fall out with",
+     "r": "구동사",
+     "m": "~와 사이가 틀어지다",
+     "ex": [
+      "She fell out with her sister over money.",
+      "그녀는 돈 문제로 언니와 사이가 틀어졌어요."
+     ],
+     "u": "fell out with",
+     "nu": "말다툼 끝에 관계가 멀어진다는 뜻. 영국식 구어 느낌이 강하고 미국에선 have a falling out을 더 쓴다.",
+     "ipa": "fɔl aʊt wɪð"
+    },
+    {
+     "w": "get through to",
+     "r": "구동사",
+     "m": "~에게 말이 통하다",
+     "ex": [
+      "I can't get through to him; he never listens.",
+      "그에게는 말이 통하질 않아요. 도무지 듣지 않아요."
+     ],
+     "u": "get through to",
+     "nu": "내 뜻을 상대가 이해하게 만든다는 뜻. 전화가 연결된다는 뜻으로도 쓰이니 문맥으로 구분한다.",
+     "ipa": "ɡɛt θru tu"
+    },
+    {
+     "w": "hang out with",
+     "r": "구동사",
+     "m": "~와 어울려 놀다",
+     "ex": [
+      "I usually hang out with my coworkers on Fridays.",
+      "저는 보통 금요일마다 동료들과 어울려 놀아요."
+     ],
+     "u": "hang out with",
+     "nu": "특별한 목적 없이 편하게 시간을 보내는 구어 표현. 격식 있는 글에서는 spend time with를 쓴다.",
+     "ipa": "hæŋ aʊt wɪð"
+    },
+    {
+     "w": "hit it off",
+     "r": "구동사",
+     "m": "금방 친해지다",
+     "ex": [
+      "We hit it off the moment we met.",
+      "우리는 만나자마자 금방 친해졌어요."
+     ],
+     "u": "hit it off",
+     "nu": "처음 만난 사람과 잘 맞는다는 뜻. 주어는 둘 이상이고 목적어 it은 고정이다.",
+     "ipa": "hɪt ɪt ɔf"
+    },
+    {
+     "w": "pick on",
+     "r": "구동사",
+     "m": "~을 괴롭히다",
+     "ex": [
+      "Older kids used to pick on him at school.",
+      "학교에서 형들이 그를 자주 괴롭히곤 했어요."
+     ],
+     "u": "pick on",
+     "nu": "약한 사람을 반복해서 놀리거나 괴롭힐 때 쓴다. 학교·직장 맥락이 흔하다.",
+     "ipa": "pɪk ɑn"
+    },
+    {
+     "w": "stand up for",
+     "r": "구동사",
+     "m": "~을 옹호하다, 지키다",
+     "ex": [
+      "You should stand up for yourself at work.",
+      "직장에서는 스스로를 지킬 줄 알아야 해요."
+     ],
+     "u": "stand up for",
+     "nu": "자기나 남의 권리·의견을 용기 있게 지킨다는 긍정적 느낌. stick up for는 더 구어적이다.",
+     "ipa": "stænd ʌp fɔr"
+    },
+    {
+     "w": "take after",
+     "r": "구동사",
+     "m": "~을 닮다",
+     "ex": [
+      "She takes after her mother in many ways.",
+      "그녀는 여러 면에서 어머니를 닮았어요."
+     ],
+     "u": "takes after",
+     "nu": "성격이나 외모가 가족을 닮았을 때 쓴다. 가족 관계에서만 쓰며 친구와 닮았다고는 하지 않는다.",
+     "ipa": "teɪk ˈæftɚ"
+    },
+    {
+     "w": "tell off",
+     "r": "구동사",
+     "m": "~를 꾸짖다",
+     "ex": [
+      "The teacher told him off for being late.",
+      "선생님은 지각했다고 그를 꾸짖었어요."
+     ],
+     "u": "told him off",
+     "nu": "잘못에 대해 화를 내며 야단친다는 뜻. 영국 구어 느낌이 있고 scold보다 가볍다.",
+     "ipa": "tɛl ɔf"
+    },
+    {
+     "w": "pass on",
+     "r": "구동사",
+     "m": "~을 전하다",
+     "ex": [
+      "Could you pass on my thanks to your parents?",
+      "부모님께 제 감사 인사를 전해 주시겠어요?"
+     ],
+     "u": "pass on",
+     "nu": "메시지·정보를 다른 사람에게 넘겨 줄 때 쓴다. 전달 방식이 간접적이다.",
+     "ipa": "pæs ɑn"
+    },
+    {
+     "w": "blow up",
+     "r": "구동사",
+     "m": "폭발하다, 버럭 화내다",
+     "ex": [
+      "He blew up when he saw the broken window.",
+      "그는 깨진 창문을 보고 버럭 화를 냈어요."
+     ],
+     "u": "blew up",
+     "nu": "갑자기 크게 화를 낸다는 구어 표현. 물리적 폭발과 사진 확대 등 다른 뜻도 있다.",
+     "ipa": "bloʊ ʌp"
+    },
+    {
+     "w": "burst out",
+     "r": "구동사",
+     "m": "갑자기 ~하기 시작하다",
+     "ex": [
+      "The children burst out laughing at the joke.",
+      "아이들은 농담에 갑자기 웃음을 터뜨렸어요."
+     ],
+     "u": "burst out laughing",
+     "nu": "보통 laughing·crying과 함께 쓴다. 감정이 억제되지 못하고 터진다는 느낌.",
+     "ipa": "bɝst aʊt"
+    },
+    {
+     "w": "settle down",
+     "r": "구동사",
+     "m": "진정하다, 정착하다",
+     "ex": [
+      "Settle down, everyone, and open your books.",
+      "모두 조용히 하고 책을 펴세요."
+     ],
+     "u": "Settle down",
+     "nu": "흥분한 사람들을 가라앉힐 때와 결혼·정착하다는 두 뜻이 있다. calm down보다 질서를 잡는 느낌.",
+     "ipa": "ˈsɛtəl daʊn"
+    },
+    {
+     "w": "cut in",
+     "r": "구동사",
+     "m": "말을 끊다, 끼어들다",
+     "ex": [
+      "Sorry to cut in, but dinner is ready.",
+      "끼어들어 미안하지만 저녁이 준비됐어요."
+     ],
+     "u": "cut in",
+     "nu": "대화 중에 끼어드는 표현. 공손하게 말할 때 Sorry to cut in을 흔히 쓴다.",
+     "ipa": "kʌt ɪn"
+    }
+   ]
+  },
+  {
+   "id": "ib1c2-2",
+   "grp": "B1 · 중급",
+   "title": "B1 · 관계와 감정",
+   "words": [
+    {
+     "w": "mix up",
+     "r": "구동사",
+     "m": "~을 혼동하다",
+     "ex": [
+      "I always mix up their names; they look alike.",
+      "그들은 닮아서 이름을 늘 혼동해요."
+     ],
+     "u": "mix up",
+     "nu": "두 가지를 서로 바꿔 착각한다는 뜻. 명사형 mix-up은 착오를 뜻한다.",
+     "ipa": "mɪks ʌp"
+    },
+    {
+     "w": "go out with",
+     "r": "구동사",
+     "m": "~와 사귀다",
+     "ex": [
+      "She has been going out with him for a year.",
+      "그녀는 그와 일 년째 사귀고 있어요."
+     ],
+     "u": "going out with",
+     "nu": "연애 관계에 있다는 뜻의 구어. date보다 가볍고 청소년 맥락에 흔하다.",
+     "ipa": "ɡoʊ aʊt wɪð"
+    },
+    {
+     "w": "split up",
+     "r": "구동사",
+     "m": "헤어지다",
+     "ex": [
+      "They split up after five years together.",
+      "그들은 오 년을 함께한 뒤 헤어졌어요."
+     ],
+     "u": "split up",
+     "nu": "연인이나 부부의 이별을 말한다. break up과 거의 같고 그룹이 해체되는 뜻도 있다.",
+     "ipa": "splɪt ʌp"
+    },
+    {
+     "w": "get back together",
+     "r": "구동사",
+     "m": "재결합하다",
+     "ex": [
+      "They broke up but got back together a month later.",
+      "그들은 헤어졌지만 한 달 뒤 재결합했어요."
+     ],
+     "u": "got back together",
+     "nu": "헤어졌던 연인이 다시 만난다는 뜻. 주어는 복수이고 목적어를 취하지 않는다.",
+     "ipa": "ɡɛt bæk təˈɡɛðɚ"
+    },
+    {
+     "w": "rely on",
+     "r": "구동사",
+     "m": "~에 의지하다",
+     "ex": [
+      "Many students rely on their parents for money.",
+      "많은 학생이 생활비를 부모님께 의존해요."
+     ],
+     "u": "rely on",
+     "nu": "count on보다 약간 격식적이다. rely on A for B 형태로 의지하는 내용을 덧붙인다.",
+     "ipa": "rɪˈlaɪ ɑn"
+    },
+    {
+     "w": "fall for",
+     "r": "구동사",
+     "m": "~에게 반하다, ~에 속다",
+     "ex": [
+      "He fell for her the first time they met.",
+      "그는 처음 만났을 때 그녀에게 반했어요."
+     ],
+     "u": "fell for",
+     "nu": "사람에게 쓰면 반하다, 속임수에 쓰면 속아 넘어가다는 뜻이 된다. fall in love with보다 갑작스럽다.",
+     "ipa": "fɔl fɔr"
+    },
+    {
+     "w": "lean on",
+     "r": "구동사",
+     "m": "~에게 기대다",
+     "ex": [
+      "It's okay to lean on your friends when you're sad.",
+      "슬플 때 친구에게 기대도 괜찮아요."
+     ],
+     "u": "lean on",
+     "nu": "정서적·실질적 도움을 받는다는 뜻. 비유적 용법이 주이며 따뜻한 느낌이다.",
+     "ipa": "lin ɑn"
+    },
+    {
+     "w": "miss out on",
+     "r": "구동사",
+     "m": "~을 놓치다",
+     "ex": [
+      "Don't miss out on this chance to travel abroad.",
+      "해외 여행을 갈 이 기회를 놓치지 마세요."
+     ],
+     "u": "miss out on",
+     "nu": "좋은 기회나 경험을 누리지 못한다는 아쉬움이 담겨 있다. 단순히 버스를 놓치는 miss와 다르다.",
+     "ipa": "mɪs aʊt ɑn"
+    },
+    {
+     "w": "lose touch",
+     "r": "고정 표현",
+     "m": "연락이 끊기다",
+     "ex": [
+      "We lost touch after high school.",
+      "우리는 고등학교 졸업 뒤 연락이 끊겼어요."
+     ],
+     "u": "lost touch",
+     "nu": "자연스럽게 연락이 멀어진 것을 말한다. 뒤에 with 사람을 붙이며 keep in touch의 반대다.",
+     "ipa": "luz tʌtʃ"
+    },
+    {
+     "w": "get on someone's nerves",
+     "r": "관용구",
+     "m": "~의 신경을 거스르다",
+     "ex": [
+      "His loud chewing really gets on my nerves.",
+      "그의 시끄러운 씹는 소리가 정말 신경에 거슬려요."
+     ],
+     "u": "gets on my nerves",
+     "nu": "반복적인 작은 행동이 짜증 난다는 구어 표현. someone 자리에 소유격을 넣는다.",
+     "ipa": "ɡɛt ɑn ˈsʌmˌwʌnz nɝvz"
+    },
+    {
+     "w": "let go of",
+     "r": "구동사",
+     "m": "~을 놓다, 떨쳐 내다",
+     "ex": [
+      "It's hard to let go of old memories.",
+      "옛 기억을 떨쳐 내기는 어려워요."
+     ],
+     "u": "let go of",
+     "nu": "물건을 놓는 뜻과 감정·과거를 내려놓는 비유 뜻이 있다. 후자는 위로하는 말에 흔하다.",
+     "ipa": "lɛt ɡoʊ ʌv"
+    },
+    {
+     "w": "play down",
+     "r": "구동사",
+     "m": "~을 축소해 말하다",
+     "ex": [
+      "The company tried to play down the problem.",
+      "회사는 그 문제를 축소해 말하려 했어요."
+     ],
+     "u": "play down",
+     "nu": "중요하지 않은 것처럼 보이게 한다는 뜻. 의도적인 축소라는 부정적 뉘앙스가 있을 수 있다.",
+     "ipa": "pleɪ daʊn"
+    },
+    {
+     "w": "face up to",
+     "r": "구동사",
+     "m": "~을 받아들이다",
+     "ex": [
+      "You have to face up to the truth.",
+      "당신은 진실을 받아들여야 해요."
+     ],
+     "u": "face up to",
+     "nu": "불편하거나 어려운 현실을 피하지 않고 직시한다는 뜻. 목적어는 사실·문제가 온다.",
+     "ipa": "feɪs ʌp tu"
+    },
+    {
+     "w": "stress out",
+     "r": "구동사",
+     "m": "~을 스트레스 받게 하다",
+     "ex": [
+      "Exams always stress me out.",
+      "시험은 늘 나를 스트레스 받게 해요."
+     ],
+     "u": "stress me out",
+     "nu": "주로 수동형 be stressed out으로 많이 쓴다. 구어적이며 '지쳐서 불안한' 상태를 가리킨다.",
+     "ipa": "strɛs aʊt"
+    },
+    {
+     "w": "freak out",
+     "r": "구동사",
+     "m": "당황하다, 패닉에 빠지다",
+     "ex": [
+      "Don't freak out; it's only a small mistake.",
+      "당황하지 마세요. 작은 실수일 뿐이에요."
+     ],
+     "u": "freak out",
+     "nu": "갑작스러운 불안·공포·분노로 흥분한다는 구어. 격식 있는 글에서는 쓰지 않는다.",
+     "ipa": "frik aʊt"
+    },
+    {
+     "w": "wind down",
+     "r": "구동사",
+     "m": "긴장을 풀다",
+     "ex": [
+      "I read a book to wind down after work.",
+      "저는 퇴근 후 긴장을 풀려고 책을 읽어요."
+     ],
+     "u": "wind down",
+     "nu": "하루의 활동을 끝내고 편안해진다는 뜻. relax보다 천천히 가라앉는 과정을 나타낸다.",
+     "ipa": "waɪnd daʊn"
+    },
+    {
+     "w": "tell apart",
+     "r": "구동사",
+     "m": "~을 구별하다",
+     "ex": [
+      "I can't tell the twins apart.",
+      "저는 그 쌍둥이를 구별하지 못해요."
+     ],
+     "u": "tell the twins apart",
+     "nu": "'tell A and B apart' 또는 'tell 복수 목적어 apart' 형태로 쓴다. 보통 can't와 함께 쓴다.",
+     "ipa": "tɛl əˈpɑrt"
+    },
+    {
+     "w": "read into",
+     "r": "구동사",
+     "m": "~을 과대 해석하다",
+     "ex": [
+      "Don't read too much into his comment.",
+      "그의 말을 너무 깊게 해석하지 마세요."
+     ],
+     "u": "read too much into",
+     "nu": "있지도 않은 의미를 덧붙여 해석한다는 뜻. 'read too much into'가 흔한 덩어리다.",
+     "ipa": "rɛd ˈɪntu"
+    },
+    {
+     "w": "spell out",
+     "r": "구동사",
+     "m": "~을 자세히 설명하다",
+     "ex": [
+      "Let me spell out exactly what I mean.",
+      "제가 무슨 뜻인지 정확히 풀어서 설명할게요."
+     ],
+     "u": "spell out",
+     "nu": "애매함 없이 또렷하게 말해 준다는 뜻. 철자를 한 글자씩 말하는 뜻도 있다.",
+     "ipa": "spɛl aʊt"
+    },
+    {
+     "w": "back down",
+     "r": "구동사",
+     "m": "물러서다, 양보하다",
+     "ex": [
+      "He refused to back down during the argument.",
+      "그는 논쟁 중에 물러서기를 거부했어요."
+     ],
+     "u": "back down",
+     "nu": "주장이나 요구를 포기한다는 뜻. 강하게 맞서다 한발 물러서는 느낌이며 목적어가 없다.",
+     "ipa": "bæk daʊn"
+    }
+   ]
+  },
+  {
+   "id": "ib1c2-3",
+   "grp": "B1 · 중급",
+   "title": "B1 · 마음 다루기와 반응",
+   "words": [
+    {
+     "w": "give in",
+     "r": "구동사",
+     "m": "굴복하다, 양보하다",
+     "ex": [
+      "I finally gave in and let the kids stay up.",
+      "결국 제가 양보해서 아이들이 늦게까지 깨어 있게 해 줬어요."
+     ],
+     "u": "gave in",
+     "nu": "오래 버티다 결국 받아들인다는 뜻. 'give in to 대상' 형태도 쓴다. 숙제를 제출한다는 뜻도 있다.",
+     "ipa": "ɡɪv ɪn"
+    },
+    {
+     "w": "sleep on it",
+     "r": "관용구",
+     "m": "하룻밤 자며 생각해 보다",
+     "ex": [
+      "I'll sleep on it and tell you tomorrow.",
+      "하룻밤 자며 생각해 보고 내일 알려 드릴게요."
+     ],
+     "u": "sleep on it",
+     "nu": "중요한 결정을 바로 내리지 않고 시간을 두겠다는 말. 구어에서 자주 쓰는 정형 표현이다.",
+     "ipa": "slip ɑn ɪt"
+    },
+    {
+     "w": "sink in",
+     "r": "구동사",
+     "m": "완전히 이해되다",
+     "ex": [
+      "It took a while for the news to sink in.",
+      "그 소식이 실감 나기까지 시간이 좀 걸렸어요."
+     ],
+     "u": "sink in",
+     "nu": "충격적인 사실이 서서히 이해되고 실감 난다는 뜻. 주어는 사실·소식이고 목적어는 없다.",
+     "ipa": "sɪŋk ɪn"
+    },
+    {
+     "w": "dawn on",
+     "r": "구동사",
+     "m": "문득 깨닫게 되다",
+     "ex": [
+      "It suddenly dawned on me that I had forgotten his birthday.",
+      "그의 생일을 잊었다는 사실이 문득 떠올랐어요."
+     ],
+     "u": "dawned on me",
+     "nu": "'It dawned on 사람 that ...' 구조로 쓴다. 서서히 깨닫는 느낌이며 realize보다 문어적이다.",
+     "ipa": "dɔn ɑn"
+    },
+    {
+     "w": "work up",
+     "r": "구동사",
+     "m": "~을 일으키다, 키우다",
+     "ex": [
+      "I worked up the courage to speak to her.",
+      "저는 용기를 내서 그녀에게 말을 걸었어요."
+     ],
+     "u": "worked up the courage",
+     "nu": "courage·appetite·enthusiasm 같은 감정과 함께 쓴다. be worked up은 흥분한 상태이다.",
+     "ipa": "wɝk ʌp"
+    },
+    {
+     "w": "shake off",
+     "r": "구동사",
+     "m": "~을 떨쳐 내다",
+     "ex": [
+      "I can't shake off this feeling of worry.",
+      "이 걱정스러운 기분을 떨쳐 낼 수가 없어요."
+     ],
+     "u": "shake off",
+     "nu": "감기·기분·추적자를 떨쳐 내는 뜻. 끈질긴 것을 벗어난다는 느낌이라 can't와 자주 쓴다.",
+     "ipa": "ʃeɪk ɔf"
+    },
+    {
+     "w": "brush off",
+     "r": "구동사",
+     "m": "~을 무시하다",
+     "ex": [
+      "He brushed off my concerns with a laugh.",
+      "그는 웃으며 내 걱정을 무시했어요."
+     ],
+     "u": "brushed off",
+     "nu": "상대의 말이나 비판을 대수롭지 않게 넘긴다는 뜻. 약간 무례하게 들릴 수 있다.",
+     "ipa": "brʌʃ ɔf"
+    },
+    {
+     "w": "stick up for",
+     "r": "구동사",
+     "m": "~을 편들다",
+     "ex": [
+      "He always sticks up for his little brother.",
+      "그는 늘 남동생 편을 들어 줘요."
+     ],
+     "u": "sticks up for",
+     "nu": "stand up for와 비슷하지만 더 구어적이고 남을 편드는 느낌이 강하다.",
+     "ipa": "stɪk ʌp fɔr"
+    },
+    {
+     "w": "bottle up",
+     "r": "구동사",
+     "m": "감정을 억누르다",
+     "ex": [
+      "Don't bottle up your feelings; talk to someone.",
+      "감정을 억누르지 말고 누군가와 이야기해 보세요."
+     ],
+     "u": "bottle up",
+     "nu": "감정을 밖으로 표현하지 않고 쌓아 둔다는 부정적 느낌. 주로 anger·feelings가 목적어이다.",
+     "ipa": "ˈbɑtəl ʌp"
+    },
+    {
+     "w": "cheer on",
+     "r": "구동사",
+     "m": "~을 응원하다",
+     "ex": [
+      "Thousands of fans came to cheer on the team.",
+      "수천 명의 팬이 팀을 응원하러 왔어요."
+     ],
+     "u": "cheer on",
+     "nu": "경기 중인 선수를 소리 내어 응원할 때 쓴다. cheer up과 달리 기운을 북돋는 대상이 경기자다.",
+     "ipa": "tʃɪr ɑn"
+    },
+    {
+     "w": "tune out",
+     "r": "구동사",
+     "m": "귀를 닫다, 신경 끄다",
+     "ex": [
+      "I just tune out when he starts complaining.",
+      "그가 불평하기 시작하면 저는 그냥 귀를 닫아요."
+     ],
+     "u": "tune out",
+     "nu": "듣고 있어도 주의를 기울이지 않는 상태. 의도적일 수도 있고 구어에서 흔하다.",
+     "ipa": "tun aʊt"
+    },
+    {
+     "w": "sleep over",
+     "r": "구동사",
+     "m": "남의 집에서 자고 가다",
+     "ex": [
+      "My daughter is sleeping over at her friend's house.",
+      "제 딸은 친구 집에서 자고 와요."
+     ],
+     "u": "sleeping over",
+     "nu": "친구 집에서 하룻밤 자는 것을 말한다. 명사 sleepover는 친구끼리의 숙박 파티다.",
+     "ipa": "slip ˈoʊvɚ"
+    },
+    {
+     "w": "catch on",
+     "r": "구동사",
+     "m": "이해하다, 유행하다",
+     "ex": [
+      "He was slow to catch on to the joke.",
+      "그는 농담을 이해하는 데 느렸어요."
+     ],
+     "u": "catch on",
+     "nu": "'catch on to 대상'으로 눈치채다는 뜻이고, 목적어 없이 쓰면 유행하다는 뜻이다.",
+     "ipa": "kætʃ ɑn"
+    },
+    {
+     "w": "make out",
+     "r": "구동사",
+     "m": "알아보다, 이해하다",
+     "ex": [
+      "I couldn't make out what he was saying.",
+      "그가 무슨 말을 하는지 알아들을 수 없었어요."
+     ],
+     "u": "make out",
+     "nu": "잘 안 들리거나 안 보이는 것을 간신히 알아본다는 뜻. 보통 can't·couldn't와 쓴다.",
+     "ipa": "meɪk aʊt"
+    },
+    {
+     "w": "kid around",
+     "r": "구동사",
+     "m": "농담하다",
+     "ex": [
+      "Stop kidding around and get serious.",
+      "농담 그만하고 진지하게 해 보세요."
+     ],
+     "u": "kidding around",
+     "nu": "장난삼아 놀리거나 농담한다는 구어 표현. 영국에선 messing about을 더 쓴다.",
+     "ipa": "kɪd ɚˈaʊnd"
+    },
+    {
+     "w": "lighten up",
+     "r": "구동사",
+     "m": "긴장을 풀다",
+     "ex": [
+      "Lighten up! It's only a game.",
+      "너무 심각해하지 마세요! 그냥 게임일 뿐이에요."
+     ],
+     "u": "Lighten up",
+     "nu": "지나치게 진지한 사람에게 하는 구어 명령. 상대에 따라 무례하게 들릴 수 있다.",
+     "ipa": "ˈlaɪtən ʌp"
+    },
+    {
+     "w": "cope with",
+     "r": "구동사",
+     "m": "~에 대처하다",
+     "ex": [
+      "She is learning to cope with stress.",
+      "그녀는 스트레스에 대처하는 법을 배우고 있어요."
+     ],
+     "u": "cope with",
+     "nu": "힘든 상황을 어떻게든 견디고 처리한다는 뜻. deal with보다 부담을 이겨내는 느낌이 강하다.",
+     "ipa": "koʊp wɪð"
+    },
+    {
+     "w": "take in",
+     "r": "구동사",
+     "m": "~을 이해하다, 받아들이다",
+     "ex": [
+      "It was too much information to take in at once.",
+      "한꺼번에 받아들이기엔 정보가 너무 많았어요."
+     ],
+     "u": "take in",
+     "nu": "새 정보를 이해한다는 뜻. 속이다(be taken in)나 숙소를 제공한다는 뜻도 있다.",
+     "ipa": "teɪk ɪn"
+    },
+    {
+     "w": "get at",
+     "r": "구동사",
+     "m": "~을 말하려 하다",
+     "ex": [
+      "I don't understand what you are getting at.",
+      "당신이 무슨 말을 하려는 건지 모르겠어요."
+     ],
+     "u": "getting at",
+     "nu": "'what you're getting at' 형태로 주로 쓴다. 말의 숨은 의도를 묻는 뜻이다.",
+     "ipa": "ɡɛt æt"
+    }
+   ]
+  },
+  {
+   "id": "ib1c3-1",
+   "grp": "B1 · 중급",
+   "title": "B1 · 감정·상태",
+   "words": [
+    {
+     "w": "in good spirits",
+     "r": "관용구",
+     "m": "기분이 좋은, 명랑한",
+     "ex": [
+      "She was in good spirits after hearing the good news.",
+      "좋은 소식을 듣고 그녀는 기분이 좋았어요."
+     ],
+     "u": "in good spirits",
+     "nu": "be 동사와 함께 쓰는 서술 표현이다. 일시적인 기분을 말하며 성격을 말할 때는 쓰지 않는다. 반대는 in low spirits.",
+     "ipa": "ɪn ɡʊd ˈspɪrɪts"
+    },
+    {
+     "w": "lose heart",
+     "r": "관용구",
+     "m": "낙담하다, 의욕을 잃다",
+     "ex": [
+      "Don't lose heart, because you can try again next year.",
+      "낙담하지 마세요, 내년에 다시 도전할 수 있잖아요."
+     ],
+     "u": "lose heart",
+     "nu": "실패나 어려움 앞에서 용기가 꺾이는 상황에 쓴다. 격려할 때 Don't lose heart. 형태로 자주 나온다. 가벼운 우울에는 어울리지 않는다.",
+     "ipa": "luz hɑrt"
+    },
+    {
+     "w": "butterflies in one's stomach",
+     "r": "관용구",
+     "m": "(긴장되어) 가슴이 두근거리다",
+     "ex": [
+      "I have butterflies in my stomach before every exam.",
+      "시험 전에는 늘 가슴이 두근두근해요."
+     ],
+     "u": "butterflies in my stomach",
+     "nu": "발표·면접·첫 데이트 같은 설렘 섞인 긴장에 쓴다. 보통 have 또는 get 과 함께 쓴다. 실제 복통이 아니라 비유다.",
+     "ipa": "ˈbʌtɚˌflaɪz ɪn wʌnz ˈstʌmək"
+    },
+    {
+     "w": "burst out laughing",
+     "r": "관용구",
+     "m": "갑자기 웃음을 터뜨리다",
+     "ex": [
+      "We all burst out laughing when he fell off the chair.",
+      "그가 의자에서 떨어지자 우리 모두 웃음을 터뜨렸어요."
+     ],
+     "u": "burst out laughing",
+     "nu": "burst into tears 처럼 감정이 갑자기 터지는 느낌이다. 뒤에 -ing 형태가 온다(to 부정사 아님). 웃음을 참다가 터질 때 자연스럽다.",
+     "ipa": "bɝst aʊt ˈlæfɪŋ"
+    },
+    {
+     "w": "a heart of gold",
+     "r": "고정 표현",
+     "m": "마음씨가 아주 따뜻한 성품",
+     "ex": [
+      "My grandmother has a heart of gold and helps everyone.",
+      "우리 할머니는 마음이 아주 따뜻해서 모두를 도와줘요."
+     ],
+     "u": "a heart of gold",
+     "nu": "보통 have a heart of gold 로 쓰며 칭찬하는 말이다. 겉은 거칠어 보여도 속이 착하다는 뜻으로 쓰는 경우도 많다.",
+     "ipa": "ə hɑrt ʌv ɡoʊld"
+    },
+    {
+     "w": "lose one's appetite",
+     "r": "고정 표현",
+     "m": "입맛을 잃다",
+     "ex": [
+      "I lost my appetite after hearing the bad news.",
+      "나쁜 소식을 듣고 입맛이 떨어졌어요."
+     ],
+     "u": "lost my appetite",
+     "nu": "걱정·충격·아픔 때문에 먹고 싶지 않을 때 쓴다. 단순히 배가 안 고플 때는 I'm not hungry 가 자연스럽다. 반대는 have a good appetite.",
+     "ipa": "luz wʌnz ˈæpəˌtaɪt"
+    },
+    {
+     "w": "in tears",
+     "r": "고정 표현",
+     "m": "눈물을 흘리며, 울고 있는",
+     "ex": [
+      "She was in tears at her sister's wedding.",
+      "그녀는 언니의 결혼식에서 눈물을 흘렸어요."
+     ],
+     "u": "in tears",
+     "nu": "상태를 나타내서 be in tears 형태로 쓴다. burst into tears 는 갑자기 우는 동작이고 in tears 는 이미 울고 있는 상태다.",
+     "ipa": "ɪn tɛrz"
+    },
+    {
+     "w": "feel at home",
+     "r": "관용구",
+     "m": "편안하게 느끼다, 내 집 같다",
+     "ex": [
+      "The staff made us feel at home right away.",
+      "직원들이 우리를 바로 편안하게 해 줬어요."
+     ],
+     "u": "feel at home",
+     "nu": "낯선 곳에서도 마음이 편할 때 쓴다. Make yourself at home 은 손님에게 편히 있으라는 인사말로 자주 쓴다.",
+     "ipa": "fil æt hoʊm"
+    },
+    {
+     "w": "feel left out",
+     "r": "관용구",
+     "m": "소외감을 느끼다",
+     "ex": [
+      "He felt left out because nobody talked to him.",
+      "아무도 말을 걸지 않아서 그는 소외감을 느꼈어요."
+     ],
+     "u": "felt left out",
+     "nu": "모임이나 대화에서 끼지 못해 서운한 감정이다. 누군가를 소외시킬 때는 leave someone out 을 쓴다. 구어에서 아주 흔하다.",
+     "ipa": "fil lɛft aʊt"
+    },
+    {
+     "w": "get carried away",
+     "r": "관용구",
+     "m": "흥분해서 지나치게 하다",
+     "ex": [
+      "I got carried away and bought too many shoes.",
+      "흥분해서 신발을 너무 많이 사 버렸어요."
+     ],
+     "u": "got carried away",
+     "nu": "감정에 휩쓸려 선을 넘는 상황에 쓴다. 약간 후회하거나 변명하는 느낌이 있다. 뒤에 and 절이 자주 이어진다.",
+     "ipa": "ɡɛt ˈkærid əˈweɪ"
+    },
+    {
+     "w": "on top of the world",
+     "r": "관용구",
+     "m": "세상을 다 가진 듯 기분 좋은",
+     "ex": [
+      "She felt on top of the world after winning the prize.",
+      "상을 받고 그녀는 세상을 다 가진 기분이었어요."
+     ],
+     "u": "on top of the world",
+     "nu": "큰 성공이나 기쁜 일 뒤의 최고의 기분이다. on cloud nine 과 비슷하지만 성취감이 더 강하다. feel 이나 be 와 함께 쓴다.",
+     "ipa": "ɑn tɑp ʌv ðə wɝld"
+    },
+    {
+     "w": "down to earth",
+     "r": "관용구",
+     "m": "현실적인, 소탈한",
+     "ex": [
+      "Despite being famous, he is very down to earth.",
+      "그는 유명한데도 아주 소탈해요."
+     ],
+     "u": "down to earth",
+     "nu": "사람의 성격을 칭찬할 때 쓴다. 잘난 척하지 않고 실용적이라는 뜻이다. 형용사처럼 쓰며 하이픈을 붙이기도 한다.",
+     "ipa": "daʊn tu ɝθ"
+    },
+    {
+     "w": "at ease",
+     "r": "고정 표현",
+     "m": "마음이 편한, 느긋한",
+     "ex": [
+      "He felt at ease with his new team.",
+      "그는 새 팀에서 마음이 편했어요."
+     ],
+     "u": "at ease",
+     "nu": "긴장이 풀리고 편안한 상태를 말한다. put someone at ease 는 상대를 안심시킨다는 뜻이다. 군대의 열중쉬어 구령에도 쓴다.",
+     "ipa": "æt iz"
+    },
+    {
+     "w": "lost for words",
+     "r": "관용구",
+     "m": "말문이 막힌, 할 말을 잃은",
+     "ex": [
+      "I was lost for words when I saw the gift.",
+      "그 선물을 보고 나는 할 말을 잃었어요."
+     ],
+     "u": "lost for words",
+     "nu": "감동이나 충격으로 말이 안 나올 때 쓴다. 좋은 뜻과 나쁜 뜻 모두 가능하다. 영국식에서는 at a loss for words 도 흔하다.",
+     "ipa": "lɔst fɔr wɝdz"
+    },
+    {
+     "w": "get a grip",
+     "r": "관용구",
+     "m": "정신 차리다, 침착해지다",
+     "ex": [
+      "Get a grip, it's only a small mistake.",
+      "정신 차려, 작은 실수일 뿐이야."
+     ],
+     "u": "Get a grip",
+     "nu": "흥분하거나 과장하는 사람에게 하는 구어체 말이다. 명령문으로 자주 쓰며 약간 직설적이라 윗사람에게는 조심한다.",
+     "ipa": "ɡɛt ə ɡrɪp"
+    },
+    {
+     "w": "keep one's fingers crossed",
+     "r": "관용구",
+     "m": "행운을 빌다",
+     "ex": [
+      "I'll keep my fingers crossed for your interview.",
+      "면접 잘 되길 빌게요."
+     ],
+     "u": "keep my fingers crossed",
+     "nu": "누군가의 성공을 비는 따뜻한 표현이다. 실제로 손가락을 겹치는 몸짓에서 왔다. 보통 I'll 이나 Fingers crossed! 로 쓴다.",
+     "ipa": "kip wʌnz ˈfɪŋɡɚz krɔst"
+    },
+    {
+     "w": "pull a long face",
+     "r": "관용구",
+     "m": "시무룩한 표정을 짓다",
+     "ex": [
+      "Why are you pulling a long face today?",
+      "오늘 왜 시무룩한 표정을 하고 있어요?"
+     ],
+     "u": "pulling a long face",
+     "nu": "실망하거나 슬퍼서 입꼬리가 처진 얼굴이다. 영국식 느낌이 있으며 약간 놀리거나 가볍게 묻는 말투에 쓴다.",
+     "ipa": "pʊl ə lɔŋ feɪs"
+    },
+    {
+     "w": "jump for joy",
+     "r": "관용구",
+     "m": "기뻐서 펄쩍 뛰다",
+     "ex": [
+      "The kids jumped for joy when school closed for snow.",
+      "눈 때문에 휴교하자 아이들이 기뻐서 펄쩍 뛰었어요."
+     ],
+     "u": "jumped for joy",
+     "nu": "크게 기뻐하는 모습이다. 꼭 실제로 뛰지 않아도 쓴다. 한국어의 펄쩍 뛰다는 화낼 때도 쓰지만 영어는 기쁨에만 쓴다.",
+     "ipa": "dʒʌmp fɔr dʒɔɪ"
+    },
+    {
+     "w": "have a bad day",
+     "r": "고정 표현",
+     "m": "일진이 나쁘다, 안 좋은 하루를 보내다",
+     "ex": [
+      "I had a bad day at work, so I went home early.",
+      "직장에서 안 좋은 하루를 보내서 일찍 집에 갔어요."
+     ],
+     "u": "had a bad day",
+     "nu": "일이 꼬이는 날을 가볍게 말한다. 반대는 have a good day 이며 헤어질 때 인사말로도 쓴다. bad day 앞에 terrible 같은 강조어를 붙이기도 한다.",
+     "ipa": "hæv ə bæd deɪ"
+    },
+    {
+     "w": "on pins and needles",
+     "r": "관용구",
+     "m": "초조하게 기다리는",
+     "ex": [
+      "We were on pins and needles while waiting for the results.",
+      "우리는 결과를 기다리며 초조해했어요."
+     ],
+     "u": "on pins and needles",
+     "nu": "결과를 몰라 가슴 졸이는 상태이며 미국식 표현이다. 영국에서는 on tenterhooks 를 쓴다. be 동사와 함께 쓴다.",
+     "ipa": "ɑn pɪnz ənd ˈnidəlz"
+    }
+   ]
+  },
+  {
+   "id": "ib1c3-2",
+   "grp": "B1 · 중급",
+   "title": "B1 · 날씨·자연",
+   "words": [
+    {
+     "w": "rain cats and dogs",
+     "r": "관용구",
+     "m": "비가 억수같이 쏟아지다",
+     "ex": [
+      "It was raining cats and dogs all afternoon.",
+      "오후 내내 비가 억수같이 쏟아졌어요."
+     ],
+     "u": "raining cats and dogs",
+     "nu": "폭우를 과장해서 말하는 구어체다. 비에만 쓰고 눈에는 쓰지 않는다. 글에서는 heavy rain 이 더 무난하다.",
+     "ipa": "reɪn kæts ənd dɑɡz"
+    },
+    {
+     "w": "a breath of fresh air",
+     "r": "관용구",
+     "m": "신선한 변화, 상쾌한 존재",
+     "ex": [
+      "The new teacher was a breath of fresh air.",
+      "새로 온 선생님은 신선한 바람 같은 존재였어요."
+     ],
+     "u": "a breath of fresh air",
+     "nu": "지루하던 곳에 활기를 주는 사람이나 일을 칭찬한다. 실제 신선한 공기를 말할 때도 있어 문맥으로 구분한다.",
+     "ipa": "ə brɛθ ʌv frɛʃ ɛr"
+    },
+    {
+     "w": "come rain or shine",
+     "r": "관용구",
+     "m": "날씨와 상관없이, 무슨 일이 있어도",
+     "ex": [
+      "I walk to work, come rain or shine.",
+      "나는 날씨와 상관없이 걸어서 출근해요."
+     ],
+     "u": "come rain or shine",
+     "nu": "어떤 상황에서도 변함없다는 뜻이다. 보통 문장 끝이나 앞에 붙는다. 약속이나 습관의 꾸준함을 강조한다.",
+     "ipa": "kʌm reɪn ɔr ʃaɪn"
+    },
+    {
+     "w": "save for a rainy day",
+     "r": "관용구",
+     "m": "어려운 때를 위해 저축하다",
+     "ex": [
+      "I try to save for a rainy day every month.",
+      "나는 매달 어려운 때를 대비해 저축하려고 해요."
+     ],
+     "u": "save for a rainy day",
+     "nu": "어려운 때를 대비해 미리 돈을 모아 둔다는 뜻이다. rainy day는 힘든 시기를 비유하며 비상금 느낌이 있다.",
+     "ipa": "seɪv fɔr ə ˈreɪni deɪ"
+    },
+    {
+     "w": "a storm in a teacup",
+     "r": "관용구",
+     "m": "공연한 소동, 사소한 일로 난리",
+     "ex": [
+      "The argument was just a storm in a teacup.",
+      "그 말다툼은 별것 아닌 일로 난리 친 거였어요."
+     ],
+     "u": "a storm in a teacup",
+     "nu": "영국식 표현이고 미국에서는 tempest in a teapot 이라 한다. 소란에 비해 문제가 작다는 판단이 담겨 있다.",
+     "ipa": "ə stɔrm ɪn ə ˈtiˌkʌp"
+    },
+    {
+     "w": "steal one's thunder",
+     "r": "관용구",
+     "m": "남의 공을 가로채다, 주목을 빼앗다",
+     "ex": [
+      "Don't steal her thunder on her big day.",
+      "그녀의 중요한 날에 주목을 가로채지 마세요."
+     ],
+     "u": "steal her thunder",
+     "nu": "남이 받아야 할 관심이나 칭찬을 먼저 가져가는 행동이다. 일부러가 아니어도 쓴다. 비난하는 어조가 있다.",
+     "ipa": "stil wʌnz ˈθʌndɚ"
+    },
+    {
+     "w": "snowed under",
+     "r": "관용구",
+     "m": "일에 파묻힌",
+     "ex": [
+      "I'm snowed under with work this week.",
+      "이번 주에는 일에 파묻혀 있어요."
+     ],
+     "u": "snowed under",
+     "nu": "be snowed under with 형태로 쓰며 일이나 서류가 너무 많을 때 쓴다. 구어체이고 바쁘다는 불평이 섞인다.",
+     "ipa": "snoʊd ˈʌndɚ"
+    },
+    {
+     "w": "every cloud has a silver lining",
+     "r": "관용구",
+     "m": "나쁜 일에도 좋은 면이 있다",
+     "ex": [
+      "Every cloud has a silver lining, so don't be sad.",
+      "나쁜 일에도 좋은 면이 있으니 슬퍼하지 마세요."
+     ],
+     "u": "Every cloud has a silver lining",
+     "nu": "속담이라 문장 전체를 쓴다. 위로할 때 주로 쓰고, 자기 일에 쓰면 낙관적인 느낌이다. 가볍게 던지면 성의 없게 들릴 수 있다.",
+     "ipa": "ˈɛvɚi klaʊd hæz ə ˈsɪlvɚ ˈlaɪnɪŋ"
+    },
+    {
+     "w": "a fair-weather friend",
+     "r": "관용구",
+     "m": "좋을 때만 친한 친구",
+     "ex": [
+      "He was only a fair-weather friend and left when I lost my job.",
+      "그는 좋을 때만 친구였고 내가 실직하자 떠났어요."
+     ],
+     "u": "a fair-weather friend",
+     "nu": "어려울 때 곁에 없는 친구를 비난하는 말이다. 날씨가 좋을 때만 함께한다는 비유다. 부정적인 평가다.",
+     "ipa": "ə fɛr ˈwɛðɚ frɛnd"
+    },
+    {
+     "w": "weather the storm",
+     "r": "관용구",
+     "m": "어려움을 이겨 내다",
+     "ex": [
+      "The small shop weathered the storm during the crisis.",
+      "그 작은 가게는 위기 동안 어려움을 이겨 냈어요."
+     ],
+     "u": "weathered the storm",
+     "nu": "회사나 사람이 힘든 시기를 버텨 낸다는 뜻이다. 뒤에 of 없이 the storm 을 목적어로 쓴다. 기사에서 자주 보인다.",
+     "ipa": "ˈwɛðɚ ðə stɔrm"
+    },
+    {
+     "w": "a wet blanket",
+     "r": "관용구",
+     "m": "분위기를 깨는 사람",
+     "ex": [
+      "Don't be such a wet blanket, come and dance!",
+      "분위기 깨지 말고 와서 같이 춤춰요!"
+     ],
+     "u": "a wet blanket",
+     "nu": "재미있는 분위기에 찬물을 끼얹는 사람을 말한다. 친구 사이에 놀리듯 쓰는 구어체다. be 동사와 함께 쓴다.",
+     "ipa": "ə wɛt ˈblæŋkət"
+    },
+    {
+     "w": "get wind of",
+     "r": "관용구",
+     "m": "~의 소문을 듣다, 낌새를 채다",
+     "ex": [
+      "He got wind of the plan before it was announced.",
+      "그는 발표되기 전에 그 계획의 낌새를 챘어요."
+     ],
+     "u": "got wind of",
+     "nu": "비밀이었던 정보를 우연히 알게 될 때 쓴다. 보통 계획·소문 같은 목적어가 온다. 약간 비공식적이다.",
+     "ipa": "ɡɛt waɪnd ʌv"
+    },
+    {
+     "w": "a bolt from the blue",
+     "r": "관용구",
+     "m": "청천벽력, 뜻밖의 일",
+     "ex": [
+      "The news came like a bolt from the blue.",
+      "그 소식은 청천벽력 같았어요."
+     ],
+     "u": "a bolt from the blue",
+     "nu": "맑은 하늘에서 치는 번개라는 비유다. out of the blue 는 부사구고 이 표현은 명사구라 쓰임이 다르다. 대개 나쁜 뜻밖의 소식이다.",
+     "ipa": "ə boʊlt frʌm ðə blu"
+    },
+    {
+     "w": "have one's head in the clouds",
+     "r": "관용구",
+     "m": "공상에 잠기다, 현실감이 없다",
+     "ex": [
+      "She has her head in the clouds and forgets everything.",
+      "그녀는 늘 딴생각을 해서 뭐든 잊어버려요."
+     ],
+     "u": "has her head in the clouds",
+     "nu": "현실적이지 못하거나 멍하다는 약한 비판이다. 꿈 많은 사람을 말할 때도 쓴다. down to earth 와 반대 느낌이다.",
+     "ipa": "hæv wʌnz hɛd ɪn ðə klaʊdz"
+    },
+    {
+     "w": "the calm before the storm",
+     "r": "관용구",
+     "m": "폭풍 전의 고요",
+     "ex": [
+      "The quiet morning was the calm before the storm.",
+      "그 조용한 아침은 폭풍 전의 고요였어요."
+     ],
+     "u": "the calm before the storm",
+     "nu": "곧 바쁘거나 힘든 일이 닥칠 때의 잠깐의 평온이다. 한국어 폭풍 전야와 거의 같은 느낌이다.",
+     "ipa": "ðə kɑm bɪˈfɔr ðə stɔrm"
+    },
+    {
+     "w": "throw caution to the wind",
+     "r": "관용구",
+     "m": "신중함을 던져 버리다",
+     "ex": [
+      "He threw caution to the wind and quit his job.",
+      "그는 신중함을 버리고 회사를 그만뒀어요."
+     ],
+     "u": "threw caution to the wind",
+     "nu": "위험을 감수하고 과감히 행동할 때 쓴다. 무모하다는 뉘앙스가 있다. 영국에서는 caution to the winds 라고도 한다.",
+     "ipa": "θroʊ ˈkɑʃən tu ðə waɪnd"
+    },
+    {
+     "w": "in the dark",
+     "r": "관용구",
+     "m": "아무것도 모르는, 어둠 속에 있는",
+     "ex": [
+      "I'm still in the dark about the new plan.",
+      "새 계획에 대해서는 아직도 아무것도 몰라요."
+     ],
+     "u": "in the dark",
+     "nu": "정보를 받지 못한 상태이다. keep someone in the dark 는 일부러 알려주지 않는다는 뜻이다. about 뒤에 주제를 쓴다.",
+     "ipa": "ɪn ðə dɑrk"
+    },
+    {
+     "w": "run down",
+     "r": "관용구",
+     "m": "기운이 없는, 지친",
+     "ex": [
+      "I feel run down after the flu.",
+      "독감을 앓고 나서 기운이 없어요."
+     ],
+     "u": "feel run down",
+     "nu": "몸이나 기력이 약해진 상태를 말한다. 건물이 낡았다는 뜻으로도 쓰이므로 문맥으로 구분한다. 형용사처럼 쓴다.",
+     "ipa": "rʌn daʊn"
+    },
+    {
+     "w": "chill out",
+     "r": "구동사",
+     "m": "진정하다, 느긋하게 쉬다",
+     "ex": [
+      "Let's chill out at home tonight.",
+      "오늘 밤은 집에서 느긋하게 쉬어요."
+     ],
+     "u": "chill out",
+     "nu": "구어체이며 쉬자는 뜻과 진정하라는 뜻 둘 다 있다. 명령문 Chill out! 은 가까운 사이에서만 쓴다. 격식 있는 자리에는 부적절하다.",
+     "ipa": "tʃɪl aʊt"
+    },
+    {
+     "w": "brighten up",
+     "r": "구동사",
+     "m": "(날씨가) 개다, 밝아지다",
+     "ex": [
+      "The sky will brighten up by noon.",
+      "정오쯤이면 하늘이 갤 거예요."
+     ],
+     "u": "brighten up",
+     "nu": "날씨나 분위기가 밝아질 때 쓰고 사람에게는 표정이 환해지는 뜻도 있다. cheer up 보다 날씨에 쓰는 비중이 높다.",
+     "ipa": "ˈbraɪtən ʌp"
+    }
+   ]
+  },
+  {
+   "id": "ib1c3-3",
+   "grp": "B1 · 중급",
+   "title": "B1 · 음식·식사",
+   "words": [
+    {
+     "w": "eat like a horse",
+     "r": "관용구",
+     "m": "엄청 많이 먹다",
+     "ex": [
+      "My brother eats like a horse but stays thin.",
+      "내 동생은 엄청 많이 먹는데도 말랐어요."
+     ],
+     "u": "eats like a horse",
+     "nu": "대식가를 가볍게 놀리는 표현이다. 칭찬도 비난도 아닌 중립에 가깝다. 반대로 적게 먹는 사람은 eat like a bird 라고 한다.",
+     "ipa": "it laɪk ə hɔrs"
+    },
+    {
+     "w": "have a sweet tooth",
+     "r": "관용구",
+     "m": "단것을 좋아하다",
+     "ex": [
+      "I have a sweet tooth, so I love cake.",
+      "나는 단것을 좋아해서 케이크를 아주 좋아해요."
+     ],
+     "u": "have a sweet tooth",
+     "nu": "단 음식을 즐기는 취향을 말한다. tooth 는 단수형으로 쓴다. 그냥 단 음식을 좋아한다고 할 때 가장 자연스럽다.",
+     "ipa": "hæv ə swit tuθ"
+    },
+    {
+     "w": "the best thing since sliced bread",
+     "r": "관용구",
+     "m": "정말 대단한 것, 획기적인 것",
+     "ex": [
+      "He thinks the new phone is the best thing since sliced bread.",
+      "그는 새 휴대폰이 정말 대단하다고 생각해요."
+     ],
+     "u": "the best thing since sliced bread",
+     "nu": "새 물건이나 아이디어에 대한 과장된 칭찬이다. 부정문이나 비꼬는 말투로도 자주 쓰인다.",
+     "ipa": "ðə bɛst θɪŋ sɪns slaɪst brɛd"
+    },
+    {
+     "w": "butter up",
+     "r": "구동사",
+     "m": "아첨하다, 비위를 맞추다",
+     "ex": [
+      "He tried to butter up the boss before asking for a raise.",
+      "그는 월급 인상을 요청하기 전에 상사의 비위를 맞추려 했어요."
+     ],
+     "u": "butter up",
+     "nu": "원하는 것을 얻으려고 칭찬하는 행동이라 부정적이다. 목적어는 butter up the boss 처럼 중간에 둘 수도 있다.",
+     "ipa": "ˈbʌtɚ ʌp"
+    },
+    {
+     "w": "spill the beans",
+     "r": "관용구",
+     "m": "비밀을 누설하다",
+     "ex": [
+      "Don't spill the beans about the surprise party.",
+      "깜짝 파티에 대해 비밀을 누설하지 마세요."
+     ],
+     "u": "spill the beans",
+     "nu": "실수든 일부러든 비밀을 말해 버릴 때 쓴다. 가벼운 비밀에 어울리고 심각한 기밀에는 leak 을 쓴다.",
+     "ipa": "spɪl ðə binz"
+    },
+    {
+     "w": "eat out",
+     "r": "구동사",
+     "m": "외식하다",
+     "ex": [
+      "We eat out every Friday night.",
+      "우리는 금요일 밤마다 외식해요."
+     ],
+     "u": "eat out",
+     "nu": "집 밖의 식당에서 먹는다는 뜻이다. 목적어를 두지 않는다. go out for dinner 는 외출 자체에 초점이 있다.",
+     "ipa": "it aʊt"
+    },
+    {
+     "w": "in a pickle",
+     "r": "관용구",
+     "m": "곤경에 처한",
+     "ex": [
+      "I'm in a pickle because I lost my keys.",
+      "열쇠를 잃어버려서 곤란한 처지예요."
+     ],
+     "u": "in a pickle",
+     "nu": "어려운 상황을 약간 유머 있게 말한다. 심각한 위기보다 작은 곤란에 어울린다. be 나 find oneself 와 함께 쓴다.",
+     "ipa": "ɪn ə ˈpɪkəl"
+    },
+    {
+     "w": "full of beans",
+     "r": "관용구",
+     "m": "기운이 넘치는",
+     "ex": [
+      "The kids were full of beans this morning.",
+      "아이들은 오늘 아침 기운이 넘쳤어요."
+     ],
+     "u": "full of beans",
+     "nu": "특히 아이나 동물이 활기찰 때 쓴다. 영국식 느낌이 강하다. 어른에게는 놀리는 어감일 수 있다.",
+     "ipa": "fʊl ʌv binz"
+    },
+    {
+     "w": "cool as a cucumber",
+     "r": "관용구",
+     "m": "아주 침착한",
+     "ex": [
+      "She stayed cool as a cucumber during the interview.",
+      "그녀는 면접 내내 아주 침착했어요."
+     ],
+     "u": "cool as a cucumber",
+     "nu": "긴장될 상황에서도 흔들리지 않는다는 칭찬이다. stay 나 be 와 함께 쓴다. as cool as a cucumber 로도 쓴다.",
+     "ipa": "kul æz ə ˈkjukəmbɚ"
+    },
+    {
+     "w": "bite off more than one can chew",
+     "r": "관용구",
+     "m": "능력 이상으로 벌이다",
+     "ex": [
+      "I bit off more than I could chew with three jobs.",
+      "일을 세 개나 맡아서 내 능력 이상으로 벌였어요."
+     ],
+     "u": "bit off more than I could chew",
+     "nu": "무리하게 많은 일을 맡았다는 후회가 담겨 있다. 주어에 따라 can 을 could 로 바꾸는 점에 주의한다.",
+     "ipa": "baɪt ɔf mɔr ðæn wʌn kæn tʃu"
+    },
+    {
+     "w": "food for thought",
+     "r": "관용구",
+     "m": "생각할 거리",
+     "ex": [
+      "Her speech gave me some food for thought.",
+      "그녀의 연설은 내게 생각할 거리를 줬어요."
+     ],
+     "u": "food for thought",
+     "nu": "불가산 명사처럼 쓰며 a 를 붙이지 않는다. give someone food for thought 형태로 흔하다. 깊이 생각해 볼 가치가 있다는 칭찬이다.",
+     "ipa": "fud fɔr θɔt"
+    },
+    {
+     "w": "a taste of one's own medicine",
+     "r": "관용구",
+     "m": "자업자득, 똑같이 당하는 일",
+     "ex": [
+      "He got a taste of his own medicine when they ignored him.",
+      "그들이 그를 무시하자 그는 자기가 한 대로 당했어요."
+     ],
+     "u": "a taste of his own medicine",
+     "nu": "남에게 한 행동을 자기가 당하는 상황이다. get 이나 give 와 함께 쓴다. 약간 통쾌하다는 어감이 있다.",
+     "ipa": "ə teɪst ʌv wʌnz oʊn ˈmɛdəsən"
+    },
+    {
+     "w": "the apple of one's eye",
+     "r": "관용구",
+     "m": "매우 소중한 사람, 총애하는 사람",
+     "ex": [
+      "His youngest daughter is the apple of his eye.",
+      "그의 막내딸은 그가 아주 아끼는 존재예요."
+     ],
+     "u": "the apple of his eye",
+     "nu": "주로 아이나 손주 같은 아끼는 사람에 쓴다. 다소 문어적이고 따뜻한 표현이다. 사물에는 쓰지 않는다.",
+     "ipa": "ðə ˈæpəl ʌv wʌnz aɪ"
+    },
+    {
+     "w": "a couch potato",
+     "r": "관용구",
+     "m": "소파에만 있는 사람",
+     "ex": [
+      "My brother is a couch potato who watches TV all day.",
+      "내 동생은 하루 종일 TV만 보는 게으른 사람이에요."
+     ],
+     "u": "a couch potato",
+     "nu": "운동 없이 TV 앞에만 있는 사람을 놀리는 말이다. 가벼운 비난이고 사람에게만 쓴다.",
+     "ipa": "ə kaʊtʃ pəˈteɪˌtoʊ"
+    },
+    {
+     "w": "a hard nut to crack",
+     "r": "관용구",
+     "m": "풀기 어려운 문제나 사람",
+     "ex": [
+      "This problem is a hard nut to crack.",
+      "이 문제는 풀기 어려운 난제예요."
+     ],
+     "u": "a hard nut to crack",
+     "nu": "해결이 어려운 문제나 다루기 어려운 사람에게 쓴다. tough nut 이라고도 한다. 사람에게 쓰면 마음을 열지 않는 이를 뜻한다.",
+     "ipa": "ə hɑrd nʌt tu kræk"
+    },
+    {
+     "w": "bring home the bacon",
+     "r": "관용구",
+     "m": "생활비를 벌다",
+     "ex": [
+      "She brings home the bacon while her husband stays home.",
+      "남편이 집에 있는 동안 그녀가 생계를 책임져요."
+     ],
+     "u": "brings home the bacon",
+     "nu": "가정의 주 수입을 담당한다는 구어체 표현이다. 중립적이거나 약간 유머가 있다. 보통 가족 안에서 쓴다.",
+     "ipa": "brɪŋ hoʊm ðə ˈbeɪkən"
+    },
+    {
+     "w": "go bananas",
+     "r": "관용구",
+     "m": "몹시 흥분하다, 미치다",
+     "ex": [
+      "The fans went bananas when the band came on stage.",
+      "밴드가 무대에 오르자 팬들이 열광했어요."
+     ],
+     "u": "went bananas",
+     "nu": "기뻐서든 화나서든 크게 흥분할 때 쓰는 구어체다. 문맥에 따라 좋은 뜻과 나쁜 뜻이 모두 가능하다.",
+     "ipa": "ɡoʊ bəˈnænəz"
+    },
+    {
+     "w": "easy as pie",
+     "r": "관용구",
+     "m": "아주 쉬운",
+     "ex": [
+      "The test was easy as pie for her.",
+      "그 시험은 그녀에게 아주 쉬웠어요."
+     ],
+     "u": "easy as pie",
+     "nu": "piece of cake 와 같은 뜻의 구어체이다. 보통 as 를 앞에 붙여 as easy as pie 라고도 한다. 어려운 일을 쉽게 해냈을 때 쓴다.",
+     "ipa": "ˈizi æz paɪ"
+    },
+    {
+     "w": "grab a bite",
+     "r": "관용구",
+     "m": "간단히 먹다",
+     "ex": [
+      "Let's grab a bite after work.",
+      "퇴근하고 간단히 뭐 좀 먹어요."
+     ],
+     "u": "grab a bite",
+     "nu": "격식 없는 식사 제안이다. 거창한 식사가 아니라 가볍게 먹자는 느낌이다. grab a coffee 처럼 다른 음식에도 쓴다.",
+     "ipa": "ɡræb ə baɪt"
+    },
+    {
+     "w": "eat one's words",
+     "r": "관용구",
+     "m": "자신의 말을 취소하다, 틀렸음을 인정하다",
+     "ex": [
+      "He had to eat his words when the team won.",
+      "팀이 이기자 그는 자기 말이 틀렸다고 인정해야 했어요."
+     ],
+     "u": "eat his words",
+     "nu": "전에 장담한 말이 틀렸다고 인정하는 상황이다. 체면이 깎이는 느낌이 있다. have to 와 자주 쓴다.",
+     "ipa": "it wʌnz wɝdz"
+    }
+   ]
+  },
+  {
+   "id": "ib1c4-1",
+   "grp": "B1 · 중급",
+   "title": "B1 · 일·학교",
+   "words": [
+    {
+     "w": "make sure",
+     "r": "고정 표현",
+     "m": "확인하다, 반드시 ~하게 하다",
+     "ex": [
+      "Please make sure the door is locked.",
+      "문이 잠겨 있는지 꼭 확인해 주세요."
+     ],
+     "u": "make sure",
+     "nu": "뒤에 that절이나 to부정사가 온다. 'Make sure to lock'과 'Make sure (that) you lock' 모두 가능하다. 부탁이나 당부에 아주 흔하다.",
+     "ipa": "meɪk ʃʊr"
+    },
+    {
+     "w": "on duty",
+     "r": "고정 표현",
+     "m": "근무 중인",
+     "ex": [
+      "The nurse on duty answered my call quickly.",
+      "당직 간호사가 제 전화를 빠르게 받았어요."
+     ],
+     "u": "on duty",
+     "nu": "직장에서 맡은 시간대에 일하고 있다는 뜻이다. 간호사, 경찰, 경비 등에 자주 쓰고 반대는 off duty이다.",
+     "ipa": "ɑn ˈduti"
+    },
+    {
+     "w": "off duty",
+     "r": "고정 표현",
+     "m": "근무 시간이 아닌",
+     "ex": [
+      "The police officer was off duty that night.",
+      "그 경찰관은 그날 밤 근무 중이 아니었어요."
+     ],
+     "u": "off duty",
+     "nu": "교대 근무나 제복 직업에서 특히 쓴다. 일반 사무직이 쉬는 상황에는 잘 쓰지 않는다.",
+     "ipa": "ɔf ˈduti"
+    },
+    {
+     "w": "hold a meeting",
+     "r": "고정 표현",
+     "m": "회의를 열다",
+     "ex": [
+      "We hold a meeting every Monday morning.",
+      "우리는 월요일 아침마다 회의를 열어요."
+     ],
+     "u": "hold a meeting",
+     "nu": "회의를 주최하거나 진행한다는 뜻이다. 동사는 hold가 격식 있고 have a meeting은 더 구어적이다.",
+     "ipa": "hoʊld ə ˈmitɪŋ"
+    },
+    {
+     "w": "take a course",
+     "r": "고정 표현",
+     "m": "강좌를 듣다",
+     "ex": [
+      "She decided to take a course in design.",
+      "그녀는 디자인 강좌를 듣기로 했어요."
+     ],
+     "u": "take a course",
+     "nu": "수강한다는 뜻이다. 강좌를 가르치는 쪽은 teach a course라고 하며 course 뒤에 in이나 on이 온다.",
+     "ipa": "teɪk ə kɔrs"
+    },
+    {
+     "w": "take an exam",
+     "r": "고정 표현",
+     "m": "시험을 보다",
+     "ex": [
+      "She will take an exam on Friday.",
+      "그녀는 금요일에 시험을 봐요."
+     ],
+     "u": "take an exam",
+     "nu": "시험을 치르는 행위에 take를 쓴다. 시험을 내는 쪽은 give이고, 합격은 pass라고 한다.",
+     "ipa": "teɪk æn ɪɡˈzæm"
+    },
+    {
+     "w": "apply for",
+     "r": "고정 표현",
+     "m": "지원하다, 신청하다",
+     "ex": [
+      "He applied for a job at a bank.",
+      "그는 은행에 일자리를 지원했어요."
+     ],
+     "u": "applied for",
+     "nu": "일자리, 비자, 대출 등을 공식적으로 신청할 때 쓴다. 신청 대상 앞에 for를 꼭 붙여야 한다.",
+     "ipa": "əˈplaɪ fɔr"
+    },
+    {
+     "w": "do research",
+     "r": "고정 표현",
+     "m": "조사하다, 연구하다",
+     "ex": [
+      "I need to do some research before writing.",
+      "글을 쓰기 전에 조사를 좀 해야 해요."
+     ],
+     "u": "do some research",
+     "nu": "research는 셀 수 없는 명사라서 a research라고 하지 않는다. 학술 연구와 일상적인 정보 검색에 모두 쓴다.",
+     "ipa": "du riˈsɝtʃ"
+    },
+    {
+     "w": "make time",
+     "r": "고정 표현",
+     "m": "시간을 내다",
+     "ex": [
+      "I'll make time to help you tomorrow.",
+      "내일 시간을 내서 도와줄게요."
+     ],
+     "u": "make time",
+     "nu": "바쁜 가운데 일부러 시간을 마련한다는 뜻이다. 뒤에 for나 to부정사가 온다.",
+     "ipa": "meɪk taɪm"
+    },
+    {
+     "w": "work part-time",
+     "r": "고정 표현",
+     "m": "시간제로 일하다",
+     "ex": [
+      "Many students work part-time in cafes.",
+      "많은 학생이 카페에서 시간제로 일해요."
+     ],
+     "u": "work part-time",
+     "nu": "여기서 part-time은 부사로 쓰였다. 형용사로는 a part-time job처럼 명사 앞에 붙인다.",
+     "ipa": "wɝk pɑrt taɪm"
+    },
+    {
+     "w": "waste time",
+     "r": "고정 표현",
+     "m": "시간을 낭비하다",
+     "ex": [
+      "Don't waste time on things that don't matter.",
+      "중요하지 않은 일에 시간을 낭비하지 마세요."
+     ],
+     "u": "waste time",
+     "nu": "동사 waste 뒤에 전치사 on이나 -ing를 쓴다. 명령문으로 충고할 때 자주 쓴다.",
+     "ipa": "weɪst taɪm"
+    },
+    {
+     "w": "save time",
+     "r": "고정 표현",
+     "m": "시간을 아끼다",
+     "ex": [
+      "Taking the subway can save time in the city.",
+      "도시에서는 지하철을 타면 시간을 아낄 수 있어요."
+     ],
+     "u": "save time",
+     "nu": "시간을 줄여 준다는 뜻이다. 주어는 방법이나 도구이고 사람이 주어이면 save time by -ing로 쓴다.",
+     "ipa": "seɪv taɪm"
+    },
+    {
+     "w": "make a phone call",
+     "r": "고정 표현",
+     "m": "전화를 걸다",
+     "ex": [
+      "I need to make a phone call before lunch.",
+      "점심 전에 전화를 한 통 해야 해요."
+     ],
+     "u": "make a phone call",
+     "nu": "전화를 거는 행동에 make를 쓴다. 한 번의 통화는 a call로 줄여 말하기도 한다.",
+     "ipa": "meɪk ə foʊn kɔl"
+    },
+    {
+     "w": "hand out",
+     "r": "고정 표현",
+     "m": "나눠 주다",
+     "ex": [
+      "The teacher handed out the tests to everyone.",
+      "선생님이 모두에게 시험지를 나눠 주셨어요."
+     ],
+     "u": "handed out",
+     "nu": "여러 사람에게 물건을 차례로 건넨다는 뜻이다. 목적어가 대명사이면 hand them out처럼 중간에 들어간다.",
+     "ipa": "hænd aʊt"
+    },
+    {
+     "w": "fill out",
+     "r": "고정 표현",
+     "m": "작성하다",
+     "ex": [
+      "Please fill out this form before you leave.",
+      "떠나기 전에 이 양식을 작성해 주세요."
+     ],
+     "u": "fill out",
+     "nu": "영국 영어에서는 fill in을 더 많이 쓴다. 서류의 빈칸을 채워 완성한다는 뜻이다.",
+     "ipa": "fɪl aʊt"
+    },
+    {
+     "w": "on schedule",
+     "r": "고정 표현",
+     "m": "예정대로",
+     "ex": [
+      "The train arrived on schedule this morning.",
+      "오늘 아침 기차는 예정대로 도착했어요."
+     ],
+     "u": "on schedule",
+     "nu": "시간표나 계획에 맞게 진행된다는 뜻이다. 늦으면 behind schedule, 빠르면 ahead of schedule이라고 한다.",
+     "ipa": "ɑn ˈskɛdʒʊl"
+    },
+    {
+     "w": "get stuck in traffic",
+     "r": "고정 표현",
+     "m": "교통 체증에 갇히다",
+     "ex": [
+      "We got stuck in traffic on the highway.",
+      "우리는 고속도로에서 교통 체증에 갇혔어요."
+     ],
+     "u": "got stuck in traffic",
+     "nu": "차가 막혀 꼼짝 못 한다는 뜻이다. 늦은 이유를 설명할 때 흔하며 전치사는 in을 쓴다.",
+     "ipa": "ɡɛt stʌk ɪn ˈtræfɪk"
+    },
+    {
+     "w": "work full-time",
+     "r": "고정 표현",
+     "m": "전일제로 일하다",
+     "ex": [
+      "She works full-time at a law firm.",
+      "그녀는 법률 사무소에서 전일제로 일해요."
+     ],
+     "u": "works full-time",
+     "nu": "part-time의 반대 개념이다. 전일제 근무를 가리키며 정규직이라는 계약 형태와는 조금 다를 수 있다.",
+     "ipa": "wɝk fʊl taɪm"
+    },
+    {
+     "w": "out of date",
+     "r": "고정 표현",
+     "m": "오래된, 구식인",
+     "ex": [
+      "This map is out of date, so buy a new one.",
+      "이 지도는 오래됐으니 새것을 사세요."
+     ],
+     "u": "out of date",
+     "nu": "정보나 물건이 시대에 뒤떨어졌다는 뜻이다. 반대는 up to date이고 명사 앞에서는 하이픈을 붙인다.",
+     "ipa": "aʊt ʌv deɪt"
+    },
+    {
+     "w": "in a meeting",
+     "r": "고정 표현",
+     "m": "회의 중인",
+     "ex": [
+      "Sorry, she is in a meeting right now.",
+      "죄송해요, 그녀는 지금 회의 중이에요."
+     ],
+     "u": "in a meeting",
+     "nu": "전화를 대신 받을 때 자주 하는 말이다. 회의에 참석해 있어서 받을 수 없다는 뜻이다.",
+     "ipa": "ɪn ə ˈmitɪŋ"
+    }
+   ]
+  },
+  {
+   "id": "ib1c4-2",
+   "grp": "B1 · 중급",
+   "title": "B1 · 시간·약속",
+   "words": [
+    {
+     "w": "in advance",
+     "r": "고정 표현",
+     "m": "미리",
+     "ex": [
+      "You must book the tickets in advance.",
+      "표는 미리 예매해야 해요."
+     ],
+     "u": "in advance",
+     "nu": "행사나 예약처럼 일이 일어나기 전에 준비할 때 쓴다. 감사할 때 Thanks in advance도 흔하다.",
+     "ipa": "ɪn ədˈvæns"
+    },
+    {
+     "w": "at the last minute",
+     "r": "고정 표현",
+     "m": "마지막 순간에",
+     "ex": [
+      "They changed the plan at the last minute.",
+      "그들은 마지막 순간에 계획을 바꿨어요."
+     ],
+     "u": "at the last minute",
+     "nu": "준비할 시간이 거의 없을 때 이루어진다는 느낌이 있다. 불평하는 맥락에서 자주 쓴다.",
+     "ipa": "æt ðə læst ˈmɪnət"
+    },
+    {
+     "w": "from now on",
+     "r": "고정 표현",
+     "m": "지금부터, 앞으로",
+     "ex": [
+      "From now on, I will wake up earlier.",
+      "앞으로는 더 일찍 일어날 거예요."
+     ],
+     "u": "From now on",
+     "nu": "결심이나 새 규칙을 말할 때 쓴다. 문장 맨 앞에 두고 쉼표를 찍는 경우가 많다.",
+     "ipa": "frʌm naʊ ɑn"
+    },
+    {
+     "w": "in no time",
+     "r": "고정 표현",
+     "m": "순식간에",
+     "ex": [
+      "We finished the work in no time.",
+      "우리는 그 일을 순식간에 끝냈어요."
+     ],
+     "u": "in no time",
+     "nu": "아주 빨리 끝났다는 뜻이다. 동사는 주로 완료되는 일에 쓰며 in no time at all로 강조하기도 한다.",
+     "ipa": "ɪn noʊ taɪm"
+    },
+    {
+     "w": "miss the bus",
+     "r": "고정 표현",
+     "m": "버스를 놓치다",
+     "ex": [
+      "I ran fast, but I still missed the bus.",
+      "빨리 뛰었지만 결국 버스를 놓쳤어요."
+     ],
+     "u": "missed the bus",
+     "nu": "탈것을 놓칠 때 miss를 쓴다. 비유적으로 기회를 놓쳤다는 뜻으로도 쓴다.",
+     "ipa": "mɪs ðə bʌs"
+    },
+    {
+     "w": "in the meantime",
+     "r": "고정 표현",
+     "m": "그동안에",
+     "ex": [
+      "Dinner is not ready. In the meantime, have a snack.",
+      "저녁이 아직 안 됐어요. 그동안 간식을 드세요."
+     ],
+     "u": "In the meantime",
+     "nu": "어떤 일이 일어나기 전의 기다리는 시간을 가리킨다. meanwhile과 비슷하지만 대기 중의 행동에 더 자연스럽다.",
+     "ipa": "ɪn ðə ˈminˌtaɪm"
+    },
+    {
+     "w": "catch a train",
+     "r": "고정 표현",
+     "m": "기차를 타다",
+     "ex": [
+      "We have to catch a train at nine.",
+      "우리는 9시에 기차를 타야 해요."
+     ],
+     "u": "catch a train",
+     "nu": "타려는 탈것에 제때 올라탄다는 뜻이다. 버스, 기차, 비행기에 쓰고 택시에는 보통 쓰지 않는다.",
+     "ipa": "kætʃ ə treɪn"
+    },
+    {
+     "w": "in a rush",
+     "r": "고정 표현",
+     "m": "서둘러서",
+     "ex": [
+      "Sorry, I'm in a rush right now.",
+      "미안해요, 지금 좀 급해요."
+     ],
+     "u": "in a rush",
+     "nu": "시간이 부족해 바쁘게 움직이는 상태이다. in a hurry와 거의 같게 쓴다.",
+     "ipa": "ɪn ə rʌʃ"
+    },
+    {
+     "w": "run late",
+     "r": "고정 표현",
+     "m": "늦어지다",
+     "ex": [
+      "I'm running late, so start without me.",
+      "제가 늦어지고 있으니 먼저 시작하세요."
+     ],
+     "u": "running late",
+     "nu": "약속 장소에 늦을 것 같을 때 미리 알리는 말로 흔하다. 보통 진행형으로 쓴다.",
+     "ipa": "rʌn leɪt"
+    },
+    {
+     "w": "make an appointment",
+     "r": "고정 표현",
+     "m": "약속을 잡다",
+     "ex": [
+      "I'd like to make an appointment with Dr. Kim.",
+      "김 선생님께 진료 예약을 하고 싶어요."
+     ],
+     "u": "make an appointment",
+     "nu": "병원, 미용실, 상담처럼 전문가와 시간을 정할 때 쓴다. 친구와의 약속에는 보통 쓰지 않는다.",
+     "ipa": "meɪk æn əˈpɔɪntmənt"
+    },
+    {
+     "w": "keep an appointment",
+     "r": "고정 표현",
+     "m": "약속을 지키다",
+     "ex": [
+      "He never fails to keep an appointment.",
+      "그는 약속을 어기는 법이 없어요."
+     ],
+     "u": "keep an appointment",
+     "nu": "이미 잡은 예약이나 만남에 나가는 것을 뜻한다. 약속을 취소하면 cancel, 어기면 miss라고 한다.",
+     "ipa": "kip æn əˈpɔɪntmənt"
+    },
+    {
+     "w": "make a reservation",
+     "r": "고정 표현",
+     "m": "예약하다",
+     "ex": [
+      "I'd like to make a reservation for two.",
+      "두 명 자리를 예약하고 싶어요."
+     ],
+     "u": "make a reservation",
+     "nu": "식당, 호텔, 항공편 등을 예약할 때 쓴다. 영국에서는 book a table을 더 많이 쓴다.",
+     "ipa": "meɪk ə ˌrɛzɚˈveɪʃən"
+    },
+    {
+     "w": "book a table",
+     "r": "고정 표현",
+     "m": "식당 자리를 예약하다",
+     "ex": [
+      "I booked a table for seven o'clock.",
+      "저는 7시로 자리를 예약해 뒀어요."
+     ],
+     "u": "booked a table",
+     "nu": "식당 예약에 쓰는 구어적 표현이다. 미국 영어에서는 make a reservation이 더 흔하다.",
+     "ipa": "bʊk ə ˈteɪbəl"
+    },
+    {
+     "w": "split the bill",
+     "r": "고정 표현",
+     "m": "계산서를 나눠 내다",
+     "ex": [
+      "Let's split the bill between the four of us.",
+      "우리 네 명이 계산서를 나눠 내요."
+     ],
+     "u": "split the bill",
+     "nu": "식당에서 비용을 나누어 낸다는 뜻이다. go Dutch와 비슷하지만 더 중립적이고 흔하다.",
+     "ipa": "splɪt ðə bɪl"
+    },
+    {
+     "w": "in a row",
+     "r": "고정 표현",
+     "m": "연속으로",
+     "ex": [
+      "She won the game three times in a row.",
+      "그녀는 그 경기에서 세 번 연속으로 이겼어요."
+     ],
+     "u": "in a row",
+     "nu": "횟수나 기간 뒤에 붙여 같은 일이 끊기지 않고 이어진다는 뜻을 나타낸다. three days in a row처럼 쓴다.",
+     "ipa": "ɪn ə roʊ"
+    },
+    {
+     "w": "up to date",
+     "r": "고정 표현",
+     "m": "최신인",
+     "ex": [
+      "Please keep your address up to date.",
+      "주소를 최신 상태로 유지해 주세요."
+     ],
+     "u": "up to date",
+     "nu": "정보나 파일이 가장 새로운 상태라는 뜻이다. 명사 앞에서는 up-to-date처럼 하이픈을 붙인다.",
+     "ipa": "ʌp tu deɪt"
+    },
+    {
+     "w": "in person",
+     "r": "고정 표현",
+     "m": "직접",
+     "ex": [
+      "You need to sign the form in person.",
+      "양식에는 직접 서명하셔야 해요."
+     ],
+     "u": "in person",
+     "nu": "전화나 대리인이 아니라 본인이 그 자리에 간다는 뜻이다. 온라인과 대비할 때 자주 쓴다.",
+     "ipa": "ɪn ˈpɝsən"
+    }
+   ]
+  },
+  {
+   "id": "ib1c4-3",
+   "grp": "B1 · 중급",
+   "title": "B1 · 쇼핑·여행",
+   "words": [
+    {
+     "w": "on sale",
+     "r": "고정 표현",
+     "m": "할인 중인",
+     "ex": [
+      "These shoes are on sale this week.",
+      "이 신발은 이번 주에 할인해요."
+     ],
+     "u": "on sale",
+     "nu": "가격이 할인되어 팔린다는 뜻으로 쓴다. 단순히 판매 중이라는 뜻도 있어 문맥으로 구분하며, 내놓은 물건을 뜻하는 for sale과 다르다.",
+     "ipa": "ɑn seɪl"
+    },
+    {
+     "w": "for sale",
+     "r": "고정 표현",
+     "m": "판매용인",
+     "ex": [
+      "There is a house for sale on our street.",
+      "우리 동네에 팔려고 내놓은 집이 있어요."
+     ],
+     "u": "for sale",
+     "nu": "팔려고 내놓은 물건이나 부동산에 쓴다. 가격이 내려갔다는 on sale과 다르다.",
+     "ipa": "fɔr seɪl"
+    },
+    {
+     "w": "out of stock",
+     "r": "고정 표현",
+     "m": "품절인",
+     "ex": [
+      "The blue jacket is out of stock now.",
+      "파란색 재킷은 지금 품절이에요."
+     ],
+     "u": "out of stock",
+     "nu": "가게에 재고가 없다는 뜻이다. 반대는 in stock이며 온라인 쇼핑에서 자주 본다.",
+     "ipa": "aʊt ʌv stɑk"
+    },
+    {
+     "w": "in stock",
+     "r": "고정 표현",
+     "m": "재고가 있는",
+     "ex": [
+      "Do you have this size in stock?",
+      "이 사이즈 재고가 있나요?"
+     ],
+     "u": "in stock",
+     "nu": "가게에 물건이 있어 바로 살 수 있다는 뜻이다. 매장에서 점원에게 묻는 질문에 흔하다.",
+     "ipa": "ɪn stɑk"
+    },
+    {
+     "w": "for free",
+     "r": "고정 표현",
+     "m": "공짜로",
+     "ex": [
+      "Kids can enter the museum for free.",
+      "아이들은 박물관에 무료로 입장할 수 있어요."
+     ],
+     "u": "for free",
+     "nu": "돈을 내지 않는다는 뜻이다. 문장 끝에 오는 경우가 많고 free of charge는 더 격식적이다.",
+     "ipa": "fɔr fri"
+    },
+    {
+     "w": "at a discount",
+     "r": "고정 표현",
+     "m": "할인된 가격에",
+     "ex": [
+      "I bought the laptop at a discount.",
+      "저는 그 노트북을 할인된 가격에 샀어요."
+     ],
+     "u": "at a discount",
+     "nu": "원래 값보다 싸게 샀다는 뜻이다. 할인율은 at a 20 percent discount처럼 말한다.",
+     "ipa": "æt ə dɪˈskaʊnt"
+    },
+    {
+     "w": "on offer",
+     "r": "고정 표현",
+     "m": "할인 판매 중인",
+     "ex": [
+      "Fresh fruit is on offer at the market today.",
+      "오늘 시장에서 신선한 과일을 특가로 팔아요."
+     ],
+     "u": "on offer",
+     "nu": "주로 영국 영어에서 특가나 행사 상품에 쓴다. 제공되는 것이라는 일반적 뜻으로도 쓸 수 있다.",
+     "ipa": "ɑn ˈɔfɚ"
+    },
+    {
+     "w": "get a refund",
+     "r": "고정 표현",
+     "m": "환불받다",
+     "ex": [
+      "You can get a refund within seven days.",
+      "7일 이내에는 환불받을 수 있어요."
+     ],
+     "u": "get a refund",
+     "nu": "산 물건이나 서비스의 돈을 돌려받는다는 뜻이다. 가게 쪽이 돌려주면 give a refund라고 한다.",
+     "ipa": "ɡɛt ə rɪˈfʌnd"
+    },
+    {
+     "w": "in cash",
+     "r": "고정 표현",
+     "m": "현금으로",
+     "ex": [
+      "Can I pay in cash here?",
+      "여기서 현금으로 결제할 수 있나요?"
+     ],
+     "u": "in cash",
+     "nu": "결제 수단을 말할 때 쓴다. 신용카드는 by credit card처럼 전치사가 달라진다.",
+     "ipa": "ɪn kæʃ"
+    },
+    {
+     "w": "keep the change",
+     "r": "고정 표현",
+     "m": "거스름돈을 가지다",
+     "ex": [
+      "Here's ten dollars. Keep the change.",
+      "여기 10달러예요. 거스름돈은 가지세요."
+     ],
+     "u": "Keep the change",
+     "nu": "거스름돈을 돌려받지 않겠다는 말이다. 택시나 카페에서 팁 대신 쓰기도 한다.",
+     "ipa": "kip ðə tʃeɪndʒ"
+    },
+    {
+     "w": "shop around",
+     "r": "고정 표현",
+     "m": "여러 곳을 비교해 보다",
+     "ex": [
+      "It pays to shop around before buying a laptop.",
+      "노트북을 사기 전에 여러 곳을 비교해 볼 만해요."
+     ],
+     "u": "shop around",
+     "nu": "더 싸거나 좋은 물건을 찾으려고 여러 가게를 알아본다는 뜻이다. 구매 전 비교에 쓴다.",
+     "ipa": "ʃɑp ɚˈaʊnd"
+    },
+    {
+     "w": "cost a fortune",
+     "r": "고정 표현",
+     "m": "큰돈이 들다",
+     "ex": [
+      "A trip to Japan can cost a fortune.",
+      "일본 여행은 큰돈이 들 수 있어요."
+     ],
+     "u": "cost a fortune",
+     "nu": "값이 매우 비싸다는 과장된 구어체이다. 부정적 느낌이 강해서 불평할 때 어울린다.",
+     "ipa": "kɑst ə ˈfɔrtʃən"
+    },
+    {
+     "w": "be worth it",
+     "r": "고정 표현",
+     "m": "그만한 가치가 있다",
+     "ex": [
+      "The ticket was expensive, but it was worth it.",
+      "표는 비쌌지만 그만한 가치가 있었어요."
+     ],
+     "u": "was worth it",
+     "nu": "돈, 시간, 노력을 들인 만큼 보람이 있다는 뜻이다. 부정은 not worth it이다.",
+     "ipa": "bi wɝθ ɪt"
+    },
+    {
+     "w": "on the way",
+     "r": "고정 표현",
+     "m": "가는 길에",
+     "ex": [
+      "I stopped at the bank on the way.",
+      "저는 가는 길에 은행에 들렀어요."
+     ],
+     "u": "on the way",
+     "nu": "목적지로 이동하는 도중이라는 뜻이다. 'on the way to + 장소'나 'on my way'로도 쓴다.",
+     "ipa": "ɑn ðə weɪ"
+    },
+    {
+     "w": "on vacation",
+     "r": "고정 표현",
+     "m": "휴가 중인",
+     "ex": [
+      "My parents are on vacation in Spain.",
+      "부모님은 스페인에서 휴가 중이세요."
+     ],
+     "u": "on vacation",
+     "nu": "미국식 표현이고 영국에서는 on holiday라고 한다. 전치사는 in이 아니라 on을 쓴다.",
+     "ipa": "ɑn veɪˈkeɪʃən"
+    },
+    {
+     "w": "go on a trip",
+     "r": "고정 표현",
+     "m": "여행을 가다",
+     "ex": [
+      "We went on a trip to the mountains.",
+      "우리는 산으로 여행을 갔어요."
+     ],
+     "u": "went on a trip",
+     "nu": "짧거나 중간 정도의 여행에 쓴다. trip 앞에 장소 형용사나 'a short'를 붙일 수 있다.",
+     "ipa": "ɡoʊ ɑn ə trɪp"
+    },
+    {
+     "w": "book a flight",
+     "r": "고정 표현",
+     "m": "항공편을 예약하다",
+     "ex": [
+      "I booked a flight to Busan for Monday.",
+      "저는 월요일 부산행 항공편을 예약했어요."
+     ],
+     "u": "booked a flight",
+     "nu": "비행기 표를 예약하고 결제한다는 뜻이다. 호텔은 book a hotel, 기차는 book a train ticket처럼 쓴다.",
+     "ipa": "bʊk ə flaɪt"
+    },
+    {
+     "w": "stand in line",
+     "r": "고정 표현",
+     "m": "줄을 서다",
+     "ex": [
+      "We had to stand in line for an hour.",
+      "우리는 한 시간 동안 줄을 서야 했어요."
+     ],
+     "u": "stand in line",
+     "nu": "미국 영어 표현이고 영국에서는 queue를 쓴다. 기다리는 줄에 선다는 뜻이다.",
+     "ipa": "stænd ɪn laɪn"
+    },
+    {
+     "w": "get lost",
+     "r": "고정 표현",
+     "m": "길을 잃다",
+     "ex": [
+      "We got lost in the old part of town.",
+      "우리는 구시가지에서 길을 잃었어요."
+     ],
+     "u": "got lost",
+     "nu": "낯선 곳에서 방향을 모르게 된다는 뜻이다. 명령문 Get lost!는 꺼지라는 무례한 말이므로 주의한다.",
+     "ipa": "ɡɛt lɔst"
+    }
+   ]
+  },
+  {
    "id": "ib2-1",
    "grp": "B2 · 중상급",
    "title": "B2 · 구동사 (1)",
@@ -4349,6 +7241,3494 @@
      "u": "at the end of her rope",
      "nu": "오래 버티다 더는 견딜 힘이 없는 상태를 말하며, 스트레스나 인내심이 바닥났다는 뜻이다. 미국식 표현이고 영국식에서는 at the end of one's tether라고도 한다.",
      "ipa": "æt ðə ɛnd ʌv wʌnz roʊp"
+    }
+   ]
+  },
+  {
+   "id": "ib2c1-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 계획과 시작",
+   "words": [
+    {
+     "w": "roll out",
+     "r": "구동사",
+     "m": "새 제품·서비스를 도입하다",
+     "ex": [
+      "The company will roll out the new app next month.",
+      "회사는 다음 달에 새 앱을 선보일 거예요."
+     ],
+     "u": "roll out",
+     "nu": "제품·정책·서비스를 단계적으로 내놓을 때 쓴다. 목적어는 사물이며 launch보다 점진적으로 퍼뜨리는 느낌이 강하다.",
+     "ipa": "roʊl aʊt"
+    },
+    {
+     "w": "kick off",
+     "r": "구동사",
+     "m": "시작하다, 개시하다",
+     "ex": [
+      "We will kick off the project with a team meeting.",
+      "우리는 팀 회의로 프로젝트를 시작할 거예요."
+     ],
+     "u": "kick off",
+     "nu": "회의·행사·프로젝트의 공식 시작에 쓰는 구어체. 축구의 킥오프에서 나온 말이라 활기찬 느낌이 있다.",
+     "ipa": "kɪk ɔf"
+    },
+    {
+     "w": "map out",
+     "r": "구동사",
+     "m": "상세히 계획하다",
+     "ex": [
+      "She mapped out a clear plan for the next year.",
+      "그녀는 내년을 위한 분명한 계획을 짜 놓았어요."
+     ],
+     "u": "mapped out",
+     "nu": "일정·전략·경로를 큰 틀에서 구체적으로 그려 둔다는 뜻. plan보다 전체 윤곽을 잡는 느낌이 있다.",
+     "ipa": "mæp aʊt"
+    },
+    {
+     "w": "lay out",
+     "r": "구동사",
+     "m": "펼쳐 설명하다, 배치하다",
+     "ex": [
+      "The manager laid out the schedule for the whole team.",
+      "관리자가 팀 전체에 일정을 펼쳐 설명했어요."
+     ],
+     "u": "laid out",
+     "nu": "계획·규칙·조건을 순서대로 명확히 제시할 때 쓴다. 사물을 보기 좋게 배치한다는 뜻으로도 쓴다.",
+     "ipa": "leɪ aʊt"
+    },
+    {
+     "w": "draw up",
+     "r": "구동사",
+     "m": "문서·계획을 작성하다",
+     "ex": [
+      "The lawyer will draw up a contract by Friday.",
+      "변호사가 금요일까지 계약서를 작성할 거예요."
+     ],
+     "u": "draw up",
+     "nu": "계약서·계획서·목록 같은 공식 문서를 작성할 때 쓴다. write보다 격식 있고 업무 문맥에 어울린다.",
+     "ipa": "drɔ ʌp"
+    },
+    {
+     "w": "set about",
+     "r": "구동사",
+     "m": "착수하다, 시작하다",
+     "ex": [
+      "He set about fixing the broken printer right away.",
+      "그는 곧바로 고장 난 프린터를 고치기 시작했어요."
+     ],
+     "u": "set about",
+     "nu": "뒤에 -ing나 명사가 온다. 어려운 일을 의욕적으로 시작한다는 느낌이며 영국식 영어에서 더 흔하다.",
+     "ipa": "sɛt əˈbaʊt"
+    },
+    {
+     "w": "ramp up",
+     "r": "구동사",
+     "m": "늘리다, 강화하다",
+     "ex": [
+      "The factory will ramp up production before the holidays.",
+      "공장은 연휴 전에 생산을 늘릴 거예요."
+     ],
+     "u": "ramp up",
+     "nu": "생산·활동·속도를 점차 끌어올릴 때 쓰는 업무 표현. 목적어는 production, efforts 같은 명사다.",
+     "ipa": "ræmp ʌp"
+    },
+    {
+     "w": "scale up",
+     "r": "구동사",
+     "m": "규모를 키우다",
+     "ex": [
+      "The startup plans to scale up its operations next year.",
+      "그 스타트업은 내년에 사업 규모를 키울 계획이에요."
+     ],
+     "u": "scale up",
+     "nu": "사업·생산 규모를 키운다는 뜻의 업무 용어. 반대말은 scale down이며 growth 문맥에 잘 어울린다.",
+     "ipa": "skeɪl ʌp"
+    },
+    {
+     "w": "scale back",
+     "r": "구동사",
+     "m": "규모를 줄이다",
+     "ex": [
+      "The firm had to scale back its plans after losing money.",
+      "그 회사는 적자가 나서 계획을 축소해야 했어요."
+     ],
+     "u": "scale back",
+     "nu": "계획·활동을 비용이나 현실 때문에 줄일 때 쓴다. 취소가 아니라 축소라는 점이 cancel과 다르다.",
+     "ipa": "skeɪl bæk"
+    },
+    {
+     "w": "phase out",
+     "r": "구동사",
+     "m": "단계적으로 없애다",
+     "ex": [
+      "The city will phase out plastic bags over three years.",
+      "시는 3년에 걸쳐 비닐봉지를 단계적으로 없앨 거예요."
+     ],
+     "u": "phase out",
+     "nu": "제품·제도를 한꺼번에가 아니라 서서히 폐지한다는 뜻. 반대는 phase in(단계적 도입)이다.",
+     "ipa": "feɪz aʊt"
+    },
+    {
+     "w": "put forward",
+     "r": "구동사",
+     "m": "제안하다, 내놓다",
+     "ex": [
+      "She put forward a new idea at the meeting.",
+      "그녀는 회의에서 새로운 아이디어를 제안했어요."
+     ],
+     "u": "put forward",
+     "nu": "의견·계획·후보를 검토받도록 공식적으로 내놓는다는 뜻. suggest보다 격식 있고 서면에도 어울린다.",
+     "ipa": "pʊt ˈfɔrwɚd"
+    },
+    {
+     "w": "bring forward",
+     "r": "구동사",
+     "m": "앞당기다",
+     "ex": [
+      "They brought forward the launch date by two weeks.",
+      "그들은 출시일을 2주 앞당겼어요."
+     ],
+     "u": "brought forward",
+     "nu": "예정된 일정을 더 이른 시점으로 옮길 때 쓴다. 반대는 put back이나 postpone이며 영국식 영어에서 흔하다.",
+     "ipa": "brɪŋ ˈfɔrwɚd"
+    },
+    {
+     "w": "team up with",
+     "r": "구동사",
+     "m": "협력하다, 손잡다",
+     "ex": [
+      "Our company teamed up with a local school.",
+      "우리 회사는 지역 학교와 손잡았어요."
+     ],
+     "u": "teamed up with",
+     "nu": "특정 목적을 위해 다른 사람·조직과 힘을 합칠 때 쓴다. 뒤에 with가 붙고 일시적 협력의 느낌이 있다.",
+     "ipa": "tim ʌp wɪð"
+    },
+    {
+     "w": "hash out",
+     "r": "구동사",
+     "m": "논의 끝에 결론내다",
+     "ex": [
+      "The two teams hashed out a deal after a long talk.",
+      "두 팀은 긴 논의 끝에 합의를 이끌어 냈어요."
+     ],
+     "u": "hashed out",
+     "nu": "세부 사항을 길게 따져 가며 합의에 이른다는 구어체 표현. 격식 있는 글에서는 work out 쪽이 안전하다.",
+     "ipa": "hæʃ aʊt"
+    },
+    {
+     "w": "iron out",
+     "r": "구동사",
+     "m": "문제를 해결하다",
+     "ex": [
+      "We still need to iron out a few details.",
+      "우리는 아직 몇 가지 세부 사항을 정리해야 해요."
+     ],
+     "u": "iron out",
+     "nu": "작은 문제점·이견을 다듬어 없앤다는 뜻. 심각한 문제보다 사소한 걸림돌에 어울린다.",
+     "ipa": "ˈaɪɚn aʊt"
+    },
+    {
+     "w": "sign off on",
+     "r": "구동사",
+     "m": "최종 승인하다",
+     "ex": [
+      "The director must sign off on the budget first.",
+      "이사가 먼저 예산을 최종 승인해야 해요."
+     ],
+     "u": "sign off on",
+     "nu": "상사·담당자가 공식적으로 허가할 때 쓰는 업무 표현. approve와 비슷하지만 서명·결재의 뉘앙스가 있다.",
+     "ipa": "saɪn ɔf ɑn"
+    }
+   ]
+  },
+  {
+   "id": "ib2c1-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 진행과 협력",
+   "words": [
+    {
+     "w": "follow up on",
+     "r": "구동사",
+     "m": "후속 조치를 하다",
+     "ex": [
+      "I will follow up on your request tomorrow.",
+      "내일 요청하신 건에 대해 후속 조치를 할게요."
+     ],
+     "u": "follow up on",
+     "nu": "이미 오간 일을 확인하거나 이어서 처리한다는 뜻. 업무 메일에서 자주 쓰고 follow up with는 사람이 온다.",
+     "ipa": "ˈfɑloʊ ʌp ɑn"
+    },
+    {
+     "w": "follow through",
+     "r": "구동사",
+     "m": "끝까지 해내다",
+     "ex": [
+      "He never follows through on any of his promises.",
+      "그는 자기가 한 약속을 끝까지 지키는 법이 없어요."
+     ],
+     "u": "follows through",
+     "nu": "계획·약속을 말에서 그치지 않고 완수한다는 뜻. 주로 on과 함께 쓰고 부정문에서 비판할 때 많이 나온다.",
+     "ipa": "ˈfɑloʊ θru"
+    },
+    {
+     "w": "get down to",
+     "r": "구동사",
+     "m": "본격적으로 시작하다",
+     "ex": [
+      "Let's get down to business and review the report.",
+      "본론으로 들어가서 보고서를 검토해 봐요."
+     ],
+     "u": "get down to",
+     "nu": "잡담을 끝내고 실제 일에 집중한다는 뜻. 뒤에 business나 -ing가 오며 get down to work가 흔하다.",
+     "ipa": "ɡɛt daʊn tu"
+    },
+    {
+     "w": "buckle down",
+     "r": "구동사",
+     "m": "열심히 몰두하다",
+     "ex": [
+      "You need to buckle down if you want to finish on time.",
+      "제시간에 끝내려면 열심히 매달려야 해요."
+     ],
+     "u": "buckle down",
+     "nu": "미루던 일에 진지하게 집중하라는 구어체 표현. 주로 미국식이고 격려나 충고에 쓰인다.",
+     "ipa": "ˈbʌkəl daʊn"
+    },
+    {
+     "w": "get around to",
+     "r": "구동사",
+     "m": "시간을 내서 하게 되다",
+     "ex": [
+      "I finally got around to answering your email.",
+      "드디어 시간을 내서 당신 메일에 답장했어요."
+     ],
+     "u": "got around to",
+     "nu": "미루던 일을 마침내 하게 됐다는 뜻. 뒤에 -ing가 오며 never got around to는 끝내 못 했다는 말이다.",
+     "ipa": "ɡɛt ɚˈaʊnd tu"
+    },
+    {
+     "w": "run through",
+     "r": "구동사",
+     "m": "훑어보다, 연습하다",
+     "ex": [
+      "Let's run through the presentation one more time.",
+      "발표를 한 번 더 훑어 봐요."
+     ],
+     "u": "run through",
+     "nu": "발표·계획을 처음부터 끝까지 빠르게 점검하거나 연습한다는 뜻. 세부 검토인 go over보다 가벼운 느낌이다.",
+     "ipa": "rʌn θru"
+    },
+    {
+     "w": "look over",
+     "r": "구동사",
+     "m": "대충 훑어보다",
+     "ex": [
+      "Could you look over my report before I send it?",
+      "보내기 전에 제 보고서를 한번 봐 주실래요?"
+     ],
+     "u": "look over",
+     "nu": "문서를 빠르게 살펴 점검한다는 뜻. 부탁할 때 쓰며 꼼꼼한 정밀 검토인 go over보다 가볍다.",
+     "ipa": "lʊk ˈoʊvɚ"
+    },
+    {
+     "w": "drag on",
+     "r": "구동사",
+     "m": "질질 끌다",
+     "ex": [
+      "The meeting dragged on for almost three hours.",
+      "회의가 거의 세 시간이나 질질 끌었어요."
+     ],
+     "u": "dragged on",
+     "nu": "일·회의·분쟁이 지루하게 길어진다는 부정적인 표현. 주어는 사건이며 사람이 목적어로 오지 않는다.",
+     "ipa": "dræɡ ɑn"
+    },
+    {
+     "w": "hand over",
+     "r": "구동사",
+     "m": "넘겨주다, 인계하다",
+     "ex": [
+      "She handed over the project to her colleague.",
+      "그녀는 프로젝트를 동료에게 인계했어요."
+     ],
+     "u": "handed over",
+     "nu": "책임·권한·물건을 다른 사람에게 넘길 때 쓴다. 업무 인수인계에 자주 나오며 hand in은 제출이라 다르다.",
+     "ipa": "hænd ˈoʊvɚ"
+    },
+    {
+     "w": "chip in",
+     "r": "구동사",
+     "m": "돈·힘을 보태다",
+     "ex": [
+      "Everyone chipped in to buy a gift for her.",
+      "모두가 돈을 보태 그녀에게 줄 선물을 샀어요."
+     ],
+     "u": "chipped in",
+     "nu": "각자 조금씩 돈이나 노력을 보탤 때 쓰는 구어체. 대화에 끼어든다는 뜻도 있어 문맥으로 구분한다.",
+     "ipa": "tʃɪp ɪn"
+    },
+    {
+     "w": "pitch in",
+     "r": "구동사",
+     "m": "거들다, 힘을 보태다",
+     "ex": [
+      "When the deadline came, the whole team pitched in.",
+      "마감이 닥치자 팀 전체가 나서서 도왔어요."
+     ],
+     "u": "pitched in",
+     "nu": "자발적으로 일손을 거든다는 뜻의 구어체. 돈 문제에는 chip in이 더 흔하고 pitch in은 노동에 어울린다.",
+     "ipa": "pɪtʃ ɪn"
+    },
+    {
+     "w": "step up",
+     "r": "구동사",
+     "m": "나서다, 역할을 맡다",
+     "ex": [
+      "Someone has to step up and lead the team.",
+      "누군가는 나서서 팀을 이끌어야 해요."
+     ],
+     "u": "step up",
+     "nu": "책임을 떠맡거나 더 나은 수준으로 노력한다는 긍정적 표현. step up to the plate도 같은 맥락이다.",
+     "ipa": "stɛp ʌp"
+    }
+   ]
+  },
+  {
+   "id": "ib2c1-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 문제와 해결",
+   "words": [
+    {
+     "w": "fall through",
+     "r": "구동사",
+     "m": "무산되다",
+     "ex": [
+      "Our plans fell through at the last minute.",
+      "우리 계획은 마지막 순간에 무산됐어요."
+     ],
+     "u": "fell through",
+     "nu": "계획·거래가 이루어지지 못하고 끝났다는 뜻. 주어는 deal, plan 같은 사물이며 목적어를 취하지 않는다.",
+     "ipa": "fɔl θru"
+    },
+    {
+     "w": "pan out",
+     "r": "구동사",
+     "m": "결과가 되다, 잘 풀리다",
+     "ex": [
+      "I hope everything pans out the way we planned.",
+      "모든 일이 계획대로 잘 풀리면 좋겠어요."
+     ],
+     "u": "pans out",
+     "nu": "일이 결국 어떤 결과로 이어진다는 구어체. 보통 well이나 부정문과 함께 쓰며 기대한 대로 된다는 느낌이 있다.",
+     "ipa": "pæn aʊt"
+    },
+    {
+     "w": "muddle through",
+     "r": "구동사",
+     "m": "그럭저럭 헤쳐 나가다",
+     "ex": [
+      "We did not have a plan, so we just muddled through.",
+      "계획이 없어서 그냥 그럭저럭 헤쳐 나갔어요."
+     ],
+     "u": "muddled through",
+     "nu": "준비나 능력이 부족해도 어떻게든 해낸다는 뜻. 약간 자조적이고 영국식 영어에서 더 흔하다.",
+     "ipa": "ˈmʌdəl θru"
+    },
+    {
+     "w": "pull through",
+     "r": "구동사",
+     "m": "고비를 넘기다",
+     "ex": [
+      "The company managed to pull through the crisis.",
+      "그 회사는 위기를 간신히 넘겼어요."
+     ],
+     "u": "pull through",
+     "nu": "병·위기에서 회복하거나 살아남는다는 뜻. 목적어 없이 쓰거나 through 뒤에 위기를 붙인다.",
+     "ipa": "pʊl θru"
+    },
+    {
+     "w": "fall back on",
+     "r": "구동사",
+     "m": "의지하다",
+     "ex": [
+      "If the plan fails, we can fall back on our savings.",
+      "계획이 실패하면 저축에 의지할 수 있어요."
+     ],
+     "u": "fall back on",
+     "nu": "다른 방법이 안 될 때 대비책으로 삼는다는 뜻. 뒤에 오는 것은 저축·경험 같은 예비 수단이다.",
+     "ipa": "fɔl bæk ɑn"
+    },
+    {
+     "w": "weed out",
+     "r": "구동사",
+     "m": "걸러 내다",
+     "ex": [
+      "The test is designed to weed out weak candidates.",
+      "그 시험은 부족한 지원자를 걸러 내려는 거예요."
+     ],
+     "u": "weed out",
+     "nu": "쓸모없거나 부적합한 것을 골라 제거한다는 뜻. 잡초를 뽑는 이미지에서 나왔고 선별 과정에 쓴다.",
+     "ipa": "wid aʊt"
+    },
+    {
+     "w": "narrow down",
+     "r": "구동사",
+     "m": "범위를 좁히다",
+     "ex": [
+      "We narrowed down the list to three candidates.",
+      "우리는 후보를 세 명으로 좁혔어요."
+     ],
+     "u": "narrowed down",
+     "nu": "많은 선택지에서 소수로 줄여 나간다는 뜻. 보통 to와 함께 최종 개수를 말한다.",
+     "ipa": "ˈnɛroʊ daʊn"
+    },
+    {
+     "w": "zero in on",
+     "r": "구동사",
+     "m": "집중하다, 정확히 겨냥하다",
+     "ex": [
+      "The engineers zeroed in on the cause of the problem.",
+      "엔지니어들은 문제의 원인에 집중했어요."
+     ],
+     "u": "zeroed in on",
+     "nu": "여러 가능성 중에서 핵심 목표를 정확히 짚어 낸다는 뜻. 원인·핵심 같은 말과 잘 어울린다.",
+     "ipa": "ˈzɪroʊ ɪn ɑn"
+    },
+    {
+     "w": "patch up",
+     "r": "구동사",
+     "m": "임시로 고치다, 화해하다",
+     "ex": [
+      "They patched up the roof before the storm arrived.",
+      "그들은 폭풍이 오기 전에 지붕을 임시로 수리했어요."
+     ],
+     "u": "patched up",
+     "nu": "임시로 대충 고친다는 뜻이며 관계를 회복한다는 뜻으로도 쓴다. 근본 해결이 아니라는 느낌이 있다.",
+     "ipa": "pætʃ ʌp"
+    },
+    {
+     "w": "clear up",
+     "r": "구동사",
+     "m": "해결하다, 밝히다",
+     "ex": [
+      "Let me clear up the confusion about the schedule.",
+      "일정에 관한 혼란을 정리해 드릴게요."
+     ],
+     "u": "clear up",
+     "nu": "오해·의문을 풀어 분명히 한다는 뜻. 날씨가 개거나 병이 낫는다는 뜻으로도 쓴다.",
+     "ipa": "klɪr ʌp"
+    },
+    {
+     "w": "blow over",
+     "r": "구동사",
+     "m": "잠잠해지다",
+     "ex": [
+      "Don't worry, this argument will blow over soon.",
+      "걱정 마세요, 이 논쟁은 곧 잠잠해질 거예요."
+     ],
+     "u": "blow over",
+     "nu": "소동·논란이 시간이 지나 자연스럽게 가라앉는다는 뜻. 주어는 사건이며 해결 노력과는 무관하다.",
+     "ipa": "bloʊ ˈoʊvɚ"
+    },
+    {
+     "w": "boil down to",
+     "r": "구동사",
+     "m": "결국 ~로 귀결되다",
+     "ex": [
+      "It all boils down to one simple question.",
+      "결국 모든 게 하나의 간단한 질문으로 귀결돼요."
+     ],
+     "u": "boils down to",
+     "nu": "복잡한 문제의 핵심을 요약해 말할 때 쓴다. 주어는 it이나 issue이며 뒤에는 핵심 요소가 온다.",
+     "ipa": "bɔɪl daʊn tu"
+    },
+    {
+     "w": "back out",
+     "r": "구동사",
+     "m": "발을 빼다, 취소하다",
+     "ex": [
+      "He backed out of the deal at the last moment.",
+      "그는 마지막 순간에 거래에서 발을 뺐어요."
+     ],
+     "u": "backed out",
+     "nu": "약속·계약에서 빠진다는 뜻으로 보통 of와 함께 쓴다. 신뢰를 깬다는 부정적인 느낌이 있다.",
+     "ipa": "bæk aʊt"
+    },
+    {
+     "w": "opt out",
+     "r": "구동사",
+     "m": "빠지기로 하다",
+     "ex": [
+      "Employees can opt out of the pension plan.",
+      "직원들은 연금 제도에서 빠지기로 선택할 수 있어요."
+     ],
+     "u": "opt out",
+     "nu": "제도·활동에서 빠지기로 선택한다는 뜻으로 of와 함께 쓴다. 반대말은 opt in이다.",
+     "ipa": "ɑpt aʊt"
+    },
+    {
+     "w": "clamp down on",
+     "r": "구동사",
+     "m": "단속하다",
+     "ex": [
+      "The government plans to clamp down on illegal parking.",
+      "정부는 불법 주차를 단속할 계획이에요."
+     ],
+     "u": "clamp down on",
+     "nu": "불법·문제 행위를 엄하게 단속한다는 뜻. crack down on과 거의 같으며 뉴스에서 자주 쓴다.",
+     "ipa": "klæmp daʊn ɑn"
+    },
+    {
+     "w": "mess up",
+     "r": "구동사",
+     "m": "망치다",
+     "ex": [
+      "I messed up the schedule and missed the meeting.",
+      "제가 일정을 엉망으로 만들어서 회의를 놓쳤어요."
+     ],
+     "u": "messed up",
+     "nu": "일을 망치거나 실수한다는 구어체. 격식 있는 글에서는 make a mistake나 ruin이 더 적절하다.",
+     "ipa": "mɛs ʌp"
+    }
+   ]
+  },
+  {
+   "id": "ib2c1-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 변화와 결과",
+   "words": [
+    {
+     "w": "wrap up",
+     "r": "구동사",
+     "m": "마무리하다",
+     "ex": [
+      "Let's wrap up the meeting and go home.",
+      "회의를 마무리하고 집에 가요."
+     ],
+     "u": "wrap up",
+     "nu": "회의·일을 끝맺는다는 뜻의 일상 업무 표현. finish보다 정리하며 끝낸다는 느낌이다.",
+     "ipa": "ræp ʌp"
+    },
+    {
+     "w": "bounce back",
+     "r": "구동사",
+     "m": "회복하다",
+     "ex": [
+      "The economy bounced back much faster than experts expected.",
+      "경제는 예상보다 빠르게 회복했어요."
+     ],
+     "u": "bounced back",
+     "nu": "실패나 침체에서 빠르게 되살아난다는 긍정적 표현. 주로 경제·팀·사람이 주어다.",
+     "ipa": "baʊns bæk"
+    },
+    {
+     "w": "shake up",
+     "r": "구동사",
+     "m": "대대적으로 개편하다",
+     "ex": [
+      "The CEO plans to shake up the sales department.",
+      "대표는 영업부를 대대적으로 개편할 계획이에요."
+     ],
+     "u": "shake up",
+     "nu": "조직·방식을 크게 흔들어 바꾼다는 뜻. 명사 shake-up은 대규모 인사나 개편을 가리킨다.",
+     "ipa": "ʃeɪk ʌp"
+    },
+    {
+     "w": "branch out",
+     "r": "구동사",
+     "m": "사업·활동을 넓히다",
+     "ex": [
+      "The small bakery branched out into selling coffee too.",
+      "그 빵집은 커피 판매로 영역을 넓혔어요."
+     ],
+     "u": "branched out",
+     "nu": "기존 분야 밖으로 새 영역에 진출한다는 뜻. 주로 into나 to와 쓰고 긍정적 도전의 느낌이다.",
+     "ipa": "bræntʃ aʊt"
+    },
+    {
+     "w": "cut back on",
+     "r": "구동사",
+     "m": "줄이다",
+     "ex": [
+      "We need to cut back on spending this year.",
+      "우리는 올해 지출을 줄여야 해요."
+     ],
+     "u": "cut back on",
+     "nu": "비용·소비를 줄일 때 쓴다. cut down on과 비슷하지만 예산 문맥에서 더 흔하다.",
+     "ipa": "kʌt bæk ɑn"
+    },
+    {
+     "w": "bring about",
+     "r": "구동사",
+     "m": "초래하다, 일으키다",
+     "ex": [
+      "The new law brought about major changes in schools.",
+      "그 새 법은 학교에 큰 변화를 가져왔어요."
+     ],
+     "u": "brought about",
+     "nu": "변화나 결과를 일으킨다는 격식 있는 표현. 목적어에 change, improvement 같은 말이 잘 온다.",
+     "ipa": "brɪŋ əˈbaʊt"
+    },
+    {
+     "w": "add up",
+     "r": "구동사",
+     "m": "앞뒤가 맞다, 합산되다",
+     "ex": [
+      "His story just doesn't add up at all.",
+      "그의 이야기는 앞뒤가 도무지 안 맞아요."
+     ],
+     "u": "add up",
+     "nu": "부정문에서 설명이 논리적으로 맞지 않는다는 뜻으로 자주 쓴다. 숫자를 합한다는 본뜻도 있다.",
+     "ipa": "æd ʌp"
+    },
+    {
+     "w": "build up",
+     "r": "구동사",
+     "m": "쌓다, 키우다",
+     "ex": [
+      "It takes years to build up a strong reputation.",
+      "좋은 평판을 쌓는 데는 몇 년이 걸려요."
+     ],
+     "u": "build up",
+     "nu": "평판·경험·재고 등을 점차 쌓아 올린다는 뜻. 자동사로 쓰면 쌓여 간다는 의미다.",
+     "ipa": "bɪld ʌp"
+    },
+    {
+     "w": "bottom out",
+     "r": "구동사",
+     "m": "바닥을 치다",
+     "ex": [
+      "Experts say the housing market has finally bottomed out.",
+      "전문가들은 주택 시장이 마침내 바닥을 쳤다고 말해요."
+     ],
+     "u": "bottomed out",
+     "nu": "하락이 멈추고 최저점에 이르렀다는 뜻. 뒤이어 회복이 시작된다는 암시가 있으며 경제·시장 기사에 흔하다.",
+     "ipa": "ˈbɑtəm aʊt"
+    },
+    {
+     "w": "burn out",
+     "r": "구동사",
+     "m": "번아웃되다",
+     "ex": [
+      "Many nurses burn out after years of night shifts.",
+      "많은 간호사가 수년간의 야간 근무 뒤에 번아웃을 겪어요."
+     ],
+     "u": "burn out",
+     "nu": "과로로 의욕과 체력이 바닥난다는 뜻. 명사 burnout은 직무 탈진을 가리키는 흔한 말이다.",
+     "ipa": "bɝn aʊt"
+    },
+    {
+     "w": "drop out",
+     "r": "구동사",
+     "m": "중도에 그만두다",
+     "ex": [
+      "He dropped out of the project after two weeks.",
+      "그는 2주 만에 프로젝트에서 중도 하차했어요."
+     ],
+     "u": "dropped out",
+     "nu": "과정·활동에서 끝까지 하지 않고 빠진다는 뜻. 학교에서는 자퇴를 의미하며 of와 함께 쓴다.",
+     "ipa": "drɑp aʊt"
+    },
+    {
+     "w": "live up to",
+     "r": "구동사",
+     "m": "기대에 부응하다",
+     "ex": [
+      "The new software did not live up to our expectations.",
+      "새 소프트웨어는 우리 기대에 못 미쳤어요."
+     ],
+     "u": "live up to",
+     "nu": "기대·평판에 걸맞게 해낸다는 뜻. 주로 expectations, reputation과 쓰며 부정문이 많다.",
+     "ipa": "laɪv ʌp tu"
+    },
+    {
+     "w": "switch over",
+     "r": "구동사",
+     "m": "전환하다",
+     "ex": [
+      "The office will switch over to a new system on Monday.",
+      "사무실은 월요일에 새 시스템으로 전환할 거예요."
+     ],
+     "u": "switch over",
+     "nu": "방식·제품·시스템을 다른 것으로 바꾼다는 뜻으로 to와 함께 쓴다. change보다 완전한 전환이라는 느낌이다.",
+     "ipa": "swɪtʃ ˈoʊvɚ"
+    }
+   ]
+  },
+  {
+   "id": "ib2c2-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 설득과 양보",
+   "words": [
+    {
+     "w": "talk around",
+     "r": "구동사",
+     "m": "설득해서 마음을 돌리다",
+     "ex": [
+      "He finally talked his parents around to the idea.",
+      "그는 마침내 부모님을 설득해서 그 생각에 동의하게 했어요."
+     ],
+     "u": "talked his parents around",
+     "nu": "주로 영국식 표현이고 talk round 로도 쓴다. 반대하던 사람을 말로 구슬려 입장을 바꾸게 한다는 뜻이다.",
+     "ipa": "tɔk ɚˈaʊnd"
+    },
+    {
+     "w": "win over",
+     "r": "구동사",
+     "m": "~을 자기편으로 만들다",
+     "ex": [
+      "Her honesty won over most of the skeptical voters.",
+      "그녀의 솔직함이 회의적이던 유권자 대부분을 자기편으로 만들었어요."
+     ],
+     "u": "won over",
+     "nu": "적대적이거나 회의적이던 사람의 마음을 얻는 것. 대명사는 win him over 처럼 사이에 들어간다.",
+     "ipa": "wɪn ˈoʊvɚ"
+    },
+    {
+     "w": "bring around",
+     "r": "구동사",
+     "m": "~의 생각을 바꾸게 하다",
+     "ex": [
+      "It took weeks to bring the manager around to our plan.",
+      "매니저가 우리 계획에 동의하게 만드는 데 몇 주가 걸렸어요."
+     ],
+     "u": "bring the manager around",
+     "nu": "주로 미국식이고 영국에서는 bring round 도 쓴다. 의식을 되찾게 하다는 뜻도 있어 문맥으로 구분한다.",
+     "ipa": "brɪŋ ɚˈaʊnd"
+    },
+    {
+     "w": "come around to",
+     "r": "구동사",
+     "m": "결국 ~에 동의하게 되다",
+     "ex": [
+      "My dad eventually came around to the idea of moving.",
+      "아빠도 결국 이사하자는 생각에 동의하게 되셨어요."
+     ],
+     "u": "came around to",
+     "nu": "처음엔 반대하다가 시간이 지나 받아들이는 변화를 말한다. 뒤에 생각, 입장 같은 명사나 -ing 가 온다.",
+     "ipa": "kʌm ɚˈaʊnd tu"
+    },
+    {
+     "w": "back off",
+     "r": "구동사",
+     "m": "물러나다, 간섭을 멈추다",
+     "ex": [
+      "Please back off and give me some space.",
+      "제발 좀 물러나서 저한테 공간을 주세요."
+     ],
+     "u": "back off",
+     "nu": "명령형으로 쓰면 그만 건드리라는 다소 거친 경고가 된다. 압박이나 참견을 그만두라는 뜻이다.",
+     "ipa": "bæk ɔf"
+    },
+    {
+     "w": "push back",
+     "r": "구동사",
+     "m": "반발하다, 맞서다",
+     "ex": [
+      "Employees pushed back against the new schedule.",
+      "직원들이 새 근무 일정에 반발했어요."
+     ],
+     "u": "pushed back",
+     "nu": "직장에서 제안·정책에 공개적으로 이의를 제기할 때 많이 쓴다. 일정을 뒤로 미루다는 뜻도 있다.",
+     "ipa": "pʊʃ bæk"
+    },
+    {
+     "w": "hold out for",
+     "r": "구동사",
+     "m": "~을 끈질기게 요구하다",
+     "ex": [
+      "The union is holding out for a better offer.",
+      "노조는 더 나은 제안을 얻어낼 때까지 버티고 있어요."
+     ],
+     "u": "holding out for",
+     "nu": "타협하지 않고 더 좋은 조건을 기다리며 버티는 것. 협상·임금 문맥에서 자주 보인다.",
+     "ipa": "hoʊld aʊt fɔr"
+    },
+    {
+     "w": "speak out",
+     "r": "구동사",
+     "m": "공개적으로 의견을 말하다",
+     "ex": [
+      "Several students spoke out against the new rule.",
+      "몇몇 학생이 새 규칙에 반대한다고 공개적으로 말했어요."
+     ],
+     "u": "spoke out",
+     "nu": "용기를 내어 공개적으로 입장을 밝힌다는 뜻이고 against, about 와 자주 쓴다. speak up 보다 공적 성격이 강하다.",
+     "ipa": "spik aʊt"
+    },
+    {
+     "w": "see through",
+     "r": "구동사",
+     "m": "속셈을 꿰뚫어 보다",
+     "ex": [
+      "I could see through his excuse right away.",
+      "저는 그의 변명을 바로 꿰뚫어 볼 수 있었어요."
+     ],
+     "u": "see through",
+     "nu": "거짓이나 가식을 알아챈다는 뜻이고 목적어는 사람이나 속임수다. 일을 끝까지 해내다 뜻은 see it through 로 쓴다.",
+     "ipa": "si θru"
+    }
+   ]
+  },
+  {
+   "id": "ib2c2-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 지지와 신뢰, 관계 맺기",
+   "words": [
+    {
+     "w": "stand by",
+     "r": "구동사",
+     "m": "~을 변함없이 지지하다",
+     "ex": [
+      "She stood by her friend through the whole scandal.",
+      "그녀는 스캔들 내내 친구 곁을 지켰어요."
+     ],
+     "u": "stood by",
+     "nu": "어려운 때에도 곁을 떠나지 않는 충성스러운 지지. 가만히 지켜보기만 하다는 뜻도 있어 문맥이 중요하다.",
+     "ipa": "stænd baɪ"
+    },
+    {
+     "w": "side with",
+     "r": "구동사",
+     "m": "~의 편을 들다",
+     "ex": [
+      "My mother always sides with my little brother.",
+      "어머니는 항상 남동생 편을 드세요."
+     ],
+     "u": "sides with",
+     "nu": "분쟁에서 한쪽 편을 든다는 뜻. 공정하지 못하다는 불만이 담기기 쉽고 상대는 against 로 나타낸다.",
+     "ipa": "saɪd wɪð"
+    },
+    {
+     "w": "stand up to",
+     "r": "구동사",
+     "m": "~에 맞서다",
+     "ex": [
+      "It takes courage to stand up to a bully.",
+      "괴롭히는 사람에게 맞서려면 용기가 필요해요."
+     ],
+     "u": "stand up to",
+     "nu": "힘이나 권위가 센 상대에게 굴하지 않는다는 뜻. 물건에 쓰면 열이나 압력을 견디다가 된다.",
+     "ipa": "stænd ʌp tu"
+    },
+    {
+     "w": "confide in",
+     "r": "구동사",
+     "m": "~에게 속마음을 털어놓다",
+     "ex": [
+      "She confided in her sister about the divorce.",
+      "그녀는 이혼 문제를 언니에게 털어놓았어요."
+     ],
+     "u": "confided in",
+     "nu": "비밀을 믿고 말하는 것이라 tell 보다 신뢰 관계를 강조한다. 말하는 내용은 about 으로 잇는다.",
+     "ipa": "kənˈfaɪd ɪn"
+    },
+    {
+     "w": "click with",
+     "r": "구동사",
+     "m": "~와 죽이 맞다",
+     "ex": [
+      "I clicked with my new roommate right away.",
+      "저는 새 룸메이트와 바로 죽이 맞았어요."
+     ],
+     "u": "clicked with",
+     "nu": "성격이 잘 맞아 자연스럽게 통하는 구어체. hit it off 와 비슷하지만 이쪽은 궁합이 좋다는 느낌이 더 강하다.",
+     "ipa": "klɪk wɪð"
+    },
+    {
+     "w": "warm up to",
+     "r": "구동사",
+     "m": "~에게 점점 호감을 갖게 되다",
+     "ex": [
+      "The cat slowly warmed up to the new owner.",
+      "고양이는 새 주인에게 서서히 마음을 열었어요."
+     ],
+     "u": "warmed up to",
+     "nu": "처음엔 경계하다 차츰 좋아지는 변화를 말한다. 사람뿐 아니라 아이디어나 동물에도 쓴다.",
+     "ipa": "wɔrm ʌp tu"
+    },
+    {
+     "w": "take to",
+     "r": "구동사",
+     "m": "~가 마음에 들다, 정이 붙다",
+     "ex": [
+      "The children took to their new teacher quickly.",
+      "아이들은 새 선생님을 금방 따랐어요."
+     ],
+     "u": "took to",
+     "nu": "사람이나 활동을 별 노력 없이 좋아하게 된다는 뜻. 뒤에 명사나 -ing 가 오고 습관이 되다 뜻도 있다.",
+     "ipa": "teɪk tu"
+    },
+    {
+     "w": "bond with",
+     "r": "구동사",
+     "m": "~와 유대감을 쌓다",
+     "ex": [
+      "New parents need time to bond with their baby.",
+      "초보 부모에게는 아기와 유대감을 쌓을 시간이 필요해요."
+     ],
+     "u": "bond with",
+     "nu": "정서적으로 가까워지는 과정. 시간을 함께 보내며 생기는 친밀함을 강조하고 한국어 정이 든다에 가깝다.",
+     "ipa": "bɑnd wɪð"
+    },
+    {
+     "w": "look out for",
+     "r": "구동사",
+     "m": "~을 챙기다, 돌보다",
+     "ex": [
+      "Older students look out for the younger ones here.",
+      "여기서는 선배들이 후배들을 챙겨 줘요."
+     ],
+     "u": "look out for",
+     "nu": "상대에게 이롭도록 살펴 주는 것. 명령형 Look out! 은 조심하라는 경고이고, look out for 는 주의해서 찾다 뜻도 된다.",
+     "ipa": "lʊk aʊt fɔr"
+    },
+    {
+     "w": "think highly of",
+     "r": "고정 표현",
+     "m": "~을 높이 평가하다",
+     "ex": [
+      "Everyone thinks highly of our new director.",
+      "모두가 새 이사님을 높이 평가해요."
+     ],
+     "u": "thinks highly of",
+     "nu": "사람의 능력이나 인품을 좋게 본다는 뜻. 반대는 think poorly of 이고, think much of 는 주로 부정문에서 쓴다.",
+     "ipa": "θɪŋk ˈhaɪli ʌv"
+    }
+   ]
+  },
+  {
+   "id": "ib2c2-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 갈등과 관계의 변화",
+   "words": [
+    {
+     "w": "drift apart",
+     "r": "구동사",
+     "m": "서서히 멀어지다",
+     "ex": [
+      "We drifted apart after I moved abroad.",
+      "제가 해외로 이사한 뒤로 우리는 서서히 멀어졌어요."
+     ],
+     "u": "drifted apart",
+     "nu": "싸움 없이 자연스럽게 연락이 줄며 소원해진다는 뜻. 갈등이 원인인 fall out 과 대비된다.",
+     "ipa": "drɪft əˈpɑrt"
+    },
+    {
+     "w": "grow apart",
+     "r": "구동사",
+     "m": "점점 서로 멀어지다",
+     "ex": [
+      "Many couples grow apart as their interests change.",
+      "많은 부부가 관심사가 달라지며 점점 멀어져요."
+     ],
+     "u": "grow apart",
+     "nu": "성장하며 취향·가치관이 달라져 사이가 벌어진다는 뜻. drift apart 보다 변화 때문이라는 느낌이 있다.",
+     "ipa": "ɡroʊ əˈpɑrt"
+    },
+    {
+     "w": "walk out on",
+     "r": "구동사",
+     "m": "~을 버리고 떠나다",
+     "ex": [
+      "He walked out on his family without a word.",
+      "그는 말 한마디 없이 가족을 버리고 떠났어요."
+     ],
+     "u": "walked out on",
+     "nu": "책임져야 할 사람을 냉정하게 저버린다는 비난조 표현. 단순히 자리를 뜨는 walk out 과 다르다.",
+     "ipa": "wɔk aʊt ɑn"
+    },
+    {
+     "w": "cut off",
+     "r": "구동사",
+     "m": "~와 관계를 끊다",
+     "ex": [
+      "She cut off all contact with her old friends.",
+      "그녀는 옛 친구들과 모든 연락을 끊었어요."
+     ],
+     "u": "cut off",
+     "nu": "관계나 연락, 공급을 단절한다는 뜻. 수동형 feel cut off 는 고립감을 나타내고 말을 끊다 뜻도 있다.",
+     "ipa": "kʌt ɔf"
+    },
+    {
+     "w": "shut out",
+     "r": "구동사",
+     "m": "~을 배제하다, 차단하다",
+     "ex": [
+      "He shut out everyone after his wife died.",
+      "그는 아내가 죽은 뒤 모두를 마음 밖으로 밀어냈어요."
+     ],
+     "u": "shut out",
+     "nu": "사람이나 감정을 받아들이지 않고 막는다는 뜻. 소음이나 빛을 막다 의미로도 쓴다.",
+     "ipa": "ʃʌt aʊt"
+    },
+    {
+     "w": "leave out",
+     "r": "구동사",
+     "m": "~을 제외하다, 따돌리다",
+     "ex": [
+      "The other girls always leave her out of their games.",
+      "다른 아이들은 늘 그녀를 놀이에서 빼놓아요."
+     ],
+     "u": "leave her out",
+     "nu": "목록이나 모임에서 일부러 혹은 무심코 빼는 것. 사람에게 쓰면 소외시킨다는 서운함이 담긴다.",
+     "ipa": "liv aʊt"
+    },
+    {
+     "w": "freeze out",
+     "r": "구동사",
+     "m": "~을 따돌리다",
+     "ex": [
+      "The new employee felt frozen out by his colleagues.",
+      "새 직원은 동료들에게 따돌림받는다고 느꼈어요."
+     ],
+     "u": "frozen out",
+     "nu": "냉랭한 태도로 조직에서 밀어내는 것. 수동형으로 자주 쓰고 경쟁자를 배제하다 뜻도 있다.",
+     "ipa": "friz aʊt"
+    },
+    {
+     "w": "snap at",
+     "r": "구동사",
+     "m": "~에게 짜증 내며 쏘아붙이다",
+     "ex": [
+      "I'm sorry I snapped at you this morning.",
+      "오늘 아침에 짜증 내서 미안해요."
+     ],
+     "u": "snapped at",
+     "nu": "피곤하거나 예민해서 갑자기 날카롭게 말하는 것. 길게 화내기보다 순간적으로 쏘아붙이는 느낌이다.",
+     "ipa": "snæp æt"
+    },
+    {
+     "w": "lash out at",
+     "r": "구동사",
+     "m": "~에게 격하게 화풀이하다",
+     "ex": [
+      "He lashed out at reporters after the loss.",
+      "그는 패배 후 기자들에게 격하게 화를 냈어요."
+     ],
+     "u": "lashed out at",
+     "nu": "말이나 행동으로 거칠게 공격한다는 뜻. 감정이 폭발한 느낌이고 비판할 때도 쓰인다.",
+     "ipa": "læʃ aʊt æt"
+    },
+    {
+     "w": "take out on",
+     "r": "구동사",
+     "m": "~에게 분풀이하다",
+     "ex": [
+      "Don't take your stress out on the kids.",
+      "스트레스를 아이들에게 풀지 마세요."
+     ],
+     "u": "take your stress out on",
+     "nu": "take it out on someone 형태로 쓴다. 상관없는 사람에게 화풀이하는 부당함을 비난하는 느낌이 있다.",
+     "ipa": "teɪk aʊt ɑn"
+    },
+    {
+     "w": "blow up at",
+     "r": "구동사",
+     "m": "~에게 폭발하듯 화내다",
+     "ex": [
+      "My boss blew up at me over a small mistake.",
+      "상사가 작은 실수 하나로 저에게 버럭 화를 냈어요."
+     ],
+     "u": "blew up at",
+     "nu": "참았던 분노를 갑자기 터뜨리는 구어. snap at 보다 훨씬 크게 화낸다는 느낌이다.",
+     "ipa": "bloʊ ʌp æt"
+    }
+   ]
+  },
+  {
+   "id": "ib2c2-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 구동사 — 태도와 감정의 표현",
+   "words": [
+    {
+     "w": "talk down to",
+     "r": "구동사",
+     "m": "~를 깔보듯 말하다",
+     "ex": [
+      "I hate it when people talk down to me.",
+      "사람들이 저를 얕잡아 보듯 말하면 정말 싫어요."
+     ],
+     "u": "talk down to",
+     "nu": "상대를 아이처럼 취급하는 불쾌한 말투를 가리킨다. 한국어 반말하다와 다르니 주의한다.",
+     "ipa": "tɔk daʊn tu"
+    },
+    {
+     "w": "fob off",
+     "r": "구동사",
+     "m": "~을 둘러대어 따돌리다",
+     "ex": [
+      "The company fobbed me off with vague promises.",
+      "회사는 모호한 약속으로 저를 얼버무려 따돌렸어요."
+     ],
+     "u": "fobbed me off",
+     "nu": "성의 없는 변명이나 싸구려로 상대를 속여 넘기는 것. 주로 영국식이고 with 로 수단을 잇는다.",
+     "ipa": "fɔb ɔf"
+    },
+    {
+     "w": "get back at",
+     "r": "구동사",
+     "m": "~에게 앙갚음하다",
+     "ex": [
+      "She wanted to get back at him for lying.",
+      "그녀는 거짓말에 대해 그에게 앙갚음하고 싶었어요."
+     ],
+     "u": "get back at",
+     "nu": "당한 일을 되갚아 주려는 복수심이 담긴 구어이다. 이유는 for 로 잇는다.",
+     "ipa": "ɡɛt bæk æt"
+    },
+    {
+     "w": "get even with",
+     "r": "구동사",
+     "m": "~에게 되갚아 주다",
+     "ex": [
+      "I'll get even with him one day.",
+      "언젠가 그에게 되갚아 줄 거예요."
+     ],
+     "u": "get even with",
+     "nu": "빚이나 피해를 똑같이 갚아 비긴다는 뜻. get back at 보다 공평하게 맞받는다는 느낌이다.",
+     "ipa": "ɡɛt ˈivɪn wɪð"
+    },
+    {
+     "w": "cool off",
+     "r": "구동사",
+     "m": "화를 가라앉히다",
+     "ex": [
+      "Give him some time to cool off first.",
+      "먼저 그가 화를 가라앉힐 시간을 좀 주세요."
+     ],
+     "u": "cool off",
+     "nu": "흥분이나 분노가 식는다는 뜻. 날씨가 선선해지다나 몸의 열을 식히다 의미도 있다.",
+     "ipa": "kul ɔf"
+    },
+    {
+     "w": "simmer down",
+     "r": "구동사",
+     "m": "진정하다",
+     "ex": [
+      "Everyone, simmer down and let's talk calmly.",
+      "여러분, 진정하고 차분히 이야기해 봐요."
+     ],
+     "u": "simmer down",
+     "nu": "끓던 것이 잦아들듯 흥분이 가라앉는다는 구어. 명령형으로 쓰면 다소 직설적이다.",
+     "ipa": "ˈsɪmɚ daʊn"
+    },
+    {
+     "w": "flare up",
+     "r": "구동사",
+     "m": "갑자기 격해지다",
+     "ex": [
+      "Tempers flared up during the long meeting.",
+      "긴 회의 도중에 사람들의 감정이 갑자기 격해졌어요."
+     ],
+     "u": "flared up",
+     "nu": "분쟁이나 감정, 병이 갑자기 다시 거세지는 것. 명사 flare-up 은 재발이나 충돌을 뜻한다.",
+     "ipa": "flɛr ʌp"
+    },
+    {
+     "w": "rub off on",
+     "r": "구동사",
+     "m": "~에게 영향을 미치다",
+     "ex": [
+      "His positive attitude rubbed off on the whole team.",
+      "그의 긍정적인 태도가 팀 전체에 옮아갔어요."
+     ],
+     "u": "rubbed off on",
+     "nu": "태도나 습관이 곁에 있는 사람에게 자연스레 전해지는 것. 좋은 영향에 자주 쓰지만 나쁜 것에도 쓴다.",
+     "ipa": "rʌb ɔf ɑn"
+    },
+    {
+     "w": "hold against",
+     "r": "구동사",
+     "m": "~을 이유로 나쁘게 보다",
+     "ex": [
+      "I won't hold your mistake against you.",
+      "당신의 실수를 두고 나쁘게 생각하지 않을게요."
+     ],
+     "u": "hold your mistake against you",
+     "nu": "hold something against someone 형태로 과거 잘못을 마음에 담아 둔다는 뜻이다. 부정문과 자주 쓴다.",
+     "ipa": "hoʊld əˈɡɛnst"
+    },
+    {
+     "w": "turn against",
+     "r": "구동사",
+     "m": "~에게 등을 돌리다",
+     "ex": [
+      "His own friends turned against him after the scandal.",
+      "스캔들 뒤에 그의 친구들마저 그에게 등을 돌렸어요."
+     ],
+     "u": "turned against",
+     "nu": "지지하던 사람이 적대적으로 바뀐다는 뜻. 배신당한 느낌이 담기며 turn on 보다 변심에 초점을 둔다.",
+     "ipa": "tɝn əˈɡɛnst"
+    },
+    {
+     "w": "talk back",
+     "r": "구동사",
+     "m": "말대꾸하다",
+     "ex": [
+      "Don't talk back to your parents like that.",
+      "부모님께 그렇게 말대꾸하지 마라."
+     ],
+     "u": "talk back",
+     "nu": "윗사람의 말에 무례하게 반박하는 것. 한국어 말대꾸처럼 부정적이며 주로 아이에게 쓴다.",
+     "ipa": "tɔk bæk"
+    },
+    {
+     "w": "butt in",
+     "r": "구동사",
+     "m": "끼어들다, 참견하다",
+     "ex": [
+      "Sorry to butt in, but I have a question.",
+      "끼어들어 죄송하지만 질문이 있어요."
+     ],
+     "u": "butt in",
+     "nu": "남의 대화에 무례하게 끼어드는 구어. 예의상 Sorry to butt in 하고 먼저 사과하는 표현으로 자주 쓴다.",
+     "ipa": "bʌt ɪn"
+    },
+    {
+     "w": "look past",
+     "r": "구동사",
+     "m": "~을 넘어 보다",
+     "ex": [
+      "Try to look past his rough manners.",
+      "그의 거친 태도 너머를 보려고 해 보세요."
+     ],
+     "u": "look past",
+     "nu": "결점이나 겉모습을 넘어서 본질을 보려는 것. 결점을 눈감아 준다는 뜻도 있다.",
+     "ipa": "lʊk pæst"
+    }
+   ]
+  },
+  {
+   "id": "ib2c3-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 비즈니스와 업무",
+   "words": [
+    {
+     "w": "get down to business",
+     "r": "관용구",
+     "m": "본론에 들어가다",
+     "ex": [
+      "Let's get down to business and review the budget.",
+      "본론으로 들어가서 예산을 검토해요."
+     ],
+     "u": "get down to business",
+     "nu": "회의에서 잡담을 끝내고 본격적으로 시작할 때 쓰는 구어체 관용구. 직장에서 매우 흔하며 격식 있는 자리에서도 무난하다.",
+     "ipa": "ɡɛt daʊn tu ˈbɪznəs"
+    },
+    {
+     "w": "in the loop",
+     "r": "관용구",
+     "m": "정보를 공유받는",
+     "ex": [
+      "Please keep me in the loop on the project.",
+      "그 프로젝트에 대해 계속 알려 주세요."
+     ],
+     "u": "in the loop",
+     "nu": "관련 정보를 계속 전달받는 상태. keep 이나 put 과 함께 쓰며 반대는 out of the loop 로 소외된 느낌이 있다.",
+     "ipa": "ɪn ðə lup"
+    },
+    {
+     "w": "back to square one",
+     "r": "관용구",
+     "m": "원점으로 돌아가다",
+     "ex": [
+      "The client rejected the plan, so we are back to square one.",
+      "고객이 계획을 거절해서 우리는 원점으로 돌아왔어요."
+     ],
+     "u": "back to square one",
+     "nu": "노력이 무산되어 처음부터 다시 해야 하는 상황에 쓴다. 아쉬움과 좌절의 느낌이 있으며 be, go, return 등과 함께 쓴다.",
+     "ipa": "bæk tu skwɛr wʌn"
+    },
+    {
+     "w": "raise capital",
+     "r": "고정 표현",
+     "m": "자금을 조달하다",
+     "ex": [
+      "The startup raised capital from two investors.",
+      "그 신생 회사는 투자자 두 명에게서 자금을 조달했어요."
+     ],
+     "u": "raised capital",
+     "nu": "투자나 대출로 사업 자금을 모은다는 뜻. 격식 있는 비즈니스 표현이며 raise money 보다 전문적이다.",
+     "ipa": "reɪz ˈkæpətəl"
+    },
+    {
+     "w": "win-win situation",
+     "r": "고정 표현",
+     "m": "모두에게 이득인 상황",
+     "ex": [
+      "The deal is a win-win situation for both companies.",
+      "그 거래는 두 회사 모두에게 이득이에요."
+     ],
+     "u": "win-win situation",
+     "nu": "협상이나 거래에서 양쪽이 모두 얻는 결과를 말한다. 보통 a 와 함께 쓰고 win-win deal, win-win solution 도 흔하다.",
+     "ipa": "wɪn wɪn ˌsɪtʃuˈeɪʃən"
+    },
+    {
+     "w": "bottom line",
+     "r": "관용구",
+     "m": "핵심, 결론",
+     "ex": [
+      "The bottom line is that we need more customers.",
+      "핵심은 고객이 더 필요하다는 거예요."
+     ],
+     "u": "bottom line",
+     "nu": "원래 손익계산서의 맨 아랫줄에서 온 말로 가장 중요한 결론을 가리킨다. 보통 the 와 함께 쓰고 회의 마무리에 자주 나온다.",
+     "ipa": "ˈbɑtəm laɪn"
+    },
+    {
+     "w": "in the pipeline",
+     "r": "관용구",
+     "m": "준비 중인, 진행 중인",
+     "ex": [
+      "Several new products are in the pipeline for next year.",
+      "내년에 나올 신제품 여러 개가 준비 중이에요."
+     ],
+     "u": "in the pipeline",
+     "nu": "곧 나올 제품이나 계획이 이미 진행되고 있다는 뜻. 아직 확정 발표 전인 상황에 어울리는 업무 표현이다.",
+     "ipa": "ɪn ðə ˈpaɪˌplaɪn"
+    },
+    {
+     "w": "go out of business",
+     "r": "관용구",
+     "m": "폐업하다",
+     "ex": [
+      "Many small shops went out of business last year.",
+      "작년에 작은 가게가 많이 문을 닫았어요."
+     ],
+     "u": "went out of business",
+     "nu": "경영난으로 회사나 가게가 문을 닫는 것을 말한다. 자발적 폐업보다 실패의 뉘앙스가 강하며 주어는 회사나 가게다.",
+     "ipa": "ɡoʊ aʊt ʌv ˈbɪznəs"
+    },
+    {
+     "w": "corner the market",
+     "r": "관용구",
+     "m": "시장을 독점하다",
+     "ex": [
+      "The company tried to corner the market in solar panels.",
+      "그 회사는 태양광 패널 시장을 독점하려 했어요."
+     ],
+     "u": "corner the market",
+     "nu": "특정 상품 시장을 장악해 경쟁자를 몰아내는 것. 약간 부정적으로 들릴 수 있고 뒤에 in 이나 on 을 쓴다.",
+     "ipa": "ˈkɔrnɚ ðə ˈmɑrkət"
+    },
+    {
+     "w": "set up shop",
+     "r": "관용구",
+     "m": "사업을 시작하다, 자리 잡다",
+     "ex": [
+      "The startup set up shop in a small office downtown.",
+      "그 신생 회사는 시내의 작은 사무실에 자리를 잡았어요."
+     ],
+     "u": "set up shop",
+     "nu": "새 장소에서 사업이나 일을 시작한다는 구어체 표현. 꼭 가게가 아니어도 쓰고, 뒤에 장소 전치사구가 온다.",
+     "ipa": "sɛt ʌp ʃɑp"
+    },
+    {
+     "w": "run a tight ship",
+     "r": "관용구",
+     "m": "엄격하게 운영하다",
+     "ex": [
+      "She runs a tight ship, so deadlines are never missed.",
+      "그녀는 엄격하게 운영해서 마감을 놓치는 일이 없어요."
+     ],
+     "u": "runs a tight ship",
+     "nu": "조직을 규율 있고 효율적으로 관리한다는 칭찬의 뜻. 다만 지나치게 엄격하다는 느낌이 섞이기도 한다.",
+     "ipa": "rʌn ə taɪt ʃɪp"
+    },
+    {
+     "w": "jump on the bandwagon",
+     "r": "관용구",
+     "m": "유행에 편승하다",
+     "ex": [
+      "Many firms jumped on the bandwagon and started selling online.",
+      "많은 회사가 유행에 편승해 온라인 판매를 시작했어요."
+     ],
+     "u": "jumped on the bandwagon",
+     "nu": "성공 중인 추세를 따라가는 것. 소신 없이 따라 한다는 비판의 느낌이 섞일 수 있어 중립적 '참여하다'와 다르다.",
+     "ipa": "dʒʌmp ɑn ðə ˈbænˌdwæɡən"
+    },
+    {
+     "w": "touch base",
+     "r": "관용구",
+     "m": "간단히 연락하다",
+     "ex": [
+      "Let's touch base on Monday about the schedule.",
+      "일정에 대해 월요일에 잠깐 연락해요."
+     ],
+     "u": "touch base",
+     "nu": "짧게 근황을 공유하거나 의견을 맞추려고 연락한다는 업무 구어. 보통 with 사람, on/about 주제와 함께 쓴다.",
+     "ipa": "tʌtʃ beɪs"
+    },
+    {
+     "w": "move the goalposts",
+     "r": "관용구",
+     "m": "중간에 기준을 바꾸다",
+     "ex": [
+      "The client keeps moving the goalposts, so we never finish.",
+      "고객이 계속 기준을 바꿔서 우리는 끝내지 못해요."
+     ],
+     "u": "moving the goalposts",
+     "nu": "이미 합의한 목표나 조건을 불공평하게 바꾼다는 비판적 표현. 상대의 행동을 탓할 때 쓰며 중립적 변경에는 어울리지 않는다.",
+     "ipa": "muv ðə ˈɡoʊlˌpoʊsts"
+    },
+    {
+     "w": "take the lead",
+     "r": "관용구",
+     "m": "선두에 서다, 주도하다",
+     "ex": [
+      "Our team took the lead in online sales this year.",
+      "올해 우리 팀이 온라인 판매에서 선두에 섰어요."
+     ],
+     "u": "took the lead",
+     "nu": "경쟁에서 앞서거나 일을 앞장서서 맡는다는 뜻. in 뒤에 분야, 또는 on 뒤에 일을 쓴다.",
+     "ipa": "teɪk ðə lɛd"
+    }
+   ]
+  },
+  {
+   "id": "ib2c3-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 돈과 소비",
+   "words": [
+    {
+     "w": "pay off",
+     "r": "구동사",
+     "m": "다 갚다",
+     "ex": [
+      "It took her ten years to pay off the loan.",
+      "그녀는 대출금을 다 갚는 데 십 년이 걸렸어요."
+     ],
+     "u": "pay off",
+     "nu": "빚이나 대출을 완전히 갚는다는 뜻. 노력이 결실을 맺는다는 다른 뜻도 있으므로 목적어 유무로 구분한다.",
+     "ipa": "peɪ ɔf"
+    },
+    {
+     "w": "break the bank",
+     "r": "관용구",
+     "m": "큰돈이 들다, 파산하게 하다",
+     "ex": [
+      "A small gift won't break the bank.",
+      "작은 선물은 큰 부담이 되지 않아요."
+     ],
+     "u": "break the bank",
+     "nu": "주로 부정문이나 의문문에서 '그리 비싸지 않다'는 뜻으로 쓴다. 실제 파산보다 과장된 구어 표현이다.",
+     "ipa": "breɪk ðə bæŋk"
+    },
+    {
+     "w": "run up",
+     "r": "구동사",
+     "m": "빚이나 비용을 늘리다",
+     "ex": [
+      "She ran up debt on her credit cards.",
+      "그녀는 신용카드로 빚을 늘렸어요."
+     ],
+     "u": "ran up",
+     "nu": "청구액이나 빚이 점점 쌓이게 한다는 뜻. 부주의하게 쌓았다는 부정적 느낌이 있고 run up a bill 이 흔하다.",
+     "ipa": "rʌn ʌp"
+    },
+    {
+     "w": "pay through the nose",
+     "r": "관용구",
+     "m": "바가지를 쓰다",
+     "ex": [
+      "He paid through the nose for a tiny apartment.",
+      "그는 작은 아파트에 바가지를 썼어요."
+     ],
+     "u": "paid through the nose",
+     "nu": "터무니없이 비싼 값을 치렀다는 불만이 담긴 구어 표현. for 뒤에 물건이나 서비스를 쓴다.",
+     "ipa": "peɪ θru ðə noʊz"
+    },
+    {
+     "w": "save up",
+     "r": "구동사",
+     "m": "돈을 모으다",
+     "ex": [
+      "I'm saving up for a new laptop.",
+      "새 노트북을 사려고 돈을 모으고 있어요."
+     ],
+     "u": "saving up",
+     "nu": "목적을 위해 돈을 꾸준히 모은다는 뜻. 목적은 for 로 붙인다. save 만 쓰면 아끼거나 저축한다는 범위가 더 넓다.",
+     "ipa": "seɪv ʌp"
+    },
+    {
+     "w": "dirt cheap",
+     "r": "고정 표현",
+     "m": "아주 싼",
+     "ex": [
+      "I found a dirt cheap flight to Busan.",
+      "부산행 아주 싼 항공권을 찾았어요."
+     ],
+     "u": "dirt cheap",
+     "nu": "값이 놀랄 만큼 싸다는 구어 표현. 서술어나 명사 앞 모두 가능하고 품질이 낮다는 암시가 따르기도 한다.",
+     "ipa": "dɝt tʃip"
+    },
+    {
+     "w": "rip off",
+     "r": "구동사",
+     "m": "바가지 씌우다, 속이다",
+     "ex": [
+      "Don't buy there; they rip off tourists.",
+      "거기서 사지 마세요. 관광객에게 바가지를 씌워요."
+     ],
+     "u": "rip off",
+     "nu": "부당하게 비싼 값을 받거나 속이는 것. 구어체이며 명사형 rip-off 는 '바가지 상품'을 뜻한다.",
+     "ipa": "rɪp ɔf"
+    },
+    {
+     "w": "cash in on",
+     "r": "구동사",
+     "m": "이용해 이익을 보다",
+     "ex": [
+      "Companies cash in on holiday shopping every year.",
+      "기업들은 해마다 연휴 쇼핑으로 돈을 벌어요."
+     ],
+     "u": "cash in on",
+     "nu": "유행이나 기회를 이용해 이득을 챙긴다는 뜻. 이용한다는 약간 부정적인 시선이 담길 때가 많다.",
+     "ipa": "kæʃ ɪn ɑn"
+    },
+    {
+     "w": "turn a profit",
+     "r": "관용구",
+     "m": "이익을 내다",
+     "ex": [
+      "The shop finally turned a profit this spring.",
+      "그 가게는 이번 봄에 마침내 이익을 냈어요."
+     ],
+     "u": "turned a profit",
+     "nu": "사업이 비용을 넘어서는 수익을 낸다는 뜻. 적자를 벗어났다는 의미가 강하며 make a profit 보다 약간 격식 있다.",
+     "ipa": "tɝn ə ˈprɑfət"
+    },
+    {
+     "w": "live beyond your means",
+     "r": "관용구",
+     "m": "분수에 넘치게 살다",
+     "ex": [
+      "They lived beyond their means and ended up in debt.",
+      "그들은 분수에 넘치게 살다가 빚을 졌어요."
+     ],
+     "u": "lived beyond their means",
+     "nu": "수입보다 많이 쓰며 산다는 뜻. 비판적이며, 반대로 within one's means 는 수입 범위 안에서 산다는 표현이다.",
+     "ipa": "laɪv bɪˈɑnd jɔr minz"
+    },
+    {
+     "w": "on the house",
+     "r": "고정 표현",
+     "m": "가게에서 무료로 제공하는",
+     "ex": [
+      "The drinks were on the house tonight.",
+      "오늘 밤 음료는 서비스였어요."
+     ],
+     "u": "on the house",
+     "nu": "식당이나 가게가 손님에게 공짜로 내주는 것. 한국어의 '서비스'에 해당하지만 영어 service 는 그런 뜻이 없다.",
+     "ipa": "ɑn ðə haʊs"
+    },
+    {
+     "w": "go broke",
+     "r": "관용구",
+     "m": "파산하다, 돈이 바닥나다",
+     "ex": [
+      "His shop went broke during the pandemic.",
+      "그의 가게는 팬데믹 동안 망했어요."
+     ],
+     "u": "went broke",
+     "nu": "돈이 완전히 떨어져 파산한다는 구어 표현. go bankrupt 보다 덜 격식적이고 개인에게도 쓴다.",
+     "ipa": "ɡoʊ broʊk"
+    },
+    {
+     "w": "pick up the tab",
+     "r": "관용구",
+     "m": "비용을 부담하다",
+     "ex": [
+      "Don't worry, I'll pick up the tab.",
+      "걱정 마요, 제가 계산할게요."
+     ],
+     "u": "pick up the tab",
+     "nu": "식사 등의 계산을 대신 낸다는 구어 표현. treat 보다 비용 부담 자체에 초점이 있다.",
+     "ipa": "pɪk ʌp ðə tæb"
+    },
+    {
+     "w": "out of pocket",
+     "r": "고정 표현",
+     "m": "자기 돈으로, 사비로",
+     "ex": [
+      "I had to pay for the repairs out of pocket.",
+      "수리비를 사비로 내야 했어요."
+     ],
+     "u": "out of pocket",
+     "nu": "보험이나 회사가 대신 내주지 않고 자기 돈으로 낸다는 뜻. out-of-pocket costs 처럼 형용사로도 쓴다.",
+     "ipa": "aʊt ʌv ˈpɑkət"
+    },
+    {
+     "w": "money is tight",
+     "r": "고정 표현",
+     "m": "돈이 빠듯하다",
+     "ex": [
+      "Money is tight this month, so we're staying home.",
+      "이번 달은 돈이 빠듯해서 집에 있을 거예요."
+     ],
+     "u": "Money is tight",
+     "nu": "당장 쓸 돈이 모자란다는 뜻. 일시적 상황을 말하며 poor 처럼 사람의 처지를 규정하는 표현보다 부드럽다.",
+     "ipa": "ˈmʌni ɪz taɪt"
+    }
+   ]
+  },
+  {
+   "id": "ib2c3-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 경쟁과 우위",
+   "words": [
+    {
+     "w": "ahead of the game",
+     "r": "고정 표현",
+     "m": "남보다 앞선",
+     "ex": [
+      "Early planning keeps us ahead of the game.",
+      "일찍 계획해서 남보다 앞서 있어요."
+     ],
+     "u": "ahead of the game",
+     "nu": "경쟁자보다 준비가 잘 되어 앞서 있다는 뜻. stay, keep, be 동사와 함께 쓴다.",
+     "ipa": "əˈhɛd ʌv ðə ɡeɪm"
+    },
+    {
+     "w": "level playing field",
+     "r": "고정 표현",
+     "m": "공정한 경쟁 조건",
+     "ex": [
+      "Small shops want a level playing field with big chains.",
+      "작은 가게들은 대형 체인과 공정한 경쟁 조건을 원해요."
+     ],
+     "u": "level playing field",
+     "nu": "모두가 같은 규칙 아래 경쟁하는 상태. 보통 a 나 the 와 쓰고 level the playing field 는 조건을 맞춘다는 뜻이다.",
+     "ipa": "ˈlɛvəl ˈpleɪɪŋ fild"
+    },
+    {
+     "w": "beat the competition",
+     "r": "고정 표현",
+     "m": "경쟁사를 이기다",
+     "ex": [
+      "Lower prices helped us beat the competition.",
+      "낮은 가격이 경쟁사를 이기는 데 도움이 됐어요."
+     ],
+     "u": "beat the competition",
+     "nu": "시장의 경쟁자들보다 앞선다는 뜻. 경기 승리뿐 아니라 사업 맥락에서 자연스러운 연어다.",
+     "ipa": "bit ðə ˌkɑmpəˈtɪʃən"
+    },
+    {
+     "w": "have the upper hand",
+     "r": "관용구",
+     "m": "우위를 점하다",
+     "ex": [
+      "After the merger, they had the upper hand in talks.",
+      "합병 후에는 그들이 협상에서 우위에 있었어요."
+     ],
+     "u": "had the upper hand",
+     "nu": "경쟁이나 협상에서 상대보다 유리한 위치에 있다는 뜻. 힘의 균형을 말할 때 쓰고 gain 이나 get 과도 쓴다.",
+     "ipa": "hæv ðə ˈʌpɚ hænd"
+    },
+    {
+     "w": "neck and neck",
+     "r": "관용구",
+     "m": "막상막하인",
+     "ex": [
+      "The two brands are neck and neck in sales.",
+      "두 브랜드는 매출에서 막상막하예요."
+     ],
+     "u": "neck and neck",
+     "nu": "경주나 경쟁에서 거의 같은 위치에 있다는 뜻. 승부가 아직 예측 불가능하다는 긴장감이 있다.",
+     "ipa": "nɛk ənd nɛk"
+    },
+    {
+     "w": "stay ahead of",
+     "r": "고정 표현",
+     "m": "앞서 나가다",
+     "ex": [
+      "We must stay ahead of our rivals.",
+      "우리는 경쟁사보다 앞서 나가야 해요."
+     ],
+     "u": "stay ahead of",
+     "nu": "경쟁자나 변화를 계속 앞지르는 것. 뒤에 경쟁자, 추세, 일정 등이 오며 keep ahead of 도 같은 뜻이다.",
+     "ipa": "steɪ əˈhɛd ʌv"
+    },
+    {
+     "w": "lag behind",
+     "r": "구동사",
+     "m": "뒤처지다",
+     "ex": [
+      "Our sales lag behind those of our rivals.",
+      "우리 매출은 경쟁사보다 뒤처져 있어요."
+     ],
+     "u": "lag behind",
+     "nu": "진행이나 성과가 다른 대상보다 느려 처진다는 뜻. 뒤에 비교 대상을 쓰며 현재의 상태를 서술하는 데 어울린다.",
+     "ipa": "læɡ bɪˈhaɪnd"
+    },
+    {
+     "w": "squeeze out",
+     "r": "구동사",
+     "m": "밀어내다",
+     "ex": [
+      "Big chains squeeze out small stores.",
+      "대형 체인이 작은 가게를 밀어내요."
+     ],
+     "u": "squeeze out",
+     "nu": "경쟁에서 힘이 약한 쪽을 시장에서 몰아낸다는 뜻. 힘의 불균형에 대한 불만이 섞인 표현이다.",
+     "ipa": "skwiz aʊt"
+    },
+    {
+     "w": "hold your own",
+     "r": "관용구",
+     "m": "밀리지 않고 버티다",
+     "ex": [
+      "The small firm held its own against the giants.",
+      "그 작은 회사는 대기업들에 밀리지 않고 버텼어요."
+     ],
+     "u": "held its own",
+     "nu": "불리한 상황에서도 뒤지지 않고 맞선다는 뜻. 뒤에 against 나 in 을 쓰며 압도하는 것까지는 아니다.",
+     "ipa": "hoʊld jɔr oʊn"
+    },
+    {
+     "w": "raise the bar",
+     "r": "관용구",
+     "m": "기준을 높이다",
+     "ex": [
+      "Their new phone raised the bar for everyone.",
+      "그들의 신형 휴대폰이 모두의 기준을 높였어요."
+     ],
+     "u": "raised the bar",
+     "nu": "업계나 팀의 수준 기대치를 올린다는 뜻. 뒤에 for 를 붙이며 긍정적으로 쓰는 경우가 많다.",
+     "ipa": "reɪz ðə bɑr"
+    },
+    {
+     "w": "a cut above",
+     "r": "관용구",
+     "m": "한 수 위인",
+     "ex": [
+      "Their service is a cut above the rest.",
+      "그들의 서비스는 다른 곳보다 한 수 위예요."
+     ],
+     "u": "a cut above",
+     "nu": "다른 것들보다 품질이 눈에 띄게 좋다는 칭찬. 보통 the rest 나 the others 와 비교해서 쓴다.",
+     "ipa": "ə kʌt əˈbʌv"
+    },
+    {
+     "w": "play to your strengths",
+     "r": "관용구",
+     "m": "강점을 살리다",
+     "ex": [
+      "Smart managers play to their strengths.",
+      "똑똑한 관리자는 강점을 살려요."
+     ],
+     "u": "play to their strengths",
+     "nu": "자신이나 팀이 잘하는 점을 중심으로 전략을 짠다는 뜻. 소유격은 주어에 맞게 바뀐다.",
+     "ipa": "pleɪ tu jɔr strɛŋkθs"
+    },
+    {
+     "w": "stand out from the crowd",
+     "r": "관용구",
+     "m": "눈에 띄다",
+     "ex": [
+      "A unique logo helps you stand out from the crowd.",
+      "독특한 로고는 남들 사이에서 눈에 띄도록 도와줘요."
+     ],
+     "u": "stand out from the crowd",
+     "nu": "남들과 구별되어 돋보인다는 뜻. 긍정적이며 광고와 취업 맥락에서 자주 쓴다.",
+     "ipa": "stænd aʊt frʌm ðə kraʊd"
+    },
+    {
+     "w": "head start",
+     "r": "고정 표현",
+     "m": "먼저 시작한 이점",
+     "ex": [
+      "Early funding gave them a head start.",
+      "초기 자금 덕에 그들이 먼저 앞서 나갔어요."
+     ],
+     "u": "head start",
+     "nu": "남들보다 일찍 시작해 얻는 유리함. 보통 a 와 함께 쓰고 get 이나 give 와 어울린다.",
+     "ipa": "hɛd stɑrt"
+    },
+    {
+     "w": "up for grabs",
+     "r": "관용구",
+     "m": "누구든 차지할 수 있는",
+     "ex": [
+      "Several big contracts are up for grabs this year.",
+      "올해는 큰 계약 여러 건을 누구나 따낼 수 있어요."
+     ],
+     "u": "up for grabs",
+     "nu": "아직 주인이 정해지지 않아 경쟁으로 얻을 수 있다는 뜻. 구어적이고 계약, 자리, 상 등에 쓴다.",
+     "ipa": "ʌp fɔr ɡræbz"
+    },
+    {
+     "w": "cutthroat competition",
+     "r": "고정 표현",
+     "m": "치열한 생존 경쟁",
+     "ex": [
+      "Cutthroat competition forced prices down.",
+      "치열한 생존 경쟁 때문에 가격이 내려갔어요."
+     ],
+     "u": "Cutthroat competition",
+     "nu": "상대를 가리지 않고 몰아세우는 매우 냉혹한 경쟁. cutthroat 은 industry, business 앞에도 자주 붙는다.",
+     "ipa": "ˈkʌtˌθroʊt ˌkɑmpəˈtɪʃən"
+    }
+   ]
+  },
+  {
+   "id": "ib2c3-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 협상과 합의",
+   "words": [
+    {
+     "w": "meet halfway",
+     "r": "관용구",
+     "m": "서로 양보하다",
+     "ex": [
+      "Both sides agreed to meet halfway on the price.",
+      "양측은 가격에서 서로 양보하기로 했어요."
+     ],
+     "u": "meet halfway",
+     "nu": "협상에서 서로 한 걸음씩 물러나 타협한다는 뜻. 장소의 중간 지점에서 만난다는 문자 그대로의 뜻도 있다.",
+     "ipa": "mit ˈhæfˈweɪ"
+    },
+    {
+     "w": "drive a hard bargain",
+     "r": "관용구",
+     "m": "끈질기게 흥정하다",
+     "ex": [
+      "The supplier drives a hard bargain.",
+      "그 공급업체는 흥정이 아주 세요."
+     ],
+     "u": "drives a hard bargain",
+     "nu": "자기에게 유리한 조건을 쉽게 포기하지 않는 협상가를 말한다. 존경과 약간의 불만이 함께 담긴다.",
+     "ipa": "draɪv ə hɑrd ˈbɑrɡən"
+    },
+    {
+     "w": "strike a deal",
+     "r": "관용구",
+     "m": "거래를 성사시키다",
+     "ex": [
+      "We finally struck a deal after three hours.",
+      "세 시간 만에 우리는 마침내 합의를 봤어요."
+     ],
+     "u": "struck a deal",
+     "nu": "오랜 협상 끝에 합의에 이른다는 뜻. 과거형은 struck 이고 reach an agreement 보다 구어적이다.",
+     "ipa": "straɪk ə dil"
+    },
+    {
+     "w": "close a deal",
+     "r": "관용구",
+     "m": "계약을 마무리하다",
+     "ex": [
+      "She closed the deal before the deadline.",
+      "그녀는 마감 전에 계약을 마무리했어요."
+     ],
+     "u": "closed the deal",
+     "nu": "협상을 끝내고 계약을 최종 성사시킨다는 영업 용어. strike a deal 은 합의, close 는 완료에 초점이 있다.",
+     "ipa": "kloʊs ə dil"
+    },
+    {
+     "w": "back out of",
+     "r": "구동사",
+     "m": "약속에서 발을 빼다",
+     "ex": [
+      "He backed out of the agreement at the last minute.",
+      "그는 마지막 순간에 합의에서 발을 뺐어요."
+     ],
+     "u": "backed out of",
+     "nu": "이미 약속한 계약이나 계획에서 빠진다는 뜻. 신뢰를 깨는 부정적인 느낌이 있고 뒤에 합의 같은 명사가 온다.",
+     "ipa": "bæk aʊt ʌv"
+    },
+    {
+     "w": "call the shots",
+     "r": "관용구",
+     "m": "결정권을 쥐다",
+     "ex": [
+      "The founder still calls the shots here.",
+      "창업자가 여전히 여기서 결정권을 쥐고 있어요."
+     ],
+     "u": "calls the shots",
+     "nu": "중요한 결정을 내리는 사람이라는 뜻. 권한이 센 것을 표현하며 지배적이라는 어감이 섞이기도 한다.",
+     "ipa": "kɔl ðə ʃɑts"
+    },
+    {
+     "w": "put your cards on the table",
+     "r": "관용구",
+     "m": "속내를 솔직히 털어놓다",
+     "ex": [
+      "Let's put our cards on the table and be honest.",
+      "솔직하게 속내를 터놓고 이야기해요."
+     ],
+     "u": "put our cards on the table",
+     "nu": "협상에서 숨기던 의도나 정보를 모두 밝힌다는 뜻. 투명하게 진행하자는 제안으로 쓴다.",
+     "ipa": "pʊt jɔr kɑrdz ɑn ðə ˈteɪbəl"
+    },
+    {
+     "w": "play hardball",
+     "r": "관용구",
+     "m": "강경하게 나가다",
+     "ex": [
+      "The union decided to play hardball.",
+      "노조는 강경하게 나가기로 했어요."
+     ],
+     "u": "play hardball",
+     "nu": "협상에서 양보 없이 공격적으로 밀어붙인다는 뜻. 협조적인 태도와 대비되며 비판적일 때가 많다.",
+     "ipa": "pleɪ ˈhɑrdˌbɔl"
+    },
+    {
+     "w": "reach a compromise",
+     "r": "고정 표현",
+     "m": "타협에 이르다",
+     "ex": [
+      "They reached a compromise on working hours.",
+      "그들은 근무 시간에 대해 타협에 이르렀어요."
+     ],
+     "u": "reached a compromise",
+     "nu": "서로 일부를 양보해 합의한다는 뜻. 전치사 on 이나 over 로 안건을 붙이며 격식 있는 자리에도 쓴다.",
+     "ipa": "ritʃ ə ˈkɑmprəˌmaɪz"
+    },
+    {
+     "w": "take it or leave it",
+     "r": "관용구",
+     "m": "싫으면 말아라",
+     "ex": [
+      "It's my final offer, take it or leave it.",
+      "이게 마지막 제안이에요. 싫으면 그만이에요."
+     ],
+     "u": "take it or leave it",
+     "nu": "더 이상 협상할 여지가 없다는 최후통첩. 다소 퉁명스럽게 들릴 수 있어 사용에 신중해야 한다.",
+     "ipa": "teɪk ɪt ɔr liv ɪt"
+    },
+    {
+     "w": "deal breaker",
+     "r": "고정 표현",
+     "m": "협상을 깨는 요인",
+     "ex": [
+      "A poor safety record is a deal breaker for us.",
+      "형편없는 안전 기록은 우리에게 협상 결렬 사유예요."
+     ],
+     "u": "deal breaker",
+     "nu": "이것이 있으면 거래나 관계를 접게 만드는 핵심 조건. 보통 a 와 함께 쓰고 for 뒤에 사람을 붙인다.",
+     "ipa": "dil ˈbreɪkɚ"
+    },
+    {
+     "w": "ballpark figure",
+     "r": "고정 표현",
+     "m": "대략적인 수치",
+     "ex": [
+      "Can you give me a ballpark figure for the cost?",
+      "비용의 대략적인 수치를 알려 주시겠어요?"
+     ],
+     "u": "ballpark figure",
+     "nu": "정확하진 않지만 대략 맞는 추정치. 견적을 물을 때 자주 쓰며 in the ballpark 도 '대략 맞는'이라는 뜻이다.",
+     "ipa": "ˈbɔlˌpɑrk ˈfɪɡjɚ"
+    },
+    {
+     "w": "get the green light",
+     "r": "관용구",
+     "m": "승인을 받다",
+     "ex": [
+      "The project finally got the green light.",
+      "그 프로젝트는 마침내 승인을 받았어요."
+     ],
+     "u": "got the green light",
+     "nu": "계획이 공식적으로 진행해도 좋다는 허락을 받는다는 뜻. give 와 함께 쓰면 허가를 내준다는 뜻이다.",
+     "ipa": "ɡɛt ðə ɡrin laɪt"
+    },
+    {
+     "w": "split the difference",
+     "r": "관용구",
+     "m": "절충하다",
+     "ex": [
+      "Let's split the difference and say fifty dollars.",
+      "절충해서 오십 달러로 해요."
+     ],
+     "u": "split the difference",
+     "nu": "가격이나 수치의 차이를 반씩 양보해 중간에서 정한다는 뜻. 흥정에서 자주 쓰는 구어다.",
+     "ipa": "splɪt ðə ˈdɪfɚəns"
+    }
+   ]
+  },
+  {
+   "id": "ib2c4-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 성격·인물 묘사",
+   "words": [
+    {
+     "w": "have a chip on one's shoulder",
+     "r": "관용구",
+     "m": "불만·분노를 품고 있다",
+     "ex": [
+      "He has a chip on his shoulder about not going to college.",
+      "그는 대학에 못 간 것에 대해 늘 불만을 품고 있어요."
+     ],
+     "u": "has a chip on his shoulder",
+     "nu": "과거의 억울함 때문에 쉽게 시비를 거는 사람을 비판적으로 묘사한다. 소유격이 주어에 따라 바뀐다.",
+     "ipa": "hæv ə tʃɪp ɑn wʌnz ˈʃoʊldɚ"
+    },
+    {
+     "w": "a bad apple",
+     "r": "관용구",
+     "m": "집단을 망치는 사람",
+     "ex": [
+      "One bad apple can ruin the whole team.",
+      "한 명의 문제 인물이 팀 전체를 망칠 수 있어요."
+     ],
+     "u": "One bad apple",
+     "nu": "속담 'one bad apple spoils the barrel'에서 왔다. 구성원 중 나쁜 영향을 퍼뜨리는 한 사람을 가리킨다.",
+     "ipa": "ə bæd ˈæpəl"
+    },
+    {
+     "w": "a people person",
+     "r": "관용구",
+     "m": "사람 만나기를 좋아하는 사람",
+     "ex": [
+      "I'm a real people person, so sales suits me.",
+      "저는 사람 만나는 걸 정말 좋아해서 영업이 잘 맞아요."
+     ],
+     "u": "a real people person",
+     "nu": "주로 구직·자기소개에서 쓰는 긍정적 표현이다. 사교적이고 대인관계가 편한 사람을 뜻한다.",
+     "ipa": "ə ˈpipəl ˈpɝsən"
+    },
+    {
+     "w": "the life of the party",
+     "r": "관용구",
+     "m": "모임의 분위기 메이커",
+     "ex": [
+      "Tom is always the life of the party.",
+      "톰은 언제나 파티의 분위기를 이끌어요."
+     ],
+     "u": "the life of the party",
+     "nu": "모임에서 활기를 불어넣는 사람을 뜻하는 구어 표현이다. 칭찬으로 쓴다. 반대로 분위기를 깨는 사람은 wet blanket이라 한다.",
+     "ipa": "ðə laɪf ʌv ðə ˈpɑrti"
+    },
+    {
+     "w": "a control freak",
+     "r": "관용구",
+     "m": "모든 걸 통제하려는 사람",
+     "ex": [
+      "My boss is a control freak who checks everything.",
+      "제 상사는 모든 걸 확인하려는 통제광이에요."
+     ],
+     "u": "a control freak",
+     "nu": "부정적 뉘앙스의 구어체다. 사소한 일까지 직접 관리하려는 사람을 흉볼 때 쓴다.",
+     "ipa": "ə kənˈtroʊl frik"
+    },
+    {
+     "w": "have a thick skin",
+     "r": "관용구",
+     "m": "비판에 잘 흔들리지 않다",
+     "ex": [
+      "You need a thick skin to work in politics.",
+      "정치계에서 일하려면 비판에 무뎌야 해요."
+     ],
+     "u": "a thick skin",
+     "nu": "남의 비난에 상처받지 않는 강인함을 뜻한다. 반대는 have a thin skin이다.",
+     "ipa": "hæv ə θɪk skɪn"
+    },
+    {
+     "w": "a stick-in-the-mud",
+     "r": "관용구",
+     "m": "재미없고 고루한 사람",
+     "ex": [
+      "Don't be such a stick-in-the-mud, come dancing with us!",
+      "그렇게 고루하게 굴지 말고 같이 춤추러 가요!"
+     ],
+     "u": "a stick-in-the-mud",
+     "nu": "새로운 시도나 재미를 꺼리는 사람을 놀리듯 말한다. 가벼운 구어체이며 친한 사이에서 쓴다.",
+     "ipa": "ə stɪk ɪn ðə mʌd"
+    },
+    {
+     "w": "set in one's ways",
+     "r": "관용구",
+     "m": "방식을 바꾸지 않는",
+     "ex": [
+      "My grandfather is set in his ways and won't try new things.",
+      "할아버지는 고집이 있어서 새로운 걸 시도하지 않으세요."
+     ],
+     "u": "set in his ways",
+     "nu": "보통 나이 든 사람의 굳은 습관을 말한다. 약간 부정적이지만 비난이 심하지는 않다.",
+     "ipa": "sɛt ɪn wʌnz weɪz"
+    },
+    {
+     "w": "full of oneself",
+     "r": "관용구",
+     "m": "잘난 체하는",
+     "ex": [
+      "He has been so full of himself since the promotion.",
+      "그는 승진한 뒤로 너무 잘난 체해요."
+     ],
+     "u": "full of himself",
+     "nu": "자만하고 자기 자랑만 하는 사람을 비판할 때 쓴다. 칭찬으로는 쓰지 않는다.",
+     "ipa": "fʊl ʌv ˌwʌnˈsɛlf"
+    },
+    {
+     "w": "the black sheep",
+     "r": "관용구",
+     "m": "집안의 골칫덩이",
+     "ex": [
+      "He was the black sheep of the family.",
+      "그는 집안의 골칫덩이였어요."
+     ],
+     "u": "the black sheep of the family",
+     "nu": "다른 구성원과 달라서 눈 밖에 난 사람을 가리킨다. 보통 of the family와 함께 쓴다.",
+     "ipa": "ðə blæk ʃip"
+    },
+    {
+     "w": "the salt of the earth",
+     "r": "관용구",
+     "m": "훌륭하고 소박한 사람",
+     "ex": [
+      "My neighbors are the salt of the earth.",
+      "우리 이웃들은 정직하고 선량한 분들이에요."
+     ],
+     "u": "the salt of the earth",
+     "nu": "꾸밈없이 성실하고 믿을 만한 보통 사람을 칭찬한다. 한 사람에게도, 여러 사람에게도 쓴다.",
+     "ipa": "ðə sɔlt ʌv ðə ɝθ"
+    },
+    {
+     "w": "have a short fuse",
+     "r": "관용구",
+     "m": "성미가 급하다",
+     "ex": [
+      "He has a short fuse, so be careful what you say.",
+      "그는 성미가 급하니까 말조심하세요."
+     ],
+     "u": "has a short fuse",
+     "nu": "화를 쉽게 내는 성격을 말한다. 화약 도화선이 짧다는 비유에서 나왔다. 화를 잘 내는 사람에게 쓰며 hot-tempered보다 구어적이다.",
+     "ipa": "hæv ə ʃɔrt fjuz"
+    },
+    {
+     "w": "a fish out of water",
+     "r": "관용구",
+     "m": "낯선 환경에서 어색한 사람",
+     "ex": [
+      "I felt like a fish out of water at the formal party.",
+      "격식 차린 파티에서 어색해 어쩔 줄 몰랐어요."
+     ],
+     "u": "a fish out of water",
+     "nu": "익숙하지 않은 환경에서 불편한 상태를 말한다. feel like와 함께 자주 쓴다.",
+     "ipa": "ə fɪʃ aʊt ʌv ˈwɔtɚ"
+    }
+   ]
+  },
+  {
+   "id": "ib2c4-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 감정 표현",
+   "words": [
+    {
+     "w": "have butterflies in one's stomach",
+     "r": "관용구",
+     "m": "긴장해서 가슴이 두근거리다",
+     "ex": [
+      "She had butterflies in her stomach before the speech.",
+      "그녀는 연설 전에 가슴이 두근거렸어요."
+     ],
+     "u": "butterflies in her stomach",
+     "nu": "발표나 데이트 전의 긴장·설렘을 표현한다. 소유격이 주어에 따라 바뀐다.",
+     "ipa": "hæv ˈbʌtɚˌflaɪz ɪn wʌnz ˈstʌmək"
+    },
+    {
+     "w": "walk on air",
+     "r": "관용구",
+     "m": "날아갈 듯 기쁘다",
+     "ex": [
+      "She was walking on air after the proposal.",
+      "그녀는 청혼을 받고 날아갈 듯이 기뻤어요."
+     ],
+     "u": "walking on air",
+     "nu": "매우 행복해서 몸이 가벼운 느낌을 말한다. 진행형으로 자주 쓴다. 기쁨이 커서 현실감이 없을 정도라는 긍정적 느낌이다.",
+     "ipa": "wɔk ɑn ɛr"
+    },
+    {
+     "w": "hit the roof",
+     "r": "관용구",
+     "m": "불같이 화내다",
+     "ex": [
+      "Dad hit the roof when he saw the bill.",
+      "아빠는 청구서를 보고 불같이 화를 내셨어요."
+     ],
+     "u": "hit the roof",
+     "nu": "구어체로 크게 폭발하는 분노를 뜻한다. go through the roof도 비슷하게 쓴다.",
+     "ipa": "hɪt ðə ruf"
+    },
+    {
+     "w": "see red",
+     "r": "관용구",
+     "m": "눈이 뒤집힐 만큼 화나다",
+     "ex": [
+      "When he lied to me, I saw red.",
+      "그가 거짓말했을 때 저는 눈이 뒤집힐 만큼 화가 났어요."
+     ],
+     "u": "I saw red",
+     "nu": "갑자기 분노로 이성을 잃는 순간을 말한다. 주로 과거형으로 쓴다. 한국어 '눈이 뒤집히다'와 느낌이 비슷한 구어체다.",
+     "ipa": "si rɛd"
+    },
+    {
+     "w": "at one's wits' end",
+     "r": "관용구",
+     "m": "어찌할 바를 모르는",
+     "ex": [
+      "I'm at my wits' end with this problem.",
+      "이 문제 때문에 어찌할 바를 모르겠어요."
+     ],
+     "u": "at my wits' end",
+     "nu": "방법이 다 떨어져 지치고 막막한 상태를 말한다. 소유격이 주어에 맞게 바뀐다.",
+     "ipa": "æt wʌnz ˈwɪts ˈɛnd"
+    },
+    {
+     "w": "lose one's nerve",
+     "r": "관용구",
+     "m": "겁먹고 용기를 잃다",
+     "ex": [
+      "He lost his nerve at the last moment.",
+      "그는 마지막 순간에 용기를 잃었어요."
+     ],
+     "u": "lost his nerve",
+     "nu": "중요한 순간에 겁이 나서 포기하는 상황에 쓴다. 반대는 keep one's nerve다.",
+     "ipa": "luz wʌnz nɝv"
+    },
+    {
+     "w": "burst with pride",
+     "r": "관용구",
+     "m": "자랑스러움으로 벅차다",
+     "ex": [
+      "She nearly burst with pride at her son's graduation.",
+      "그녀는 아들의 졸업식에서 자랑스러워 가슴이 벅찼어요."
+     ],
+     "u": "burst with pride",
+     "nu": "burst with joy처럼 감정 명사와 함께 쓴다. 보통 부모·교사가 느끼는 자부심에 많이 쓴다.",
+     "ipa": "bɝst wɪð praɪd"
+    },
+    {
+     "w": "with a heavy heart",
+     "r": "관용구",
+     "m": "무거운 마음으로",
+     "ex": [
+      "He left his hometown with a heavy heart last spring.",
+      "그는 지난봄 무거운 마음으로 고향을 떠났어요."
+     ],
+     "u": "with a heavy heart",
+     "nu": "슬프거나 내키지 않는 상태에서 하는 행동을 말한다. 약간 문어적이고 격식 있게 들린다.",
+     "ipa": "wɪð ə ˈhɛvi hɑrt"
+    },
+    {
+     "w": "break one's heart",
+     "r": "관용구",
+     "m": "마음을 아프게 하다",
+     "ex": [
+      "It broke my heart to see him cry.",
+      "그가 우는 걸 보니 가슴이 아팠어요."
+     ],
+     "u": "broke my heart",
+     "nu": "사랑·슬픔 모두에 쓴다. 'It breaks my heart to + 동사' 형태가 자연스럽다.",
+     "ipa": "breɪk wʌnz hɑrt"
+    },
+    {
+     "w": "pour one's heart out",
+     "r": "관용구",
+     "m": "속마음을 털어놓다",
+     "ex": [
+      "She poured her heart out to her best friend.",
+      "그녀는 가장 친한 친구에게 속마음을 털어놓았어요."
+     ],
+     "u": "poured her heart out",
+     "nu": "감정을 숨김없이 쏟아낸다는 뜻이며 to 뒤에 듣는 사람이 온다. 대화 상대에게 감정을 모두 쏟는다는 느낌이라 진지한 장면에 쓴다.",
+     "ipa": "pɔr wʌnz hɑrt aʊt"
+    },
+    {
+     "w": "in high spirits",
+     "r": "관용구",
+     "m": "기분이 아주 좋은",
+     "ex": [
+      "The team was in high spirits after the win.",
+      "팀은 승리한 뒤 기분이 아주 좋았어요."
+     ],
+     "u": "in high spirits",
+     "nu": "들뜨고 활기찬 분위기를 말한다. 반대 표현은 in low spirits다.",
+     "ipa": "ɪn haɪ ˈspɪrɪts"
+    },
+    {
+     "w": "beside oneself",
+     "r": "관용구",
+     "m": "이성을 잃을 만큼 격한",
+     "ex": [
+      "She was beside herself with worry about her son.",
+      "그녀는 아들 걱정에 제정신이 아니었어요."
+     ],
+     "u": "beside herself with worry",
+     "nu": "with 뒤에 worry·joy·anger 같은 감정이 온다. 대개 재귀대명사가 주어와 일치한다.",
+     "ipa": "bɪˈsaɪd ˌwʌnˈsɛlf"
+    },
+    {
+     "w": "get the cold shoulder",
+     "r": "관용구",
+     "m": "냉대받다",
+     "ex": [
+      "I got the cold shoulder from my old friends.",
+      "옛 친구들이 저를 냉대했어요."
+     ],
+     "u": "got the cold shoulder",
+     "nu": "일부러 무시당하거나 쌀쌀하게 대접받는 상황이다. give the cold shoulder의 수동적 표현이다.",
+     "ipa": "ɡɛt ðə koʊld ˈʃoʊldɚ"
+    },
+    {
+     "w": "a lump in one's throat",
+     "r": "관용구",
+     "m": "목이 메는 느낌",
+     "ex": [
+      "I had a lump in my throat at the farewell.",
+      "작별 자리에서 목이 메었어요."
+     ],
+     "u": "a lump in my throat",
+     "nu": "슬픔이나 감동으로 말이 안 나오는 느낌이다. have 동사와 자주 쓴다.",
+     "ipa": "ə lʌmp ɪn wʌnz θroʊt"
+    }
+   ]
+  },
+  {
+   "id": "ib2c4-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 위험과 위기",
+   "words": [
+    {
+     "w": "play with fire",
+     "r": "관용구",
+     "m": "위험한 짓을 하다",
+     "ex": [
+      "Driving that fast in the rain is playing with fire.",
+      "빗속에서 그렇게 빨리 운전하는 건 위험한 짓이에요."
+     ],
+     "u": "playing with fire",
+     "nu": "위험을 알면서도 무모하게 행동한다는 경고 표현이다. 비유적으로 많이 쓴다.",
+     "ipa": "pleɪ wɪð ˈfaɪɚ"
+    },
+    {
+     "w": "take a gamble",
+     "r": "관용구",
+     "m": "모험을 하다",
+     "ex": [
+      "We took a gamble on the new supplier.",
+      "우리는 새 공급업체에 걸어 보는 모험을 했어요."
+     ],
+     "u": "took a gamble on",
+     "nu": "결과가 불확실한 선택을 감행한다는 뜻이다. 뒤에 on 대상이 오며 구어에서 자주 쓴다.",
+     "ipa": "teɪk ə ˈɡæmbəl"
+    },
+    {
+     "w": "play it safe",
+     "r": "관용구",
+     "m": "신중하게 행동하다",
+     "ex": [
+      "Let's play it safe and leave for the airport early.",
+      "안전하게 공항에 일찍 출발해요."
+     ],
+     "u": "play it safe",
+     "nu": "위험을 피하고 무난한 쪽을 고를 때 쓴다. 구어체로 많이 쓴다.",
+     "ipa": "pleɪ ɪt seɪf"
+    },
+    {
+     "w": "stick one's neck out",
+     "r": "관용구",
+     "m": "위험을 무릅쓰다",
+     "ex": [
+      "I stuck my neck out for you at the meeting.",
+      "저는 회의에서 당신을 위해 위험을 무릅썼어요."
+     ],
+     "u": "stuck my neck out",
+     "nu": "남을 위해 책임질 각오로 나설 때 쓴다. 구어체이며 for 대상과 함께 쓴다.",
+     "ipa": "stɪk wʌnz nɛk aʊt"
+    },
+    {
+     "w": "on thin ice",
+     "r": "관용구",
+     "m": "위태로운 처지에",
+     "ex": [
+      "After missing deadlines, he is on thin ice.",
+      "마감을 놓친 뒤로 그는 위태로운 처지예요."
+     ],
+     "u": "on thin ice",
+     "nu": "잘못하면 곧 문제가 생길 위험한 입장을 말한다. 직장·인간관계에서 자주 쓴다.",
+     "ipa": "ɑn θɪn aɪs"
+    },
+    {
+     "w": "a double-edged sword",
+     "r": "관용구",
+     "m": "양날의 검",
+     "ex": [
+      "Social media is a double-edged sword for young people.",
+      "소셜 미디어는 젊은이들에게 양날의 검이에요."
+     ],
+     "u": "a double-edged sword",
+     "nu": "이익과 해가 함께 있는 것에 쓴다. 한국어 '양날의 검'과 같은 비유다.",
+     "ipa": "ə ˈdʌbəl ɛdʒd sɔrd"
+    },
+    {
+     "w": "a ticking time bomb",
+     "r": "관용구",
+     "m": "째깍거리는 시한폭탄",
+     "ex": [
+      "The old dam is a ticking time bomb.",
+      "그 오래된 댐은 시한폭탄이에요."
+     ],
+     "u": "a ticking time bomb",
+     "nu": "곧 큰 문제로 터질 위험을 경고할 때 쓴다. 사람·상황 모두에 쓴다.",
+     "ipa": "ə ˈtɪkɪŋ taɪm bɑm"
+    },
+    {
+     "w": "against the odds",
+     "r": "관용구",
+     "m": "불리한 조건을 이기고",
+     "ex": [
+      "They won the final game against the odds.",
+      "그들은 불리한 조건을 이기고 결승전에서 이겼어요."
+     ],
+     "u": "against the odds",
+     "nu": "성공 가능성이 낮은데도 해냈을 때 쓰는 긍정적 표현이다.",
+     "ipa": "əˈɡɛnst ðə ɑdz"
+    },
+    {
+     "w": "hang by a thread",
+     "r": "관용구",
+     "m": "위태롭게 매달려 있다",
+     "ex": [
+      "His life hung by a thread for days.",
+      "그의 목숨은 며칠 동안 위태로웠어요."
+     ],
+     "u": "hung by a thread",
+     "nu": "생명·계획 등이 간신히 유지되는 위태로운 상태를 말한다. 과거형은 hung이다.",
+     "ipa": "hæŋ baɪ ə θrɛd"
+    },
+    {
+     "w": "a close call",
+     "r": "관용구",
+     "m": "위기일발",
+     "ex": [
+      "That was a close call; the car missed me by an inch.",
+      "정말 아슬아슬했어요. 차가 간발의 차로 저를 비켜 갔어요."
+     ],
+     "u": "a close call",
+     "nu": "가까스로 위험을 피한 일을 말한다. 구어체로 close shave도 비슷하게 쓴다.",
+     "ipa": "ə kloʊs kɔl"
+    },
+    {
+     "w": "out of the woods",
+     "r": "관용구",
+     "m": "위기에서 벗어난",
+     "ex": [
+      "The patient is not out of the woods yet.",
+      "환자는 아직 위험에서 벗어나지 못했어요."
+     ],
+     "u": "out of the woods",
+     "nu": "보통 부정문이나 의문문에 쓰여 아직 안심하기 이르다는 뜻을 나타낸다.",
+     "ipa": "aʊt ʌv ðə wʊdz"
+    },
+    {
+     "w": "better safe than sorry",
+     "r": "관용구",
+     "m": "후회하느니 조심하는 게 낫다",
+     "ex": [
+      "Take an umbrella with you; better safe than sorry.",
+      "우산을 가져가요. 조심해서 나쁠 건 없어요."
+     ],
+     "u": "better safe than sorry",
+     "nu": "속담형 표현으로 사소해 보여도 미리 대비하자는 가벼운 조언에 쓴다. 구어체다.",
+     "ipa": "ˈbɛtɚ seɪf ðæn ˈsɑri"
+    },
+    {
+     "w": "run the risk of",
+     "r": "관용구",
+     "m": "~할 위험을 무릅쓰다",
+     "ex": [
+      "You run the risk of losing your data.",
+      "데이터를 잃을 위험이 있어요."
+     ],
+     "u": "run the risk of",
+     "nu": "뒤에 동명사가 온다. 위험이 생길 수 있음을 알면서 감수한다는 뜻이다.",
+     "ipa": "rʌn ðə rɪsk ʌv"
+    },
+    {
+     "w": "at one's own risk",
+     "r": "관용구",
+     "m": "자기 책임으로",
+     "ex": [
+      "You swim in this river at your own risk.",
+      "이 강에서 수영하는 건 본인 책임이에요."
+     ],
+     "u": "at your own risk",
+     "nu": "경고문에 자주 쓰이며 사고가 나도 책임지지 않는다는 뜻이다. 소유격이 주어에 맞게 바뀐다.",
+     "ipa": "æt wʌnz oʊn rɪsk"
+    }
+   ]
+  },
+  {
+   "id": "ib2c4-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 기회와 상황 묘사",
+   "words": [
+    {
+     "w": "seize the opportunity",
+     "r": "관용구",
+     "m": "기회를 붙잡다",
+     "ex": [
+      "You should seize the opportunity to study abroad.",
+      "해외 유학 기회를 붙잡아야 해요."
+     ],
+     "u": "seize the opportunity",
+     "nu": "기회가 왔을 때 적극적으로 잡는다는 뜻이다. grab the chance도 비슷하지만 더 구어적이다.",
+     "ipa": "siz ðə ˌɑpɚˈtunəti"
+    },
+    {
+     "w": "a golden opportunity",
+     "r": "관용구",
+     "m": "절호의 기회",
+     "ex": [
+      "This is a golden opportunity to learn from experts.",
+      "이건 전문가에게 배울 절호의 기회예요."
+     ],
+     "u": "a golden opportunity",
+     "nu": "다시 오기 어려운 좋은 기회를 강조한다. 긍정적이며 문어·구어 모두 쓴다.",
+     "ipa": "ə ˈɡoʊldən ˌɑpɚˈtunəti"
+    },
+    {
+     "w": "get a foot in the door",
+     "r": "관용구",
+     "m": "첫 발을 들여놓다",
+     "ex": [
+      "An internship helped her get a foot in the door.",
+      "인턴십 덕분에 그녀는 업계에 첫발을 들여놓았어요."
+     ],
+     "u": "get a foot in the door",
+     "nu": "어떤 분야나 조직에 진입하는 첫 단계를 말한다. 취업 맥락에서 흔하다.",
+     "ipa": "ɡɛt ə fʊt ɪn ðə dɔr"
+    },
+    {
+     "w": "strike while the iron is hot",
+     "r": "관용구",
+     "m": "기회가 있을 때 행동하다",
+     "ex": [
+      "Strike while the iron is hot and apply today.",
+      "기회가 있을 때 오늘 바로 지원하세요."
+     ],
+     "u": "Strike while the iron is hot",
+     "nu": "시기를 놓치지 말라는 속담형 충고로 명령형으로 자주 쓴다. 대장장이의 작업에서 유래했다.",
+     "ipa": "straɪk waɪl ðə ˈaɪɚn ɪz hɑt"
+    },
+    {
+     "w": "make the most of",
+     "r": "관용구",
+     "m": "최대한 활용하다",
+     "ex": [
+      "Make the most of your free time this weekend.",
+      "이번 주말 여가 시간을 최대한 활용하세요."
+     ],
+     "u": "Make the most of",
+     "nu": "한정된 시간이나 기회를 알차게 쓴다는 긍정적 표현이다. 뒤에 명사가 온다.",
+     "ipa": "meɪk ðə moʊst ʌv"
+    },
+    {
+     "w": "miss the boat",
+     "r": "관용구",
+     "m": "기회를 놓치다",
+     "ex": [
+      "I missed the boat and the tickets sold out.",
+      "제가 기회를 놓쳐서 표가 다 팔렸어요."
+     ],
+     "u": "missed the boat",
+     "nu": "시기를 놓쳐 이미 늦었다는 느낌이다. 구어체이며 약간 후회가 담긴다.",
+     "ipa": "mɪs ðə boʊt"
+    },
+    {
+     "w": "the ball is in one's court",
+     "r": "관용구",
+     "m": "이제 결정은 상대에게 달려 있다",
+     "ex": [
+      "I made my offer, so the ball is in your court.",
+      "제가 제안했으니 이제 공은 당신에게 있어요."
+     ],
+     "u": "the ball is in your court",
+     "nu": "행동할 차례가 상대에게 넘어갔을 때 쓴다. 테니스에서 온 표현으로 협상에서 자주 쓴다.",
+     "ipa": "ðə bɔl ɪz ɪn wʌnz kɔrt"
+    },
+    {
+     "w": "a window of opportunity",
+     "r": "관용구",
+     "m": "기회의 짧은 시기",
+     "ex": [
+      "There is only a small window of opportunity.",
+      "기회의 시간이 아주 짧아요."
+     ],
+     "u": "a small window of opportunity",
+     "nu": "잠깐 열려 있다가 닫히는 기회를 뜻한다. 사이에 형용사가 들어가는 일이 많다.",
+     "ipa": "ə ˈwɪndoʊ ʌv ˌɑpɚˈtunəti"
+    },
+    {
+     "w": "land on one's feet",
+     "r": "관용구",
+     "m": "어려움 뒤에 잘 풀리다",
+     "ex": [
+      "He lost his job but landed on his feet.",
+      "그는 직장을 잃었지만 잘 극복했어요."
+     ],
+     "u": "landed on his feet",
+     "nu": "고비를 겪고도 좋은 위치에 안착한다는 뜻이다. 긍정적인 결과를 암시한다.",
+     "ipa": "lænd ɑn wʌnz fit"
+    },
+    {
+     "w": "open doors",
+     "r": "관용구",
+     "m": "가능성을 열어 주다",
+     "ex": [
+      "A good degree can open doors for you.",
+      "좋은 학위는 가능성의 문을 열어 줘요."
+     ],
+     "u": "open doors",
+     "nu": "어떤 것이 새로운 기회를 가져온다는 비유다. open doors for 사람 형태가 흔하다.",
+     "ipa": "ˈoʊpən dɔrz"
+    },
+    {
+     "w": "a different ballgame",
+     "r": "관용구",
+     "m": "전혀 다른 상황",
+     "ex": [
+      "Teaching adults is a completely different ballgame for me.",
+      "성인을 가르치는 건 저에게 전혀 다른 문제예요."
+     ],
+     "u": "a completely different ballgame",
+     "nu": "앞선 것과 성격이 완전히 다르다는 구어체 표현이다. a whole new ballgame도 쓴다.",
+     "ipa": "ə ˈdɪfɚənt bɔlˈɡeɪm"
+    },
+    {
+     "w": "in the same boat",
+     "r": "관용구",
+     "m": "같은 처지인",
+     "ex": [
+      "Don't worry, we're all in the same boat here.",
+      "걱정 마요, 여기선 우리 모두 같은 처지예요."
+     ],
+     "u": "in the same boat",
+     "nu": "같은 어려움을 겪는 사람들끼리 공감할 때 쓴다. 구어체로 위로의 뉘앙스가 있다.",
+     "ipa": "ɪn ðə seɪm boʊt"
+    },
+    {
+     "w": "a vicious circle",
+     "r": "관용구",
+     "m": "악순환",
+     "ex": [
+      "Stress and poor sleep form a vicious circle.",
+      "스트레스와 수면 부족이 악순환을 이뤄요."
+     ],
+     "u": "a vicious circle",
+     "nu": "원인과 결과가 서로를 악화시킨다. 미국 영어에서는 vicious cycle도 흔하다.",
+     "ipa": "ə ˈvɪʃəs ˈsɝkəl"
+    },
+    {
+     "w": "between a rock and a hard place",
+     "r": "관용구",
+     "m": "진퇴양난인",
+     "ex": [
+      "I'm between a rock and a hard place.",
+      "저는 진퇴양난이에요."
+     ],
+     "u": "between a rock and a hard place",
+     "nu": "어느 쪽을 골라도 불리한 딜레마를 말한다. 구어체로 be 동사와 쓴다.",
+     "ipa": "bɪˈtwin ə rɑk ənd ə hɑrd pleɪs"
+    },
+    {
+     "w": "the elephant in the room",
+     "r": "관용구",
+     "m": "모두 피하는 명백한 문제",
+     "ex": [
+      "Nobody wanted to mention the elephant in the room.",
+      "아무도 모두가 아는 그 문제를 말하고 싶어 하지 않았어요."
+     ],
+     "u": "the elephant in the room",
+     "nu": "모두 알지만 불편해서 언급하지 않는 문제를 말한다. 회의·가족 맥락에서 쓴다.",
+     "ipa": "ðə ˈɛləfənt ɪn ðə rum"
+    }
+   ]
+  },
+  {
+   "id": "ib2c5-1",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 논증 연결·대조 표현",
+   "words": [
+    {
+     "w": "in terms of",
+     "r": "고정 표현",
+     "m": "~의 관점에서, ~면에서",
+     "ex": [
+      "The plan looks good in terms of cost, but not time.",
+      "그 계획은 비용 면에서는 좋지만 시간 면에서는 아니에요."
+     ],
+     "u": "in terms of",
+     "nu": "분석의 기준 영역을 짚을 때 쓴다. 남발하면 군더더기가 되니 about이나 for로 충분한 곳엔 피한다.",
+     "ipa": "ɪn tɝmz ʌv"
+    },
+    {
+     "w": "as a result of",
+     "r": "고정 표현",
+     "m": "~의 결과로",
+     "ex": [
+      "Several roads closed as a result of the heavy snow.",
+      "폭설의 결과로 여러 도로가 폐쇄됐어요."
+     ],
+     "u": "as a result of",
+     "nu": "뒤에 명사구가 온다. 문장 전체를 받으려면 as a result 단독으로 쓰며 of를 붙이지 않는다.",
+     "ipa": "æz ə rɪˈzʌlt ʌv"
+    },
+    {
+     "w": "on the whole",
+     "r": "고정 표현",
+     "m": "전반적으로, 대체로",
+     "ex": [
+      "On the whole, the students handled the exam well.",
+      "전반적으로 학생들은 시험을 잘 치렀어요."
+     ],
+     "u": "On the whole",
+     "nu": "일부 예외가 있음을 전제로 한 종합 평가다. 문두나 문중에 두며 격식과 구어 모두 가능하다.",
+     "ipa": "ɑn ðə hoʊl"
+    },
+    {
+     "w": "in contrast",
+     "r": "고정 표현",
+     "m": "그에 반해, 대조적으로",
+     "ex": [
+      "In contrast, the northern regions received very little rain.",
+      "대조적으로 북부 지역에는 비가 거의 오지 않았어요."
+     ],
+     "u": "In contrast",
+     "nu": "앞 내용과 뚜렷이 다른 사실을 이어 붙인다. 두 대상을 직접 비교할 땐 in contrast to를 쓴다.",
+     "ipa": "ɪn ˈkɑntræst"
+    },
+    {
+     "w": "by contrast",
+     "r": "고정 표현",
+     "m": "이와 대조적으로",
+     "ex": [
+      "Sales fell last year. By contrast, profits rose sharply.",
+      "작년에 매출은 줄었어요. 이와 대조적으로 이익은 크게 늘었어요."
+     ],
+     "u": "By contrast",
+     "nu": "in contrast와 거의 같지만 두 사실을 나란히 놓는 글에 더 자주 쓴다. 문두 접속 부사 역할이다.",
+     "ipa": "baɪ ˈkɑntræst"
+    },
+    {
+     "w": "on the contrary",
+     "r": "고정 표현",
+     "m": "오히려, 그와 반대로",
+     "ex": [
+      "I'm not angry. On the contrary, I'm quite pleased.",
+      "저는 화나지 않았어요. 오히려 꽤 기뻐요."
+     ],
+     "u": "On the contrary",
+     "nu": "앞 진술이나 상대 말을 정면으로 부정할 때 쓴다. 단순 대조인 on the other hand와 구별해야 한다.",
+     "ipa": "ɑn ðə ˈkɑntrɛri"
+    },
+    {
+     "w": "as a matter of fact",
+     "r": "고정 표현",
+     "m": "사실은, 실은",
+     "ex": [
+      "As a matter of fact, I met her yesterday.",
+      "사실 저는 어제 그녀를 만났어요."
+     ],
+     "u": "As a matter of fact",
+     "nu": "예상과 다른 사실을 덧붙이거나 가볍게 바로잡을 때 쓴다. in fact보다 말투가 대화체에 가깝다.",
+     "ipa": "æz ə ˈmætɚ ʌv fækt"
+    },
+    {
+     "w": "in spite of",
+     "r": "고정 표현",
+     "m": "~에도 불구하고",
+     "ex": [
+      "She finished the race in spite of her injury.",
+      "그녀는 부상에도 불구하고 경주를 끝마쳤어요."
+     ],
+     "u": "in spite of",
+     "nu": "despite와 뜻이 같고 of가 붙는다. 뒤에 명사나 -ing가 오며 절이 오면 although를 쓴다.",
+     "ipa": "ɪn spaɪt ʌv"
+    },
+    {
+     "w": "regardless of",
+     "r": "고정 표현",
+     "m": "~에 상관없이",
+     "ex": [
+      "Everyone is welcome regardless of age or background.",
+      "나이나 배경에 상관없이 누구나 환영해요."
+     ],
+     "u": "regardless of",
+     "nu": "조건이 결과에 영향을 주지 않는다는 뜻이다. irrespective of는 더 격식체다.",
+     "ipa": "rəˈɡɑrdləs ʌv"
+    },
+    {
+     "w": "owing to",
+     "r": "고정 표현",
+     "m": "~때문에",
+     "ex": [
+      "The match was cancelled owing to bad weather.",
+      "그 경기는 악천후 때문에 취소됐어요."
+     ],
+     "u": "owing to",
+     "nu": "due to보다 문어체이며 부사구로 문장을 이끈다. 원인을 객관적으로 밝힐 때 자주 쓴다.",
+     "ipa": "ˈoʊɪŋ tu"
+    },
+    {
+     "w": "due to",
+     "r": "고정 표현",
+     "m": "~때문에, ~로 인한",
+     "ex": [
+      "The delay was due to a technical problem.",
+      "지연은 기술적 문제 때문이었어요."
+     ],
+     "u": "due to",
+     "nu": "전통적으로 be동사 뒤 보어 자리에 쓰지만 요즘은 because of처럼 문두에도 쓴다. 공식 글에서 흔하다.",
+     "ipa": "du tu"
+    },
+    {
+     "w": "in view of",
+     "r": "고정 표현",
+     "m": "~을 고려하면",
+     "ex": [
+      "In view of the risks, we decided to wait.",
+      "위험을 고려해 우리는 기다리기로 했어요."
+     ],
+     "u": "In view of",
+     "nu": "이미 알려진 사정을 근거로 결론이나 결정을 설명한다. 격식 있는 글에 어울린다.",
+     "ipa": "ɪn vju ʌv"
+    },
+    {
+     "w": "in light of",
+     "r": "고정 표현",
+     "m": "~에 비추어",
+     "ex": [
+      "In light of the new evidence, the case was reopened.",
+      "새로운 증거에 비추어 그 사건이 다시 열렸어요."
+     ],
+     "u": "In light of",
+     "nu": "새로 알게 된 사실을 바탕으로 판단을 바꿀 때 자주 쓴다. 격식 있는 글에 어울린다.",
+     "ipa": "ɪn laɪt ʌv"
+    },
+    {
+     "w": "with regard to",
+     "r": "고정 표현",
+     "m": "~에 관해서",
+     "ex": [
+      "I am writing with regard to your recent order.",
+      "최근 주문과 관련해 글을 씁니다."
+     ],
+     "u": "with regard to",
+     "nu": "편지나 공문에서 주제를 제시하는 격식 표현이다. regard에 s를 붙여 regards로 쓰지 않는다.",
+     "ipa": "wɪð rɪˈɡɑrd tu"
+    },
+    {
+     "w": "with respect to",
+     "r": "고정 표현",
+     "m": "~에 대해, ~와 관련하여",
+     "ex": [
+      "The two plans differ with respect to cost.",
+      "두 계획은 비용 면에서 달라요."
+     ],
+     "u": "with respect to",
+     "nu": "비교나 분석에서 특정 측면을 한정한다. with regard to와 호환되는 학술체다.",
+     "ipa": "wɪð rɪˈspɛkt tu"
+    },
+    {
+     "w": "by means of",
+     "r": "고정 표현",
+     "m": "~을 이용하여, ~로",
+     "ex": [
+      "They crossed the river by means of a small boat.",
+      "그들은 작은 배로 강을 건넜어요."
+     ],
+     "u": "by means of",
+     "nu": "수단을 나타내는 격식 표현이다. 일상에서는 단순히 by나 using을 쓴다.",
+     "ipa": "baɪ minz ʌv"
+    },
+    {
+     "w": "by virtue of",
+     "r": "고정 표현",
+     "m": "~덕분에, ~에 의해",
+     "ex": [
+      "She got the job by virtue of her experience.",
+      "그녀는 경력 덕분에 그 일자리를 얻었어요."
+     ],
+     "u": "by virtue of",
+     "nu": "자격이나 지위 같은 이유로 어떤 결과를 얻는다는 뜻의 격식체다. 구어에서는 드물다.",
+     "ipa": "baɪ ˈvɝtʃu ʌv"
+    }
+   ]
+  },
+  {
+   "id": "ib2c5-2",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 원인·이유·수단 표현",
+   "words": [
+    {
+     "w": "at the expense of",
+     "r": "고정 표현",
+     "m": "~을 희생하면서",
+     "ex": [
+      "He built his career at the expense of his health.",
+      "그는 건강을 희생하며 경력을 쌓았어요."
+     ],
+     "u": "at the expense of",
+     "nu": "얻는 것 때문에 다른 것이 손해를 본다는 부정적 느낌이다. 뒤에 희생되는 대상을 둔다.",
+     "ipa": "æt ðə ɪkˈspɛns ʌv"
+    },
+    {
+     "w": "in return for",
+     "r": "고정 표현",
+     "m": "~의 대가로",
+     "ex": [
+      "She gave him a lift in return for his help.",
+      "그녀는 도움에 대한 보답으로 그를 태워 줬어요."
+     ],
+     "u": "in return for",
+     "nu": "받은 것에 대한 맞교환이나 보답을 나타낸다. 고마움이나 거래 모두에 쓴다.",
+     "ipa": "ɪn rɪˈtɝn fɔr"
+    },
+    {
+     "w": "in exchange for",
+     "r": "고정 표현",
+     "m": "~와 교환하여",
+     "ex": [
+      "They offered free tickets in exchange for feedback.",
+      "그들은 의견을 받는 대가로 무료 티켓을 줬어요."
+     ],
+     "u": "in exchange for",
+     "nu": "계약이나 거래처럼 주고받는 관계를 강조한다. in return for보다 거래 느낌이 강하다.",
+     "ipa": "ɪn ɪksˈtʃeɪndʒ fɔr"
+    },
+    {
+     "w": "on condition that",
+     "r": "고정 표현",
+     "m": "~라는 조건으로",
+     "ex": [
+      "He agreed on condition that nobody told his boss.",
+      "그는 아무도 상사에게 말하지 않는다는 조건으로 동의했어요."
+     ],
+     "u": "on condition that",
+     "nu": "뒤에 절이 오는 격식 표현이다. provided that과 비슷하나 합의의 전제를 강조한다.",
+     "ipa": "ɑn kənˈdɪʃən ðæt"
+    },
+    {
+     "w": "for the most part",
+     "r": "고정 표현",
+     "m": "대부분, 대체로",
+     "ex": [
+      "For the most part, the audience enjoyed the show.",
+      "대부분 관객이 그 공연을 즐겼어요."
+     ],
+     "u": "For the most part",
+     "nu": "예외가 조금 있음을 인정하며 일반화한다. mostly보다 문어체 느낌이 든다.",
+     "ipa": "fɔr ðə moʊst pɑrt"
+    },
+    {
+     "w": "all things considered",
+     "r": "고정 표현",
+     "m": "모든 것을 고려하면",
+     "ex": [
+      "All things considered, it was a successful trip.",
+      "모든 것을 고려하면 성공적인 여행이었어요."
+     ],
+     "u": "All things considered",
+     "nu": "여러 사정을 따져 본 뒤 내리는 종합 판단이다. 문두에서 결론을 이끈다.",
+     "ipa": "ɔl θɪŋz kənˈsɪdɚd"
+    },
+    {
+     "w": "to sum up",
+     "r": "고정 표현",
+     "m": "요약하자면",
+     "ex": [
+      "To sum up, the project needs more time and money.",
+      "요약하자면 그 프로젝트에는 시간과 돈이 더 필요해요."
+     ],
+     "u": "To sum up",
+     "nu": "발표나 글의 마무리에 요점을 정리한다. in short, in summary와 바꿔 쓸 수 있다.",
+     "ipa": "tu sʌm ʌp"
+    },
+    {
+     "w": "in conclusion",
+     "r": "고정 표현",
+     "m": "결론적으로",
+     "ex": [
+      "In conclusion, remote work has both benefits and risks.",
+      "결론적으로 원격 근무에는 이점과 위험이 모두 있어요."
+     ],
+     "u": "In conclusion",
+     "nu": "에세이나 연설의 마지막 단락을 시작할 때 쓴다. 글 중간에 쓰면 어색하다.",
+     "ipa": "ɪn kənˈkluʒən"
+    },
+    {
+     "w": "needless to say",
+     "r": "고정 표현",
+     "m": "말할 필요도 없이",
+     "ex": [
+      "Needless to say, we were all very disappointed.",
+      "말할 필요도 없이 우리 모두 크게 실망했어요."
+     ],
+     "u": "Needless to say",
+     "nu": "당연한 사실을 강조해 덧붙인다. 실제로는 말하는 셈이라 가볍게 쓰는 표현이다.",
+     "ipa": "ˈnidləs tu seɪ"
+    },
+    {
+     "w": "it goes without saying",
+     "r": "고정 표현",
+     "m": "말할 것도 없다",
+     "ex": [
+      "It goes without saying that safety comes first.",
+      "안전이 최우선이라는 것은 말할 것도 없어요."
+     ],
+     "u": "It goes without saying",
+     "nu": "뒤에 that절이 온다. 누구나 아는 사실을 강조하며 격식과 구어에 모두 쓴다.",
+     "ipa": "ɪt ɡoʊz wɪˈθaʊt ˈseɪɪŋ"
+    },
+    {
+     "w": "as a consequence",
+     "r": "고정 표현",
+     "m": "그 결과",
+     "ex": [
+      "The factory closed. As a consequence, many people lost jobs.",
+      "공장이 문을 닫았어요. 그 결과 많은 사람이 일자리를 잃었어요."
+     ],
+     "u": "As a consequence",
+     "nu": "앞 문장의 결과를 문두에서 연결한다. 뒤에 of를 붙이면 명사구를 받는 형태가 된다.",
+     "ipa": "æz ə ˈkɑnsəkwəns"
+    },
+    {
+     "w": "as a whole",
+     "r": "고정 표현",
+     "m": "전체로서, 전체적으로",
+     "ex": [
+      "The team as a whole performed better this year.",
+      "팀 전체로 보면 올해 더 잘했어요."
+     ],
+     "u": "as a whole",
+     "nu": "명사 뒤에 붙어 부분이 아닌 전체를 가리킨다. on the whole과 자리와 뜻이 다르다.",
+     "ipa": "æz ə hoʊl"
+    },
+    {
+     "w": "in the first place",
+     "r": "고정 표현",
+     "m": "애초에, 우선",
+     "ex": [
+      "Why did you take the job in the first place?",
+      "애초에 왜 그 일을 맡았어요?"
+     ],
+     "u": "in the first place",
+     "nu": "문말에서는 처음부터라는 뜻으로 불만을 담는다. 문두에서는 나열의 첫째 이유를 든다.",
+     "ipa": "ɪn ðə fɝst pleɪs"
+    },
+    {
+     "w": "above all",
+     "r": "고정 표현",
+     "m": "무엇보다도",
+     "ex": [
+      "Above all, remember to stay calm during the interview.",
+      "무엇보다도 면접 중에 침착함을 잃지 마세요."
+     ],
+     "u": "Above all",
+     "nu": "여러 항목 중 가장 중요한 것을 강조한다. most of all과 비슷하다.",
+     "ipa": "əˈbʌv ɔl"
+    },
+    {
+     "w": "first and foremost",
+     "r": "고정 표현",
+     "m": "가장 중요하게, 무엇보다 먼저",
+     "ex": [
+      "First and foremost, a leader must listen to people.",
+      "무엇보다 먼저 지도자는 사람들의 말을 들어야 해요."
+     ],
+     "u": "First and foremost",
+     "nu": "중요도와 순서 모두 첫째임을 강조하는 격식 표현이다. 논증의 첫 근거로 자주 쓴다.",
+     "ipa": "fɝst ənd ˈfɔrˌmoʊst"
+    },
+    {
+     "w": "more often than not",
+     "r": "고정 표현",
+     "m": "대개, 자주",
+     "ex": [
+      "More often than not, delays are caused by poor planning.",
+      "대개 지연은 부실한 계획 때문에 생겨요."
+     ],
+     "u": "More often than not",
+     "nu": "절반을 넘는 빈도를 가리킨다. usually보다 약간 구어적이며 경험에 기댄 일반화다.",
+     "ipa": "mɔr ˈɔfən ðæn nɑt"
+    }
+   ]
+  },
+  {
+   "id": "ib2c5-3",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 결론·강조·정리 표현",
+   "words": [
+    {
+     "w": "give rise to",
+     "r": "고정 표현",
+     "m": "~을 일으키다",
+     "ex": [
+      "Poor diet can give rise to serious health problems.",
+      "나쁜 식습관은 심각한 건강 문제를 일으킬 수 있어요."
+     ],
+     "u": "give rise to",
+     "nu": "원인이 결과를 낳는다는 격식 표현이다. 주로 문제나 의문 같은 부정적 결과와 쓴다.",
+     "ipa": "ɡɪv raɪz tu"
+    },
+    {
+     "w": "lead to",
+     "r": "구동사",
+     "m": "~로 이어지다",
+     "ex": [
+      "Lack of sleep can lead to mistakes at work.",
+      "수면 부족은 직장에서 실수로 이어질 수 있어요."
+     ],
+     "u": "lead to",
+     "nu": "인과 관계를 나타내는 가장 흔한 표현이다. 뒤에는 결과가 오며 좋고 나쁨 모두 가능하다.",
+     "ipa": "lɛd tu"
+    },
+    {
+     "w": "result in",
+     "r": "구동사",
+     "m": "~을 초래하다",
+     "ex": [
+      "The storm resulted in widespread power cuts across the region.",
+      "그 폭풍은 광범위한 정전을 초래했어요."
+     ],
+     "u": "resulted in",
+     "nu": "결과를 뒤에 둔다. result from은 반대로 원인을 뒤에 두므로 방향을 혼동하지 않는다.",
+     "ipa": "rɪˈzʌlt ɪn"
+    },
+    {
+     "w": "come down to",
+     "r": "구동사",
+     "m": "결국 ~의 문제이다",
+     "ex": [
+      "In the end, it comes down to trust.",
+      "결국 그것은 신뢰의 문제로 귀결돼요."
+     ],
+     "u": "comes down to",
+     "nu": "복잡한 사안의 핵심 요인을 짚는다. boil down to와 거의 같은 구어적 표현이다.",
+     "ipa": "kʌm daʊn tu"
+    },
+    {
+     "w": "take into account",
+     "r": "고정 표현",
+     "m": "~을 고려하다",
+     "ex": [
+      "You should take into account the cost of travel.",
+      "교통비도 고려해야 해요."
+     ],
+     "u": "take into account",
+     "nu": "판단할 때 어떤 요소를 함께 헤아린다. 목적어가 길면 take 뒤로 옮길 수 있다.",
+     "ipa": "teɪk ˈɪntu əˈkaʊnt"
+    },
+    {
+     "w": "bear in mind",
+     "r": "고정 표현",
+     "m": "명심하다, 염두에 두다",
+     "ex": [
+      "Bear in mind that prices may change without notice.",
+      "가격은 예고 없이 바뀔 수 있다는 점을 염두에 두세요."
+     ],
+     "u": "Bear in mind",
+     "nu": "that절이나 명사를 뒤에 둔다. 조언이나 주의를 줄 때 흔히 명령형으로 쓴다.",
+     "ipa": "bɛr ɪn maɪnd"
+    },
+    {
+     "w": "in the face of",
+     "r": "고정 표현",
+     "m": "~에 직면하여",
+     "ex": [
+      "She stayed calm in the face of danger.",
+      "그녀는 위험에 직면해서도 침착함을 유지했어요."
+     ],
+     "u": "in the face of",
+     "nu": "어려움이나 반대 앞에서 버티는 상황을 나타낸다. 주로 위험, 비판, 역경 같은 말이 뒤에 온다.",
+     "ipa": "ɪn ðə feɪs ʌv"
+    },
+    {
+     "w": "what is more",
+     "r": "고정 표현",
+     "m": "게다가",
+     "ex": [
+      "What is more, the hotel was very cheap.",
+      "게다가 그 호텔은 매우 쌌어요."
+     ],
+     "u": "What is more",
+     "nu": "앞서 말한 장점이나 근거에 더 강한 내용을 얹는다. besides, moreover보다 약간 구어적이다.",
+     "ipa": "wʌt ɪz mɔr"
+    },
+    {
+     "w": "in principle",
+     "r": "고정 표현",
+     "m": "원칙적으로",
+     "ex": [
+      "In principle, the idea is good, but costly.",
+      "원칙적으로 그 아이디어는 좋지만 비용이 많이 들어요."
+     ],
+     "u": "In principle",
+     "nu": "이론이나 규칙상으로는 그렇다는 뜻이며 뒤에 현실적 문제를 잇는 경우가 많다.",
+     "ipa": "ɪn ˈprɪnsəpəl"
+    },
+    {
+     "w": "in practice",
+     "r": "고정 표현",
+     "m": "실제로는",
+     "ex": [
+      "In practice, very few people actually follow this rule.",
+      "실제로는 이 규칙을 따르는 사람이 거의 없어요."
+     ],
+     "u": "In practice",
+     "nu": "이론과 현실의 차이를 지적한다. in principle과 짝으로 자주 쓴다.",
+     "ipa": "ɪn ˈpræktəs"
+    },
+    {
+     "w": "in the event of",
+     "r": "고정 표현",
+     "m": "~의 경우에는",
+     "ex": [
+      "In the event of fire, use the stairs.",
+      "화재가 나면 계단을 이용하세요."
+     ],
+     "u": "In the event of",
+     "nu": "안내문과 규정에서 쓰는 격식 표현이다. 뒤에 명사가 오며 일어나기 어려운 일에 주로 쓴다.",
+     "ipa": "ɪn ðə ɪˈvɛnt ʌv"
+    },
+    {
+     "w": "in response to",
+     "r": "고정 표현",
+     "m": "~에 대응하여",
+     "ex": [
+      "The company apologized in response to customer complaints.",
+      "회사는 고객 불만에 대응해 사과했어요."
+     ],
+     "u": "in response to",
+     "nu": "어떤 일이나 요구에 반응해 행동했음을 나타낸다. 뉴스 문체에 자주 나온다.",
+     "ipa": "ɪn rɪˈspɑns tu"
+    },
+    {
+     "w": "in addition to",
+     "r": "고정 표현",
+     "m": "~에 더하여",
+     "ex": [
+      "In addition to English, she speaks French and German.",
+      "그녀는 영어 외에도 프랑스어와 독일어를 해요."
+     ],
+     "u": "In addition to",
+     "nu": "이미 언급한 것에 추가한다. 뒤에 명사나 -ing가 오며 in addition 단독은 부사로 쓴다.",
+     "ipa": "ɪn əˈdɪʃən tu"
+    },
+    {
+     "w": "apart from",
+     "r": "고정 표현",
+     "m": "~을 제외하고, ~외에도",
+     "ex": [
+      "Apart from the noise, the flat is perfect.",
+      "소음만 빼면 그 아파트는 완벽해요."
+     ],
+     "u": "Apart from",
+     "nu": "문맥에 따라 제외와 추가 두 뜻이 모두 가능하다. 미국에서는 aside from도 쓴다.",
+     "ipa": "əˈpɑrt frʌm"
+    }
+   ]
+  },
+  {
+   "id": "ib2c5-4",
+   "grp": "B2 · 중상급",
+   "title": "B2 · 원인과 결과·조건 표현",
+   "words": [
+    {
+     "w": "in particular",
+     "r": "고정 표현",
+     "m": "특히",
+     "ex": [
+      "I enjoyed the whole evening, the live music in particular.",
+      "저는 저녁 내내 즐거웠는데, 특히 라이브 음악이 좋았어요."
+     ],
+     "u": "in particular",
+     "nu": "여러 대상 중 하나를 집어 강조한다. especially보다 문장 끝에 자주 붙는다.",
+     "ipa": "ɪn pɚˈtɪkjəlɚ"
+    },
+    {
+     "w": "in other words",
+     "r": "고정 표현",
+     "m": "다시 말해",
+     "ex": [
+      "In other words, we simply need a bit more time.",
+      "다시 말해 우리는 시간이 더 필요해요."
+     ],
+     "u": "In other words",
+     "nu": "앞말을 더 쉽게 풀거나 요약한다. that is to say보다 흔하고 자연스럽다.",
+     "ipa": "ɪn ˈʌðɚ wɝdz"
+    },
+    {
+     "w": "on balance",
+     "r": "고정 표현",
+     "m": "종합해 보면",
+     "ex": [
+      "On balance, the benefits clearly outweigh the risks involved.",
+      "종합해 보면 이점이 위험보다 커요."
+     ],
+     "u": "On balance",
+     "nu": "장단점을 저울질한 끝에 한쪽으로 기운 판단을 낸다. 신중한 어조의 문어체다.",
+     "ipa": "ɑn ˈbæləns"
+    },
+    {
+     "w": "for this reason",
+     "r": "고정 표현",
+     "m": "이런 이유로",
+     "ex": [
+      "For this reason, we cannot approve the request.",
+      "이런 이유로 우리는 그 요청을 승인할 수 없어요."
+     ],
+     "u": "For this reason",
+     "nu": "앞서 설명한 근거를 받아 결론을 낸다. that is why보다 격식 있는 글에 맞다.",
+     "ipa": "fɔr ðɪs ˈrizən"
+    },
+    {
+     "w": "by the same token",
+     "r": "고정 표현",
+     "m": "같은 이유로",
+     "ex": [
+      "By the same token, small firms deserve fair treatment.",
+      "같은 이유로 작은 회사도 공정한 대우를 받을 자격이 있어요."
+     ],
+     "u": "By the same token",
+     "nu": "앞 주장의 논리를 이어 비슷한 결론을 추가한다. 논설문에 어울리는 다소 격식 있는 표현이다.",
+     "ipa": "baɪ ðə seɪm ˈtoʊkən"
+    },
+    {
+     "w": "to a certain extent",
+     "r": "고정 표현",
+     "m": "어느 정도는",
+     "ex": [
+      "To a certain extent, he is right about the plan.",
+      "어느 정도는 그의 말이 맞아요."
+     ],
+     "u": "To a certain extent",
+     "nu": "전적인 동의가 아니라 부분적 인정이다. 반론을 이어 가기 전에 자주 쓴다.",
+     "ipa": "tu ə ˈsɝtən ɪkˈstɛnt"
+    },
+    {
+     "w": "up to a point",
+     "r": "고정 표현",
+     "m": "어느 정도까지는",
+     "ex": [
+      "Up to a point, I agree with your idea.",
+      "어느 정도까지는 당신 의견에 동의해요."
+     ],
+     "u": "Up to a point",
+     "nu": "동의에 한계가 있음을 알린다. 뒤에 but으로 이견이 이어지는 경우가 많다.",
+     "ipa": "ʌp tu ə pɔɪnt"
+    },
+    {
+     "w": "as a means of",
+     "r": "고정 표현",
+     "m": "~의 수단으로",
+     "ex": [
+      "Many people use humor as a means of coping.",
+      "많은 사람이 대처 수단으로 유머를 써요."
+     ],
+     "u": "as a means of",
+     "nu": "뒤에 -ing나 명사가 와서 목적이나 방법을 가리킨다. 격식 있는 글에서 흔하다.",
+     "ipa": "æz ə minz ʌv"
+    },
+    {
+     "w": "in an attempt to",
+     "r": "고정 표현",
+     "m": "~하려는 시도로",
+     "ex": [
+      "He moved abroad in an attempt to start over.",
+      "그는 새 출발을 하려고 해외로 이사했어요."
+     ],
+     "u": "in an attempt to",
+     "nu": "뒤에 동사원형이 오며 목적을 이루려는 시도임을 나타낸다. 성공 여부는 따로 알려 주지 않는다.",
+     "ipa": "ɪn æn əˈtɛmpt tu"
+    },
+    {
+     "w": "stem from",
+     "r": "구동사",
+     "m": "~에서 비롯되다",
+     "ex": [
+      "Many workplace problems stem from poor communication between teams.",
+      "많은 문제가 부실한 소통에서 비롯돼요."
+     ],
+     "u": "stem from",
+     "nu": "근원을 거슬러 올라갈 때 쓴다. 보통 문제, 갈등 같은 부정적 결과와 어울린다.",
+     "ipa": "stɛm frʌm"
+    },
+    {
+     "w": "account for",
+     "r": "구동사",
+     "m": "~을 설명하다, ~을 차지하다",
+     "ex": [
+      "Several factors account for the sudden drop in sales.",
+      "여러 요인이 매출 급감을 설명해요."
+     ],
+     "u": "account for",
+     "nu": "원인을 설명하거나 비율을 차지한다는 두 뜻이 있다. 논증 글에서 흔하다.",
+     "ipa": "əˈkaʊnt fɔr"
+    },
+    {
+     "w": "not to mention",
+     "r": "고정 표현",
+     "m": "~은 말할 것도 없고",
+     "ex": [
+      "It's expensive, not to mention hard to find.",
+      "그건 비싼 데다가 구하기 어렵기까지 해요."
+     ],
+     "u": "not to mention",
+     "nu": "이미 말한 것에 더 강한 내용을 덧붙인다. 뒤에 명사나 -ing가 온다.",
+     "ipa": "nɑt tu ˈmɛnʃən"
+    },
+    {
+     "w": "let alone",
+     "r": "고정 표현",
+     "m": "~은 고사하고",
+     "ex": [
+      "I can't afford a bike, let alone a car.",
+      "저는 자전거도 못 사는데 차는 말할 것도 없어요."
+     ],
+     "u": "let alone",
+     "nu": "주로 부정문에서 더 큰 것은 불가능함을 덧붙인다. 긍정문에서는 쓰지 않는다.",
+     "ipa": "lɛt əˈloʊn"
+    },
+    {
+     "w": "having said that",
+     "r": "고정 표현",
+     "m": "그렇긴 하지만",
+     "ex": [
+      "Having said that, the price is still too high.",
+      "그렇긴 하지만 가격은 여전히 너무 비싸요."
+     ],
+     "u": "Having said that",
+     "nu": "앞서 인정한 내용에 반대되는 점을 꺼낼 때 쓴다. that said와 같다.",
+     "ipa": "ˈhævɪŋ sɛd ðæt"
+    },
+    {
+     "w": "for one thing",
+     "r": "고정 표현",
+     "m": "우선 하나는",
+     "ex": [
+      "For one thing, I don't have enough time.",
+      "우선 하나는 제게 시간이 충분하지 않아요."
+     ],
+     "u": "For one thing",
+     "nu": "여러 이유 중 첫째를 가볍게 제시한다. 보통 뒤에 또 다른 이유가 따라온다.",
+     "ipa": "fɔr wʌn θɪŋ"
+    },
+    {
+     "w": "last but not least",
+     "r": "고정 표현",
+     "m": "마지막이지만 못지않게 중요한",
+     "ex": [
+      "Last but not least, I'd like to thank my family.",
+      "마지막으로, 하지만 못지않게 중요한 것은 가족에게 감사드리고 싶다는 거예요."
+     ],
+     "u": "Last but not least",
+     "nu": "나열의 끝 항목도 앞 항목만큼 중요하다고 강조한다. 감사 인사에 자주 쓴다.",
+     "ipa": "læst bʌt nɑt list"
     }
    ]
   }
