@@ -18,6 +18,21 @@
       save();count();
     }
   });
+  /* 누르고 있는 동안만 잠깐 보기: 가려진 회색 막대를 누르면(뜻 / 한글→외국어 모드에서는 단어) 카드가 임시로 펼쳐지고, 떼면 원래대로 돌아간다.
+     체크박스(.rvcb)는 건드리지 않고 .on 클래스만 잠시 붙였다 뗀다. 한글→외국어 모드의 단어 탭은 기존 토글이므로 0.25초 이상 눌렀을 때만 엿보기로 보고, 그때는 뒤따르는 클릭을 무시한다. */
+  var peekLi=null,peekT=0,peekHeld=false;
+  function peekOn(li){peekLi=li;li.classList.add('on')}
+  function peekOff(){clearTimeout(peekT);if(peekLi){var cb=peekLi.querySelector('.rvcb');peekLi.classList.toggle('on',cb.checked);peekLi=null}}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0||peekLi)return;
+    var li=e.target.closest&&e.target.closest('.vocab .w');if(!li||li.classList.contains('on'))return;
+    var vrev=document.body.classList.contains('vrev');
+    if(!vrev&&e.target.closest('.mean')){peekHeld=true;peekOn(li)}
+    else if(vrev&&e.target.closest('.jp,.rd')){peekT=setTimeout(function(){peekHeld=true;peekOn(li)},250)}
+  });
+  ['pointerup','pointercancel','blur'].forEach(function(n){(n==='blur'?window:document).addEventListener(n,function(){peekOff()},true)});
+  document.addEventListener('click',function(e){if(peekHeld){peekHeld=false;if(e.target.closest&&e.target.closest('.rv')){e.preventDefault();e.stopPropagation()}}},true);
+  document.addEventListener('contextmenu',function(e){if(peekLi||(e.target.closest&&e.target.closest('.vocab .w:not(.on) .mean, .vrev .vocab .w:not(.on) .rv')))e.preventDefault()});
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}

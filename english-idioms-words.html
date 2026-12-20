@@ -168,7 +168,7 @@ main section{scroll-margin-top:72px}
 .vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
 .vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
 /* 가림 상태 (기본): 뜻은 회색 막대, 예문 원문은 보이고 한글 번역만 숨김 */
-.vocab .w:not(.on) .mean{color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
+.vocab .w:not(.on) .mean{cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
 .vocab .w:not(.on) .ex .ko{display:none}
 .vocab.noread .rd{visibility:hidden}
 /* 역방향 모드: 한국어 뜻을 보고 외국어를 떠올림 */
@@ -238,6 +238,8 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .vocab .exr:not(:has(.ex)) .rvcb{margin-top:0}
 .vocab .exr label.mem{margin-left:auto;align-self:flex-start}
 .vocab .mr{justify-content:flex-start}
+
+.vrev .vocab .w:not(.on) .rv{-webkit-touch-callout:none}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -868,6 +870,21 @@ document.addEventListener('click',function(e){
       save();count();
     }
   });
+  /* 누르고 있는 동안만 잠깐 보기: 가려진 회색 막대를 누르면(뜻 / 한글→외국어 모드에서는 단어) 카드가 임시로 펼쳐지고, 떼면 원래대로 돌아간다.
+     체크박스(.rvcb)는 건드리지 않고 .on 클래스만 잠시 붙였다 뗀다. 한글→외국어 모드의 단어 탭은 기존 토글이므로 0.25초 이상 눌렀을 때만 엿보기로 보고, 그때는 뒤따르는 클릭을 무시한다. */
+  var peekLi=null,peekT=0,peekHeld=false;
+  function peekOn(li){peekLi=li;li.classList.add('on')}
+  function peekOff(){clearTimeout(peekT);if(peekLi){var cb=peekLi.querySelector('.rvcb');peekLi.classList.toggle('on',cb.checked);peekLi=null}}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0||peekLi)return;
+    var li=e.target.closest&&e.target.closest('.vocab .w');if(!li||li.classList.contains('on'))return;
+    var vrev=document.body.classList.contains('vrev');
+    if(!vrev&&e.target.closest('.mean')){peekHeld=true;peekOn(li)}
+    else if(vrev&&e.target.closest('.jp,.rd')){peekT=setTimeout(function(){peekHeld=true;peekOn(li)},250)}
+  });
+  ['pointerup','pointercancel','blur'].forEach(function(n){(n==='blur'?window:document).addEventListener(n,function(){peekOff()},true)});
+  document.addEventListener('click',function(e){if(peekHeld){peekHeld=false;if(e.target.closest&&e.target.closest('.rv')){e.preventDefault();e.stopPropagation()}}},true);
+  document.addEventListener('contextmenu',function(e){if(peekLi||(e.target.closest&&e.target.closest('.vocab .w:not(.on) .mean, .vrev .vocab .w:not(.on) .rv')))e.preventDefault()});
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
