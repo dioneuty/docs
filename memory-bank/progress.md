@@ -6,7 +6,8 @@
 - 완료: 일본어 형용사 단어장(japanese-adjectives-words.html, 231개: N5 70·N4 58·N3 103, 15섹션, 데이터 data/ja-adjectives.json). 급수는 공식 목록이 없어 추정, 악센트·어원(a/k/et)·이모지 미적용.
 - 완료: 중국어 HSK 3.0 1~2급 단어장(chinese-hsk12-words.html, 1256개, 데이터 data/zh-hsk12.json). 공식 기준(1급 500·2급 772)과 수가 다름.
 - 완료: 일본어 부사 단어장(japanese-adverbs-words.html, 9섹션 183개, 데이터 data/ja-adverbs.json). 뜻·예문 AI 작성(사전 미대조, credit 에 명시), 악센트·어원 없음, exw 적용. 검증: check_vocab 0건, 밑줄 누락 0, 헤드리스 Chrome 에서 카드 183개·콘솔 오류 없음(체크 동작·모바일·음성은 미검증).
-- 완료: 영어 CEFR A1~B2 단어장(english-cefr-words.html, 2062개: A1 460/A2 558/B1 520/B2 524, 109섹션, 데이터 data/en-cefr.json). 공식 목록이 없어 레벨은 AI 분류(Oxford 3000 등 참고, 미대조). r=품사(한글), 🔊은 w(영어)를 읽음(make_vocab.py 가 lang en/zh 로 분기), 대문자·활용형은 u 에 정확히 기입.
+- 완료: 영어 CEFR A1~B2 단어장(english-cefr-words.html, 3256개: A1 460/A2 558/B1 1150/B2 1088, 172섹션[B1/B2 확장·IPA 추가됨], 데이터 data/en-cefr.json). 공식 목록이 없어 레벨은 AI 분류(Oxford 3000 등 참고, 미대조). r=품사(한글), 🔊은 w(영어)를 읽음(make_vocab.py 가 lang en/zh 로 분기), 대문자·활용형은 u 에 정확히 기입.
 - 완료: 단어장 툴바에 '이모지 숨기기' 토글(`data-vact=emo`, body.noemo, localStorage `vocab-noemo:경로`) 추가, 일본어 3종·중국어 단어장 재생성. 브라우저 실제 클릭 동작은 미검증.
 - 완료: 영어 숙어 CEFR A1~B2 단어장(english-idioms-words.html, 350개: A1 60/A2 93/B1 100/B2 97, 20섹션, 데이터 data/en-idioms.json). 레벨별 에이전트 4개로 작성(442개) 후 레벨 간 중복 92개 제거. 레벨·뜻·예문 AI 작성·사전 미대조. 검증: check_vocab 0건, 밑줄 누락 0 (브라우저 동작·음성 미검증). 스킬 `.claude/skills/english-vocab-guide` 추가.
 - 완료: Orca 에디터 사용법 가이드(orca-editor-guide.html, 10섹션·그림 8·AI 박스 10, 액센트 #0d9488). index 소개 문구를 15개 가이드/339섹션으로 갱신(기존 329 집계 방식은 미확인, +10 로 가산).
+- 완료: 영어 B1 630개·B2 564개 추가(13개 에이전트 작성 → 중복 166 제거 → 12개 독립 검수 ok 1108/fix 86/drop 0 반영) 및 영어 단어·숙어 전체에 IPA(`ipa` 필드, CMU 사전 변환, make_vocab.py·vocab.css `.rd .ipa`) 추가. 헤드리스 Chrome 으로 카드 수·IPA 표시·읽기 가리기·역방향·모바일 넘침·JS 오류 확인. 미검증: 실제 음성, IPA·뜻·뉘앙스의 원어민/사전 검수.

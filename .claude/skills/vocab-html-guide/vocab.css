@@ -26,6 +26,7 @@ main section{scroll-margin-top:72px}
 .vocab input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);flex:none}
 .vocab .jp{font-size:1.25rem;font-weight:700}
 .vocab .rd{color:var(--mute);font-size:.9rem}
+.vocab .rd .ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","DejaVu Sans",sans-serif;color:var(--main-d);margin-right:4px}
 .vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .vocab .mean{font-weight:600}
 .vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}

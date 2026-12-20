@@ -10,8 +10,8 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 ## 현재 산출물
 | 페이지 | 데이터 | 규모 |
 |---|---|---|
-| `english-cefr-words.html` 단어 | `vocab-html-guide/data/en-cefr.json` | 2062개(A1 460/A2 558/B1 520/B2 524), 109섹션 |
-| `english-idioms-words.html` 숙어 | `vocab-html-guide/data/en-idioms.json` | 350개(A1 60/A2 93/B1 100/B2 97), 20섹션 |
+| `english-cefr-words.html` 단어 | `vocab-html-guide/data/en-cefr.json` | 3256개(A1 460/A2 558/B1 1150/B2 1088), 172섹션, IPA 포함 |
+| `english-idioms-words.html` 숙어 | `vocab-html-guide/data/en-idioms.json` | 350개(A1 60/A2 93/B1 100/B2 97), 20섹션, IPA 포함 |
 
 ## 데이터 형식 (공통)
 `lang:"en-US"`. 필드: `w` 표제어, `r` 한글 유형, `m` 한글 뜻, `ex` [영어 예문, 한글 번역], `u` 예문 속 실제 형태.
@@ -38,6 +38,15 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 4. 생성: `python -X utf8 make_vocab.py data/<파일>.json ../../../<파일>-words.html` → "밑줄 못 찾은 단어: []".
 5. `index.html` 의 영어 카드 바로 뒤에 카드 추가, `memory-bank/activeContext.md`·`progress.md` 갱신.
 6. 임시 파일(`data/_*.json`) 삭제.
+
+## 발음기호(`ipa`)
+- 필드 `ipa`: 슬래시 없이 미국식 IPA(예 `ˈbeɪbi`). 카드에서는 `.rd` 안에 `/…/` 로 표시되어 "읽기 가리기"·역방향·예문만 보기 모드에서 함께 가려진다.
+- 출처: CMU Pronouncing Dictionary(cmudict.dict, BSD형 라이선스) ARPAbet → IPA 변환. 음절 경계(강세 기호 위치)는 최대 어두 규칙의 단순 근사. 사전의 첫 변형을 쓰되 품사로 갈리는 단어(close·live·read·use·record 등)와 사전에 없는 영국식 철자(analyse·offence·summarise·motorway)는 직접 지정. 숙어는 단어별 사전 발음을 이어 붙인 것이라 연음·약화·구 강세는 반영하지 않는다.
+- 새 단어를 넣으면 같은 방식으로 `ipa` 를 채운다(데이터 수정 → `make_vocab.py`). 한계: 사전·원어민 검수 전.
+
+## B1/B2 확장 기록
+- 주제 도메인을 나눈 에이전트 13개(B1 6·B2 7)가 새 단어 1,360개를 쓰고, 에이전트끼리 겹친 166개를 빼 1,194개(B1 630·B2 564)를 추가. 이어 12개 독립 검수 에이전트가 항목 전체를 점검해 ok 1,108 / fix 86(적용) / drop 0. 섹션 id 접두사 `b1c*`·`b2c*`.
+- 여러 에이전트에 분야만 나눠 맡기면 서로 겹친다(약 12%) → 병합 때 먼저 나온 것을 남기고 제거. 검수 에이전트의 "총 N개" 보고는 틀릴 수 있으므로(88·101로 잘못 보고) 입력 id 와 직접 대조한다.
 
 ## 확장 아이디어
 C1·C2 레벨, 구동사 전용 페이지(`r`=구동사만, 전치사별 섹션), 콜로케이션, Oxford 3000/EVP 와 대조해 레벨 보정.
