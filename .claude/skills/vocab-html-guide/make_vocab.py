@@ -21,10 +21,11 @@ def ul(w,sent):
             return E(sent[:s0])+'<u>'+E(sent[s0:e0])+'</u>'+E(sent[e0:])
     MISS.append(w['w']);return E(sent)
 SMALL=set('ゃゅょぁぃぅぇぉゎ')
-def mixed(m):
+def mixed(m,wd=None):
     """혼합 예문(mx): 한국어 문장 속 [[외국어 단어]] 를 밑줄 친다. [[食べた|たべた]] 는 읽기를 위에 단다."""
     def word(x):
         w,_,r=x.partition('|')
+        if not r and wd and w==wd['w']: return '<u>'+(rubyw(wd) or E(w))+'</u>'
         return '<u>'+(f'<ruby>{E(w)}<rt>{E(r)}</rt></ruby>' if r else E(w))+'</u>'
     return ''.join(word(x) if i%2 else E(x) for i,x in enumerate(re.split(r'\[\[(.*?)\]\]',m)))
 TONE={'\u0304':'―','\u0301':'/','\u030c':'∨','\u0300':'\\'}
@@ -38,7 +39,7 @@ def rubyw(w):
     """중국어 단어: 한자 글자 위에 성조 기호(rt)를 단다. 글자 수와 음절 수가 다르면 rb(글자별 병음 목록)를 쓰고, 그래도 안 맞으면 None."""
     syl=w.get('rb') or w.get('r','').split();ch=list(w['w'])
     if len(syl)!=len(ch): return None
-    return ''.join(f'<ruby>{E(c)}<rt>{E(tone_sym(y))}</rt></ruby>' for c,y in zip(ch,syl))
+    return ''.join(f'<ruby>{E(c)}<rt class="tn">{E(tone_sym(y))}</rt></ruby>' for c,y in zip(ch,syl))
 def morae(r):
     m=[]
     for c in r:
@@ -88,7 +89,7 @@ def main(data,out):
         for w in s['words']:
             ex=''
             if w.get('ex'):
-                mxh=f'<span class="mx"><span class="mxl">혼합</span>{mixed(w["mx"])}</span>' if w.get('mx') else ''
+                mxh=f'<span class="mx"><span class="mxl">혼합</span>{mixed(w["mx"],w if lang.startswith("zh") else None)}</span>' if w.get('mx') else ''
                 ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span>{mxh}</div>'
             et=''
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''

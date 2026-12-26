@@ -252,6 +252,9 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .vocab .jp rt{font-size:.75em;font-weight:700;color:var(--main);letter-spacing:0;line-height:1}
 .notone .vocab .jp rt{display:none}
 .vrev .vocab .w:not(.on) .jp rt,.exonly .vocab .w:not(.on) .jp rt{color:transparent}
+.vocab .ex .mx rt.tn{font-size:.8em;font-weight:700;color:var(--main);letter-spacing:0;line-height:1;visibility:visible}
+.vocab .ex .mx:has(rt.tn){line-height:1.9}
+.notone .vocab .ex .mx rt.tn{display:none}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
