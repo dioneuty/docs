@@ -249,12 +249,14 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .nomx .vocab .ex .mx,.vrev .vocab .w:not(.on) .ex .mx{display:none!important}
 .vocab .jp ruby{ruby-position:over}
 .vocab .jp:has(ruby){line-height:1.7}
-.vocab .jp rt{font-size:.75em;font-weight:700;color:var(--main);letter-spacing:0;line-height:1}
+.vocab .jp rt{font-size:.75em;font-weight:700;color:var(--tone);letter-spacing:0;line-height:1}
 .notone .vocab .jp rt{display:none}
 .vrev .vocab .w:not(.on) .jp rt,.exonly .vocab .w:not(.on) .jp rt{color:transparent}
-.vocab .ex .mx rt.tn{font-size:.8em;font-weight:700;color:var(--main);letter-spacing:0;line-height:1;visibility:visible}
+.vocab .ex .mx rt.tn{font-size:.8em;font-weight:700;color:var(--tone);letter-spacing:0;line-height:1;visibility:visible}
 .vocab .ex .mx:has(rt.tn){line-height:1.9}
 .notone .vocab .ex .mx rt.tn{display:none}
+:root{--tone:#5fa30f}
+[data-theme=dark]{--tone:#9be32a}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
