@@ -71,6 +71,7 @@
     if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='hidemem'||a==='hideun'){var o=a==='hidemem'?'hideun':'hidemem';var h=b.getAttribute('aria-pressed')!=='true';document.body.classList.toggle(a,h);document.body.classList.remove(o);[].forEach.call(document.querySelectorAll('[data-vact=hidemem],[data-vact=hideun]'),function(x){x.setAttribute('aria-pressed',document.body.classList.contains(x.dataset.vact))})}
     if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='mx'){setMx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='nu'){setNu(b.getAttribute('aria-pressed')!=='true')}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
   });
@@ -79,6 +80,9 @@
   function setEmo(off){document.body.classList.toggle('noemo',off);[].forEach.call(document.querySelectorAll('[data-vact=emo]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(EK,'1');else localStorage.removeItem(EK)}catch(e){}}
   try{if(localStorage.getItem(EK)==='1')setEmo(true)}catch(e){}
   /* 뉘앙스 숨기기: 페이지별로 기억 */
+  var MK='vocab-nomx:'+location.pathname;
+  function setMx(off){document.body.classList.toggle('nomx',off);[].forEach.call(document.querySelectorAll('[data-vact=mx]'),function(b){b.setAttribute('aria-pressed',off);b.textContent=off?'혼합 예문 보이기':'혼합 예문 숨기기'});try{if(off)localStorage.setItem(MK,'1');else localStorage.removeItem(MK)}catch(e){}}
+  try{if(localStorage.getItem(MK)==='1')setMx(true)}catch(e){}
   var NK='vocab-nonu:'+location.pathname;
   function setNu(off){document.body.classList.toggle('nonu',off);[].forEach.call(document.querySelectorAll('[data-vact=nu]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(NK,'1');else localStorage.removeItem(NK)}catch(e){}}
   try{if(localStorage.getItem(NK)==='1')setNu(true)}catch(e){}

@@ -21,6 +21,12 @@ def ul(w,sent):
             return E(sent[:s0])+'<u>'+E(sent[s0:e0])+'</u>'+E(sent[e0:])
     MISS.append(w['w']);return E(sent)
 SMALL=set('ゃゅょぁぃぅぇぉゎ')
+def mixed(m):
+    """혼합 예문(mx): 한국어 문장 속 [[외국어 단어]] 를 밑줄 친다. [[食べた|たべた]] 는 읽기를 위에 단다."""
+    def word(x):
+        w,_,r=x.partition('|')
+        return '<u>'+(f'<ruby>{E(w)}<rt>{E(r)}</rt></ruby>' if r else E(w))+'</u>'
+    return ''.join(word(x) if i%2 else E(x) for i,x in enumerate(re.split(r'\[\[(.*?)\]\]',m)))
 def morae(r):
     m=[]
     for c in r:
@@ -70,7 +76,8 @@ def main(data,out):
         for w in s['words']:
             ex=''
             if w.get('ex'):
-                ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span></div>'
+                mxh=f'<span class="mx"><span class="mxl">혼합</span>{mixed(w["mx"])}</span>' if w.get('mx') else ''
+                ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span>{mxh}</div>'
             et=''
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
             if w.get('k') or w.get('et'):
@@ -86,6 +93,8 @@ def main(data,out):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'
     elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
+    if any(w.get('mx') for s in d['sections'] for w in s['words']):
+        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="shuffle">',1)
     if any(w.get('nu') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">',1)
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'

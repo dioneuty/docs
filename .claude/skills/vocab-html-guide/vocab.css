@@ -111,3 +111,9 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .vocab .mr{justify-content:flex-start}
 
 .vrev .vocab .w:not(.on) .rv{-webkit-touch-callout:none}
+.vocab .ex .mx{display:block;margin-top:3px;font-size:.9rem}
+.vocab .ex .mx u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main);font-weight:600}
+.vocab .ex .mx rt{font-size:.68em;color:var(--mute);font-weight:400}
+.vocab.noread .ex .mx rt{visibility:hidden}
+.vocab .ex .mxl{display:inline-block;background:var(--soft,var(--bg));border:1px solid var(--main);color:var(--main);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;font-size:.74rem}
+.nomx .vocab .ex .mx,.vrev .vocab .w:not(.on) .ex .mx{display:none!important}
