@@ -71,6 +71,7 @@
     if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='hidemem'||a==='hideun'){var o=a==='hidemem'?'hideun':'hidemem';var h=b.getAttribute('aria-pressed')!=='true';document.body.classList.toggle(a,h);document.body.classList.remove(o);[].forEach.call(document.querySelectorAll('[data-vact=hidemem],[data-vact=hideun]'),function(x){x.setAttribute('aria-pressed',document.body.classList.contains(x.dataset.vact))})}
     if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='tone'){setTone(b.getAttribute('aria-pressed')!=='true')}
     if(a==='mx'){setMx(b.getAttribute('aria-pressed')!=='true')}
     if(a==='nu'){setNu(b.getAttribute('aria-pressed')!=='true')}
     if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
@@ -80,6 +81,9 @@
   function setEmo(off){document.body.classList.toggle('noemo',off);[].forEach.call(document.querySelectorAll('[data-vact=emo]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(EK,'1');else localStorage.removeItem(EK)}catch(e){}}
   try{if(localStorage.getItem(EK)==='1')setEmo(true)}catch(e){}
   /* 뉘앙스 숨기기: 페이지별로 기억 */
+  var TK='vocab-notone:'+location.pathname;
+  function setTone(off){document.body.classList.toggle('notone',off);[].forEach.call(document.querySelectorAll('[data-vact=tone]'),function(b){b.setAttribute('aria-pressed',off);b.textContent=off?'성조 기호 보이기':'성조 기호 가리기'});try{if(off)localStorage.setItem(TK,'1');else localStorage.removeItem(TK)}catch(e){}}
+  try{if(localStorage.getItem(TK)==='1')setTone(true)}catch(e){}
   var MK='vocab-nomx:'+location.pathname;
   function setMx(off){document.body.classList.toggle('nomx',off);[].forEach.call(document.querySelectorAll('[data-vact=mx]'),function(b){b.setAttribute('aria-pressed',off);b.textContent=off?'혼합 예문 보이기':'혼합 예문 숨기기'});try{if(off)localStorage.setItem(MK,'1');else localStorage.removeItem(MK)}catch(e){}}
   try{if(localStorage.getItem(MK)==='1')setMx(true)}catch(e){}
@@ -187,15 +191,16 @@
   /* 쿼리 스트링 옵션: ?view=page&sec=h1-3&ex=1&mx=0&nu=0&emo=0&read=0&rev=1&open=1&hide=mem
      저장된 설정(localStorage)을 바꾸지 않고 이번 열기에만 적용한다 (적용 후 저장값 복원).
      view=page|scroll, sec=섹션id 또는 page=번호(1부터), ex=1 예문만 보기, rev=1 한글→외국어,
-     mx/nu/emo/read=0 숨기기·1 보이기, open=1 모두 보이기·0 모두 가리기, hide=mem|un 외운/안 외운 단어 숨기기 */
+     mx/nu/emo/read/tone=0 숨기기·1 보이기, open=1 모두 보이기·0 모두 가리기, hide=mem|un 외운/안 외운 단어 숨기기 */
   try{
     var qs=new URLSearchParams(location.search);
     if(location.search.length>1){
-      var KS=[EK,MK,NK,VK,PK],snap={};KS.forEach(function(k){snap[k]=localStorage.getItem(k)});
+      var KS=[EK,MK,NK,TK,VK,PK],snap={};KS.forEach(function(k){snap[k]=localStorage.getItem(k)});
       var qv=qs.get('view');if(qv==='page'||qv==='scroll')setView(qv==='page');
       var qsec=qs.get('sec'),qpg=parseInt(qs.get('page'),10),qi=-1;
       if(qsec&&document.getElementById(qsec))qi=secs.indexOf(document.getElementById(qsec));else if(qpg>=1&&qpg<=secs.length)qi=qpg-1;
       if(qi>=0){if(PM)goPage(qi);else{cur=qi;secs[qi].classList.remove('fold');secs[qi].scrollIntoView()}}
+      if(qs.get('tone')==='0'||qs.get('tone')==='1')setTone(qs.get('tone')==='0');
       if(qs.get('mx')==='0'||qs.get('mx')==='1')setMx(qs.get('mx')==='0');
       if(qs.get('nu')==='0'||qs.get('nu')==='1')setNu(qs.get('nu')==='0');
       if(qs.get('emo')==='0'||qs.get('emo')==='1')setEmo(qs.get('emo')==='0');
@@ -209,12 +214,13 @@
   }catch(e){}
   /* 버튼을 누를 때마다 현재 옵션을 쿼리 스트링에 반영(history.replaceState). 기본값(보임·스크롤·일반 모드)은 생략하고,
      view=page, page=번호(페이지 모드일 때), ex=1, rev=1, mx|nu|emo|read=0 만 남긴다. sec·open·hide 는 일회성이라 지운다. */
-  var URLK=['view','page','sec','ex','rev','mx','nu','emo','read','open','hide'],urlT=0;
+  var URLK=['view','page','sec','ex','rev','tone','mx','nu','emo','read','open','hide'],urlT=0;
   function syncUrl(){try{
     var q=new URLSearchParams(location.search),b=document.body;URLK.forEach(function(k){q.delete(k)});
     if(PM){q.set('view','page');q.set('page',cur+1)}
     if(b.classList.contains('exonly'))q.set('ex','1');
     if(b.classList.contains('vrev'))q.set('rev','1');
+    if(b.classList.contains('notone'))q.set('tone','0');
     if(b.classList.contains('nomx'))q.set('mx','0');
     if(b.classList.contains('nonu'))q.set('nu','0');
     if(b.classList.contains('noemo'))q.set('emo','0');

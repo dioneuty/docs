@@ -168,3 +168,6 @@ python -X utf8 enrich_vocab.py data.json out.json --accents accents.txt --jmdict
 ## 쿼리 스트링 옵션
 URL 뒤에 `?옵션=값&…` 을 붙이면 그 열기에만 페이지 옵션이 적용된다(localStorage 저장값은 바꾸지 않고 적용 후 복원). `view=page|scroll`, `sec=섹션id` 또는 `page=번호(1부터)`, `ex=1` 예문만 보기, `rev=1` 한글→외국어, `mx|nu|emo|read=0|1`(0 숨기기·1 보이기), `open=1|0` 모두 보이기/가리기, `hide=mem|un`. 예: `chinese-hsk12-words.html?view=page&page=5&ex=1&mx=0`. 구현은 vocab.js 끝부분.
 버튼을 누를 때마다 현재 옵션이 주소창 쿼리에 자동 반영된다(`history.replaceState`). 기본값(보임·스크롤 모드)은 생략하고 `view=page&page=번호`, `ex=1`, `rev=1`, `mx|nu|emo|read=0` 만 남기며, `sec`·`open`·`hide` 는 일회성이라 지운다. 그 밖의 파라미터와 해시는 유지.
+
+## 중국어 한자 위 성조 기호(ruby)와 성조 기호 가리기
+lang 이 zh 인 단어장은 표제어 한자 위에 글자별 성조 기호를 단다: 1성 `―`, 2성 `/`, 3성 `∨`, 4성 `\`, 경성 `·`. 성조는 병음 `r` 를 공백으로 나눈 음절의 성조 부호에서 읽고, 음절 수가 한자 수와 다르면(儿化음·경성 붙여쓰기) 글자별 병음 목록 `rb`(예: `["bù","yī","huì","r"]`)를 단어 객체에 직접 준다. 병음 `r` 은 옆에 그대로 표시한다. 툴바 '성조 기호 가리기'(`data-vact=tone`, body.notone, localStorage `vocab-notone:경로`, 쿼리 `tone=0`)는 한자 위 기호만 숨긴다('읽기 가리기'는 옆 병음을 숨김). 3성 연속 변조 등 실제 발음 변화는 반영하지 않고 사전상 성조를 단다.

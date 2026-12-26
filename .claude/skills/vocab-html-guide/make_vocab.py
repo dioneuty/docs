@@ -27,6 +27,18 @@ def mixed(m):
         w,_,r=x.partition('|')
         return '<u>'+(f'<ruby>{E(w)}<rt>{E(r)}</rt></ruby>' if r else E(w))+'</u>'
     return ''.join(word(x) if i%2 else E(x) for i,x in enumerate(re.split(r'\[\[(.*?)\]\]',m)))
+TONE={'\u0304':'―','\u0301':'/','\u030c':'∨','\u0300':'\\'}
+def tone_sym(y):
+    """병음 음절의 성조 기호로 성조 부호를 고른다: 1성 ―, 2성 /, 3성 ∨, 4성 \\, 경성 ·"""
+    import unicodedata
+    for c in unicodedata.normalize('NFD',y):
+        if c in TONE: return TONE[c]
+    return '·'
+def rubyw(w):
+    """중국어 단어: 한자 글자 위에 성조 기호(rt)를 단다. 글자 수와 음절 수가 다르면 rb(글자별 병음 목록)를 쓰고, 그래도 안 맞으면 None."""
+    syl=w.get('rb') or w.get('r','').split();ch=list(w['w'])
+    if len(syl)!=len(ch): return None
+    return ''.join(f'<ruby>{E(c)}<rt>{E(tone_sym(y))}</rt></ruby>' for c,y in zip(ch,syl))
 def morae(r):
     m=[]
     for c in r:
@@ -87,12 +99,17 @@ def main(data,out):
             n+=1
             ipa=f'<span class="ipa">/{E(w["ipa"])}/</span> ' if w.get('ipa') else ''
             cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{E(w["w"])}</span><span class="rd">{ipa}{pitch(w.get("r",""),w.get("a"))}</span></label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
+            rb=rubyw(w) if lang.startswith('zh') else None
+            if rb is None and lang.startswith('zh'): MISS.append('ruby:'+w['w'])
+            jp=rb or E(w["w"]);rdh=f'<span class="rd">{ipa}{pitch(w.get("r",""),w.get("a"))}</span>'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
         body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if d.get('credit'):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'
     elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
         body+='<p class="credit">악센트: Kanjium (Uros O.) 데이터, CC BY-SA 4.0 · 어종·한자음·외래어 원어: JMdict / KANJIDIC2 (EDRDG), CC BY-SA 4.0. 일부 외래어 원어는 사전에 없어 참고용으로 따로 적었습니다. 악센트는 표준어(도쿄) 기준이며 사전·화자에 따라 다를 수 있습니다.</p>\n'
+    if lang.startswith('zh'):
+        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="tone" aria-pressed="false" title="한자 위 성조 기호 가리기/보이기">성조 기호 가리기</button><button data-vact="shuffle">',1)
     if any(w.get('mx') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="shuffle">',1)
     if any(w.get('nu') for s in d['sections'] for w in s['words']):

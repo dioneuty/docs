@@ -117,3 +117,8 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .vocab.noread .ex .mx rt{visibility:hidden}
 .vocab .ex .mxl{display:inline-block;background:var(--soft,var(--bg));border:1px solid var(--main);color:var(--main);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;font-size:.74rem}
 .nomx .vocab .ex .mx,.vrev .vocab .w:not(.on) .ex .mx{display:none!important}
+.vocab .jp ruby{ruby-position:over}
+.vocab .jp:has(ruby){line-height:1.7}
+.vocab .jp rt{font-size:.75em;font-weight:700;color:var(--main);letter-spacing:0;line-height:1}
+.notone .vocab .jp rt{display:none}
+.vrev .vocab .w:not(.on) .jp rt,.exonly .vocab .w:not(.on) .jp rt{color:transparent}
