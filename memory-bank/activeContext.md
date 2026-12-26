@@ -12,3 +12,5 @@
 - 최근 작업: 영어 숙어 단어장 + english-vocab-guide 스킬 추가. 다음 후보: C1 이상, 구동사 전용 페이지, 레벨 경계 항목(sort out·work out·by the way 등) 검수.
 - 최근 작업: Orca 에디터 사용법 가이드 추가(orca-editor-guide.html, 10섹션, index 'AI 코딩 도구' 카드). 근거는 orca.dev/docs 의 editing/·model/quick-open·settings 원문(2026-12-17 확인). Windows 단축키 중 문서 미명시 항목은 표에 '문서 미명시'로 표기. 헤드리스 Edge 로 렌더링만 확인(클릭·복사·모바일 미검증).
 - 최근 작업: HSK 단어장에 한·중 혼합 예문 `mx` 시범 도입(HSK1 사람·가족 38개, `[[단어]]` 밑줄, 툴바 '혼합 예문 숨기기'). 이후 나머지 1,218개로 확장 완료(전체 1,256개). 12개 에이전트 작성 → 동사·형용사에 한국어 어미를 붙인 어색한 문장 275개를 3개 에이전트로 재작성. 문장은 AI 작성·독립 검수 미실시.
+- 최근 작업: 단어장 쿼리 스트링 옵션(view·sec·page·ex·rev·mx·nu·emo·read·open·hide, 저장값 비변경) vocab.js 추가, 8종 재생성. 헤드리스 Chrome 으로 body 클래스·페이지 번호·가리기 개수 확인.
+- 최근 작업: 버튼 조작 시 쿼리 스트링 자동 반영(vocab.js syncUrl, replaceState). 8종 재생성. 헤드리스 Chrome 에서 클릭 시뮬레이션으로 확인.
