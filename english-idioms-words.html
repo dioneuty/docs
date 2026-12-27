@@ -132,7 +132,7 @@ svg .dash{stroke-dasharray:6 5}
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
 .vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
+.vtool>*{flex:none}
 main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
 header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -207,7 +207,6 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -226,7 +225,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -422,7 +420,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ A1 · 입문</button><button data-vact="fold" data-g="3" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="4" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="5" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="6" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="7" aria-pressed="false">▾ A2 · 초급</button><button data-vact="fold" data-g="8" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="9" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="10" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="11" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="12" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="13" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="14" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="15" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="16" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="17" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="18" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="19" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="20" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="21" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="22" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="23" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="24" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="25" aria-pressed="false">▾ B1 · 중급</button><button data-vact="fold" data-g="26" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="27" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="28" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="29" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="30" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="31" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="32" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="33" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="34" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="35" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="36" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="37" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="38" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="39" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="40" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="41" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="42" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="43" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="44" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="45" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="46" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="47" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="48" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="49" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="50" aria-pressed="false">▾ B2 · 중상급</button><button data-vact="fold" data-g="51" aria-pressed="false">▾ B2 · 중상급</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -433,7 +430,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="ia1-1" data-g="0">
+<section id="ia1-1">
   <h2>1. A1 · 일상 구동사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1"><span class="jp">get up</span><span class="rd"><span class="ipa">/ɡɛt ʌp/</span> 구동사</span></label><button class="say" data-say="get up" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일어나다</span></div><div class="nu"><span class="nul">뉘앙스</span>잠자리에서 몸을 일으키는 동작이다. wake up은 눈을 뜨는 것이고 get up은 실제로 침대에서 나오는 것이라 둘이 다르다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1" aria-label="뜻 보기"><div class="ex"><span class="ja">I <u>get up</u> at seven every day.</span><button class="say" data-say="I get up at seven every day." aria-label="예문 듣기">🔊</button><span class="ko">나는 매일 7시에 일어나요.</span><span class="mx"><span class="mxl">혼합</span>알람이 세 번 울리고 나서야 겨우 <u>got up</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -459,7 +456,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia1-2" data-g="1">
+<section id="ia1-2">
   <h2>2. A1 · 자주 쓰는 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r21"><span class="jp">a lot of</span><span class="rd"><span class="ipa">/ə lɑt ʌv/</span> 고정 표현</span></label><button class="say" data-say="a lot of" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">많은</span></div><div class="nu"><span class="nul">뉘앙스</span>가산·불가산 명사 모두에 쓰는 가장 일반적인 '많은'. 긍정문에서 자연스럽고, 부정문·의문문에서는 many나 much가 더 흔하다. 구어에서는 lots of도 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r21" aria-label="뜻 보기"><div class="ex"><span class="ja">I have <u>a lot of</u> books.</span><button class="say" data-say="I have a lot of books." aria-label="예문 듣기">🔊</button><span class="ko">나는 책이 많아요.</span><span class="mx"><span class="mxl">혼합</span>주말 공원에는 <u>a lot of</u> 사람들이 몰려요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -485,7 +482,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia1-3" data-g="2">
+<section id="ia1-3">
   <h2>3. A1 · 인사·질문 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r41"><span class="jp">good morning</span><span class="rd"><span class="ipa">/ɡʊd ˈmɔrnɪŋ/</span> 고정 표현</span></label><button class="say" data-say="good morning" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">좋은 아침이에요 (아침 인사)</span></div><div class="nu"><span class="nul">뉘앙스</span>아침에 하는 인사로 보통 정오 전까지 쓴다. 가볍게 Morning!이라고 줄여 말하기도 한다. 예문처럼 호칭을 붙이면 공손한 느낌이 난다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r41" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Good morning</u>, Mr. Kim.</span><button class="say" data-say="Good morning, Mr. Kim." aria-label="예문 듣기">🔊</button><span class="ko">좋은 아침이에요, 김 선생님.</span><span class="mx"><span class="mxl">혼합</span>출근하자마자 팀장님께 <u>good morning</u>! 하고 인사했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -511,7 +508,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia2-1" data-g="3">
+<section id="ia2-1">
   <h2>4. A2 · 일상 구동사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r61"><span class="jp">find out</span><span class="rd"><span class="ipa">/faɪnd aʊt/</span> 구동사</span></label><button class="say" data-say="find out" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 알아내다, 알게 되다</span></div><div class="nu"><span class="nul">뉘앙스</span>모르던 사실을 조사하거나 알아봐서 알게 된다는 뜻이다. 'find'가 물건을 찾아내는 것인 데 비해 find out은 정보·진실에 쓴다. about으로 대상을 붙이기도 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r61" aria-label="뜻 보기"><div class="ex"><span class="ja">I want to <u>find out</u> the answer.</span><button class="say" data-say="I want to find out the answer." aria-label="예문 듣기">🔊</button><span class="ko">나는 답을 알아내고 싶어요.</span><span class="mx"><span class="mxl">혼합</span>누가 제 케이크를 먹었는지 꼭 <u>find out</u>하고 말 거예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -528,7 +525,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia2-2" data-g="4">
+<section id="ia2-2">
   <h2>5. A2 · 활동·관계 구동사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r72"><span class="jp">get along</span><span class="rd"><span class="ipa">/ɡɛt əˈlɔŋ/</span> 구동사</span></label><button class="say" data-say="get along" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">잘 지내다</span></div><div class="nu"><span class="nul">뉘앙스</span>사람들과 사이좋게 지낸다는 뜻으로 'get along with 사람'으로 쓴다. 영국에서는 get on이라고도 한다. 일이 잘 되어 간다는 뜻으로도 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r72" aria-label="뜻 보기"><div class="ex"><span class="ja">I <u>get along</u> with my neighbors.</span><button class="say" data-say="I get along with my neighbors." aria-label="예문 듣기">🔊</button><span class="ko">나는 이웃들과 잘 지내요.</span><span class="mx"><span class="mxl">혼합</span>새 룸메이트랑은 생각보다 <u>getting along</u> 중이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -554,7 +551,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia2-3" data-g="5">
+<section id="ia2-3">
   <h2>6. A2 · 일상 고정 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r92"><span class="jp">by the way</span><span class="rd"><span class="ipa">/baɪ ðə weɪ/</span> 고정 표현</span></label><button class="say" data-say="by the way" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">그런데, 참</span></div><div class="nu"><span class="nul">뉘앙스</span>대화 중 화제를 부드럽게 바꾸거나 잊었던 말을 덧붙일 때 쓰는 연결 표현이다. 줄여서 BTW라고 메시지에 쓰기도 한다. 구어에서도 글에서도 두루 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r92" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>By the way</u>, what time is it?</span><button class="say" data-say="By the way, what time is it?" aria-label="예문 듣기">🔊</button><span class="ko">그런데 지금 몇 시예요?</span><span class="mx"><span class="mxl">혼합</span><u>by the way</u>, 지난번에 빌려 간 우산은요?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -578,7 +575,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia2-4" data-g="6">
+<section id="ia2-4">
   <h2>7. A2 · 시간·빈도 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r110"><span class="jp">at the moment</span><span class="rd"><span class="ipa">/æt ðə ˈmoʊmənt/</span> 고정 표현</span></label><button class="say" data-say="at the moment" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">지금, 현재</span></div><div class="nu"><span class="nul">뉘앙스</span>지금 이 시점의 상태를 말하는 가장 무난한 표현이며 진행형이나 현재형과 잘 맞는다. now보다 약간 공손하고 거절·양해의 뉘앙스가 있어 I'm busy at the moment처럼 자주 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r110" aria-label="뜻 보기"><div class="ex"><span class="ja">I am busy <u>at the moment</u>.</span><button class="say" data-say="I am busy at the moment." aria-label="예문 듣기">🔊</button><span class="ko">나는 지금 바빠요.</span><span class="mx"><span class="mxl">혼합</span>죄송하지만 <u>at the moment</u> 빈 객실이 하나도 없습니다.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -605,7 +602,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ia2-5" data-g="7">
+<section id="ia2-5">
   <h2>8. A2 · 감정·의견·상태 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r131"><span class="jp">be interested in</span><span class="rd"><span class="ipa">/bi ˈɪntrəstɪd ɪn/</span> 고정 표현</span></label><button class="say" data-say="be interested in" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~에 관심이 있다</span></div><div class="nu"><span class="nul">뉘앙스</span>전치사가 in이라는 점이 핵심이다. 뒤에는 명사나 -ing가 온다(interested in learning). interested는 사람이 느끼는 감정이고, 대상이 흥미를 주면 interesting이라고 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r131" aria-label="뜻 보기"><div class="ex"><span class="ja">I <u>am interested in</u> music.</span><button class="say" data-say="I am interested in music." aria-label="예문 듣기">🔊</button><span class="ko">나는 음악에 관심이 있어요.</span><span class="mx"><span class="mxl">혼합</span>요즘 식물 키우기에 부쩍 <u>interested in</u> 상태예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -634,7 +631,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-1" data-g="8">
+<section id="ib1-1">
   <h2>9. B1 · 구동사 (1)</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r154"><span class="jp">carry on</span><span class="rd"><span class="ipa">/ˈkæri ɑn/</span> 구동사</span></label><button class="say" data-say="carry on" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">계속하다</span></div><div class="nu"><span class="nul">뉘앙스</span>하던 일을 멈추지 않고 이어 간다는 뜻이다. carry on with + 명사, carry on -ing 둘 다 가능하다. continue보다 구어체다. 명령형 Carry on!은 '계속하세요'라는 말이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r154" aria-label="뜻 보기"><div class="ex"><span class="ja">Please <u>carry on</u> with your work.</span><button class="say" data-say="Please carry on with your work." aria-label="예문 듣기">🔊</button><span class="ko">하던 일을 계속하세요.</span><span class="mx"><span class="mxl">혼합</span>소란이 있었지만 선생님은 아무렇지 않게 수업을 <u>carried on</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -649,7 +646,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-2" data-g="9">
+<section id="ib1-2">
   <h2>10. B1 · 구동사 (2)</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r163"><span class="jp">come across</span><span class="rd"><span class="ipa">/kʌm əˈkrɔs/</span> 구동사</span></label><button class="say" data-say="come across" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">우연히 마주치다, 우연히 발견하다</span></div><div class="nu"><span class="nul">뉘앙스</span>예상하지 못한 물건이나 사람을 우연히 발견할 때 쓴다. 찾으려던 것이 아니라는 점이 find와 다르다. 목적어는 항상 뒤에 온다. come across as ~는 '~로 보이다'라는 다른 뜻이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r163" aria-label="뜻 보기"><div class="ex"><span class="ja">I <u>came across</u> an old photo in the drawer.</span><button class="say" data-say="I came across an old photo in the drawer." aria-label="예문 듣기">🔊</button><span class="ko">서랍에서 오래된 사진을 우연히 발견했어요.</span><span class="mx"><span class="mxl">혼합</span>서랍 정리하다가 옛날 일기장을 <u>came across</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -672,7 +669,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-3" data-g="10">
+<section id="ib1-3">
   <h2>11. B1 · 일상 관용구</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r180"><span class="jp">piece of cake</span><span class="rd"><span class="ipa">/pis ʌv keɪk/</span> 관용구</span></label><button class="say" data-say="piece of cake" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">식은 죽 먹기</span></div><div class="nu"><span class="nul">뉘앙스</span>매우 쉬운 일을 가리키는 구어체 관용구로, 한국어 '식은 죽 먹기'에 해당한다. 보통 a piece of cake 꼴로 쓰고, easy as pie도 비슷한 표현이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r180" aria-label="뜻 보기"><div class="ex"><span class="ja">The test was a <u>piece of cake</u>.</span><button class="say" data-say="The test was a piece of cake." aria-label="예문 듣기">🔊</button><span class="ko">그 시험은 식은 죽 먹기였어요.</span><span class="mx"><span class="mxl">혼합</span>이 정도 조립은 저한테 <u>piece of cake</u>예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -692,7 +689,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-4" data-g="11">
+<section id="ib1-4">
   <h2>12. B1 · 일·학교</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r194"><span class="jp">get the hang of</span><span class="rd"><span class="ipa">/ɡɛt ðə hæŋ ʌv/</span> 관용구</span></label><button class="say" data-say="get the hang of" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~의 요령을 터득하다</span></div><div class="nu"><span class="nul">뉘앙스</span>처음엔 낯설던 것의 요령이 생겼다는 구어체다. 예문처럼 get the hang of + 명사나 -ing로 쓴다. 기술이나 기계, 운동의 감을 잡았다는 느낌이고 hang 앞에 the를 붙인다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r194" aria-label="뜻 보기"><div class="ex"><span class="ja">I'm finally <u>getting the hang of</u> this software.</span><button class="say" data-say="I&#x27;m finally getting the hang of this software." aria-label="예문 듣기">🔊</button><span class="ko">이 소프트웨어의 요령을 드디어 익히고 있어요.</span><span class="mx"><span class="mxl">혼합</span>며칠 연습했더니 이제 젓가락질 좀 <u>getting the hang of it</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -719,7 +716,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-5" data-g="12">
+<section id="ib1-5">
   <h2>13. B1 · 감정·상태</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r215"><span class="jp">over the moon</span><span class="rd"><span class="ipa">/ˈoʊvɚ ðə mun/</span> 관용구</span></label><button class="say" data-say="over the moon" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뛸 듯이 기뻐하는</span></div><div class="nu"><span class="nul">뉘앙스</span>기쁨이 극에 달했을 때 쓰는 구어 표현으로 영국 영어에서 특히 자주 쓴다. 보통 be over the moon about/with로 쓴다. happy보다 훨씬 강한 감정이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r215" aria-label="뜻 보기"><div class="ex"><span class="ja">She was <u>over the moon</u> about the news.</span><button class="say" data-say="She was over the moon about the news." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 그 소식에 뛸 듯이 기뻐했어요.</span><span class="mx"><span class="mxl">혼합</span>첫 조카가 태어나서 온 가족이 <u>over the moon</u>이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -745,7 +742,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1-6" data-g="13">
+<section id="ib1-6">
   <h2>14. B1 · 관계·시간</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r235"><span class="jp">keep in touch</span><span class="rd"><span class="ipa">/kip ɪn tʌtʃ/</span> 관용구</span></label><button class="say" data-say="keep in touch" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">연락하고 지내다</span></div><div class="nu"><span class="nul">뉘앙스</span>헤어진 뒤에도 연락을 이어 간다는 뜻으로 작별 인사로 자주 쓴다. 'Keep in touch.'는 가볍게 쓰는 말이다. touch 앞에 관사가 없고 'keep in touch with 사람'으로 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r235" aria-label="뜻 보기"><div class="ex"><span class="ja">Let's <u>keep in touch</u> after graduation.</span><button class="say" data-say="Let&#x27;s keep in touch after graduation." aria-label="예문 듣기">🔊</button><span class="ko">졸업 후에도 계속 연락하고 지내요.</span><span class="mx"><span class="mxl">혼합</span>졸업하고 나서도 우리 <u>keep in touch</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -770,7 +767,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c1-1" data-g="14">
+<section id="ib1c1-1">
   <h2>15. B1 · 구동사 — go·come 계열 이동</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r254"><span class="jp">go ahead</span><span class="rd"><span class="ipa">/ɡoʊ əˈhɛd/</span> 구동사</span></label><button class="say" data-say="go ahead" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이어서 하다, 먼저 하다</span></div><div class="nu"><span class="nul">뉘앙스</span>허락·권유 표현으로 자주 쓴다. 'Go ahead.' 한마디로 '그렇게 하세요'라는 뜻이 된다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r254" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Go ahead</u> and start eating without me.</span><button class="say" data-say="Go ahead and start eating without me." aria-label="예문 듣기">🔊</button><span class="ko">식사는 저 기다리지 말고 먼저 시작하세요.</span><span class="mx"><span class="mxl">혼합</span>저는 신경 쓰지 말고 <u>go ahead</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -796,7 +793,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c1-2" data-g="15">
+<section id="ib1c1-2">
   <h2>16. B1 · 구동사 — get·take 계열 이동</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r274"><span class="jp">get in</span><span class="rd"><span class="ipa">/ɡɛt ɪn/</span> 구동사</span></label><button class="say" data-say="get in" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">타다, 들어가다</span></div><div class="nu"><span class="nul">뉘앙스</span>승용차·택시처럼 몸을 구부려 타는 탈것에 쓴다. 버스·기차는 get on을 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r274" aria-label="뜻 보기"><div class="ex"><span class="ja">We <u>got in</u> the car and left.</span><button class="say" data-say="We got in the car and left." aria-label="예문 듣기">🔊</button><span class="ko">우리는 차에 타고 떠났어요.</span><span class="mx"><span class="mxl">혼합</span>비 맞지 말고 얼른 택시에 <u>get in</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -822,7 +819,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c1-3" data-g="16">
+<section id="ib1c1-3">
   <h2>17. B1 · 구동사 — put·turn·기타 위치 변화</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r294"><span class="jp">put away</span><span class="rd"><span class="ipa">/pʊt əˈweɪ/</span> 구동사</span></label><button class="say" data-say="put away" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">치우다, 넣어 두다</span></div><div class="nu"><span class="nul">뉘앙스</span>물건을 제자리나 보관 장소에 넣는 것이다. 정리 정돈의 뉘앙스가 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r294" aria-label="뜻 보기"><div class="ex"><span class="ja">Please <u>put away</u> your toys now.</span><button class="say" data-say="Please put away your toys now." aria-label="예문 듣기">🔊</button><span class="ko">이제 장난감을 치워 주세요.</span><span class="mx"><span class="mxl">혼합</span>다 논 장난감은 상자에 <u>put them away</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -848,7 +845,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c2-1" data-g="17">
+<section id="ib1c2-1">
   <h2>18. B1 · 생각과 소통</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r314"><span class="jp">talk over</span><span class="rd"><span class="ipa">/tɔk ˈoʊvɚ/</span> 구동사</span></label><button class="say" data-say="talk over" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 상의하다</span></div><div class="nu"><span class="nul">뉘앙스</span>문제나 계획을 상대와 충분히 이야기해 본다는 뜻이다. discuss보다 구어적이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r314" aria-label="뜻 보기"><div class="ex"><span class="ja">Let's <u>talk over</u> the plan before we decide anything.</span><button class="say" data-say="Let&#x27;s talk over the plan before we decide anything." aria-label="예문 듣기">🔊</button><span class="ko">결정하기 전에 계획을 먼저 상의해 봐요.</span><span class="mx"><span class="mxl">혼합</span>이직 문제는 가족과 <u>talk over</u>해 볼게요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -873,7 +870,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c2-2" data-g="18">
+<section id="ib1c2-2">
   <h2>19. B1 · 관계와 감정</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r333"><span class="jp">mix up</span><span class="rd"><span class="ipa">/mɪks ʌp/</span> 구동사</span></label><button class="say" data-say="mix up" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 혼동하다</span></div><div class="nu"><span class="nul">뉘앙스</span>두 가지를 서로 바꿔 착각한다는 뜻. 명사형 mix-up은 착오를 뜻한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r333" aria-label="뜻 보기"><div class="ex"><span class="ja">I always <u>mix up</u> their names; they look alike.</span><button class="say" data-say="I always mix up their names; they look alike." aria-label="예문 듣기">🔊</button><span class="ko">그들은 닮아서 이름을 늘 혼동해요.</span><span class="mx"><span class="mxl">혼합</span>저는 아직도 쌍둥이 이름이 자꾸 <u>mixed up</u>이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -899,7 +896,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c2-3" data-g="19">
+<section id="ib1c2-3">
   <h2>20. B1 · 마음 다루기와 반응</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r353"><span class="jp">give in</span><span class="rd"><span class="ipa">/ɡɪv ɪn/</span> 구동사</span></label><button class="say" data-say="give in" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">굴복하다, 양보하다</span></div><div class="nu"><span class="nul">뉘앙스</span>오래 버티다 결국 받아들인다는 뜻. 'give in to 대상' 형태도 쓴다. 숙제를 제출한다는 뜻도 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r353" aria-label="뜻 보기"><div class="ex"><span class="ja">I finally <u>gave in</u> and let the kids stay up.</span><button class="say" data-say="I finally gave in and let the kids stay up." aria-label="예문 듣기">🔊</button><span class="ko">결국 제가 양보해서 아이들이 늦게까지 깨어 있게 해 줬어요.</span><span class="mx"><span class="mxl">혼합</span>아이가 떼를 써도 이번엔 절대 <u>won't give in</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -924,7 +921,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c3-1" data-g="20">
+<section id="ib1c3-1">
   <h2>21. B1 · 감정·상태</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r372"><span class="jp">in good spirits</span><span class="rd"><span class="ipa">/ɪn ɡʊd ˈspɪrɪts/</span> 관용구</span></label><button class="say" data-say="in good spirits" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">기분이 좋은, 명랑한</span></div><div class="nu"><span class="nul">뉘앙스</span>be 동사와 함께 쓰는 서술 표현이다. 일시적인 기분을 말하며 성격을 말할 때는 쓰지 않는다. 반대는 in low spirits.</div><div class="exr"><input type="checkbox" class="rvcb" id="r372" aria-label="뜻 보기"><div class="ex"><span class="ja">She was <u>in good spirits</u> after hearing the good news.</span><button class="say" data-say="She was in good spirits after hearing the good news." aria-label="예문 듣기">🔊</button><span class="ko">좋은 소식을 듣고 그녀는 기분이 좋았어요.</span><span class="mx"><span class="mxl">혼합</span>병문안을 가 보니 할머니는 다행히 <u>in good spirits</u>셨어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -950,7 +947,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c3-2" data-g="21">
+<section id="ib1c3-2">
   <h2>22. B1 · 날씨·자연</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r392"><span class="jp">rain cats and dogs</span><span class="rd"><span class="ipa">/reɪn kæts ənd dɑɡz/</span> 관용구</span></label><button class="say" data-say="rain cats and dogs" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">비가 억수같이 쏟아지다</span></div><div class="nu"><span class="nul">뉘앙스</span>폭우를 과장해서 말하는 구어체다. 비에만 쓰고 눈에는 쓰지 않는다. 글에서는 heavy rain 이 더 무난하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r392" aria-label="뜻 보기"><div class="ex"><span class="ja">It was <u>raining cats and dogs</u> all afternoon.</span><button class="say" data-say="It was raining cats and dogs all afternoon." aria-label="예문 듣기">🔊</button><span class="ko">오후 내내 비가 억수같이 쏟아졌어요.</span><span class="mx"><span class="mxl">혼합</span>소풍 날인데 <u>raining cats and dogs</u> 바람에 취소됐어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -976,7 +973,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c3-3" data-g="22">
+<section id="ib1c3-3">
   <h2>23. B1 · 음식·식사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r412"><span class="jp">eat like a horse</span><span class="rd"><span class="ipa">/it laɪk ə hɔrs/</span> 관용구</span></label><button class="say" data-say="eat like a horse" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">엄청 많이 먹다</span></div><div class="nu"><span class="nul">뉘앙스</span>대식가를 가볍게 놀리는 표현이다. 칭찬도 비난도 아닌 중립에 가깝다. 반대로 적게 먹는 사람은 eat like a bird 라고 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r412" aria-label="뜻 보기"><div class="ex"><span class="ja">My brother <u>eats like a horse</u> but stays thin.</span><button class="say" data-say="My brother eats like a horse but stays thin." aria-label="예문 듣기">🔊</button><span class="ko">내 동생은 엄청 많이 먹는데도 말랐어요.</span><span class="mx"><span class="mxl">혼합</span>한창 크는 조카는 진짜 <u>eats like a horse</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1002,7 +999,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c4-1" data-g="23">
+<section id="ib1c4-1">
   <h2>24. B1 · 일·학교</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r432"><span class="jp">make sure</span><span class="rd"><span class="ipa">/meɪk ʃʊr/</span> 고정 표현</span></label><button class="say" data-say="make sure" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">확인하다, 반드시 ~하게 하다</span></div><div class="nu"><span class="nul">뉘앙스</span>뒤에 that절이나 to부정사가 온다. 'Make sure to lock'과 'Make sure (that) you lock' 모두 가능하다. 부탁이나 당부에 아주 흔하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r432" aria-label="뜻 보기"><div class="ex"><span class="ja">Please <u>make sure</u> the door is locked.</span><button class="say" data-say="Please make sure the door is locked." aria-label="예문 듣기">🔊</button><span class="ko">문이 잠겨 있는지 꼭 확인해 주세요.</span><span class="mx"><span class="mxl">혼합</span>나가기 전에 가스를 잠갔는지 <u>make sure</u>해 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1028,7 +1025,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c4-2" data-g="24">
+<section id="ib1c4-2">
   <h2>25. B1 · 시간·약속</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r452"><span class="jp">in advance</span><span class="rd"><span class="ipa">/ɪn ədˈvæns/</span> 고정 표현</span></label><button class="say" data-say="in advance" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">미리</span></div><div class="nu"><span class="nul">뉘앙스</span>행사나 예약처럼 일이 일어나기 전에 준비할 때 쓴다. 감사할 때 Thanks in advance도 흔하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r452" aria-label="뜻 보기"><div class="ex"><span class="ja">You must book the tickets <u>in advance</u>.</span><button class="say" data-say="You must book the tickets in advance." aria-label="예문 듣기">🔊</button><span class="ko">표는 미리 예매해야 해요.</span><span class="mx"><span class="mxl">혼합</span>인기 공연이라 표를 <u>in advance</u> 사 두는 게 좋아요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1051,7 +1048,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib1c4-3" data-g="25">
+<section id="ib1c4-3">
   <h2>26. B1 · 쇼핑·여행</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r469"><span class="jp">on sale</span><span class="rd"><span class="ipa">/ɑn seɪl/</span> 고정 표현</span></label><button class="say" data-say="on sale" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">할인 중인</span></div><div class="nu"><span class="nul">뉘앙스</span>가격이 할인되어 팔린다는 뜻으로 쓴다. 단순히 판매 중이라는 뜻도 있어 문맥으로 구분하며, 내놓은 물건을 뜻하는 for sale과 다르다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r469" aria-label="뜻 보기"><div class="ex"><span class="ja">These shoes are <u>on sale</u> this week.</span><button class="say" data-say="These shoes are on sale this week." aria-label="예문 듣기">🔊</button><span class="ko">이 신발은 이번 주에 할인해요.</span><span class="mx"><span class="mxl">혼합</span>마침 운동화가 <u>on sale</u>이길래 두 켤레 샀어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1076,7 +1073,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-1" data-g="26">
+<section id="ib2-1">
   <h2>27. B2 · 구동사 (1)</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r488"><span class="jp">carry out</span><span class="rd"><span class="ipa">/ˈkæri aʊt/</span> 구동사</span></label><button class="say" data-say="carry out" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">수행하다, 실행하다</span></div><div class="nu"><span class="nul">뉘앙스</span>계획·조사·명령을 실제로 해낸다는 뜻이며 do보다 격식 있는 느낌이다. 연구·실험·조사 같은 업무에 자주 쓴다. 'carry out a plan/survey/order'가 흔한 조합이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r488" aria-label="뜻 보기"><div class="ex"><span class="ja">The team <u>carried out</u> a survey last month.</span><button class="say" data-say="The team carried out a survey last month." aria-label="예문 듣기">🔊</button><span class="ko">그 팀은 지난달에 설문 조사를 실시했어요.</span><span class="mx"><span class="mxl">혼합</span>연구팀은 다음 달부터 새 실험을 <u>carry out</u>할 예정이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1089,7 +1086,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-2" data-g="27">
+<section id="ib2-2">
   <h2>28. B2 · 구동사 (2)</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r495"><span class="jp">sort out</span><span class="rd"><span class="ipa">/sɔrt aʊt/</span> 구동사</span></label><button class="say" data-say="sort out" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">해결하다, 정리하다</span></div><div class="nu"><span class="nul">뉘앙스</span>문제를 풀거나 어수선한 것을 정리할 때 쓰는 구동사다. 서류·일정·분쟁에 모두 어울리고 구어체다. 목적어가 대명사면 sort it out처럼 사이에 넣는다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r495" aria-label="뜻 보기"><div class="ex"><span class="ja">We need to <u>sort out</u> this problem today.</span><button class="say" data-say="We need to sort out this problem today." aria-label="예문 듣기">🔊</button><span class="ko">우리는 오늘 이 문제를 해결해야 해요.</span><span class="mx"><span class="mxl">혼합</span>이사 전에 밀린 서류부터 <u>sort out</u> 좀 해야겠어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1108,7 +1105,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-3" data-g="28">
+<section id="ib2-3">
   <h2>29. B2 · 비즈니스·돈</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r508"><span class="jp">in the red</span><span class="rd"><span class="ipa">/ɪn ðə rɛd/</span> 관용구</span></label><button class="say" data-say="in the red" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">적자인</span></div><div class="nu"><span class="nul">뉘앙스</span>적자를 뜻하는 회계 용어에서 온 표현으로 장부에 빨간 글씨로 적은 데서 나왔다. 회사·계좌 등 돈이 마이너스일 때 쓴다. 반대는 in the black이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r508" aria-label="뜻 보기"><div class="ex"><span class="ja">The company has been <u>in the red</u> for three years.</span><button class="say" data-say="The company has been in the red for three years." aria-label="예문 듣기">🔊</button><span class="ko">그 회사는 3년째 적자예요.</span><span class="mx"><span class="mxl">혼합</span>손님이 끊겨서 석 달째 가게가 <u>in the red</u>예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1134,7 +1131,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-4" data-g="29">
+<section id="ib2-4">
   <h2>30. B2 · 의견·논쟁</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r528"><span class="jp">the tip of the iceberg</span><span class="rd"><span class="ipa">/ðə tɪp ʌv ðə ˈaɪsbɚɡ/</span> 관용구</span></label><button class="say" data-say="the tip of the iceberg" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빙산의 일각</span></div><div class="nu"><span class="nul">뉘앙스</span>눈에 보이는 것은 전체의 아주 작은 부분일 뿐이라는 뜻이다. 보통 문제의 드러난 일부를 말할 때 쓴다. 한국어 '빙산의 일각'과 거의 같은 비유라 이해하기 쉽다. 정관사 the를 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r528" aria-label="뜻 보기"><div class="ex"><span class="ja">These complaints are just <u>the tip of the iceberg</u>.</span><button class="say" data-say="These complaints are just the tip of the iceberg." aria-label="예문 듣기">🔊</button><span class="ko">이 불만들은 빙산의 일각일 뿐이에요.</span><span class="mx"><span class="mxl">혼합</span>이번에 적발된 비리는 <u>the tip of the iceberg</u>예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1161,7 +1158,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-5" data-g="30">
+<section id="ib2-5">
   <h2>31. B2 · 감정·성격</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r549"><span class="jp">on cloud nine</span><span class="rd"><span class="ipa">/ɑn klaʊd naɪn/</span> 관용구</span></label><button class="say" data-say="on cloud nine" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">매우 행복한</span></div><div class="nu"><span class="nul">뉘앙스</span>구름 위에 있는 듯 더없이 행복하고 들뜬 상태를 나타낸다. 보통 be on cloud nine 형태이며 결혼·합격 같은 큰 기쁨에 쓴다. 구어적인 표현이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r549" aria-label="뜻 보기"><div class="ex"><span class="ja">She has been <u>on cloud nine</u> since the wedding.</span><button class="say" data-say="She has been on cloud nine since the wedding." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 결혼식 이후로 매우 행복해해요.</span><span class="mx"><span class="mxl">혼합</span>합격 문자를 받고 하루 종일 <u>on cloud nine</u>이었어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1180,7 +1177,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2-6" data-g="31">
+<section id="ib2-6">
   <h2>32. B2 · 정도·상황</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r562"><span class="jp">on the spot</span><span class="rd"><span class="ipa">/ɑn ðə spɑt/</span> 관용구</span></label><button class="say" data-say="on the spot" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">즉석에서, 현장에서</span></div><div class="nu"><span class="nul">뉘앙스</span>그 자리에서 바로 결정하거나 이루어지는 것을 말하며, 면접 합격이나 현장 처리에 자주 쓴다. 현장에 있다는 뜻으로도 쓰이니 문맥으로 구별한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r562" aria-label="뜻 보기"><div class="ex"><span class="ja">She was offered the job <u>on the spot</u>.</span><button class="say" data-say="She was offered the job on the spot." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 그 자리에서 바로 일자리를 제안받았어요.</span><span class="mx"><span class="mxl">혼합</span>면접관이 <u>on the spot</u> 합격을 알려 줬어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1209,7 +1206,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c1-1" data-g="32">
+<section id="ib2c1-1">
   <h2>33. B2 · 구동사 — 계획과 시작</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r585"><span class="jp">roll out</span><span class="rd"><span class="ipa">/roʊl aʊt/</span> 구동사</span></label><button class="say" data-say="roll out" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">새 제품·서비스를 도입하다</span></div><div class="nu"><span class="nul">뉘앙스</span>제품·정책·서비스를 단계적으로 내놓을 때 쓴다. 목적어는 사물이며 launch보다 점진적으로 퍼뜨리는 느낌이 강하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r585" aria-label="뜻 보기"><div class="ex"><span class="ja">The company will <u>roll out</u> the new app next month.</span><button class="say" data-say="The company will roll out the new app next month." aria-label="예문 듣기">🔊</button><span class="ko">회사는 다음 달에 새 앱을 선보일 거예요.</span><span class="mx"><span class="mxl">혼합</span>은행에서 다음 달에 새 앱을 <u>rolling out</u> 예정이래요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1231,7 +1228,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c1-2" data-g="33">
+<section id="ib2c1-2">
   <h2>34. B2 · 구동사 — 진행과 협력</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r601"><span class="jp">follow up on</span><span class="rd"><span class="ipa">/ˈfɑloʊ ʌp ɑn/</span> 구동사</span></label><button class="say" data-say="follow up on" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">후속 조치를 하다</span></div><div class="nu"><span class="nul">뉘앙스</span>이미 오간 일을 확인하거나 이어서 처리한다는 뜻. 업무 메일에서 자주 쓰고 follow up with는 사람이 온다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r601" aria-label="뜻 보기"><div class="ex"><span class="ja">I will <u>follow up on</u> your request tomorrow.</span><button class="say" data-say="I will follow up on your request tomorrow." aria-label="예문 듣기">🔊</button><span class="ko">내일 요청하신 건에 대해 후속 조치를 할게요.</span><span class="mx"><span class="mxl">혼합</span>지난주 상담 건이요? <u>I will follow up on it</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1249,7 +1246,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c1-3" data-g="34">
+<section id="ib2c1-3">
   <h2>35. B2 · 구동사 — 문제와 해결</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r613"><span class="jp">fall through</span><span class="rd"><span class="ipa">/fɔl θru/</span> 구동사</span></label><button class="say" data-say="fall through" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">무산되다</span></div><div class="nu"><span class="nul">뉘앙스</span>계획·거래가 이루어지지 못하고 끝났다는 뜻. 주어는 deal, plan 같은 사물이며 목적어를 취하지 않는다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r613" aria-label="뜻 보기"><div class="ex"><span class="ja">Our plans <u>fell through</u> at the last minute.</span><button class="say" data-say="Our plans fell through at the last minute." aria-label="예문 듣기">🔊</button><span class="ko">우리 계획은 마지막 순간에 무산됐어요.</span><span class="mx"><span class="mxl">혼합</span>대출이 거절돼서 집 계약이 <u>fell through</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1271,7 +1268,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c1-4" data-g="35">
+<section id="ib2c1-4">
   <h2>36. B2 · 구동사 — 변화와 결과</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r629"><span class="jp">wrap up</span><span class="rd"><span class="ipa">/ræp ʌp/</span> 구동사</span></label><button class="say" data-say="wrap up" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마무리하다</span></div><div class="nu"><span class="nul">뉘앙스</span>회의·일을 끝맺는다는 뜻의 일상 업무 표현. finish보다 정리하며 끝낸다는 느낌이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r629" aria-label="뜻 보기"><div class="ex"><span class="ja">Let's <u>wrap up</u> the meeting and go home.</span><button class="say" data-say="Let&#x27;s wrap up the meeting and go home." aria-label="예문 듣기">🔊</button><span class="ko">회의를 마무리하고 집에 가요.</span><span class="mx"><span class="mxl">혼합</span>시간이 다 됐네요. 이제 회의 <u>let's wrap up</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1290,7 +1287,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c2-1" data-g="36">
+<section id="ib2c2-1">
   <h2>37. B2 · 구동사 — 설득과 양보</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r642"><span class="jp">talk around</span><span class="rd"><span class="ipa">/tɔk ɚˈaʊnd/</span> 구동사</span></label><button class="say" data-say="talk around" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">설득해서 마음을 돌리다</span></div><div class="nu"><span class="nul">뉘앙스</span>주로 영국식 표현이고 talk round 로도 쓴다. 반대하던 사람을 말로 구슬려 입장을 바꾸게 한다는 뜻이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r642" aria-label="뜻 보기"><div class="ex"><span class="ja">He finally <u>talked his parents around</u> to the idea.</span><button class="say" data-say="He finally talked his parents around to the idea." aria-label="예문 듣기">🔊</button><span class="ko">그는 마침내 부모님을 설득해서 그 생각에 동의하게 했어요.</span><span class="mx"><span class="mxl">혼합</span>유학 반대하던 아버지를 겨우 <u>talked him around</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1305,7 +1302,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c2-2" data-g="37">
+<section id="ib2c2-2">
   <h2>38. B2 · 구동사 — 지지와 신뢰, 관계 맺기</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r651"><span class="jp">stand by</span><span class="rd"><span class="ipa">/stænd baɪ/</span> 구동사</span></label><button class="say" data-say="stand by" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 변함없이 지지하다</span></div><div class="nu"><span class="nul">뉘앙스</span>어려운 때에도 곁을 떠나지 않는 충성스러운 지지. 가만히 지켜보기만 하다는 뜻도 있어 문맥이 중요하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r651" aria-label="뜻 보기"><div class="ex"><span class="ja">She <u>stood by</u> her friend through the whole scandal.</span><button class="say" data-say="She stood by her friend through the whole scandal." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 스캔들 내내 친구 곁을 지켰어요.</span><span class="mx"><span class="mxl">혼합</span>어떤 일이 있어도 친구야, <u>I'll stand by you</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1321,7 +1318,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c2-3" data-g="38">
+<section id="ib2c2-3">
   <h2>39. B2 · 구동사 — 갈등과 관계의 변화</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r661"><span class="jp">drift apart</span><span class="rd"><span class="ipa">/drɪft əˈpɑrt/</span> 구동사</span></label><button class="say" data-say="drift apart" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">서서히 멀어지다</span></div><div class="nu"><span class="nul">뉘앙스</span>싸움 없이 자연스럽게 연락이 줄며 소원해진다는 뜻. 갈등이 원인인 fall out 과 대비된다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r661" aria-label="뜻 보기"><div class="ex"><span class="ja">We <u>drifted apart</u> after I moved abroad.</span><button class="say" data-say="We drifted apart after I moved abroad." aria-label="예문 듣기">🔊</button><span class="ko">제가 해외로 이사한 뒤로 우리는 서서히 멀어졌어요.</span><span class="mx"><span class="mxl">혼합</span>연락이 뜸해지면서 우리는 서서히 <u>drifted apart</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1338,7 +1335,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c2-4" data-g="39">
+<section id="ib2c2-4">
   <h2>40. B2 · 구동사 — 태도와 감정의 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r672"><span class="jp">talk down to</span><span class="rd"><span class="ipa">/tɔk daʊn tu/</span> 구동사</span></label><button class="say" data-say="talk down to" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~를 깔보듯 말하다</span></div><div class="nu"><span class="nul">뉘앙스</span>상대를 아이처럼 취급하는 불쾌한 말투를 가리킨다. 한국어 반말하다와 다르니 주의한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r672" aria-label="뜻 보기"><div class="ex"><span class="ja">I hate it when people <u>talk down to</u> me.</span><button class="say" data-say="I hate it when people talk down to me." aria-label="예문 듣기">🔊</button><span class="ko">사람들이 저를 얕잡아 보듯 말하면 정말 싫어요.</span><span class="mx"><span class="mxl">혼합</span>설명은 고마운데, <u>don't talk down to me</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1357,7 +1354,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c3-1" data-g="40">
+<section id="ib2c3-1">
   <h2>41. B2 · 비즈니스와 업무</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r685"><span class="jp">get down to business</span><span class="rd"><span class="ipa">/ɡɛt daʊn tu ˈbɪznəs/</span> 관용구</span></label><button class="say" data-say="get down to business" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">본론에 들어가다</span></div><div class="nu"><span class="nul">뉘앙스</span>회의에서 잡담을 끝내고 본격적으로 시작할 때 쓰는 구어체 관용구. 직장에서 매우 흔하며 격식 있는 자리에서도 무난하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r685" aria-label="뜻 보기"><div class="ex"><span class="ja">Let's <u>get down to business</u> and review the budget.</span><button class="say" data-say="Let&#x27;s get down to business and review the budget." aria-label="예문 듣기">🔊</button><span class="ko">본론으로 들어가서 예산을 검토해요.</span><span class="mx"><span class="mxl">혼합</span>인사는 이쯤 하고 <u>let's get down to business</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1378,7 +1375,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c3-2" data-g="41">
+<section id="ib2c3-2">
   <h2>42. B2 · 돈과 소비</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r700"><span class="jp">pay off</span><span class="rd"><span class="ipa">/peɪ ɔf/</span> 구동사</span></label><button class="say" data-say="pay off" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다 갚다</span></div><div class="nu"><span class="nul">뉘앙스</span>빚이나 대출을 완전히 갚는다는 뜻. 노력이 결실을 맺는다는 다른 뜻도 있으므로 목적어 유무로 구분한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r700" aria-label="뜻 보기"><div class="ex"><span class="ja">It took her ten years to <u>pay off</u> the loan.</span><button class="say" data-say="It took her ten years to pay off the loan." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 대출금을 다 갚는 데 십 년이 걸렸어요.</span><span class="mx"><span class="mxl">혼합</span>드디어 학자금 대출 전부 <u>paid off</u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1399,7 +1396,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c3-3" data-g="42">
+<section id="ib2c3-3">
   <h2>43. B2 · 경쟁과 우위</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r715"><span class="jp">ahead of the game</span><span class="rd"><span class="ipa">/əˈhɛd ʌv ðə ɡeɪm/</span> 고정 표현</span></label><button class="say" data-say="ahead of the game" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">남보다 앞선</span></div><div class="nu"><span class="nul">뉘앙스</span>경쟁자보다 준비가 잘 되어 앞서 있다는 뜻. stay, keep, be 동사와 함께 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r715" aria-label="뜻 보기"><div class="ex"><span class="ja">Early planning keeps us <u>ahead of the game</u>.</span><button class="say" data-say="Early planning keeps us ahead of the game." aria-label="예문 듣기">🔊</button><span class="ko">일찍 계획해서 남보다 앞서 있어요.</span><span class="mx"><span class="mxl">혼합</span>미리 코딩을 배워 둔 덕에 <u>ahead of the game</u>이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1421,7 +1418,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c3-4" data-g="43">
+<section id="ib2c3-4">
   <h2>44. B2 · 협상과 합의</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r731"><span class="jp">meet halfway</span><span class="rd"><span class="ipa">/mit ˈhæfˈweɪ/</span> 관용구</span></label><button class="say" data-say="meet halfway" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">서로 양보하다</span></div><div class="nu"><span class="nul">뉘앙스</span>협상에서 서로 한 걸음씩 물러나 타협한다는 뜻. 장소의 중간 지점에서 만난다는 문자 그대로의 뜻도 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r731" aria-label="뜻 보기"><div class="ex"><span class="ja">Both sides agreed to <u>meet halfway</u> on the price.</span><button class="say" data-say="Both sides agreed to meet halfway on the price." aria-label="예문 듣기">🔊</button><span class="ko">양측은 가격에서 서로 양보하기로 했어요.</span><span class="mx"><span class="mxl">혼합</span>여행지는 서로 <u>meet halfway</u> 해서 강릉으로 정했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1441,7 +1438,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c4-1" data-g="44">
+<section id="ib2c4-1">
   <h2>45. B2 · 성격·인물 묘사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r745"><span class="jp">have a chip on one's shoulder</span><span class="rd"><span class="ipa">/hæv ə tʃɪp ɑn wʌnz ˈʃoʊldɚ/</span> 관용구</span></label><button class="say" data-say="have a chip on one&#x27;s shoulder" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">불만·분노를 품고 있다</span></div><div class="nu"><span class="nul">뉘앙스</span>과거의 억울함 때문에 쉽게 시비를 거는 사람을 비판적으로 묘사한다. 소유격이 주어에 따라 바뀐다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r745" aria-label="뜻 보기"><div class="ex"><span class="ja">He <u>has a chip on his shoulder</u> about not going to college.</span><button class="say" data-say="He has a chip on his shoulder about not going to college." aria-label="예문 듣기">🔊</button><span class="ko">그는 대학에 못 간 것에 대해 늘 불만을 품고 있어요.</span><span class="mx"><span class="mxl">혼합</span>그는 승진에서 밀린 뒤로 <u>has a chip on his shoulder</u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1460,7 +1457,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c4-2" data-g="45">
+<section id="ib2c4-2">
   <h2>46. B2 · 감정 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r758"><span class="jp">have butterflies in one's stomach</span><span class="rd"><span class="ipa">/hæv ˈbʌtɚˌflaɪz ɪn wʌnz ˈstʌmək/</span> 관용구</span></label><button class="say" data-say="have butterflies in one&#x27;s stomach" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">긴장해서 가슴이 두근거리다</span></div><div class="nu"><span class="nul">뉘앙스</span>발표나 데이트 전의 긴장·설렘을 표현한다. 소유격이 주어에 따라 바뀐다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r758" aria-label="뜻 보기"><div class="ex"><span class="ja">She had <u>butterflies in her stomach</u> before the speech.</span><button class="say" data-say="She had butterflies in her stomach before the speech." aria-label="예문 듣기">🔊</button><span class="ko">그녀는 연설 전에 가슴이 두근거렸어요.</span><span class="mx"><span class="mxl">혼합</span>첫 무대 앞두고 <u>I have butterflies in my stomach</u>...</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1480,7 +1477,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c4-3" data-g="46">
+<section id="ib2c4-3">
   <h2>47. B2 · 위험과 위기</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r772"><span class="jp">play with fire</span><span class="rd"><span class="ipa">/pleɪ wɪð ˈfaɪɚ/</span> 관용구</span></label><button class="say" data-say="play with fire" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">위험한 짓을 하다</span></div><div class="nu"><span class="nul">뉘앙스</span>위험을 알면서도 무모하게 행동한다는 경고 표현이다. 비유적으로 많이 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r772" aria-label="뜻 보기"><div class="ex"><span class="ja">Driving that fast in the rain is <u>playing with fire</u>.</span><button class="say" data-say="Driving that fast in the rain is playing with fire." aria-label="예문 듣기">🔊</button><span class="ko">빗속에서 그렇게 빨리 운전하는 건 위험한 짓이에요.</span><span class="mx"><span class="mxl">혼합</span>빚내서 투자하는 건 <u>playing with fire</u>예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1500,7 +1497,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c4-4" data-g="47">
+<section id="ib2c4-4">
   <h2>48. B2 · 기회와 상황 묘사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r786"><span class="jp">seize the opportunity</span><span class="rd"><span class="ipa">/siz ðə ˌɑpɚˈtunəti/</span> 관용구</span></label><button class="say" data-say="seize the opportunity" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">기회를 붙잡다</span></div><div class="nu"><span class="nul">뉘앙스</span>기회가 왔을 때 적극적으로 잡는다는 뜻이다. grab the chance도 비슷하지만 더 구어적이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r786" aria-label="뜻 보기"><div class="ex"><span class="ja">You should <u>seize the opportunity</u> to study abroad.</span><button class="say" data-say="You should seize the opportunity to study abroad." aria-label="예문 듣기">🔊</button><span class="ko">해외 유학 기회를 붙잡아야 해요.</span><span class="mx"><span class="mxl">혼합</span>해외 파견 공고가 뜨면 꼭 <u>seize the opportunity</u>하세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1521,7 +1518,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c5-1" data-g="48">
+<section id="ib2c5-1">
   <h2>49. B2 · 논증 연결·대조 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r801"><span class="jp">in terms of</span><span class="rd"><span class="ipa">/ɪn tɝmz ʌv/</span> 고정 표현</span></label><button class="say" data-say="in terms of" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~의 관점에서, ~면에서</span></div><div class="nu"><span class="nul">뉘앙스</span>분석의 기준 영역을 짚을 때 쓴다. 남발하면 군더더기가 되니 about이나 for로 충분한 곳엔 피한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r801" aria-label="뜻 보기"><div class="ex"><span class="ja">The plan looks good <u>in terms of</u> cost, but not time.</span><button class="say" data-say="The plan looks good in terms of cost, but not time." aria-label="예문 듣기">🔊</button><span class="ko">그 계획은 비용 면에서는 좋지만 시간 면에서는 아니에요.</span><span class="mx"><span class="mxl">혼합</span><u>in terms of</u> 가성비로는 이 노트북이 낫죠.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1544,7 +1541,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c5-2" data-g="49">
+<section id="ib2c5-2">
   <h2>50. B2 · 원인·이유·수단 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r818"><span class="jp">at the expense of</span><span class="rd"><span class="ipa">/æt ðə ɪkˈspɛns ʌv/</span> 고정 표현</span></label><button class="say" data-say="at the expense of" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 희생하면서</span></div><div class="nu"><span class="nul">뉘앙스</span>얻는 것 때문에 다른 것이 손해를 본다는 부정적 느낌이다. 뒤에 희생되는 대상을 둔다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r818" aria-label="뜻 보기"><div class="ex"><span class="ja">He built his career <u>at the expense of</u> his health.</span><button class="say" data-say="He built his career at the expense of his health." aria-label="예문 듣기">🔊</button><span class="ko">그는 건강을 희생하며 경력을 쌓았어요.</span><span class="mx"><span class="mxl">혼합</span><u>at the expense of</u> 잠까지, 게임에 매달렸어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1566,7 +1563,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c5-3" data-g="50">
+<section id="ib2c5-3">
   <h2>51. B2 · 결론·강조·정리 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r834"><span class="jp">give rise to</span><span class="rd"><span class="ipa">/ɡɪv raɪz tu/</span> 고정 표현</span></label><button class="say" data-say="give rise to" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~을 일으키다</span></div><div class="nu"><span class="nul">뉘앙스</span>원인이 결과를 낳는다는 격식 표현이다. 주로 문제나 의문 같은 부정적 결과와 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r834" aria-label="뜻 보기"><div class="ex"><span class="ja">Poor diet can <u>give rise to</u> serious health problems.</span><button class="say" data-say="Poor diet can give rise to serious health problems." aria-label="예문 듣기">🔊</button><span class="ko">나쁜 식습관은 심각한 건강 문제를 일으킬 수 있어요.</span><span class="mx"><span class="mxl">혼합</span>모호한 안내문이 큰 혼란을 <u>give rise to</u>했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1586,7 +1583,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="ib2c5-4" data-g="51">
+<section id="ib2c5-4">
   <h2>52. B2 · 원인과 결과·조건 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r848"><span class="jp">in particular</span><span class="rd"><span class="ipa">/ɪn pɚˈtɪkjəlɚ/</span> 고정 표현</span></label><button class="say" data-say="in particular" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">특히</span></div><div class="nu"><span class="nul">뉘앙스</span>여러 대상 중 하나를 집어 강조한다. especially보다 문장 끝에 자주 붙는다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r848" aria-label="뜻 보기"><div class="ex"><span class="ja">I enjoyed the whole evening, the live music <u>in particular</u>.</span><button class="say" data-say="I enjoyed the whole evening, the live music in particular." aria-label="예문 듣기">🔊</button><span class="ko">저는 저녁 내내 즐거웠는데, 특히 라이브 음악이 좋았어요.</span><span class="mx"><span class="mxl">혼합</span>저는 과일, <u>in particular</u> 복숭아를 좋아해요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1684,12 +1681,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -1699,8 +1692,6 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
     if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
@@ -1751,12 +1742,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -1818,7 +1809,7 @@ document.addEventListener('click',function(e){
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
   function pull(manual){if(!fbUser||!sdk)return;

@@ -76,13 +76,6 @@ def main(data,out):
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 '''
-    gl=[];cur=-1
-    for s in d['sections']:
-        if s.get('grp'): gl.append(s['grp']);cur=len(gl)-1
-        s['_g']=max(cur,0)
-    if len(gl)>1:
-        gb=''.join(f'<button data-vact="fold" data-g="{i}" aria-pressed="false">▾ {E(g)}</button>' for i,g in enumerate(gl))
-        tool=tool.replace('    <span class="vsay-msg"','    <span class="vgrp">'+gb+'</span>\n    <span class="vsay-msg"',1)
     body='';n=0
     for k,s in enumerate(d['sections']):
         lis=''
@@ -104,7 +97,7 @@ def main(data,out):
             if rb is None and lang.startswith('zh'): MISS.append('ruby:'+w['w'])
             jp=rb or E(w["w"]);rdh=f'<span class="rd">{ipa}{pitch(w.get("r",""),w.get("a"))}</span>'
             lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
-        body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
+        body+=f'<section id="{s["id"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if d.get('credit'):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'
     elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
