@@ -26,6 +26,8 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 ### 숙어(en-idioms)
 `r` = 구동사 / 관용구 / 고정 표현. `w` 는 기본형(`look for`), 예문에서 숙어 **중간에 다른 말이 끼지 않게** 쓴다(`call back` 은 `call you back` 이 되어 밑줄이 어긋남 → 예문을 `call back` 이 붙도록 바꾼다). 문법 항목(be going to, used to)은 제외하고 어휘적 숙어만. 단어 하나로 충분한 건 제외, 2단어 이상만. 비속어·은어·사어 제외.
 
+- `mx`: 한·영 혼합 예문(필수로 취급, 새 단어에도 채운다). 규칙은 `../vocab-html-guide/SKILL.md` 의 '한·영 혼합 예문' 참고.
+
 ## 레벨 기준 (공식 목록 없음 → AI 분류)
 - 참고: Oxford 3000/5000, English Vocabulary Profile, 일반 교재 순서. 출처마다 한 단계 다를 수 있다.
 - A1 최기초·고빈도 / A2 일상 / B1 일상 관용구·중급 구동사 / B2 덜 흔하지만 널리 쓰이는 표현.
