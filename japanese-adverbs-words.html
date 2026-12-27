@@ -759,7 +759,7 @@ document.addEventListener('click',function(e){
     var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
     var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
-    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     u.onstart=function(){btn.classList.add('playing')};
     u.onend=u.onerror=function(){btn.classList.remove('playing')};
     ss.speak(u);
