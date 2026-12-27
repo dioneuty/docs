@@ -130,17 +130,18 @@ svg .dash{stroke-dasharray:6 5}
 [data-theme=dark] .ai li.copied{background:#16341f}
 /* ===== 단어장(체크박스 뜻 가리기) ===== */
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
-.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
-.vtool::-webkit-scrollbar{display:none}
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
 .vtool>*,.vtool .vgrp>*{flex:none}
-main section{scroll-margin-top:72px}
+main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
+header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
-/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
-@media(max-width:900px){
+/* 태블릿·스마트폰: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:1180px),(pointer:coarse) and (max-width:1366px){
+  main section{scroll-margin-top:72px}
   #vmenuBtn{display:inline-flex}
-  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
   body.vmenu .vtool{display:flex}
   .vtool .vpsel{max-width:100%}
 }
@@ -599,8 +600,10 @@ document.addEventListener('click',function(e){
   if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
   document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
-  /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
-  var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  /* 상단 툴바가 여러 줄이 되면 그 높이만큼 헤더·섹션 여백을 늘려 가려지지 않게 한다 (⚙ 드롭다운 모드에서는 해제) */
+  var vt=document.querySelector('.vtool');
+  function fitBar(){var r=document.documentElement.style;if(vmb&&getComputedStyle(vmb).display!=='none')r.removeProperty('--vth');else{vmenu(false);r.setProperty('--vth',vt.offsetHeight+'px')}}
+  if(vt){fitBar();window.addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe(vt)}
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
   var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
   function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}

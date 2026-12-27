@@ -1,16 +1,17 @@
 /* ===== 단어장(체크박스 뜻 가리기) ===== */
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
-.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
-.vtool::-webkit-scrollbar{display:none}
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
 .vtool>*,.vtool .vgrp>*{flex:none}
-main section{scroll-margin-top:72px}
+main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
+header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
-/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
-@media(max-width:900px){
+/* 태블릿·스마트폰: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:1180px),(pointer:coarse) and (max-width:1366px){
+  main section{scroll-margin-top:72px}
   #vmenuBtn{display:inline-flex}
-  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
   body.vmenu .vtool{display:flex}
   .vtool .vpsel{max-width:100%}
 }

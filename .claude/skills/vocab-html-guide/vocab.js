@@ -128,8 +128,10 @@
   if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
   document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
-  /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
-  var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  /* 상단 툴바가 여러 줄이 되면 그 높이만큼 헤더·섹션 여백을 늘려 가려지지 않게 한다 (⚙ 드롭다운 모드에서는 해제) */
+  var vt=document.querySelector('.vtool');
+  function fitBar(){var r=document.documentElement.style;if(vmb&&getComputedStyle(vmb).display!=='none')r.removeProperty('--vth');else{vmenu(false);r.setProperty('--vth',vt.offsetHeight+'px')}}
+  if(vt){fitBar();window.addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe(vt)}
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
   var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
   function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
