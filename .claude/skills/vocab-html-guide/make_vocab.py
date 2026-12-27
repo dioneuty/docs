@@ -112,7 +112,7 @@ def main(data,out):
     if lang.startswith('zh'):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="tone" aria-pressed="false" title="한자 위 성조 기호 가리기/보이기">성조 기호 가리기</button><button data-vact="shuffle">',1)
     if any(w.get('mx') for s in d['sections'] for w in s['words']):
-        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="shuffle">',1)
+        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="shuffle">',1)
     if any(w.get('nu') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">',1)
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'

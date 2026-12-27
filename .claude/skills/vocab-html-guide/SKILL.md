@@ -165,8 +165,10 @@ python -X utf8 enrich_vocab.py data.json out.json --accents accents.txt --jmdict
 ### 한·일 혼합 예문
 일본어는 `[[食べた|たべた]]` 처럼 `|` 뒤에 읽기를 쓰면 위에 작게 표시되고 '읽기 가리기'로 숨겨진다. 일본어 동사는 활용형 그대로 넣고(시제·부정·연결형을 일본어가 담당) 뒤에 한국어 어미·하다를 붙이지 않는다. 현재 ja-verbs 756개 전체에 적용. 반말·존댓말은 통일하지 않는다(사용자 결정).
 
+툴바 '혼합 예문만 보기'(`data-vact=mxonly`, body.mxonly, 저장하지 않음, 쿼리 `mxo=1`)는 카드를 펴기 전에 혼합 예문 줄만 남긴다. 예문만 보기·한글→외국어와 배타적이며, 켜면 숨겨 둔 혼합 예문이 다시 보이고 '혼합 예문 숨기기'를 누르면 꺼진다.
+
 ## 쿼리 스트링 옵션
-URL 뒤에 `?옵션=값&…` 을 붙이면 그 열기에만 페이지 옵션이 적용된다(localStorage 저장값은 바꾸지 않고 적용 후 복원). `view=page|scroll`, `sec=섹션id` 또는 `page=번호(1부터)`, `ex=1` 예문만 보기, `rev=1` 한글→외국어, `mx|nu|emo|read=0|1`(0 숨기기·1 보이기), `open=1|0` 모두 보이기/가리기, `hide=mem|un`. 예: `chinese-hsk12-words.html?view=page&page=5&ex=1&mx=0`. 구현은 vocab.js 끝부분.
+URL 뒤에 `?옵션=값&…` 을 붙이면 그 열기에만 페이지 옵션이 적용된다(localStorage 저장값은 바꾸지 않고 적용 후 복원). `view=page|scroll`, `sec=섹션id` 또는 `page=번호(1부터)`, `ex=1` 예문만 보기, `mxo=1` 혼합 예문만 보기, `rev=1` 한글→외국어, `mx|nu|emo|read=0|1`(0 숨기기·1 보이기), `open=1|0` 모두 보이기/가리기, `hide=mem|un`. 예: `chinese-hsk12-words.html?view=page&page=5&ex=1&mx=0`. 구현은 vocab.js 끝부분.
 버튼을 누를 때마다 현재 옵션이 주소창 쿼리에 자동 반영된다(`history.replaceState`). 기본값(보임·스크롤 모드)은 생략하고 `view=page&page=번호`, `ex=1`, `rev=1`, `mx|nu|emo|read=0` 만 남기며, `sec`·`open`·`hide` 는 일회성이라 지운다. 그 밖의 파라미터와 해시는 유지.
 
 ## 중국어 한자 위 성조 기호(ruby)와 성조 기호 가리기
