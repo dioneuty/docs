@@ -18,9 +18,9 @@ def mx_errors(w,lang):
     if len(found)!=1 or '[' in out or ']' in out: return ['mx괄호오류']
     err=[];t=found[0].split('|')[0];k=w['w']
     phrase=lang.startswith('en') and ' ' in k and set(t.lower().split())&set(k.lower().split())  # 숙어는 활용형·my/his 등 실제 형태 허용
-    if lang[:2] in ('en','zh') and not phrase and t.lower() not in (k.lower(),re.sub('^be ','',k.lower())): err.append('mx표제어불일치')
+    if lang[:2] in ('en','zh','id') and not phrase and t.lower() not in (k.lower(),re.sub('^be ','',k.lower())): err.append('mx표제어불일치')
     if not re.search('[가-힣]',out): err.append('mx한국어없음')
-    if lang.startswith('en') and re.search('[a-z]{2,}',out): err.append('mx바깥영어')
+    if lang[:2] in ('en','id') and re.search('[a-z]{2,}',out): err.append('mx바깥외국어')
     if odd_chars(out) or (not lang.startswith('ja') and re.search('[\u4e00-\u9fff]',out)): err.append('mx이질문자')
     return err
 def main(argv):
