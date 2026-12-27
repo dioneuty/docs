@@ -132,7 +132,7 @@ svg .dash{stroke-dasharray:6 5}
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
 .vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
+.vtool>*{flex:none}
 main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
 header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -207,7 +207,6 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -226,7 +225,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -336,7 +334,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="3" aria-pressed="false">▾ 기본 부사</button><button data-vact="fold" data-g="4" aria-pressed="false">▾ 동작의 방식·태도</button><button data-vact="fold" data-g="5" aria-pressed="false">▾ 말하는 사람의 태도</button><button data-vact="fold" data-g="6" aria-pressed="false">▾ 말하는 사람의 태도</button><button data-vact="fold" data-g="7" aria-pressed="false">▾ 수량·의성·의태어</button><button data-vact="fold" data-g="8" aria-pressed="false">▾ 수량·의성·의태어</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -347,7 +344,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="adv-degree" data-g="0">
+<section id="adv-degree">
   <h2>1. 정도·강조</h2>
   <p>동사·형용사 앞에서 '얼마나'를 나타냅니다. 긍정문에서 쓰는 정도 부사입니다(부정과 짝을 이루는 あまり·全然 등은 '호응하는 부사' 섹션).</p>
   <ul class="vocab">
@@ -375,7 +372,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-freq" data-g="1">
+<section id="adv-freq">
   <h2>2. 빈도·반복</h2>
   <p>'얼마나 자주' 하는지를 나타냅니다. 많음 → 적음 순서(いつも → ときどき → たまに → めったに)로 감각을 익히세요.</p>
   <ul class="vocab">
@@ -399,7 +396,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-time" data-g="2">
+<section id="adv-time">
   <h2>3. 시점·시간</h2>
   <p>'언제'에 해당하는 부사입니다. もう/まだ 는 부정문·긍정문에 따라 뜻이 달라지니 예문으로 확인하세요.</p>
   <ul class="vocab">
@@ -429,7 +426,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-change" data-g="3">
+<section id="adv-change">
   <h2>4. 변화·결과</h2>
   <p>변화가 일어나는 방식과 결과가 나온 모습을 나타냅니다.</p>
   <ul class="vocab">
@@ -452,7 +449,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-manner" data-g="4">
+<section id="adv-manner">
   <h2>5. 방식·모양</h2>
   <p>동작을 '어떻게' 하는지 나타냅니다. 형용사에서 만든 부사(な형용사+に, い형용사의 い→く)도 함께 익힙니다.</p>
   <ul class="vocab">
@@ -481,7 +478,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-judge" data-g="5">
+<section id="adv-judge">
   <h2>6. 판단·추측</h2>
   <p>사실을 얼마나 확신하는지, 어떻게 느끼는지 말하는 사람의 판단을 나타냅니다. 확신 정도: 絶対に &gt; きっと &gt; たぶん &gt; もしかすると 순으로 약해집니다.</p>
   <ul class="vocab">
@@ -508,7 +505,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-agree" data-g="6">
+<section id="adv-agree">
   <h2>7. 호응·짝</h2>
   <p>뒤에 오는 표현(부정·〜たい・〜ても 등)이 정해져 있는 부사입니다. 문장 끝까지 보고 쌍으로 외우세요. (표시: 부사 ↔ 짝)</p>
   <ul class="vocab">
@@ -532,7 +529,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-amount" data-g="7">
+<section id="adv-amount">
   <h2>8. 수량·범위</h2>
   <p>'얼마나·어느 범위까지'를 나타냅니다.</p>
   <ul class="vocab">
@@ -559,7 +556,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="adv-mimic" data-g="8">
+<section id="adv-mimic">
   <h2>9. 의성어·의태어</h2>
   <p>일본어는 소리·모양·상태·감정을 나타내는 의성·의태어(オノマトペ)가 매우 많습니다. 자주 쓰는 것부터 익히세요. 대부분 '〜と' 또는 'する'와 함께 쓰입니다.</p>
   <ul class="vocab">
@@ -669,12 +666,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -684,8 +677,6 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
     if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
@@ -736,12 +727,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -768,7 +759,7 @@ document.addEventListener('click',function(e){
     var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
     var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
-    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     u.onstart=function(){btn.classList.add('playing')};
     u.onend=u.onerror=function(){btn.classList.remove('playing')};
     ss.speak(u);
@@ -803,7 +794,7 @@ document.addEventListener('click',function(e){
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
   function pull(manual){if(!fbUser||!sdk)return;

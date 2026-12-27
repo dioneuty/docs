@@ -132,7 +132,7 @@ svg .dash{stroke-dasharray:6 5}
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
 .vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
+.vtool>*{flex:none}
 main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
 header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -207,7 +207,6 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -226,7 +225,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -340,7 +338,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ 입문 · BIPA 1 수준</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ 초급 · BIPA 2 수준</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -351,7 +348,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="a-greet" data-g="0">
+<section id="a-greet">
   <h2>1. 인사·기본 표현</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1"><span class="jp">halo</span><span class="rd">표현·조동사</span></label><button class="say" data-say="halo" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">안녕(하세요)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r1" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Halo</u>, apa kabar?</span><button class="say" data-say="Halo, apa kabar?" aria-label="예문 듣기">🔊</button><span class="ko">안녕하세요, 잘 지내요?</span><span class="mx"><span class="mxl">혼합</span>전화를 받자마자 "<u>halo</u>?" 하고 말했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -382,7 +379,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-pron" data-g="0">
+<section id="a-pron">
   <h2>2. 대명사·의문사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r26"><span class="jp">saya</span><span class="rd">대명사</span></label><button class="say" data-say="saya" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">저, 나</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r26" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Saya</u> orang Korea.</span><button class="say" data-say="Saya orang Korea." aria-label="예문 듣기">🔊</button><span class="ko">저는 한국 사람이에요.</span><span class="mx"><span class="mxl">혼합</span>면접에서는 자신을 <u>saya</u>라고 말하는 게 좋아요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -413,7 +410,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-num" data-g="0">
+<section id="a-num">
   <h2>3. 숫자·수량</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r51"><span class="jp">nol</span><span class="rd">수사·수량</span></label><button class="say" data-say="nol" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">0</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r51" aria-label="뜻 보기"><div class="ex"><span class="ja">Angka terakhir adalah <u>nol</u>.</span><button class="say" data-say="Angka terakhir adalah nol." aria-label="예문 듣기">🔊</button><span class="ko">마지막 숫자는 0이에요.</span><span class="mx"><span class="mxl">혼합</span>통장 잔액이 <u>nol</u>이 됐어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -444,7 +441,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-time" data-g="0">
+<section id="a-time">
   <h2>4. 시간·요일</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r76"><span class="jp">waktu</span><span class="rd">명사</span></label><button class="say" data-say="waktu" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">시간, 때</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r76" aria-label="뜻 보기"><div class="ex"><span class="ja">Saya tidak punya <u>waktu</u>.</span><button class="say" data-say="Saya tidak punya waktu." aria-label="예문 듣기">🔊</button><span class="ko">저는 시간이 없어요.</span><span class="mx"><span class="mxl">혼합</span>마감까지 <u>waktu</u>가 얼마 안 남았어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -475,7 +472,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-family" data-g="0">
+<section id="a-family">
   <h2>5. 가족·사람</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r101"><span class="jp">orang</span><span class="rd">명사</span></label><button class="say" data-say="orang" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">사람</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r101" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Orang</u> itu sangat ramah.</span><button class="say" data-say="Orang itu sangat ramah." aria-label="예문 듣기">🔊</button><span class="ko">그 사람은 아주 친절해요.</span><span class="mx"><span class="mxl">혼합</span>엘리베이터에 <u>orang</u>이 꽉 찼어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -506,7 +503,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-verb1" data-g="0">
+<section id="a-verb1">
   <h2>6. 기본 동사 1</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r126"><span class="jp">ada</span><span class="rd">동사</span></label><button class="say" data-say="ada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">있다</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r126" aria-label="뜻 보기"><div class="ex"><span class="ja">Di meja <u>ada</u> buku.</span><button class="say" data-say="Di meja ada buku." aria-label="예문 듣기">🔊</button><span class="ko">탁자 위에 책이 있어요.</span><span class="mx"><span class="mxl">혼합</span>냉장고에 우유 <u>ada</u>? 없으면 사 올게.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -537,7 +534,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-food" data-g="0">
+<section id="a-food">
   <h2>7. 음식·음료</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r151"><span class="jp">makanan</span><span class="rd">명사</span></label><button class="say" data-say="makanan" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">음식</span></div><div class="et">어근: makan</div><div class="exr"><input type="checkbox" class="rvcb" id="r151" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Makanan</u> Indonesia enak.</span><button class="say" data-say="Makanan Indonesia enak." aria-label="예문 듣기">🔊</button><span class="ko">인도네시아 음식은 맛있어요.</span><span class="mx"><span class="mxl">혼합</span>여행의 즐거움은 그 나라 <u>makanan</u>이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -568,7 +565,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-taste" data-g="0">
+<section id="a-taste">
   <h2>8. 맛·식당</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r176"><span class="jp">enak</span><span class="rd">형용사</span></label><button class="say" data-say="enak" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">맛있다</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r176" aria-label="뜻 보기"><div class="ex"><span class="ja">Masakan Ibu <u>enak</u> sekali.</span><button class="say" data-say="Masakan Ibu enak sekali." aria-label="예문 듣기">🔊</button><span class="ko">어머니 요리는 정말 맛있어요.</span><span class="mx"><span class="mxl">혼합</span>이 집 김치찌개 진짜 <u>enak</u>해요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -599,7 +596,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-house" data-g="0">
+<section id="a-house">
   <h2>9. 집·생활용품</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r201"><span class="jp">rumah</span><span class="rd">명사</span></label><button class="say" data-say="rumah" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">집</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r201" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Rumah</u> saya kecil.</span><button class="say" data-say="Rumah saya kecil." aria-label="예문 듣기">🔊</button><span class="ko">우리 집은 작아요.</span><span class="mx"><span class="mxl">혼합</span>퇴근하면 곧장 <u>rumah</u>로 가요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -630,7 +627,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="a-adj1" data-g="0">
+<section id="a-adj1">
   <h2>10. 기본 형용사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r226"><span class="jp">besar</span><span class="rd">형용사</span></label><button class="say" data-say="besar" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">크다</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r226" aria-label="뜻 보기"><div class="ex"><span class="ja">Gajah itu <u>besar</u>.</span><button class="say" data-say="Gajah itu besar." aria-label="예문 듣기">🔊</button><span class="ko">코끼리는 커요.</span><span class="mx"><span class="mxl">혼합</span>수박이 정말 <u>besar</u>하네요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -661,7 +658,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-school" data-g="1">
+<section id="b-school">
   <h2>11. 학교·공부</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r251"><span class="jp">sekolah</span><span class="rd">명사</span></label><button class="say" data-say="sekolah" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">학교</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r251" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Sekolah</u> itu dekat rumah saya.</span><button class="say" data-say="Sekolah itu dekat rumah saya." aria-label="예문 듣기">🔊</button><span class="ko">그 학교는 우리 집에서 가까워요.</span><span class="mx"><span class="mxl">혼합</span><u>sekolah</u> 종이 울리자 아이들이 뛰어나왔어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -692,7 +689,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-verb2" data-g="1">
+<section id="b-verb2">
   <h2>12. 기본 동사 2</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r276"><span class="jp">mengerti</span><span class="rd">동사</span></label><button class="say" data-say="mengerti" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이해하다</span></div><div class="et">어근: erti</div><div class="exr"><input type="checkbox" class="rvcb" id="r276" aria-label="뜻 보기"><div class="ex"><span class="ja">Apakah Anda <u>mengerti</u>?</span><button class="say" data-say="Apakah Anda mengerti?" aria-label="예문 듣기">🔊</button><span class="ko">이해하셨어요?</span><span class="mx"><span class="mxl">혼합</span>설명을 두 번 듣고서야 <u>mengerti</u>했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -723,7 +720,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-place" data-g="1">
+<section id="b-place">
   <h2>13. 장소·방향</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r301"><span class="jp">tempat</span><span class="rd">명사</span></label><button class="say" data-say="tempat" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">장소</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r301" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Tempat</u> ini indah.</span><button class="say" data-say="Tempat ini indah." aria-label="예문 듣기">🔊</button><span class="ko">이곳은 아름다워요.</span><span class="mx"><span class="mxl">혼합</span>여기는 사진 찍기 좋은 <u>tempat</u>이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -754,7 +751,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-travel" data-g="1">
+<section id="b-travel">
   <h2>14. 교통·여행</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r326"><span class="jp">mobil</span><span class="rd">명사</span></label><button class="say" data-say="mobil" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">자동차</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r326" aria-label="뜻 보기"><div class="ex"><span class="ja">Dia punya <u>mobil</u> baru.</span><button class="say" data-say="Dia punya mobil baru." aria-label="예문 듣기">🔊</button><span class="ko">그는 새 차가 있어요.</span><span class="mx"><span class="mxl">혼합</span>주말에 <u>mobil</u>을 몰고 바다에 갔어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -785,7 +782,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-shop" data-g="1">
+<section id="b-shop">
   <h2>15. 쇼핑·돈·옷</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r351"><span class="jp">uang</span><span class="rd">명사</span></label><button class="say" data-say="uang" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">돈</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r351" aria-label="뜻 보기"><div class="ex"><span class="ja">Saya tidak membawa <u>uang</u>.</span><button class="say" data-say="Saya tidak membawa uang." aria-label="예문 듣기">🔊</button><span class="ko">저는 돈을 안 가져왔어요.</span><span class="mx"><span class="mxl">혼합</span><u>uang</u>을 모아서 카메라를 살 거예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -816,7 +813,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-body" data-g="1">
+<section id="b-body">
   <h2>16. 몸·건강</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r376"><span class="jp">badan</span><span class="rd">명사</span></label><button class="say" data-say="badan" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">몸</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r376" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Badan</u> saya capek.</span><button class="say" data-say="Badan saya capek." aria-label="예문 듣기">🔊</button><span class="ko">몸이 피곤해요.</span><span class="mx"><span class="mxl">혼합</span>운동을 했더니 <u>badan</u>이 개운해요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -847,7 +844,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-nature" data-g="1">
+<section id="b-nature">
   <h2>17. 날씨·자연·동물</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r401"><span class="jp">cuaca</span><span class="rd">명사</span></label><button class="say" data-say="cuaca" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">날씨</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r401" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Cuaca</u> hari ini cerah.</span><button class="say" data-say="Cuaca hari ini cerah." aria-label="예문 듣기">🔊</button><span class="ko">오늘 날씨는 맑아요.</span><span class="mx"><span class="mxl">혼합</span>나들이 전에 <u>cuaca</u> 예보를 확인했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -878,7 +875,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-color" data-g="1">
+<section id="b-color">
   <h2>18. 색깔·감정·성격</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r426"><span class="jp">warna</span><span class="rd">명사</span></label><button class="say" data-say="warna" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">색</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r426" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>Warna</u> apa yang kamu suka?</span><button class="say" data-say="Warna apa yang kamu suka?" aria-label="예문 듣기">🔊</button><span class="ko">무슨 색을 좋아해?</span><span class="mx"><span class="mxl">혼합</span>이 옷은 다른 <u>warna</u>도 있어요?</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -909,7 +906,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-work" data-g="1">
+<section id="b-work">
   <h2>19. 직업·일·통신</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r451"><span class="jp">pekerjaan</span><span class="rd">명사</span></label><button class="say" data-say="pekerjaan" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일, 직업</span></div><div class="et">어근: kerja</div><div class="exr"><input type="checkbox" class="rvcb" id="r451" aria-label="뜻 보기"><div class="ex"><span class="ja">Apa <u>pekerjaan</u> Anda?</span><button class="say" data-say="Apa pekerjaan Anda?" aria-label="예문 듣기">🔊</button><span class="ko">무슨 일을 하세요?</span><span class="mx"><span class="mxl">혼합</span>졸업 후에 어떤 <u>pekerjaan</u>을 할지 고민이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -940,7 +937,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="b-func" data-g="1">
+<section id="b-func">
   <h2>20. 부사·접속사·전치사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r476"><span class="jp">di</span><span class="rd">전치사</span></label><button class="say" data-say="di" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">~에(서)</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r476" aria-label="뜻 보기"><div class="ex"><span class="ja">Saya <u>di</u> rumah.</span><button class="say" data-say="Saya di rumah." aria-label="예문 듣기">🔊</button><span class="ko">저는 집에 있어요.</span><span class="mx"><span class="mxl">혼합</span>지금 어디야? 나 카페<u>di</u> 있어.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1046,12 +1043,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -1061,8 +1054,6 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
     if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
@@ -1113,12 +1104,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -1180,7 +1171,7 @@ document.addEventListener('click',function(e){
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
   function pull(manual){if(!fbUser||!sdk)return;

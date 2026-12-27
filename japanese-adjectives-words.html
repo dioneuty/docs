@@ -132,7 +132,7 @@ svg .dash{stroke-dasharray:6 5}
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
 .vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
+.vtool>*{flex:none}
 main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
 header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -207,7 +207,6 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -226,7 +225,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -339,7 +337,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ N5 · い형용사</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ N5 · な형용사</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ N4 · 초급</button><button data-vact="fold" data-g="3" aria-pressed="false">▾ N4 · な형용사</button><button data-vact="fold" data-g="4" aria-pressed="false">▾ N3 · 중급</button><button data-vact="fold" data-g="5" aria-pressed="false">▾ N3 · な형용사</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -350,7 +347,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="n5a-size" data-g="0">
+<section id="n5a-size">
   <h2>1. N5 · い형용사 ① 크기·길이·거리</h2>
   <p>い형용사는 끝이 い 로 끝나며 そのまま 명사를 꾸미고(大きい犬), 〜い→〜くない 로 부정합니다.</p>
   <ul class="vocab">
@@ -371,7 +368,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5b-time" data-g="0">
+<section id="n5b-time">
   <h2>2. N5 · い형용사 ② 시간·온도·가격</h2>
   <p>날씨·온도·가격처럼 매일 쓰는 형용사입니다. 暑い(날씨)와 熱い(물건)처럼 한자로 구별하는 짝에 주의하세요.</p>
   <ul class="vocab">
@@ -392,7 +389,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5c-eval" data-g="0">
+<section id="n5c-eval">
   <h2>3. N5 · い형용사 ③ 평가·성질</h2>
   <p>맛이나 사람·사물을 평가하는 말입니다. 易しい(쉽다)와 優しい(다정하다)는 읽기가 같아 한자로 구별합니다.</p>
   <ul class="vocab">
@@ -415,7 +412,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5d-feel" data-g="0">
+<section id="n5d-feel">
   <h2>4. N5 · い형용사 ④ 색·감정·몸</h2>
   <p>색깔 형용사와 감정·몸 상태를 나타내는 말입니다. 欲しい는 「〜が欲しい」 형태로 씁니다.</p>
   <ul class="vocab">
@@ -433,7 +430,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5e-na" data-g="1">
+<section id="n5e-na">
   <h2>5. N5 · な형용사</h2>
   <p>な형용사는 명사를 꾸밀 때 〜な 가 됩니다(静かな町). 서술할 때는 어간 + です(町は静かです). 부정은 〜ではありません.</p>
   <ul class="vocab">
@@ -455,7 +452,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4a-shape" data-g="2">
+<section id="n4a-shape">
   <h2>6. N4 · い형용사 ① 모양·감각</h2>
   <p>모양·두께·농도·감각을 나타내는 형용사입니다.</p>
   <ul class="vocab">
@@ -476,7 +473,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4b-eval" data-g="2">
+<section id="n4b-eval">
   <h2>7. N4 · い형용사 ② 감정·평가</h2>
   <p>감정이나 사람·일을 평가하는 형용사입니다. 〜しい 로 끝나는 말이 많습니다.</p>
   <ul class="vocab">
@@ -503,7 +500,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4c-na1" data-g="3">
+<section id="n4c-na1">
   <h2>8. N4 · な형용사 ① 일상·상황</h2>
   <p>생활 속 상황이나 조건을 나타내는 な형용사입니다.</p>
   <ul class="vocab">
@@ -523,7 +520,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4d-na2" data-g="3">
+<section id="n4d-na2">
   <h2>9. N4 · な형용사 ② 사람·평가</h2>
   <p>사람의 성격·상태와 평가를 나타내는 말입니다.</p>
   <ul class="vocab">
@@ -541,7 +538,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3a-taste" data-g="4">
+<section id="n3a-taste">
   <h2>10. N3 · い형용사 ① 맛·감각·날씨</h2>
   <p>맛과 감각, 날씨를 나타내는 N3 수준의 い형용사입니다. (급수는 공식 목록이 없어 추정입니다.)</p>
   <ul class="vocab">
@@ -567,7 +564,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3b-eval" data-g="4">
+<section id="n3b-eval">
   <h2>11. N3 · い형용사 ② 감정·성격·평가</h2>
   <p>사람의 성격, 감정, 평가를 나타내는 말입니다. 문장체·글말에서 자주 보입니다.</p>
   <ul class="vocab">
@@ -596,7 +593,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3c-na1" data-g="5">
+<section id="n3c-na1">
   <h2>12. N3 · な형용사 ① 상태·성질</h2>
   <p>물건·상태의 성질을 나타내는 な형용사입니다.</p>
   <ul class="vocab">
@@ -626,7 +623,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3d-na2" data-g="5">
+<section id="n3d-na2">
   <h2>13. N3 · な형용사 ② 사람·태도</h2>
   <p>사람의 성격과 태도를 나타내는 말입니다.</p>
   <ul class="vocab">
@@ -646,7 +643,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3e-na3" data-g="5">
+<section id="n3e-na3">
   <h2>14. N3 · な형용사 ③ 상황·평가</h2>
   <p>상황이나 일의 성질을 평가하는 な형용사입니다.</p>
   <ul class="vocab">
@@ -667,7 +664,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3f-teki" data-g="5">
+<section id="n3f-teki">
   <h2>15. N3 · な형용사 ④ 〜的</h2>
   <p>〜的(てき) 는 명사에 붙어 な형용사를 만듭니다. 的 앞의 한자어는 N3 에서 자주 나옵니다.</p>
   <ul class="vocab">
@@ -761,12 +758,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -776,8 +769,6 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
     if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
@@ -828,12 +819,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -860,7 +851,7 @@ document.addEventListener('click',function(e){
     var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
     var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
-    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     u.onstart=function(){btn.classList.add('playing')};
     u.onend=u.onerror=function(){btn.classList.remove('playing')};
     ss.speak(u);
@@ -895,7 +886,7 @@ document.addEventListener('click',function(e){
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
   function pull(manual){if(!fbUser||!sdk)return;

@@ -132,7 +132,7 @@ svg .dash{stroke-dasharray:6 5}
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
 .vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
+.vtool>*{flex:none}
 main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
 header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -207,7 +207,6 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -226,7 +225,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -354,7 +352,6 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="tone" aria-pressed="false" title="한자 위 성조 기호 가리기/보이기">성조 기호 가리기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ HSK 1급 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ HSK 2급 · 초급</button></span>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
@@ -365,7 +362,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="h1-0" data-g="0">
+<section id="h1-0">
   <h2>1. HSK1 · 사람·가족</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1"><span class="emo" aria-hidden="true">👨</span><span class="jp"><ruby>爸<rt class="tn">\</rt></ruby></span><span class="rd">bà</span></label><button class="say" data-say="爸" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아버지, 아빠</span></div><div class="nu"><span class="nul">뉘앙스</span>爸爸의 줄임말로 我爸처럼 소유 관계에서 자주 쓴다. 구어적이고 친근한 느낌이며, 격식 있는 글에서는 父亲을 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1" aria-label="뜻 보기"><div class="ex"><span class="ja">我<u>爸</u>在家。</span><button class="say" data-say="我爸在家。" aria-label="예문 듣기">🔊</button><span class="ko">우리 아빠는 집에 계십니다.</span><span class="mx"><span class="mxl">혼합</span>우리 <u><ruby>爸<rt class="tn">\</rt></ruby></u>가 집에 계세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -409,7 +406,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-1" data-g="0">
+<section id="h1-1">
   <h2>2. HSK1 · 시간·날짜</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r39"><span class="emo" aria-hidden="true">☀️</span><span class="jp"><ruby>白<rt class="tn">/</rt></ruby><ruby>天<rt class="tn">―</rt></ruby></span><span class="rd">bái tiān</span></label><button class="say" data-say="白天" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">낮, 대낮</span></div><div class="nu"><span class="nul">뉘앙스</span>해가 떠 있는 낮 시간을 가리키며 밤인 晚上과 짝을 이룬다. 부사처럼 문장 앞에 놓아 '낮에는'의 뜻으로 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r39" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>白天</u>我在学校。</span><button class="say" data-say="白天我在学校。" aria-label="예문 듣기">🔊</button><span class="ko">낮에 나는 학교에 있습니다.</span><span class="mx"><span class="mxl">혼합</span>해가 떠 있는 <u><ruby>白<rt class="tn">/</rt></ruby><ruby>天<rt class="tn">―</rt></ruby></u>에는 회사에서 일해요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -454,7 +451,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-2" data-g="0">
+<section id="h1-2">
   <h2>3. HSK1 · 음식·음료</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r78"><span class="emo" aria-hidden="true">🥟</span><span class="jp"><ruby>包<rt class="tn">―</rt></ruby><ruby>子<rt class="tn">·</rt></ruby></span><span class="rd">bāo zi</span></label><button class="say" data-say="包子" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">바오쯔, 소가 든 찐빵</span></div><div class="nu"><span class="nul">뉘앙스</span>속에 소를 넣고 찐 중국식 찐빵으로 아침 식사에 흔하다. 소의 종류에 따라 肉包子, 菜包子처럼 나뉘며 만두와 달리 두꺼운 반죽으로 찐다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r78" aria-label="뜻 보기"><div class="ex"><span class="ja">我想吃<u>包子</u>。</span><button class="say" data-say="我想吃包子。" aria-label="예문 듣기">🔊</button><span class="ko">나는 바오쯔를 먹고 싶습니다.</span><span class="mx"><span class="mxl">혼합</span>만두처럼 생긴 <u><ruby>包<rt class="tn">―</rt></ruby><ruby>子<rt class="tn">·</rt></ruby></u>를 따끈하게 쪄 먹었어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -480,7 +477,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-3" data-g="0">
+<section id="h1-3">
   <h2>4. HSK1 · 장소·건물</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r98"><span class="emo" aria-hidden="true">🧭</span><span class="jp"><ruby>北<rt class="tn">∨</rt></ruby><ruby>边<rt class="tn">―</rt></ruby></span><span class="rd">běi biān</span></label><button class="say" data-say="北边" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">북쪽, 북쪽 편</span></div><div class="et">번체: 北邊</div><div class="nu"><span class="nul">뉘앙스</span>방위를 나타내는 말로 북쪽이다. 学校北边처럼 장소 뒤에 붙여 위치를 말하며, 边 대신 面이나 方을 쓰는 변형도 있다. 北方은 지역 북부를 말한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r98" aria-label="뜻 보기"><div class="ex"><span class="ja">商店在学校<u>北边</u>。</span><button class="say" data-say="商店在学校北边。" aria-label="예문 듣기">🔊</button><span class="ko">가게는 학교 북쪽에 있습니다.</span><span class="mx"><span class="mxl">혼합</span>지도에서 보면 우리 집은 학교 <u><ruby>北<rt class="tn">∨</rt></ruby><ruby>边<rt class="tn">―</rt></ruby></u>에 있어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -529,7 +526,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-4" data-g="0">
+<section id="h1-4">
   <h2>5. HSK1 · 물건·생활</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r141"><span class="emo" aria-hidden="true">🥛</span><span class="jp"><ruby>杯<rt class="tn">―</rt></ruby><ruby>子<rt class="tn">·</rt></ruby></span><span class="rd">bēi zi</span></label><button class="say" data-say="杯子" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">컵, 잔</span></div><div class="nu"><span class="nul">뉘앙스</span>음료를 담는 컵이나 잔을 가리키는 일반 명사로, 양사는 个·只를 쓴다. 一杯水(물 한 잔)의 杯는 양사로 쓰이며, 물건인 컵은 杯子, 양은 杯로 구분한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r141" aria-label="뜻 보기"><div class="ex"><span class="ja">桌子上有一个<u>杯子</u>。</span><button class="say" data-say="桌子上有一个杯子。" aria-label="예문 듣기">🔊</button><span class="ko">탁자 위에 컵이 하나 있습니다.</span><span class="mx"><span class="mxl">혼합</span>식탁 위 <u><ruby>杯<rt class="tn">―</rt></ruby><ruby>子<rt class="tn">·</rt></ruby></u>에 따뜻한 물을 따랐어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -549,7 +546,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-5" data-g="0">
+<section id="h1-5">
   <h2>6. HSK1 · 자연·날씨·동물</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r155"><span class="emo" aria-hidden="true">🌬️</span><span class="jp"><ruby>风<rt class="tn">―</rt></ruby></span><span class="rd">fēng</span></label><button class="say" data-say="风" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">바람</span></div><div class="et">번체: 風</div><div class="nu"><span class="nul">뉘앙스</span>자연의 바람을 가리키는 기본 명사. 风很大처럼 '바람이 세다'를 말할 때 형용사 大를 쓰는 점이 한국어와 비슷하다. 刮风(바람이 불다)·大风 같은 짝이 자주 나온다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r155" aria-label="뜻 보기"><div class="ex"><span class="ja">今天<u>风</u>很大。</span><button class="say" data-say="今天风很大。" aria-label="예문 듣기">🔊</button><span class="ko">오늘은 바람이 많이 붑니다.</span><span class="mx"><span class="mxl">혼합</span>오늘은 <u><ruby>风<rt class="tn">―</rt></ruby></u>이 세게 불어서 모자가 날아갔어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -565,7 +562,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-6" data-g="0">
+<section id="h1-6">
   <h2>7. HSK1 · 몸·건강</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r165"><span class="emo" aria-hidden="true">🤒</span><span class="jp"><ruby>病<rt class="tn">\</rt></ruby></span><span class="rd">bìng</span></label><button class="say" data-say="病" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">병, 병이 나다</span></div><div class="nu"><span class="nul">뉘앙스</span>'병'이라는 명사와 '병나다'라는 동사의 두 용법이 있다. 他病了처럼 了와 함께 쓰며, 일상에서는 生病이 더 흔하다. 看病(진찰받다)·病人·病假 같은 합성어에 자주 나온다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r165" aria-label="뜻 보기"><div class="ex"><span class="ja">他<u>病</u>了。</span><button class="say" data-say="他病了。" aria-label="예문 듣기">🔊</button><span class="ko">그는 병이 났습니다.</span><span class="mx"><span class="mxl">혼합</span>어제부터 <u><ruby>病<rt class="tn">\</rt></ruby></u>이 나서 학교에 못 갔어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -582,7 +579,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-7" data-g="0">
+<section id="h1-7">
   <h2>8. HSK1 · 교통·여행</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r176"><span class="emo" aria-hidden="true">🧭</span><span class="jp"><ruby>北<rt class="tn">∨</rt></ruby></span><span class="rd">běi</span></label><button class="say" data-say="北" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">북쪽, 북</span></div><div class="nu"><span class="nul">뉘앙스</span>방위 글자 중 하나로, 北边·北方·北京처럼 합성어 안에서 주로 쓴다. 예문의 北边(북쪽)처럼 边을 붙여 일상 위치로 쓰고, 北方은 북부 지방이라는 넓은 지역을 말한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r176" aria-label="뜻 보기"><div class="ex"><span class="ja">学校在<u>北</u>边。</span><button class="say" data-say="学校在北边。" aria-label="예문 듣기">🔊</button><span class="ko">학교는 북쪽에 있습니다.</span><span class="mx"><span class="mxl">혼합</span>나침반의 바늘은 <u><ruby>北<rt class="tn">∨</rt></ruby></u>쪽을 가리켜요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -619,7 +616,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-8" data-g="0">
+<section id="h1-8">
   <h2>9. HSK1 · 학교·공부</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r207"><span class="jp"><ruby>班<rt class="tn">―</rt></ruby></span><span class="rd">bān</span></label><button class="say" data-say="班" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">반, 학급, 조</span></div><div class="nu"><span class="nul">뉘앙스</span>학교의 반, 직장의 조·팀을 뜻한다. 我们班처럼 소속감을 담아 쓰고, 一个班·三年级二班처럼 단위 표현으로도 쓴다. 또한 근무 교대(上班)에도 들어간다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r207" aria-label="뜻 보기"><div class="ex"><span class="ja">我们<u>班</u>有二十个人。</span><button class="say" data-say="我们班有二十个人。" aria-label="예문 듣기">🔊</button><span class="ko">우리 반은 스무 명입니다.</span><span class="mx"><span class="mxl">혼합</span>우리 <u><ruby>班<rt class="tn">―</rt></ruby></u>에는 친구가 스무 명 있어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -668,7 +665,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-9" data-g="0">
+<section id="h1-9">
   <h2>10. HSK1 · 일·직업</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r250"><span class="emo" aria-hidden="true">👷</span><span class="jp"><ruby>工<rt class="tn">―</rt></ruby><ruby>人<rt class="tn">/</rt></ruby></span><span class="rd">gōng rén</span></label><button class="say" data-say="工人" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">노동자, 근로자</span></div><div class="nu"><span class="nul">뉘앙스</span>공장 등에서 육체노동을 하는 노동자를 가리키는 직업 명사다. 他是工人처럼 직업을 소개할 때 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r250" aria-label="뜻 보기"><div class="ex"><span class="ja">他是<u>工人</u>。</span><button class="say" data-say="他是工人。" aria-label="예문 듣기">🔊</button><span class="ko">그는 노동자입니다.</span><span class="mx"><span class="mxl">혼합</span>공장에서 일하는 <u><ruby>工<rt class="tn">―</rt></ruby><ruby>人<rt class="tn">/</rt></ruby></u> 아저씨들이 점심을 드세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -682,7 +679,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-10" data-g="0">
+<section id="h1-10">
   <h2>11. HSK1 · 쇼핑·돈</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r258"><span class="emo" aria-hidden="true">🛍️</span><span class="jp"><ruby>东<rt class="tn">―</rt></ruby><ruby>西<rt class="tn">·</rt></ruby></span><span class="rd">dōng xi</span></label><button class="say" data-say="东西" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">물건 ※ 다른 발음: dōng xī(동쪽과 서쪽)</span></div><div class="et">번체: 東西</div><div class="nu"><span class="nul">뉘앙스</span>물건을 뜻하는 구어적인 말로 买东西처럼 쇼핑의 기본 표현이다. dōng xi(경성)는 물건, dōng xī는 동쪽과 서쪽을 뜻한다. 사람에게 쓰면 욕이나 애칭이 될 수 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r258" aria-label="뜻 보기"><div class="ex"><span class="ja">我去买<u>东西</u>。</span><button class="say" data-say="我去买东西。" aria-label="예문 듣기">🔊</button><span class="ko">나는 물건을 사러 갑니다.</span><span class="mx"><span class="mxl">혼합</span>시장에 가서 필요한 <u><ruby>东<rt class="tn">―</rt></ruby><ruby>西<rt class="tn">·</rt></ruby></u>를 샀어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -699,7 +696,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-11" data-g="0">
+<section id="h1-11">
   <h2>12. HSK1 · 취미·스포츠</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r269"><span class="jp"><ruby>爱<rt class="tn">\</rt></ruby><ruby>好<rt class="tn">\</rt></ruby></span><span class="rd">ài hào</span></label><button class="say" data-say="爱好" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">취미, 좋아하다</span></div><div class="et">번체: 愛好</div><div class="nu"><span class="nul">뉘앙스</span>취미를 뜻하는 명사로 我的爱好是看书처럼 쓰며, 좋아하다는 동사로도 쓴다. 爱好唱歌처럼 좋아하는 대상을 바로 붙일 수 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r269" aria-label="뜻 보기"><div class="ex"><span class="ja">我的<u>爱好</u>是看书。</span><button class="say" data-say="我的爱好是看书。" aria-label="예문 듣기">🔊</button><span class="ko">내 취미는 독서입니다.</span><span class="mx"><span class="mxl">혼합</span>제 <u><ruby>爱<rt class="tn">\</rt></ruby><ruby>好<rt class="tn">\</rt></ruby></u>는 사진 찍기예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -713,7 +710,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-12" data-g="0">
+<section id="h1-12">
   <h2>13. HSK1 · 동작·행동</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r277"><span class="emo" aria-hidden="true">❤️</span><span class="jp"><ruby>爱<rt class="tn">\</rt></ruby></span><span class="rd">ài</span></label><button class="say" data-say="爱" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">사랑하다, 좋아하다</span></div><div class="et">번체: 愛</div><div class="nu"><span class="nul">뉘앙스</span>사랑한다는 동사로 가족 등에 쓰며 爱好·爱吃처럼 좋아하다의 뜻도 있다. 我爱我的家人처럼 대상을 바로 목적어로 붙인다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r277" aria-label="뜻 보기"><div class="ex"><span class="ja">我<u>爱</u>我的家人。</span><button class="say" data-say="我爱我的家人。" aria-label="예문 듣기">🔊</button><span class="ko">나는 내 가족을 사랑합니다.</span><span class="mx"><span class="mxl">혼합</span>엄마께 드리는 카드: 우리 엄마, 정말 <u><ruby>爱<rt class="tn">\</rt></ruby></u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -804,7 +801,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-13" data-g="0">
+<section id="h1-13">
   <h2>14. HSK1 · 상태·성질</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r362"><span class="jp"><ruby>白<rt class="tn">/</rt></ruby></span><span class="rd">bái</span></label><button class="say" data-say="白" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">희다, 하얗다</span></div><div class="nu"><span class="nul">뉘앙스</span>白는 '희다'라는 성질이며 白色 형태로도 쓴다. 한국어와 달리 '공짜로·헛되이'(白吃·白跑一趟)의 부사 쓰임도 있어 문맥을 봐야 한다. 脸白처럼 얼굴이 창백하다는 뜻도 된다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r362" aria-label="뜻 보기"><div class="ex"><span class="ja">这是<u>白</u>色的。</span><button class="say" data-say="这是白色的。" aria-label="예문 듣기">🔊</button><span class="ko">이것은 흰색입니다.</span><span class="mx"><span class="mxl">혼합</span>눈 덮인 풍경을 한 글자로 말하면 <u><ruby>白<rt class="tn">/</rt></ruby></u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -844,7 +841,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-14" data-g="0">
+<section id="h1-14">
   <h2>15. HSK1 · 수·양·단위</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r396"><span class="emo" aria-hidden="true">8️⃣</span><span class="jp"><ruby>八<rt class="tn">―</rt></ruby></span><span class="rd">bā</span></label><button class="say" data-say="八" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">8, 여덟</span></div><div class="nu"><span class="nul">뉘앙스</span>八는 숫자 8로, 중국에서는 发(财)와 발음이 비슷해 길한 숫자로 여겨 전화번호·차량 번호에서 선호한다. 한국어와 달리 성조가 있어 bā로 1성임을 기억한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r396" aria-label="뜻 보기"><div class="ex"><span class="ja">我有<u>八</u>本书。</span><button class="say" data-say="我有八本书。" aria-label="예문 듣기">🔊</button><span class="ko">나는 책이 여덟 권 있습니다.</span><span class="mx"><span class="mxl">혼합</span>우리 반 학생은 모두 <u><ruby>八<rt class="tn">―</rt></ruby></u>명이에요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -877,7 +874,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-15" data-g="0">
+<section id="h1-15">
   <h2>16. HSK1 · 대명사·의문사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r423"><span class="jp"><ruby>别<rt class="tn">/</rt></ruby><ruby>的<rt class="tn">·</rt></ruby></span><span class="rd">bié de</span></label><button class="say" data-say="别的" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">다른 것, 다른</span></div><div class="et">번체: 別的</div><div class="nu"><span class="nul">뉘앙스</span>이미 언급한 것 외의 다른 것을 가리키는 표현. 还要别的吗?처럼 가게에서 자주 듣고, 别的 뒤에 명사를 붙여 别的书처럼 쓰기도 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r423" aria-label="뜻 보기"><div class="ex"><span class="ja">你还要<u>别的</u>吗？</span><button class="say" data-say="你还要别的吗？" aria-label="예문 듣기">🔊</button><span class="ko">다른 것도 필요하세요?</span><span class="mx"><span class="mxl">혼합</span>이건 싫고 <u><ruby>别<rt class="tn">/</rt></ruby><ruby>的<rt class="tn">·</rt></ruby></u> 것을 보여 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -912,7 +909,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h1-16" data-g="0">
+<section id="h1-16">
   <h2>17. HSK1 · 부사·접속·조사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r452"><span class="jp"><ruby>吧<rt class="tn">·</rt></ruby></span><span class="rd">ba</span></label><button class="say" data-say="吧" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">제안·추측·권유를 나타내는 문장 끝 어기사 ※ 다른 발음: bā(바, 술집)</span></div><div class="nu"><span class="nul">뉘앙스</span>문장 끝에 붙어 제안·권유(我们走吧)와 부드러운 추측·재촉의 어감을 더한다. 명령문에 붙이면 말투가 부드러워지는 구어 표현이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r452" aria-label="뜻 보기"><div class="ex"><span class="ja">我们走<u>吧</u>。</span><button class="say" data-say="我们走吧。" aria-label="예문 듣기">🔊</button><span class="ko">우리 가요.</span><span class="mx"><span class="mxl">혼합</span>벌써 늦었으니 이제 집에 갑시다<u><ruby>吧<rt class="tn">·</rt></ruby></u>.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -973,7 +970,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-0" data-g="1">
+<section id="h2-0">
   <h2>18. HSK2 · 사람·가족</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r507"><span class="emo" aria-hidden="true">💕</span><span class="jp"><ruby>爱<rt class="tn">\</rt></ruby><ruby>情<rt class="tn">/</rt></ruby></span><span class="rd">ài qíng</span></label><button class="say" data-say="爱情" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">사랑, 애정</span></div><div class="et">번체: 愛情</div><div class="nu"><span class="nul">뉘앙스</span>남녀 간의 사랑을 가리키는 명사로 다소 글말 느낌이 있다. 부모·친구 사이의 정은 爱情이 아니라 亲情·友情이라고 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r507" aria-label="뜻 보기"><div class="ex"><span class="ja">他们的<u>爱情</u>很美。</span><button class="say" data-say="他们的爱情很美。" aria-label="예문 듣기">🔊</button><span class="ko">그들의 사랑은 아름답다.</span><span class="mx"><span class="mxl">혼합</span>두 사람의 <u><ruby>爱<rt class="tn">\</rt></ruby><ruby>情<rt class="tn">/</rt></ruby></u>은 영화처럼 아름다워요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1004,7 +1001,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-1" data-g="1">
+<section id="h2-1">
   <h2>19. HSK2 · 시간·날짜</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r532"><span class="emo" aria-hidden="true">🌃</span><span class="jp"><ruby>半<rt class="tn">\</rt></ruby><ruby>夜<rt class="tn">\</rt></ruby></span><span class="rd">bàn yè</span></label><button class="say" data-say="半夜" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한밤중, 밤중</span></div><div class="nu"><span class="nul">뉘앙스</span>한밤중을 가리키는 말. 半夜三更이라는 성어도 있으며, 夜里보다 깊은 밤이라는 느낌이 강해 자주 늦게까지 깨어 있을 때 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r532" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>半夜</u>他还在看书。</span><button class="say" data-say="半夜他还在看书。" aria-label="예문 듣기">🔊</button><span class="ko">한밤중에도 그는 아직 책을 보고 있다.</span><span class="mx"><span class="mxl">혼합</span><u><ruby>半<rt class="tn">\</rt></ruby><ruby>夜<rt class="tn">\</rt></ruby></u>에 갑자기 비가 와서 잠이 깼어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1059,7 +1056,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-2" data-g="1">
+<section id="h2-2">
   <h2>20. HSK2 · 음식·음료</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r581"><span class="emo" aria-hidden="true">📋</span><span class="jp"><ruby>菜<rt class="tn">\</rt></ruby><ruby>单<rt class="tn">―</rt></ruby></span><span class="rd">cài dān</span></label><button class="say" data-say="菜单" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">메뉴, 차림표</span></div><div class="et">번체: 菜單</div><div class="nu"><span class="nul">뉘앙스</span>식당에서 음식 목록을 보여 주는 차림표. 看菜单·点菜처럼 주문과 함께 쓰며, 컴퓨터 메뉴(菜单)에도 같은 단어를 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r581" aria-label="뜻 보기"><div class="ex"><span class="ja">请给我看看<u>菜单</u>。</span><button class="say" data-say="请给我看看菜单。" aria-label="예문 듣기">🔊</button><span class="ko">메뉴를 좀 보여 주세요.</span><span class="mx"><span class="mxl">혼합</span>점원에게 <u><ruby>菜<rt class="tn">\</rt></ruby><ruby>单<rt class="tn">―</rt></ruby></u> 좀 달라고 했어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1086,7 +1083,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-3" data-g="1">
+<section id="h2-3">
   <h2>21. HSK2 · 장소·건물</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r602"><span class="emo" aria-hidden="true">🏢</span><span class="jp"><ruby>办<rt class="tn">\</rt></ruby><ruby>公<rt class="tn">―</rt></ruby><ruby>室<rt class="tn">\</rt></ruby></span><span class="rd">bàn gōng shì</span></label><button class="say" data-say="办公室" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">사무실</span></div><div class="et">번체: 辦公室</div><div class="nu"><span class="nul">뉘앙스</span>회사나 학교에서 업무를 보는 방. 사무실에 해당하는 일반적인 말이며 在办公室里처럼 장소 앞뒤에 在/里를 붙여 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r602" aria-label="뜻 보기"><div class="ex"><span class="ja">老师在<u>办公室</u>里。</span><button class="say" data-say="老师在办公室里。" aria-label="예문 듣기">🔊</button><span class="ko">선생님은 사무실에 계신다.</span><span class="mx"><span class="mxl">혼합</span>선생님은 지금 <u><ruby>办<rt class="tn">\</rt></ruby><ruby>公<rt class="tn">―</rt></ruby><ruby>室<rt class="tn">\</rt></ruby></u>에 계세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1132,7 +1129,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-4" data-g="1">
+<section id="h2-4">
   <h2>22. HSK2 · 물건·생활</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r642"><span class="emo" aria-hidden="true">📰</span><span class="jp"><ruby>报<rt class="tn">\</rt></ruby><ruby>纸<rt class="tn">∨</rt></ruby></span><span class="rd">bào zhǐ</span></label><button class="say" data-say="报纸" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">신문</span></div><div class="et">번체: 報紙</div><div class="nu"><span class="nul">뉘앙스</span>종이 신문. 报纸 자체는 신문이라는 매체와 인쇄물 모두를 가리키며, 看报纸(신문을 읽다)처럼 看과 같이 쓴다. 양사는 份이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r642" aria-label="뜻 보기"><div class="ex"><span class="ja">爸爸在看<u>报纸</u>。</span><button class="say" data-say="爸爸在看报纸。" aria-label="예문 듣기">🔊</button><span class="ko">아빠는 신문을 보고 계신다.</span><span class="mx"><span class="mxl">혼합</span>할아버지는 아침마다 <u><ruby>报<rt class="tn">\</rt></ruby><ruby>纸<rt class="tn">∨</rt></ruby></u>를 읽으세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1169,7 +1166,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-5" data-g="1">
+<section id="h2-5">
   <h2>23. HSK2 · 자연·날씨·동물</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r673"><span class="emo" aria-hidden="true">🌿</span><span class="jp"><ruby>草<rt class="tn">∨</rt></ruby></span><span class="rd">cǎo</span></label><button class="say" data-say="草" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">풀</span></div><div class="et">번체: 艸</div><div class="nu"><span class="nul">뉘앙스</span>풀을 가리키는 일반적인 말로 草地·草原·青草처럼 합성어가 많다. 草是绿色的처럼 풀의 색을 말할 때 绿色와 함께 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r673" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>草</u>是绿色的。</span><button class="say" data-say="草是绿色的。" aria-label="예문 듣기">🔊</button><span class="ko">풀은 초록색이다.</span><span class="mx"><span class="mxl">혼합</span>공원에서 <u><ruby>草<rt class="tn">∨</rt></ruby></u> 위에 누워 쉬었어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1210,7 +1207,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-6" data-g="1">
+<section id="h2-6">
   <h2>24. HSK2 · 몸·건강</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r708"><span class="jp"><ruby>饱<rt class="tn">∨</rt></ruby></span><span class="rd">bǎo</span></label><button class="say" data-say="饱" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">배부르다, 배불리 먹다</span></div><div class="et">번체: 飽</div><div class="nu"><span class="nul">뉘앙스</span>배부르다는 형용사이지만 吃饱了처럼 동사 뒤 결과보어로 가장 많이 쓴다. 반대말은 饿(배고프다)이며 '배불리 먹었다'는 결과를 나타낸다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r708" aria-label="뜻 보기"><div class="ex"><span class="ja">我吃<u>饱</u>了。</span><button class="say" data-say="我吃饱了。" aria-label="예문 듣기">🔊</button><span class="ko">나는 배부르게 먹었다.</span><span class="mx"><span class="mxl">혼합</span>많이 먹었더니 배가 빵빵해요. 지금 내 상태는 <u><ruby>饱<rt class="tn">∨</rt></ruby></u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1241,7 +1238,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-7" data-g="1">
+<section id="h2-7">
   <h2>25. HSK2 · 교통·여행</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r733"><span class="jp"><ruby>参<rt class="tn">―</rt></ruby><ruby>观<rt class="tn">―</rt></ruby></span><span class="rd">cān guān</span></label><button class="say" data-say="参观" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">견학하다, 둘러보다</span></div><div class="et">번체: 參觀</div><div class="nu"><span class="nul">뉘앙스</span>공장·학교·박물관 등을 직접 가서 둘러보는 것을 말한다. 参观博物馆처럼 장소를 목적어로 쓰며, 관광이 아닌 견학·방문의 느낌이 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r733" aria-label="뜻 보기"><div class="ex"><span class="ja">我们去<u>参观</u>学校。</span><button class="say" data-say="我们去参观学校。" aria-label="예문 듣기">🔊</button><span class="ko">우리는 학교를 견학하러 간다.</span><span class="mx"><span class="mxl">혼합</span>소풍 대신 잡힌 일정은 박물관 <u><ruby>参<rt class="tn">―</rt></ruby><ruby>观<rt class="tn">―</rt></ruby></u>이었어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1281,7 +1278,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-8" data-g="1">
+<section id="h2-8">
   <h2>26. HSK2 · 학교·공부</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r767"><span class="jp"><ruby>班<rt class="tn">―</rt></ruby><ruby>长<rt class="tn">∨</rt></ruby></span><span class="rd">bān zhǎng</span></label><button class="say" data-say="班长" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">반장</span></div><div class="et">번체: 班長</div><div class="nu"><span class="nul">뉘앙스</span>학급의 대표인 반장을 뜻하며 한국 학교의 반장과 같은 개념이다. 副班长(부반장)처럼 쓰고, 선생님은 班主任이라 따로 부른다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r767" aria-label="뜻 보기"><div class="ex"><span class="ja">他是我们的<u>班长</u>。</span><button class="say" data-say="他是我们的班长。" aria-label="예문 듣기">🔊</button><span class="ko">그는 우리 반의 반장이다.</span><span class="mx"><span class="mxl">혼합</span>우리 반 <u><ruby>班<rt class="tn">―</rt></ruby><ruby>长<rt class="tn">∨</rt></ruby></u>은 항상 친구들을 잘 도와줘요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1356,7 +1353,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-9" data-g="1">
+<section id="h2-9">
   <h2>27. HSK2 · 일·직업</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r836"><span class="jp"><ruby>打<rt class="tn">∨</rt></ruby><ruby>工<rt class="tn">―</rt></ruby></span><span class="rd">dǎ gōng</span></label><button class="say" data-say="打工" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아르바이트하다, 일하다</span></div><div class="nu"><span class="nul">뉘앙스</span>학생이나 젊은 사람이 임시로 하는 일이라는 느낌이 강하다. 暑假打工처럼 쓰고, 정식 직장 근무는 上班이라 하며 구어적이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r836" aria-label="뜻 보기"><div class="ex"><span class="ja">她在饭馆<u>打工</u>。</span><button class="say" data-say="她在饭馆打工。" aria-label="예문 듣기">🔊</button><span class="ko">그녀는 식당에서 아르바이트를 한다.</span><span class="mx"><span class="mxl">혼합</span>방학 동안 내 일과는 카페 <u><ruby>打<rt class="tn">∨</rt></ruby><ruby>工<rt class="tn">―</rt></ruby></u>예요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1383,7 +1380,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-10" data-g="1">
+<section id="h2-10">
   <h2>28. HSK2 · 쇼핑·돈</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r857"><span class="emo" aria-hidden="true">🛒</span><span class="jp"><ruby>超<rt class="tn">―</rt></ruby><ruby>市<rt class="tn">\</rt></ruby></span><span class="rd">chāo shì</span></label><button class="say" data-say="超市" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">슈퍼마켓</span></div><div class="nu"><span class="nul">뉘앙스</span>超级市场의 줄임말로 쓰이는 가장 일반적인 말. 去超市买东西처럼 쓰고, 작은 가게는 小卖部·便利店, 시장은 市场·菜市场이라 한다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r857" aria-label="뜻 보기"><div class="ex"><span class="ja">我去<u>超市</u>买东西。</span><button class="say" data-say="我去超市买东西。" aria-label="예문 듣기">🔊</button><span class="ko">나는 슈퍼마켓에 물건을 사러 간다.</span><span class="mx"><span class="mxl">혼합</span>퇴근길에 <u><ruby>超<rt class="tn">―</rt></ruby><ruby>市<rt class="tn">\</rt></ruby></u>에 들러서 우유를 샀어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1401,7 +1398,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-11" data-g="1">
+<section id="h2-11">
   <h2>29. HSK2 · 취미·스포츠</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r869"><span class="jp"><ruby>队<rt class="tn">\</rt></ruby></span><span class="rd">duì</span></label><button class="say" data-say="队" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">팀, 대열</span></div><div class="et">번체: 隊</div><div class="nu"><span class="nul">뉘앙스</span>같은 목표로 모인 팀이나 줄 선 대열을 뜻한다. 我们队·球队처럼 쓰고, 양사로는 支를 쓴다. 球队보다 넓은 개념이다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r869" aria-label="뜻 보기"><div class="ex"><span class="ja">我们<u>队</u>赢了。</span><button class="say" data-say="我们队赢了。" aria-label="예문 듣기">🔊</button><span class="ko">우리 팀이 이겼다.</span><span class="mx"><span class="mxl">혼합</span>우리 <u><ruby>队<rt class="tn">\</rt></ruby></u>가 결승전에서 이겼어요!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1425,7 +1422,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-12" data-g="1">
+<section id="h2-12">
   <h2>30. HSK2 · 동작·행동</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r887"><span class="jp"><ruby>办<rt class="tn">\</rt></ruby></span><span class="rd">bàn</span></label><button class="say" data-say="办" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">하다, 처리하다</span></div><div class="et">번체: 辦</div><div class="nu"><span class="nul">뉘앙스</span>일을 처리하는 아주 일반적인 동사. 办事·办手续(수속을 밟다)·办公司처럼 쓰임이 넓다. 做보다 '처리하고 해결한다'는 느낌이 강하다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r887" aria-label="뜻 보기"><div class="ex"><span class="ja">这件事我来<u>办</u>。</span><button class="say" data-say="这件事我来办。" aria-label="예문 듣기">🔊</button><span class="ko">이 일은 내가 처리할게요.</span><span class="mx"><span class="mxl">혼합</span>걱정 마세요, 이 일은 제가 <u><ruby>办<rt class="tn">\</rt></ruby></u>! 맡겨 주세요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1566,7 +1563,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-13" data-g="1">
+<section id="h2-13">
   <h2>31. HSK2 · 상태·성질</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1022"><span class="emo" aria-hidden="true">🤫</span><span class="jp"><ruby>安<rt class="tn">―</rt></ruby><ruby>静<rt class="tn">\</rt></ruby></span><span class="rd">ān jìng</span></label><button class="say" data-say="安静" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">조용하다, 고요하다</span></div><div class="et">번체: 安靜</div><div class="nu"><span class="nul">뉘앙스</span>소리가 없고 시끄럽지 않은 상태를 말하는 형용사. 吵(시끄럽다)의 반대이며 请安静(조용히 해 주세요)처럼 요구할 때도 쓴다. 마음이 차분하다는 느낌으로도 쓴다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1022" aria-label="뜻 보기"><div class="ex"><span class="ja">图书馆里很<u>安静</u>。</span><button class="say" data-say="图书馆里很安静。" aria-label="예문 듣기">🔊</button><span class="ko">도서관 안은 매우 조용하다.</span><span class="mx"><span class="mxl">혼합</span>도서관에서 지켜야 할 것: <u><ruby>安<rt class="tn">―</rt></ruby><ruby>静<rt class="tn">\</rt></ruby></u>!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1664,7 +1661,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-14" data-g="1">
+<section id="h2-14">
   <h2>32. HSK2 · 수·양·단위</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1114"><span class="jp"><ruby>遍<rt class="tn">\</rt></ruby></span><span class="rd">biàn</span></label><button class="say" data-say="遍" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">두루, 번(동작의 횟수)</span></div><div class="et">번체: 徧</div><div class="nu"><span class="nul">뉘앙스</span>동작을 처음부터 끝까지 한 번 마치는 횟수를 세는 양사. 책을 읽다, 쓰다, 보다 등에 쓴다. 단순히 횟수만 세는 次와 달리 과정 전체를 한 번 끝낸다는 느낌이 있다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1114" aria-label="뜻 보기"><div class="ex"><span class="ja">这本书我看了三<u>遍</u>。</span><button class="say" data-say="这本书我看了三遍。" aria-label="예문 듣기">🔊</button><span class="ko">이 책을 나는 세 번 읽었다.</span><span class="mx"><span class="mxl">혼합</span>그 영화를 세 <u><ruby>遍<rt class="tn">\</rt></ruby></u> 봤어요.</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1716,7 +1713,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-15" data-g="1">
+<section id="h2-15">
   <h2>33. HSK2 · 대명사·의문사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1160"><span class="jp"><ruby>大<rt class="tn">\</rt></ruby><ruby>家<rt class="tn">―</rt></ruby></span><span class="rd">dà jiā</span></label><button class="say" data-say="大家" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">모두, 여러분</span></div><div class="nu"><span class="nul">뉘앙스</span>그 자리에 있는 모든 사람을 부르거나 가리키는 말. 大家好!처럼 인사말로 자주 쓰며, 我们처럼 화자를 포함하되 청중 전체를 묶어 부르는 느낌이다. 한국어 여러분과 가깝다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1160" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>大家</u>好！</span><button class="say" data-say="大家好！" aria-label="예문 듣기">🔊</button><span class="ko">여러분 안녕하세요!</span><span class="mx"><span class="mxl">혼합</span><u><ruby>大<rt class="tn">\</rt></ruby><ruby>家<rt class="tn">―</rt></ruby></u> 모두 안녕하세요!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1740,7 +1737,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="h2-16" data-g="1">
+<section id="h2-16">
   <h2>34. HSK2 · 부사·접속·조사</h2>
   <ul class="vocab">
       <li class="w"><div class="wh"><label class="rv" for="r1178"><span class="jp"><ruby>啊<rt class="tn">·</rt></ruby></span><span class="rd">a</span></label><button class="say" data-say="啊" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">감탄·놀람을 나타내는 어기사, 문장 끝에서 긍정·감탄을 나타내는 어기사</span></div><div class="nu"><span class="nul">뉘앙스</span>문장 끝이나 첫머리에서 감탄·놀람·확인·부드러운 어감을 더하는 어기사. 발음은 앞 글자에 따라 ya, wa 등으로 변하기도 하고, 첫머리에서는 억양에 따라 놀람이나 이해를 나타낸다.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1178" aria-label="뜻 보기"><div class="ex"><span class="ja"><u>啊</u>，你来了！</span><button class="say" data-say="啊，你来了！" aria-label="예문 듣기">🔊</button><span class="ko">아, 왔구나!</span><span class="mx"><span class="mxl">혼합</span><u><ruby>啊<rt class="tn">·</rt></ruby></u>, 벌써 봄이 왔네!</span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
@@ -1901,12 +1898,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -1916,8 +1909,6 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
     if(a==='syncnow'){pull(true);return}
     if(a==='view'){setView(!PM);return}
@@ -1968,12 +1959,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -2000,7 +1991,7 @@ document.addEventListener('click',function(e){
     var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
     var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
-    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     u.onstart=function(){btn.classList.add('playing')};
     u.onend=u.onerror=function(){btn.classList.remove('playing')};
     ss.speak(u);
@@ -2035,7 +2026,7 @@ document.addEventListener('click',function(e){
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
   function pull(manual){if(!fbUser||!sdk)return;
