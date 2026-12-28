@@ -111,7 +111,7 @@ def main(data,out):
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
     if fb:
-        tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>\n    <span class="vsay-msg"',1)
+        tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>\n    <span class="vsay-msg"',1)
     t=t.replace('<header>','<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>\n'+tool+'<header>',1)
     css=open(os.path.join(H,'vocab.css'),encoding='utf-8').read();js=open(os.path.join(H,'vocab.js'),encoding='utf-8').read()
     t=t.replace('</style>',css+'</style>',1).replace('</body>',('<script>window.VSYNC_CONFIG='+json.dumps(fb,ensure_ascii=False)+';</script>\n' if fb else '')+'<script>\n'+js+'</script>\n</body>',1)

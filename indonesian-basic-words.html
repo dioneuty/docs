@@ -338,7 +338,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
+    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 <header>
@@ -1005,6 +1005,8 @@ document.addEventListener('click',function(e){
   var KEY='vocab-mem:'+location.pathname;
   var words=[].slice.call(document.querySelectorAll('.vocab .w'));
   var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  /* 외움을 바꾼 시각(기기 간 병합용): {인덱스: 시각} — 양수는 외움, 음수는 해제 */
+  var MTK='vocab-mem-t:'+location.pathname,mt={};try{mt=JSON.parse(localStorage.getItem(MTK)||'{}')}catch(e){}
   var memN=0;
   words.forEach(function(li,i){
     if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
@@ -1016,7 +1018,7 @@ document.addEventListener('click',function(e){
     else if(t.classList.contains('memcb')){
       var i=words.indexOf(li);li.classList.toggle('mem',t.checked);
       if(t.checked){saved[i]=1;memN++}else{delete saved[i];memN--}
-      save();count();
+      mt[i]=t.checked?Date.now():-Date.now();save();count();
     }
   });
   /* 누르고 있는 동안만 잠깐 보기: 가려진 회색 막대를 누르면(뜻 / 한글→외국어 모드에서는 단어) 카드가 임시로 펼쳐지고, 떼면 원래대로 돌아간다.
@@ -1035,7 +1037,7 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){if(peekHeld){peekHeld=false;if(e.target.closest&&e.target.closest('.rv')){e.preventDefault();e.stopPropagation()}}},true);
   document.addEventListener('contextmenu',function(e){if(peekLi||(e.target.closest&&e.target.closest('.vocab .w:not(.on) .mean, .vrev .vocab .w:not(.on) .rv')))e.preventDefault()});
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}touch()}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
   /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
   var secs=[].slice.call(document.querySelectorAll('main section'));
@@ -1055,7 +1057,8 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
     if(a==='sync'){syncClick();return}
-    if(a==='syncnow'){pull(true);return}
+    if(a==='syncnow'){sync(true);return}
+    if(a==='syncload'){loadServer();return}
     if(a==='view'){setView(!PM);return}
     if(a==='prev'){goPage(cur-1);return}
     if(a==='next'){goPage(cur+1);return}
@@ -1147,43 +1150,61 @@ document.addEventListener('click',function(e){
   if('speechSynthesis' in window)window.speechSynthesis.getVoices();
 
   /* ☁ Firebase 동기화 (페이지에 window.VSYNC_CONFIG 가 있을 때만). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를
-     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 충돌은 "마지막으로 바꾼 쪽 우선"(clientMs 비교). */
+     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 외움은 단어별 변경 시각(mt)으로 양쪽을 병합하고,
+     접힘·보기 모드·페이지는 "마지막으로 바꾼 쪽 우선"(clientMs 비교). 저장은 항상 트랜잭션으로 읽고 병합한 뒤 쓴다. */
   var SYNC=window.VSYNC_CONFIG||null,ready=false,applying=false,sdk=null,fbUser=null,auth=null,db=null,pushT=null;
-  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow');
+  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow'),sload=document.getElementById('vsyncLoad');
   var PAGEKEY=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'').replace(/[^A-Za-z0-9_-]/g,'_');
   var TK='vocab-sync-ts:'+location.pathname;
-  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(sync,1500)}}
   function localState(){return{mem:Object.keys(saved).map(Number).sort(function(a,b){return a-b}),fold:secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id}),view:PM?'page':'scroll',page:cur,n:words.length}}
-  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser}
+  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser;if(sload)sload.hidden=!fbUser}
   function loadSdk(){if(window.__vsdk)return Promise.resolve(window.__vsdk);var B='https://www.gstatic.com/firebasejs/13.5.0/';
     return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){var a=m[0],u=m[1],f=m[2];
-      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,setDoc:f.setDoc,serverTimestamp:f.serverTimestamp}})}
+      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,runTransaction:f.runTransaction,serverTimestamp:f.serverTimestamp}})}
   function initSdk(){if(!SYNC)return Promise.resolve();if(sdk)return Promise.resolve();
     return loadSdk().then(function(s){sdk=s;var app=sdk.initializeApp(SYNC);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
-      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)pull(false)})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
+      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)sync()})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
   function ref(){return sdk.doc(db,'users',fbUser.uid,'vocab',PAGEKEY)}
-  function push(){if(!fbUser||!sdk)return;var st=localState();st.clientMs=+localStorage.getItem(TK)||Date.now();st.updatedAt=sdk.serverTimestamp();
-    return sdk.setDoc(ref(),st).then(function(){msg('☁ 저장됨')}).catch(function(e){msg('☁ 저장 실패: '+(e.code||e.message))})}
-  function applyRemote(r){applying=true;try{
-    saved={};(r.mem||[]).forEach(function(i){saved[i]=1});memN=0;
+  /* 외움 병합: 단어마다 더 나중에 바꾼 쪽을 따른다. 시각 기록이 없는 예전 외움은 시각 1(합집합) */
+  function stamps(mem,t){var o={};(mem||[]).forEach(function(i){o[i]=1});Object.keys(t||{}).forEach(function(i){o[i]=t[i]});return o}
+  function merge(x,y){var o={};[x,y].forEach(function(m){Object.keys(m).forEach(function(i){var v=m[i],w=o[i];if(w===undefined||Math.abs(v)>Math.abs(w)||(Math.abs(v)===Math.abs(w)&&v>w))o[i]=v})});return o}
+  function localStamps(){return stamps(Object.keys(saved),mt)}
+  function checked(t){return Object.keys(t).filter(function(i){return t[i]>0}).map(Number).sort(function(a,b){return a-b})}
+  function setMem(t){mt=t;saved={};checked(t).forEach(function(i){saved[i]=1});memN=0;
     words.forEach(function(li,i){var on=!!saved[i];li.classList.toggle('mem',on);li.querySelector('.memcb').checked=on;if(on)memN++});
-    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count();
+    try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}count()}
+  function applyView(r){applying=true;try{
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
     setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
-  function pull(manual){if(!fbUser||!sdk)return;
+  /* 서버 단어 수가 더 많으면 이 화면이 예전 단어장이므로 건드리지 않는다 (단어를 뒤에 추가한 경우는 병합) */
+  function stale(r){if(r.n>words.length){msg('☁ 서버 기록의 단어 수가 더 많습니다. 새로고침한 뒤 다시 동기화해 주세요.');return true}return false}
+  function fail(t){return function(e){msg('☁ '+t+' 실패: '+(e.code||e.message))}}
+  /* 서버와 병합해 양쪽에 반영. 트랜잭션은 다시 실행될 수 있어 화면 반영은 끝난 뒤에 한다 */
+  function sync(manual){if(!fbUser||!sdk)return;
+    var lt=+localStorage.getItem(TK)||0,doc=ref();
+    return sdk.runTransaction(db,function(tx){return tx.get(doc).then(function(snap){
+      var r=snap.exists()?snap.data():null;if(r&&r.n>words.length)return{r:r};
+      var t=merge(localStamps(),r?stamps(r.mem,r.mt):{}),newer=!!r&&(r.clientMs||0)>lt,st=localState();
+      if(newer){st.fold=r.fold||[];st.view=r.view;st.page=r.page}
+      st.mem=checked(t);st.mt=t;st.clientMs=newer?r.clientMs:(lt||Date.now());st.updatedAt=sdk.serverTimestamp();
+      tx.set(doc,st);return{r:r,t:t,newer:newer}})}).then(function(x){
+      if(x.r&&stale(x.r))return;
+      setMem(merge(localStamps(),x.t));
+      if(x.newer&&(+localStorage.getItem(TK)||0)===lt)applyView(x.r);
+      msg(manual?'☁ 동기화했습니다':'☁ 저장됨')}).catch(fail('동기화'))}
+  /* 서버에서 불러오기: 병합하지 않고 이 기기의 기록을 서버 기록으로 바꾼다 */
+  function loadServer(){if(!fbUser||!sdk)return;
+    if(!confirm('이 기기의 외움·접힘·보기 모드를 서버 기록으로 바꿀까요? 서버에 없는 이 기기의 기록은 사라집니다.'))return;
+    clearTimeout(pushT);
     return sdk.getDoc(ref()).then(function(snap){
-      if(!snap.exists()){return push()}
-      var r=snap.data(),lt=+localStorage.getItem(TK)||0,rt=r.clientMs||0;
-      if(r.n!==words.length){msg('☁ 서버 기록과 단어 수가 달라 동기화를 건너뜁니다');return}
-      if(!lt&&Object.keys(saved).length){var u={};(r.mem||[]).forEach(function(i){u[i]=1});Object.keys(saved).forEach(function(i){u[i]=1});r.mem=Object.keys(u).map(Number);r.clientMs=Date.now();applyRemote(r);msg('☁ 이 기기의 기록과 서버 기록을 합쳤습니다');return push()}
-      if(rt>lt){applyRemote(r);msg('☁ 서버 기록을 불러왔습니다')}
-      else if(lt>rt){return push()}
-      else if(manual)msg('☁ 이미 최신입니다')
-    }).catch(function(e){msg('☁ 불러오기 실패: '+(e.code||e.message))})}
+      if(!snap.exists()){msg('☁ 서버에 저장된 기록이 없습니다');return}
+      var r=snap.data();if(stale(r))return;
+      setMem(stamps(r.mem,r.mt));applyView(r);msg('☁ 서버 기록을 불러왔습니다')}).catch(fail('불러오기'))}
   function syncClick(){
     if(!sdk){msg('☁ 동기화 모듈을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');initSdk();return}
     if(fbUser){if(confirm('로그아웃하고 이 기기의 동기화를 끌까요? (기기에 저장된 기록은 그대로 남습니다)'))sdk.signOut(auth);return}
