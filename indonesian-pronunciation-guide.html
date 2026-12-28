@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 인도네시아어 알파벳과 발음</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#b91c1c;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#991b1b;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#fca5a5);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"🗣️ 인도네시아어 발음";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#fef2f2;color:var(--main-d)}
+nav a.active{background:#fee2e2;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+.say{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 8px;margin:2px;font:inherit;cursor:pointer;white-space:nowrap}.say.playing{border-color:var(--main);background:rgba(185,28,28,.12)}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <a href="#why">1. 시작하기 전에</a>
+  <a href="#alphabet">2. 알파벳 26자</a>
+  <a href="#vowel">3. 모음과 두 가지 e</a>
+  <a href="#diphthong">4. 이중모음과 eu</a>
+  <a href="#consonant">5. 조심할 자음</a>
+  <a href="#digraph">6. 두 글자가 한 소리: ng ny sy kh</a>
+  <a href="#final">7. 끝소리(받침) 읽기</a>
+  <a href="#stress">8. 강세와 억양</a>
+  <a href="#old">9. 옛 철자 알아두기</a>
+  <a href="#cheat">10. 치트시트·연습</a>
+  <a href="#refs">11. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>🗣️ 그림으로 배우는 인도네시아어 알파벳과 발음</h1>
+  <p>아는 글자를 인도네시아식으로 읽는 법 — 누르면 들을 수 있어요</p>
+</header>
+
+<main>
+<section id="why">
+  <h2>1. 시작하기 전에</h2>
+<div class="story">📖 <b>새 언어를 배울 때 첫 벽은 보통 글자예요.</b><br>인도네시아어는 영어와 같은 로마자 26자를 쓰기 때문에 새로 외울 글자가 없어요. 대신 <b>영어식으로 읽지 않는 연습</b>이 필요합니다.</div><figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="412.0" height="100" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="216.0" y="50.0" text-anchor="middle" class="b">😵 영어식으로 읽으면</text><text x="216.0" y="70.0" text-anchor="middle" class="s">cari → "캐리"</text><text x="216.0" y="90.0" text-anchor="middle" class="s">nasi → "네이시"</text><rect x="438.0" y="15" width="412.0" height="100" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="644.0" y="50.0" text-anchor="middle" class="b">😄 인도네시아식으로</text><text x="644.0" y="70.0" text-anchor="middle" class="s">cari → "짜리"</text><text x="644.0" y="90.0" text-anchor="middle" class="s">nasi → "나시"</text></svg><figcaption>같은 글자라도 읽는 법이 달라요</figcaption></figure><div class="tip">💡 한 줄 요약: <b>대체로 쓰인 대로 읽고, c·e·ng·r 네 가지를 특히 조심하면 됩니다.</b></div><div class="warn">⚠ 이 문서의 한글 표기는 감을 잡기 위한 <b>근사치</b>예요. 정확한 소리는 원어민 음성으로 확인하세요. 🔊 버튼은 기기의 인도네시아어 합성 음성을 쓰며, 음성이 설치돼 있지 않으면 소리가 안 나거나 어색할 수 있어요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>읽기 진단</b><span>나는 한국인이고 영어는 조금 읽을 수 있어. 인도네시아어 단어를 영어식으로 읽기 쉬운 실수 5가지를 예시와 함께 알려주고, 확실하지 않은 내용은 표시해줘.</span></li><li data-copy><b>학습 순서</b><span>인도네시아어 발음을 일주일 동안 하루 15분씩 익히는 계획을 표로 만들어줘. 첫날은 알파벳, 마지막 날은 짧은 문장 읽기로 해줘.</span></li><li data-copy><b>첫 단어 읽기</b><span>인도네시아어 쉬운 단어 10개를 하나씩 보여주고, 내가 한글로 읽는 법을 쓰면 채점해줘. 내 답을 기다려줘.</span></li></ul></div>
+</section>
+<section id="alphabet">
+  <h2>2. 알파벳 26자</h2>
+<p>글자 이름은 약어나 철자를 불러 줄 때 씁니다. 예를 들어 신분증 <code>KTP</code>는 "까-떼-뻬"라고 읽어요.</p><figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="412.0" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="216.0" y="60.0" text-anchor="middle" class="b">모음 글자 5개</text><text x="216.0" y="80.0" text-anchor="middle" class="s">a i u e o</text><rect x="438.0" y="15" width="412.0" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="644.0" y="50.0" text-anchor="middle" class="b">자음 글자 21개</text><text x="644.0" y="70.0" text-anchor="middle" class="s">b c d f g h j k l m n</text><text x="644.0" y="90.0" text-anchor="middle" class="s">p q r s t v w x y z</text></svg><figcaption>로마자 26자 = 모음 5 + 자음 21</figcaption></figure><table><tr><th>글자</th><th>이름</th><th>근사 발음</th><th>예시</th><th>뜻</th></tr><tr><td><button type="button" class="say" data-say="A" aria-label="A 듣기"><b>A a</b> 🔊</button></td><td>a</td><td>아</td><td><button type="button" class="say" data-say="apa" aria-label="apa 듣기"><b>apa</b> 🔊</button></td><td>무엇</td></tr><tr><td><button type="button" class="say" data-say="B" aria-label="B 듣기"><b>B b</b> 🔊</button></td><td>be</td><td>베</td><td><button type="button" class="say" data-say="buku" aria-label="buku 듣기"><b>buku</b> 🔊</button></td><td>책</td></tr><tr><td><button type="button" class="say" data-say="C" aria-label="C 듣기"><b>C c</b> 🔊</button></td><td>ce</td><td>쩨</td><td><button type="button" class="say" data-say="cari" aria-label="cari 듣기"><b>cari</b> 🔊</button></td><td>찾다</td></tr><tr><td><button type="button" class="say" data-say="D" aria-label="D 듣기"><b>D d</b> 🔊</button></td><td>de</td><td>데</td><td><button type="button" class="say" data-say="dua" aria-label="dua 듣기"><b>dua</b> 🔊</button></td><td>둘</td></tr><tr><td><button type="button" class="say" data-say="E" aria-label="E 듣기"><b>E e</b> 🔊</button></td><td>e</td><td>에</td><td><button type="button" class="say" data-say="enak" aria-label="enak 듣기"><b>enak</b> 🔊</button></td><td>맛있다</td></tr><tr><td><button type="button" class="say" data-say="F" aria-label="F 듣기"><b>F f</b> 🔊</button></td><td>ef</td><td>에프</td><td><button type="button" class="say" data-say="foto" aria-label="foto 듣기"><b>foto</b> 🔊</button></td><td>사진</td></tr><tr><td><button type="button" class="say" data-say="G" aria-label="G 듣기"><b>G g</b> 🔊</button></td><td>ge</td><td>게</td><td><button type="button" class="say" data-say="gula" aria-label="gula 듣기"><b>gula</b> 🔊</button></td><td>설탕</td></tr><tr><td><button type="button" class="say" data-say="H" aria-label="H 듣기"><b>H h</b> 🔊</button></td><td>ha</td><td>하</td><td><button type="button" class="say" data-say="hari" aria-label="hari 듣기"><b>hari</b> 🔊</button></td><td>날</td></tr><tr><td><button type="button" class="say" data-say="I" aria-label="I 듣기"><b>I i</b> 🔊</button></td><td>i</td><td>이</td><td><button type="button" class="say" data-say="ikan" aria-label="ikan 듣기"><b>ikan</b> 🔊</button></td><td>생선</td></tr><tr><td><button type="button" class="say" data-say="J" aria-label="J 듣기"><b>J j</b> 🔊</button></td><td>je</td><td>제</td><td><button type="button" class="say" data-say="jalan" aria-label="jalan 듣기"><b>jalan</b> 🔊</button></td><td>길</td></tr><tr><td><button type="button" class="say" data-say="K" aria-label="K 듣기"><b>K k</b> 🔊</button></td><td>ka</td><td>까</td><td><button type="button" class="say" data-say="kopi" aria-label="kopi 듣기"><b>kopi</b> 🔊</button></td><td>커피</td></tr><tr><td><button type="button" class="say" data-say="L" aria-label="L 듣기"><b>L l</b> 🔊</button></td><td>el</td><td>엘</td><td><button type="button" class="say" data-say="lima" aria-label="lima 듣기"><b>lima</b> 🔊</button></td><td>다섯</td></tr><tr><td><button type="button" class="say" data-say="M" aria-label="M 듣기"><b>M m</b> 🔊</button></td><td>em</td><td>엠</td><td><button type="button" class="say" data-say="mata" aria-label="mata 듣기"><b>mata</b> 🔊</button></td><td>눈</td></tr><tr><td><button type="button" class="say" data-say="N" aria-label="N 듣기"><b>N n</b> 🔊</button></td><td>en</td><td>엔</td><td><button type="button" class="say" data-say="nama" aria-label="nama 듣기"><b>nama</b> 🔊</button></td><td>이름</td></tr><tr><td><button type="button" class="say" data-say="O" aria-label="O 듣기"><b>O o</b> 🔊</button></td><td>o</td><td>오</td><td><button type="button" class="say" data-say="obat" aria-label="obat 듣기"><b>obat</b> 🔊</button></td><td>약</td></tr><tr><td><button type="button" class="say" data-say="P" aria-label="P 듣기"><b>P p</b> 🔊</button></td><td>pe</td><td>뻬</td><td><button type="button" class="say" data-say="pagi" aria-label="pagi 듣기"><b>pagi</b> 🔊</button></td><td>아침</td></tr><tr><td><button type="button" class="say" data-say="Q" aria-label="Q 듣기"><b>Q q</b> 🔊</button></td><td>ki</td><td>끼</td><td><button type="button" class="say" data-say="Qur&#x27;an" aria-label="Qur&#x27;an 듣기"><b>Qur'an</b> 🔊</button></td><td>꾸란</td></tr><tr><td><button type="button" class="say" data-say="R" aria-label="R 듣기"><b>R r</b> 🔊</button></td><td>er</td><td>에르</td><td><button type="button" class="say" data-say="rumah" aria-label="rumah 듣기"><b>rumah</b> 🔊</button></td><td>집</td></tr><tr><td><button type="button" class="say" data-say="S" aria-label="S 듣기"><b>S s</b> 🔊</button></td><td>es</td><td>에스</td><td><button type="button" class="say" data-say="susu" aria-label="susu 듣기"><b>susu</b> 🔊</button></td><td>우유</td></tr><tr><td><button type="button" class="say" data-say="T" aria-label="T 듣기"><b>T t</b> 🔊</button></td><td>te</td><td>떼</td><td><button type="button" class="say" data-say="tiga" aria-label="tiga 듣기"><b>tiga</b> 🔊</button></td><td>셋</td></tr><tr><td><button type="button" class="say" data-say="U" aria-label="U 듣기"><b>U u</b> 🔊</button></td><td>u</td><td>우</td><td><button type="button" class="say" data-say="uang" aria-label="uang 듣기"><b>uang</b> 🔊</button></td><td>돈</td></tr><tr><td><button type="button" class="say" data-say="V" aria-label="V 듣기"><b>V v</b> 🔊</button></td><td>ve</td><td>페</td><td><button type="button" class="say" data-say="visa" aria-label="visa 듣기"><b>visa</b> 🔊</button></td><td>비자</td></tr><tr><td><button type="button" class="say" data-say="W" aria-label="W 듣기"><b>W w</b> 🔊</button></td><td>we</td><td>웨</td><td><button type="button" class="say" data-say="warna" aria-label="warna 듣기"><b>warna</b> 🔊</button></td><td>색</td></tr><tr><td><button type="button" class="say" data-say="X" aria-label="X 듣기"><b>X x</b> 🔊</button></td><td>eks</td><td>엑스</td><td><button type="button" class="say" data-say="xenon" aria-label="xenon 듣기"><b>xenon</b> 🔊</button></td><td>제논</td></tr><tr><td><button type="button" class="say" data-say="Y" aria-label="Y 듣기"><b>Y y</b> 🔊</button></td><td>ye</td><td>예</td><td><button type="button" class="say" data-say="ya" aria-label="ya 듣기"><b>ya</b> 🔊</button></td><td>네</td></tr><tr><td><button type="button" class="say" data-say="Z" aria-label="Z 듣기"><b>Z z</b> 🔊</button></td><td>zet</td><td>젯</td><td><button type="button" class="say" data-say="zaman" aria-label="zaman 듣기"><b>zaman</b> 🔊</button></td><td>시대</td></tr></table><div class="tip">💡 <b>q, x</b>는 외래어·고유명사에 주로 나와요. 처음에는 가볍게 넘어가도 됩니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>철자 받아쓰기</b><span>인도네시아어 글자 이름으로 단어 철자를 한 글자씩 불러줘(예: be-u-ka-u). 내가 단어를 맞히면 다음 문제를 내줘. 10문제만 해줘.</span></li><li data-copy><b>약어 읽기</b><span>인도네시아 일상에서 자주 보는 약어 10개의 읽는 법과 뜻을 표로 정리해줘. 확실하지 않은 것은 빼줘.</span></li><li data-copy><b>내 이름 부르기</b><span>내 이름의 로마자 표기는 (여기에 적기)야. 인도네시아어 글자 이름으로 철자를 부르는 문장을 만들어줘.</span></li></ul></div>
+</section>
+<section id="vowel">
+  <h2>3. 모음과 두 가지 e</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="155.2" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="87.6" y="50.0" text-anchor="middle" class="b">a</text><text x="87.6" y="70.0" text-anchor="middle" class="s">"아"</text><text x="87.6" y="90.0" text-anchor="middle" class="s">apa</text><rect x="181.2" y="15" width="155.2" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="258.79999999999995" y="50.0" text-anchor="middle" class="b">i</text><text x="258.79999999999995" y="70.0" text-anchor="middle" class="s">"이"</text><text x="258.79999999999995" y="90.0" text-anchor="middle" class="s">ini</text><rect x="352.4" y="15" width="155.2" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="430.0" y="50.0" text-anchor="middle" class="b">u</text><text x="430.0" y="70.0" text-anchor="middle" class="s">"우"</text><text x="430.0" y="90.0" text-anchor="middle" class="s">buku</text><rect x="523.5999999999999" y="15" width="155.2" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="601.1999999999999" y="50.0" text-anchor="middle" class="b">o</text><text x="601.1999999999999" y="70.0" text-anchor="middle" class="s">"오"</text><text x="601.1999999999999" y="90.0" text-anchor="middle" class="s">kopi</text><rect x="694.8" y="15" width="155.2" height="100" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="772.4" y="50.0" text-anchor="middle" class="b">e</text><text x="772.4" y="70.0" text-anchor="middle" class="s">소리가 두 가지</text><text x="772.4" y="90.0" text-anchor="middle" class="s">아래 표</text></svg><figcaption>a·i·u·o 는 거의 그대로, e 만 조심</figcaption></figure><table><tr><th>e 의 종류</th><th>소리</th><th>예시</th></tr><tr><td><b>é</b> (taling)</td><td>"에"</td><td><button type="button" class="say" data-say="enak" aria-label="enak 듣기"><b>enak</b> 🔊</button> 맛있다, <button type="button" class="say" data-say="meja" aria-label="meja 듣기"><b>meja</b> 🔊</button> 탁자</td></tr><tr><td><b>ê</b> (pepet)</td><td>"으"와 "어" 사이</td><td><button type="button" class="say" data-say="empat" aria-label="empat 듣기"><b>empat</b> 🔊</button> 4, <button type="button" class="say" data-say="besar" aria-label="besar 듣기"><b>besar</b> 🔊</button> 크다</td></tr></table><div class="warn">⚠ 평소 글에는 둘 다 그냥 <code>e</code>로 적어요. 그래서 <b>단어마다 외워야</b> 합니다. 예를 들어 <code>teras</code>는 "에"로 읽으면 테라스, "으"로 읽으면 나무의 단단한 속부분이에요. 합성 음성은 이 둘을 틀리게 읽을 수 있어요.</div><div class="tip">💡 사전 KBBI 는 발음 표시로 어느 e 인지 알려 줍니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>e 분류 연습</b><span>자주 쓰는 인도네시아어 단어 중 e 가 들어간 것 20개를 골라 é 와 ê 로 나눠줘. KBBI 와 다를 수 있는 항목은 표시해줘.</span></li><li data-copy><b>퀴즈</b><span>e 가 들어간 인도네시아어 단어를 하나씩 보여주면 내가 "에" 또는 "으"로 답할게. 10문제를 내고 틀린 것만 마지막에 정리해줘.</span></li><li data-copy><b>문장 읽기</b><span>é 와 ê 가 모두 들어간 짧은 문장 5개를 만들고, 각 e 의 소리를 표시해줘.</span></li></ul></div>
+</section>
+<section id="diphthong">
+  <h2>4. 이중모음과 eu</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="20" width="187.5" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="103.75" y="50.0" text-anchor="middle" class="b">ai</text><text x="103.75" y="70.0" text-anchor="middle" class="s">"아이"</text><text x="103.75" y="90.0" text-anchor="middle" class="s">pandai</text><path class="arr" d="M200.5 65 H224.5"/><rect x="227.5" y="20" width="187.5" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="321.25" y="50.0" text-anchor="middle" class="b">au</text><text x="321.25" y="70.0" text-anchor="middle" class="s">"아우"</text><text x="321.25" y="90.0" text-anchor="middle" class="s">harimau</text><path class="arr" d="M418.0 65 H442.0"/><rect x="445.0" y="20" width="187.5" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="538.75" y="50.0" text-anchor="middle" class="b">ei</text><text x="538.75" y="70.0" text-anchor="middle" class="s">"에이"</text><text x="538.75" y="90.0" text-anchor="middle" class="s">survei</text><path class="arr" d="M635.5 65 H659.5"/><rect x="662.5" y="20" width="187.5" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="756.25" y="50.0" text-anchor="middle" class="b">oi</text><text x="756.25" y="70.0" text-anchor="middle" class="s">"오이"</text><text x="756.25" y="90.0" text-anchor="middle" class="s">amboi</text></svg><figcaption>한 음절로 부드럽게 이어 읽는 네 가지</figcaption></figure><table><tr><th>표기</th><th>예시</th><th>뜻</th></tr><tr><td>ai</td><td><button type="button" class="say" data-say="pandai" aria-label="pandai 듣기"><b>pandai</b> 🔊</button></td><td>똑똑하다</td></tr><tr><td>au</td><td><button type="button" class="say" data-say="harimau" aria-label="harimau 듣기"><b>harimau</b> 🔊</button></td><td>호랑이</td></tr><tr><td>ei</td><td><button type="button" class="say" data-say="survei" aria-label="survei 듣기"><b>survei</b> 🔊</button></td><td>설문 조사</td></tr><tr><td>oi</td><td><button type="button" class="say" data-say="amboi" aria-label="amboi 듣기"><b>amboi</b> 🔊</button></td><td>어머나(감탄)</td></tr><tr><td>eu</td><td><button type="button" class="say" data-say="seudati" aria-label="seudati 듣기"><b>seudati</b> 🔊</button></td><td>아체 지역의 춤</td></tr></table><div class="warn">⚠ 글자가 붙어 있다고 항상 한 음절은 아니에요. <button type="button" class="say" data-say="air" aria-label="air 듣기"><b>air</b> 🔊</button>(물)은 <b>a-ir</b> 두 음절, <button type="button" class="say" data-say="laut" aria-label="laut 듣기"><b>laut</b> 🔊</button>(바다)은 <b>la-ut</b> 두 음절입니다.</div><div class="tip">💡 <b>eu</b>는 2022년 맞춤법(EYD V)에 올라 있는 단모음 표기로, 지역어에서 온 일부 단어에 쓰여요. 입문 단계에서는 드뭅니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>음절 나누기</b><span>ai, au 가 들어간 인도네시아어 단어 15개를 이중모음인 것과 두 음절인 것으로 나눠 표로 만들어줘. 확실하지 않으면 표시해줘.</span></li><li data-copy><b>읽기 퀴즈</b><span>모음이 이어지는 단어를 하나씩 내고, 내가 음절을 나눠 쓰면 채점해줘.</span></li><li data-copy><b>근거 확인</b><span>EYD V 의 이중모음 규정을 설명해줘. 공식 문서에서 확인할 부분과 네 추정을 구분해줘.</span></li></ul></div>
+</section>
+<section id="consonant">
+  <h2>5. 조심할 자음</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="198.0" height="100" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="109.0" y="50.0" text-anchor="middle" class="b">c</text><text x="109.0" y="70.0" text-anchor="middle" class="s">"ㅉ/ㅊ" 소리</text><text x="109.0" y="90.0" text-anchor="middle" class="s">k 로 읽지 않아요</text><rect x="224.0" y="15" width="198.0" height="100" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="323.0" y="50.0" text-anchor="middle" class="b">r</text><text x="323.0" y="70.0" text-anchor="middle" class="s">혀끝을 떨기</text><text x="323.0" y="90.0" text-anchor="middle" class="s">끝에서도 소리 내요</text><rect x="438.0" y="15" width="198.0" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="537.0" y="50.0" text-anchor="middle" class="b">p t k</text><text x="537.0" y="70.0" text-anchor="middle" class="s">바람을 거의 안 내요</text><text x="537.0" y="90.0" text-anchor="middle" class="s">"ㅃ ㄸ ㄲ"에 가깝게</text><rect x="652.0" y="15" width="198.0" height="100" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="751.0" y="50.0" text-anchor="middle" class="b">j · y</text><text x="751.0" y="70.0" text-anchor="middle" class="s">j 는 "ㅈ"</text><text x="751.0" y="90.0" text-anchor="middle" class="s">y 는 "이" 계열</text></svg><figcaption>한국인이 헷갈리기 쉬운 자음</figcaption></figure><table><tr><th>글자</th><th>이렇게 읽어요</th><th>예시</th></tr><tr><td>c</td><td>"짜·찌"에 가깝게</td><td><button type="button" class="say" data-say="cari" aria-label="cari 듣기"><b>cari</b> 🔊</button> 찾다, <button type="button" class="say" data-say="cinta" aria-label="cinta 듣기"><b>cinta</b> 🔊</button> 사랑</td></tr><tr><td>j</td><td>울림 있는 "ㅈ"</td><td><button type="button" class="say" data-say="jalan" aria-label="jalan 듣기"><b>jalan</b> 🔊</button> 길</td></tr><tr><td>r</td><td>혀끝을 굴려서</td><td><button type="button" class="say" data-say="roti" aria-label="roti 듣기"><b>roti</b> 🔊</button> 빵, <button type="button" class="say" data-say="pasar" aria-label="pasar 듣기"><b>pasar</b> 🔊</button> 시장</td></tr><tr><td>g</td><td>항상 "ㄱ" (영어 gem 처럼 읽지 않음)</td><td><button type="button" class="say" data-say="gigi" aria-label="gigi 듣기"><b>gigi</b> 🔊</button> 이</td></tr><tr><td>h</td><td>단어 끝에서도 숨을 내쉼</td><td><button type="button" class="say" data-say="rumah" aria-label="rumah 듣기"><b>rumah</b> 🔊</button> 집</td></tr><tr><td>p·t·k</td><td>바람을 빼고 단단하게</td><td><button type="button" class="say" data-say="pagi" aria-label="pagi 듣기"><b>pagi</b> 🔊</button>, <button type="button" class="say" data-say="tidur" aria-label="tidur 듣기"><b>tidur</b> 🔊</button>, <button type="button" class="say" data-say="kaki" aria-label="kaki 듣기"><b>kaki</b> 🔊</button></td></tr><tr><td>b·d</td><td>울림을 넣어서</td><td><button type="button" class="say" data-say="baju" aria-label="baju 듣기"><b>baju</b> 🔊</button> 옷, <button type="button" class="say" data-say="dua" aria-label="dua 듣기"><b>dua</b> 🔊</button> 2</td></tr><tr><td>f·v</td><td>대체로 "f" 소리</td><td><button type="button" class="say" data-say="foto" aria-label="foto 듣기"><b>foto</b> 🔊</button>, <button type="button" class="say" data-say="televisi" aria-label="televisi 듣기"><b>televisi</b> 🔊</button></td></tr><tr><td>y</td><td>"야·요"의 첫소리</td><td><button type="button" class="say" data-say="yang" aria-label="yang 듣기"><b>yang</b> 🔊</button> ~하는</td></tr></table><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>짝 비교</b><span>p 와 b, t 와 d, k 와 g 가 다른 인도네시아어 단어 쌍을 뜻과 함께 만들어줘. 실제로 있는 단어만 써줘.</span></li><li data-copy><b>r 연습</b><span>r 이 단어 처음·중간·끝에 오는 인도네시아어 단어를 5개씩 골라 연습 문장을 만들어줘.</span></li><li data-copy><b>c 퀴즈</b><span>c 가 들어간 인도네시아어 단어를 하나씩 내고 내가 한글 발음을 쓰면 고쳐줘. 10문제만.</span></li></ul></div>
+</section>
+<section id="digraph">
+  <h2>6. 두 글자가 한 소리: ng ny sy kh</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="20" width="187.5" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="103.75" y="50.0" text-anchor="middle" class="b">ng</text><text x="103.75" y="70.0" text-anchor="middle" class="s">받침 ㅇ 소리</text><text x="103.75" y="90.0" text-anchor="middle" class="s">bu-nga</text><path class="arr" d="M200.5 65 H224.5"/><rect x="227.5" y="20" width="187.5" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="321.25" y="50.0" text-anchor="middle" class="b">ny</text><text x="321.25" y="70.0" text-anchor="middle" class="s">"냐·뇨"</text><text x="321.25" y="90.0" text-anchor="middle" class="s">ba-nyak</text><path class="arr" d="M418.0 65 H442.0"/><rect x="445.0" y="20" width="187.5" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="538.75" y="50.0" text-anchor="middle" class="b">sy</text><text x="538.75" y="70.0" text-anchor="middle" class="s">"샤·쉬"</text><text x="538.75" y="90.0" text-anchor="middle" class="s">sya-rat</text><path class="arr" d="M635.5 65 H659.5"/><rect x="662.5" y="20" width="187.5" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="756.25" y="50.0" text-anchor="middle" class="b">kh</text><text x="756.25" y="70.0" text-anchor="middle" class="s">목을 긁는 "ㅋ/ㅎ"</text><text x="756.25" y="90.0" text-anchor="middle" class="s">khu-sus</text></svg><figcaption>음절을 나눌 때도 두 글자를 떼지 않아요</figcaption></figure><table><tr><th>표기</th><th>예시</th><th>뜻</th></tr><tr><td>ng</td><td><button type="button" class="say" data-say="bunga" aria-label="bunga 듣기"><b>bunga</b> 🔊</button> <button type="button" class="say" data-say="ngopi" aria-label="ngopi 듣기"><b>ngopi</b> 🔊</button></td><td>꽃, 커피 마시다(구어)</td></tr><tr><td>ny</td><td><button type="button" class="say" data-say="nyamuk" aria-label="nyamuk 듣기"><b>nyamuk</b> 🔊</button> <button type="button" class="say" data-say="banyak" aria-label="banyak 듣기"><b>banyak</b> 🔊</button></td><td>모기, 많다</td></tr><tr><td>sy</td><td><button type="button" class="say" data-say="syarat" aria-label="syarat 듣기"><b>syarat</b> 🔊</button> <button type="button" class="say" data-say="masyarakat" aria-label="masyarakat 듣기"><b>masyarakat</b> 🔊</button></td><td>조건, 사회</td></tr><tr><td>kh</td><td><button type="button" class="say" data-say="khusus" aria-label="khusus 듣기"><b>khusus</b> 🔊</button> <button type="button" class="say" data-say="akhir" aria-label="akhir 듣기"><b>akhir</b> 🔊</button></td><td>특별한, 끝</td></tr></table><h3>ng 와 ngg 는 달라요</h3><figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="412.0" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="216.0" y="50.0" text-anchor="middle" class="b">bunga</text><text x="216.0" y="70.0" text-anchor="middle" class="s">부-응아</text><text x="216.0" y="90.0" text-anchor="middle" class="s">g 소리 없음</text><rect x="438.0" y="15" width="412.0" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="644.0" y="50.0" text-anchor="middle" class="b">tinggal</text><text x="644.0" y="70.0" text-anchor="middle" class="s">띵-갈</text><text x="644.0" y="90.0" text-anchor="middle" class="s">g 소리 있음</text></svg><figcaption>ng 는 콧소리만, ngg 는 콧소리 뒤에 g</figcaption></figure><div class="tip">💡 단어 첫머리의 ng 는 "응" 하고 콧소리를 낸 뒤 모음을 붙여 보세요. 앞의 "으"는 최대한 짧게.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>ng vs ngg</b><span>ng 와 ngg 가 들어간 인도네시아어 단어를 10개씩 뜻과 함께 비교해줘. 실제 단어만 써줘.</span></li><li data-copy><b>음절 끊기</b><span>두 글자 자음이 들어간 단어 10개를 내고 내가 음절을 끊어 쓰면 채점해줘.</span></li><li data-copy><b>발음 요령</b><span>한국어 화자가 단어 첫머리 ng 를 연습하는 방법을 단계별로 알려줘.</span></li></ul></div>
+</section>
+<section id="final">
+  <h2>7. 끝소리(받침) 읽기</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="15" width="198.0" height="100" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="109.0" y="50.0" text-anchor="middle" class="b">-k</text><text x="109.0" y="70.0" text-anchor="middle" class="s">목을 탁 막기</text><text x="109.0" y="90.0" text-anchor="middle" class="s">tidak, bapak</text><rect x="224.0" y="15" width="198.0" height="100" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="323.0" y="50.0" text-anchor="middle" class="b">-p · -t</text><text x="323.0" y="70.0" text-anchor="middle" class="s">터뜨리지 않기</text><text x="323.0" y="90.0" text-anchor="middle" class="s">atap, empat</text><rect x="438.0" y="15" width="198.0" height="100" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="537.0" y="50.0" text-anchor="middle" class="b">-h</text><text x="537.0" y="70.0" text-anchor="middle" class="s">숨을 살짝</text><text x="537.0" y="90.0" text-anchor="middle" class="s">sudah, rumah</text><rect x="652.0" y="15" width="198.0" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="751.0" y="50.0" text-anchor="middle" class="b">-n · -ng · -m</text><text x="751.0" y="70.0" text-anchor="middle" class="s">ㄴ · ㅇ · ㅁ 구별</text><text x="751.0" y="90.0" text-anchor="middle" class="s">makan, uang, jam</text></svg><figcaption>한국어 받침 감각이 도움이 돼요</figcaption></figure><table><tr><th>끝소리</th><th>예시</th><th>요령</th></tr><tr><td>k</td><td><button type="button" class="say" data-say="tidak" aria-label="tidak 듣기"><b>tidak</b> 🔊</button> <button type="button" class="say" data-say="bapak" aria-label="bapak 듣기"><b>bapak</b> 🔊</button></td><td>"ㅋ"를 터뜨리지 않고 목을 막아 끝내기</td></tr><tr><td>p·t</td><td><button type="button" class="say" data-say="atap" aria-label="atap 듣기"><b>atap</b> 🔊</button> <button type="button" class="say" data-say="empat" aria-label="empat 듣기"><b>empat</b> 🔊</button></td><td>"으"를 붙이지 않기</td></tr><tr><td>h</td><td><button type="button" class="say" data-say="sudah" aria-label="sudah 듣기"><b>sudah</b> 🔊</button> <button type="button" class="say" data-say="rumah" aria-label="rumah 듣기"><b>rumah</b> 🔊</button></td><td>빼먹지 않기</td></tr><tr><td>n·ng·m</td><td><button type="button" class="say" data-say="makan" aria-label="makan 듣기"><b>makan</b> 🔊</button> <button type="button" class="say" data-say="uang" aria-label="uang 듣기"><b>uang</b> 🔊</button> <button type="button" class="say" data-say="jam" aria-label="jam 듣기"><b>jam</b> 🔊</button></td><td>셋을 섞지 않기</td></tr><tr><td>l</td><td><button type="button" class="say" data-say="mahal" aria-label="mahal 듣기"><b>mahal</b> 🔊</button> <button type="button" class="say" data-say="kecil" aria-label="kecil 듣기"><b>kecil</b> 🔊</button></td><td>혀끝을 붙인 채 끝내기</td></tr></table><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>받침 구별</b><span>-n, -ng, -m 으로 끝나는 인도네시아어 단어를 섞어 10개 내고, 내가 끝소리를 맞히게 해줘.</span></li><li data-copy><b>으 붙이지 않기</b><span>-t, -p, -k 로 끝나는 단어가 많이 들어간 연습 문장 5개를 만들어줘.</span></li><li data-copy><b>h 구별</b><span>끝의 h 유무에 따라 뜻이 달라지는 단어 쌍을 알려줘. 확실한 것만.</span></li></ul></div>
+</section>
+<section id="stress">
+  <h2>8. 강세와 억양</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="20" width="260.0" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="140.0" y="50.0" text-anchor="middle" class="b">음절 나누기</text><text x="140.0" y="70.0" text-anchor="middle" class="s">ru · mah</text><text x="140.0" y="90.0" text-anchor="middle" class="s">(rumah)</text><path class="arr" d="M273.0 65 H297.0"/><rect x="300.0" y="20" width="260.0" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="430.0" y="50.0" text-anchor="middle" class="b">RU-mah</text><text x="430.0" y="70.0" text-anchor="middle" class="s">보통 끝에서 둘째</text><text x="430.0" y="90.0" text-anchor="middle" class="s">살짝만 높게</text><path class="arr" d="M563.0 65 H587.0"/><rect x="590.0" y="20" width="260.0" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="720.0" y="50.0" text-anchor="middle" class="b">문장 억양</text><text x="720.0" y="70.0" text-anchor="middle" class="s">질문은 끝을 올림</text><text x="720.0" y="90.0" text-anchor="middle" class="s">Sudah makan?</text></svg><figcaption>강세는 약해서 세게 누르지 않아도 통해요</figcaption></figure><p>대체로 <b>끝에서 두 번째 음절</b>이 조금 두드러진다고 설명하지만, 지역과 화자에 따라 차이가 크고 강세로 뜻이 갈리는 일은 거의 없어요. 음절을 고르게, 또박또박 읽는 것이 먼저입니다.</p><table><tr><th>상황</th><th>문장</th><th>요령</th></tr><tr><td>평서문</td><td><button type="button" class="say" data-say="Saya sudah makan." aria-label="Saya sudah makan. 듣기"><b>Saya sudah makan.</b> 🔊</button></td><td>끝을 내리기</td></tr><tr><td>질문</td><td><button type="button" class="say" data-say="Sudah makan?" aria-label="Sudah makan? 듣기"><b>Sudah makan?</b> 🔊</button></td><td>끝을 올리기</td></tr><tr><td>부탁</td><td><button type="button" class="say" data-say="Tolong tutup pintu." aria-label="Tolong tutup pintu. 듣기"><b>Tolong tutup pintu.</b> 🔊</button></td><td>부드럽게</td></tr></table><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>억양 연습</b><span>같은 인도네시아어 문장을 평서문과 질문으로 쓰는 예 8쌍을 만들어줘.</span></li><li data-copy><b>대화 연습</b><span>인사 상황의 짧은 인도네시아어 대화를 만들고, 음절을 나눠 표시해줘.</span></li><li data-copy><b>지역 차이</b><span>인도네시아 지역별 발음 차이를 입문자용으로 설명해줘. 확실한 사실과 일반화한 내용을 구분해줘.</span></li></ul></div>
+</section>
+<section id="old">
+  <h2>9. 옛 철자 알아두기</h2>
+<p>간판, 오래된 문서, 사람 이름과 상호에서 옛 철자를 만날 수 있어요. 1947년에 oe 가 u 로, 1972년에 아래의 나머지가 바뀌었습니다.</p><figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="20" width="260.0" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="140.0" y="50.0" text-anchor="middle" class="b">옛 철자</text><text x="140.0" y="70.0" text-anchor="middle" class="s">oe · tj · dj</text><text x="140.0" y="90.0" text-anchor="middle" class="s">j · nj · sj · ch</text><path class="arr" d="M273.0 65 H297.0"/><rect x="300.0" y="20" width="260.0" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="430.0" y="50.0" text-anchor="middle" class="b">개정</text><text x="430.0" y="70.0" text-anchor="middle" class="s">1947 · 1972</text><text x="430.0" y="90.0" text-anchor="middle" class="s">맞춤법 개정</text><path class="arr" d="M563.0 65 H587.0"/><rect x="590.0" y="20" width="260.0" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="720.0" y="50.0" text-anchor="middle" class="b">지금</text><text x="720.0" y="70.0" text-anchor="middle" class="s">u · c · j</text><text x="720.0" y="90.0" text-anchor="middle" class="s">y · ny · sy · kh</text></svg><figcaption>철자만 바뀌고 소리는 대체로 같아요</figcaption></figure><table><tr><th>옛</th><th>지금</th><th>예</th></tr><tr><td>oe</td><td>u</td><td>Soekarno → Sukarno</td></tr><tr><td>tj</td><td>c</td><td>tjari → cari</td></tr><tr><td>dj</td><td>j</td><td>Djakarta → Jakarta</td></tr><tr><td>j</td><td>y</td><td>jang → yang</td></tr><tr><td>nj</td><td>ny</td><td>njonja → nyonya</td></tr><tr><td>sj</td><td>sy</td><td>sjarat → syarat</td></tr><tr><td>ch</td><td>kh</td><td>chusus → khusus</td></tr></table><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>이름 읽기</b><span>옛 철자가 남아 있는 인도네시아 인명·지명의 읽는 법을 알려줘. 확실한 것만.</span></li><li data-copy><b>변환 퀴즈</b><span>옛 철자 단어를 하나씩 보여주면 내가 지금 철자로 바꿔 쓸게. 채점해줘.</span></li><li data-copy><b>배경 설명</b><span>인도네시아어 맞춤법 개정의 흐름을 연도순 표로 정리하고 확인이 필요한 부분을 표시해줘.</span></li></ul></div>
+</section>
+<section id="cheat">
+  <h2>10. 치트시트·연습</h2>
+<table><tr><th>기억할 것</th><th>한 줄</th></tr><tr><td>c</td><td>"ㅉ/ㅊ"</td></tr><tr><td>e</td><td>"에" 또는 "으/어", 단어별로 암기</td></tr><tr><td>ng / ngg</td><td>g 소리 없음 / 있음</td></tr><tr><td>ny · sy · kh</td><td>두 글자가 한 소리</td></tr><tr><td>r</td><td>굴리기</td></tr><tr><td>p t k</td><td>바람 빼고</td></tr><tr><td>끝 h</td><td>빼먹지 않기</td></tr></table><h3>읽어 보기</h3><p><button type="button" class="say" data-say="Selamat pagi." aria-label="Selamat pagi. 듣기"><b>Selamat pagi.</b> 🔊</button> <button type="button" class="say" data-say="Terima kasih." aria-label="Terima kasih. 듣기"><b>Terima kasih.</b> 🔊</button> <button type="button" class="say" data-say="Nama saya Minji." aria-label="Nama saya Minji. 듣기"><b>Nama saya Minji.</b> 🔊</button> <button type="button" class="say" data-say="Berapa harganya?" aria-label="Berapa harganya? 듣기"><b>Berapa harganya?</b> 🔊</button> <button type="button" class="say" data-say="Di mana kamar mandi?" aria-label="Di mana kamar mandi? 듣기"><b>Di mana kamar mandi?</b> 🔊</button></p><figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10.0" y="20" width="187.5" height="90" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="103.75" y="60.0" text-anchor="middle" class="b">① 알파벳</text><text x="103.75" y="80.0" text-anchor="middle" class="s">글자 이름</text><path class="arr" d="M200.5 65 H224.5"/><rect x="227.5" y="20" width="187.5" height="90" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="321.25" y="60.0" text-anchor="middle" class="b">② 모음·자음</text><text x="321.25" y="80.0" text-anchor="middle" class="s">e · c · r</text><path class="arr" d="M418.0 65 H442.0"/><rect x="445.0" y="20" width="187.5" height="90" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="538.75" y="60.0" text-anchor="middle" class="b">③ 두 글자 소리</text><text x="538.75" y="80.0" text-anchor="middle" class="s">ng · ny</text><path class="arr" d="M635.5 65 H659.5"/><rect x="662.5" y="20" width="187.5" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="756.25" y="60.0" text-anchor="middle" class="b">④ 단어장</text><text x="756.25" y="80.0" text-anchor="middle" class="s">소리 내어 읽기</text></svg><figcaption>추천 학습 순서</figcaption></figure><div class="tip">💡 다음 단계: <a href="indonesian-basic-words.html">인도네시아어 기초 단어장</a>에서 500개 단어를 소리 내어 읽어 보세요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>낭독 교정</b><span>내가 인도네시아어 문장을 한글 발음으로 적어 보낼게. 틀리기 쉬운 부분만 짚어주고 고친 표기를 보여줘.</span></li><li data-copy><b>복습 카드</b><span>이 발음 규칙(c, e, ng, ngg, ny, sy, kh, r, 끝소리)으로 복습 문제 15개를 만들어줘. 정답은 맨 아래에 모아줘.</span></li><li data-copy><b>문장 만들기</b><span>기초 단어만 써서 발음 연습 문장 10개를 만들고 한국어 번역을 붙여줘.</span></li></ul></div>
+</section>
+<section id="refs">
+  <h2>11. 참고 자료</h2>
+<p>주소는 작성 시점 기준이며 이번에 직접 접속해 확인하지는 않았습니다. 열리지 않으면 이름으로 검색해 보세요.</p><div class="refs"><div class="ref"><span class="t"><span class="badge free">무료</span>EYD V</span><span class="d">공식 맞춤법 규정(인도네시아어)</span><a href="https://ejaan.kemendikdasmen.go.id" target="_blank" rel="noopener">ejaan.kemendikdasmen.go.id</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>KBBI Daring</span><span class="d">공식 사전. e 의 발음 확인</span><a href="https://kbbi.kemendikdasmen.go.id" target="_blank" rel="noopener">kbbi.kemendikdasmen.go.id</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>Forvo</span><span class="d">원어민이 녹음한 단어 발음</span><a href="https://forvo.com" target="_blank" rel="noopener">forvo.com</a></div></div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>사전 사용법</b><span>KBBI 에서 단어의 뜻, 발음 표시, 어근을 확인하는 방법을 처음 쓰는 사람 기준으로 설명해줘. 화면 구성이 확실하지 않으면 그렇게 말해줘.</span></li><li data-copy><b>실력 점검</b><span>인도네시아어 발음 규칙 퀴즈 10문제를 한 문제씩 내고 내 답을 기다려줘.</span></li><li data-copy><b>자료 확인</b><span>내가 가진 발음 메모를 붙여넣을게. 틀렸거나 근거가 필요한 항목을 표시해줘. 파일은 수정하지 마.</span></li></ul></div>
+</section>
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+<script>
+/* 🔊 인도네시아어 음성 (Web Speech API) */
+(function(){
+  var ss=window.speechSynthesis;if(ss)ss.getVoices();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.say');if(!b)return;
+    if(!ss){alert('이 브라우저는 음성 재생을 지원하지 않습니다.');return}
+    ss.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='id-ID';u.rate=0.85;
+    var v=ss.getVoices().filter(function(x){return /^(id|in)([-_]|$)/i.test(x.lang)})[0];if(v)u.voice=v;
+    u.onstart=function(){b.classList.add('playing')};u.onend=u.onerror=function(){b.classList.remove('playing')};
+    ss.speak(u);
+  });
+})();
+</script>
+</body>
+</html>

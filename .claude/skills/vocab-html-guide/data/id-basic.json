@@ -10,7 +10,7 @@
   "hover": "#fef2f2",
   "active": "#fee2e2"
  },
- "credit": "인도네시아어는 이 단어장이 기준으로 삼을 만한 공인 급수별 단어 목록을 확인하지 못했습니다. 'BIPA 1·2 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·어근은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 품사는 대표 용법 하나만 표시했습니다.",
+ "credit": "인도네시아어는 이 단어장이 기준으로 삼을 만한 공인 급수별 단어 목록을 확인하지 못했습니다. 'BIPA 1·2 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·어근은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 품사는 대표 용법 하나만 표시했습니다. e 가 들어간 단어에는 발음 표시를 붙였습니다(é = '에', ê = '으/어'). 평소 글에서는 그냥 e 로 씁니다. 영어 위키낱말사전(Wiktionary, CC BY-SA 4.0)의 발음 자료와 대조했으며, 자료가 없는 일부(kembalian, mencari, menonton, pilek, sebelas)는 AI 판단입니다. 지역·화자에 따라 다를 수 있습니다.",
  "sections": [
   {
    "id": "a-greet",
@@ -36,7 +36,8 @@
       "안녕하세요, 선생님(아침 인사)."
      ],
      "u": "Selamat pagi",
-     "mx": "출근하면서 동료에게 \"[[selamat pagi]]!\" 하고 웃었어요."
+     "mx": "출근하면서 동료에게 \"[[selamat pagi]]!\" 하고 웃었어요.",
+     "ipa": "sêlamat pagi"
     },
     {
      "w": "selamat siang",
@@ -47,7 +48,8 @@
       "안녕하세요, 선생님(낮 인사)."
      ],
      "u": "Selamat siang",
-     "mx": "점심때 가게에 들어가니 점원이 \"[[selamat siang]]\"이라고 했어요."
+     "mx": "점심때 가게에 들어가니 점원이 \"[[selamat siang]]\"이라고 했어요.",
+     "ipa": "sêlamat siang"
     },
     {
      "w": "selamat sore",
@@ -58,7 +60,8 @@
       "여러분, 안녕하세요(오후 인사)."
      ],
      "u": "Selamat sore",
-     "mx": "해가 기울 무렵 이웃에게 \"[[selamat sore]]\"라고 인사했어요."
+     "mx": "해가 기울 무렵 이웃에게 \"[[selamat sore]]\"라고 인사했어요.",
+     "ipa": "sêlamat soré"
     },
     {
      "w": "selamat malam",
@@ -69,7 +72,8 @@
       "좋은 밤 보내세요, 내일 봐요."
      ],
      "u": "Selamat malam",
-     "mx": "퇴근이 늦어진 경비 아저씨께 \"[[selamat malam]]\" 하고 지나갔어요."
+     "mx": "퇴근이 늦어진 경비 아저씨께 \"[[selamat malam]]\" 하고 지나갔어요.",
+     "ipa": "sêlamat malam"
     },
     {
      "w": "selamat tinggal",
@@ -80,7 +84,8 @@
       "친구들아, 잘 있어."
      ],
      "u": "Selamat tinggal",
-     "mx": "공항에서 손을 흔들며 \"[[selamat tinggal]]\"이라고 했어요."
+     "mx": "공항에서 손을 흔들며 \"[[selamat tinggal]]\"이라고 했어요.",
+     "ipa": "sêlamat tinggal"
     },
     {
      "w": "sampai jumpa",
@@ -102,7 +107,8 @@
       "도와주셔서 감사합니다."
      ],
      "u": "Terima kasih",
-     "mx": "길을 알려 준 분께 \"[[terima kasih]]\"라고 했어요."
+     "mx": "길을 알려 준 분께 \"[[terima kasih]]\"라고 했어요.",
+     "ipa": "têrima kasih"
     },
     {
      "w": "sama-sama",
@@ -135,7 +141,8 @@
       "실례합니다, 지나가도 될까요?"
      ],
      "u": "Permisi",
-     "mx": "사람들 사이를 지나가며 \"[[permisi]]\"라고 했어요."
+     "mx": "사람들 사이를 지나가며 \"[[permisi]]\"라고 했어요.",
+     "ipa": "pêrmisi"
     },
     {
      "w": "tolong",
@@ -230,7 +237,8 @@
       "Saya kenal dia.",
       "저는 그 사람을 알아요."
      ],
-     "mx": "저 사람, 혹시 [[kenal]]하는 사이예요?"
+     "mx": "저 사람, 혹시 [[kenal]]하는 사이예요?",
+     "ipa": "kênal"
     },
     {
      "w": "senang",
@@ -240,7 +248,8 @@
       "Saya senang bertemu Anda.",
       "만나서 기뻐요."
      ],
-     "mx": "합격 소식을 듣고 하루 종일 [[senang]]했어요."
+     "mx": "합격 소식을 듣고 하루 종일 [[senang]]했어요.",
+     "ipa": "sênang"
     },
     {
      "w": "boleh",
@@ -251,7 +260,8 @@
       "질문해도 될까요?"
      ],
      "u": "Boleh",
-     "mx": "사진을 찍기 전에 \"[[boleh]]?\" 하고 물었어요."
+     "mx": "사진을 찍기 전에 \"[[boleh]]?\" 하고 물었어요.",
+     "ipa": "boléh"
     },
     {
      "w": "selamat ulang tahun",
@@ -262,7 +272,8 @@
       "사리야, 생일 축하해!"
      ],
      "u": "Selamat ulang tahun",
-     "mx": "케이크 촛불을 켜고 \"[[selamat ulang tahun]]!\"을 불렀어요."
+     "mx": "케이크 촛불을 켜고 \"[[selamat ulang tahun]]!\"을 불렀어요.",
+     "ipa": "sêlamat ulang tahun"
     },
     {
      "w": "hati-hati",
@@ -284,7 +295,8 @@
       "인도네시아에 오신 것을 환영합니다."
      ],
      "u": "Selamat datang",
-     "mx": "호텔 입구에 \"[[selamat datang]]\"이라고 적혀 있었어요."
+     "mx": "호텔 입구에 \"[[selamat datang]]\"이라고 적혀 있었어요.",
+     "ipa": "sêlamat datang"
     }
    ],
    "grp": "입문 · BIPA 1 수준"
@@ -377,7 +389,8 @@
       "그들은 공부하는 중이에요."
      ],
      "u": "Mereka",
-     "mx": "옆 팀 사람들이요? [[mereka]]는 먼저 퇴근했어요."
+     "mx": "옆 팀 사람들이요? [[mereka]]는 먼저 퇴근했어요.",
+     "ipa": "mêréka"
     },
     {
      "w": "kalian",
@@ -399,7 +412,8 @@
       "그분은 의사이십니다."
      ],
      "u": "Beliau",
-     "mx": "교수님 이야기를 할 때는 [[beliau]]라고 높여요."
+     "mx": "교수님 이야기를 할 때는 [[beliau]]라고 높여요.",
+     "ipa": "bêliau"
     },
     {
      "w": "ini",
@@ -505,7 +519,8 @@
       "그 사람은 왜 울어요?"
      ],
      "u": "Mengapa",
-     "mx": "기자가 \"[[mengapa]] 그런 결정을 하셨습니까?\" 하고 물었어요."
+     "mx": "기자가 \"[[mengapa]] 그런 결정을 하셨습니까?\" 하고 물었어요.",
+     "ipa": "mêngapa"
     },
     {
      "w": "kenapa",
@@ -516,7 +531,8 @@
       "너 왜 가만히 있어?"
      ],
      "u": "Kenapa",
-     "mx": "친구 표정이 안 좋아서 \"[[kenapa]]?\" 하고 물었어요."
+     "mx": "친구 표정이 안 좋아서 \"[[kenapa]]?\" 하고 물었어요.",
+     "ipa": "kênapa"
     },
     {
      "w": "bagaimana",
@@ -538,7 +554,8 @@
       "이거 얼마예요?"
      ],
      "u": "Berapa",
-     "mx": "가격표가 없어서 \"[[berapa]]예요?\" 했어요."
+     "mx": "가격표가 없어서 \"[[berapa]]예요?\" 했어요.",
+     "ipa": "bêrapa"
     },
     {
      "w": "semua",
@@ -549,7 +566,8 @@
       "모든 사람이 왔어요."
      ],
      "u": "Semua",
-     "mx": "접시에 있던 걸 [[semua]] 먹어 버렸어요."
+     "mx": "접시에 있던 걸 [[semua]] 먹어 버렸어요.",
+     "ipa": "sêmua"
     },
     {
      "w": "sendiri",
@@ -559,7 +577,8 @@
       "Saya tinggal sendiri.",
       "저는 혼자 살아요."
      ],
-     "mx": "이번 여행은 [[sendiri]] 다녀왔어요."
+     "mx": "이번 여행은 [[sendiri]] 다녀왔어요.",
+     "ipa": "sêndiri"
     }
    ]
   },
@@ -615,7 +634,8 @@
       "Meja ini punya empat kaki.",
       "이 탁자는 다리가 네 개예요."
      ],
-     "mx": "네잎클로버는 잎이 [[empat]] 장이에요."
+     "mx": "네잎클로버는 잎이 [[empat]] 장이에요.",
+     "ipa": "êmpat"
     },
     {
      "w": "lima",
@@ -635,7 +655,8 @@
       "Saya bangun jam enam.",
       "저는 여섯 시에 일어나요."
      ],
-     "mx": "주사위의 가장 큰 눈은 [[enam]]이에요."
+     "mx": "주사위의 가장 큰 눈은 [[enam]]이에요.",
+     "ipa": "ênam"
     },
     {
      "w": "tujuh",
@@ -655,7 +676,8 @@
       "Kantor buka jam delapan.",
       "사무실은 여덟 시에 열어요."
      ],
-     "mx": "문어 다리는 [[delapan]] 개예요."
+     "mx": "문어 다리는 [[delapan]] 개예요.",
+     "ipa": "dêlapan"
     },
     {
      "w": "sembilan",
@@ -665,7 +687,8 @@
       "Anak itu berumur sembilan tahun.",
       "그 아이는 아홉 살이에요."
      ],
-     "mx": "야구는 한 팀에 [[sembilan]] 명이 뛰어요."
+     "mx": "야구는 한 팀에 [[sembilan]] 명이 뛰어요.",
+     "ipa": "sêmbilan"
     },
     {
      "w": "sepuluh",
@@ -675,7 +698,8 @@
       "Tunggu sepuluh menit.",
       "10분만 기다려 주세요."
      ],
-     "mx": "양손의 손가락을 모두 세면 [[sepuluh]]예요."
+     "mx": "양손의 손가락을 모두 세면 [[sepuluh]]예요.",
+     "ipa": "sêpuluh"
     },
     {
      "w": "sebelas",
@@ -685,7 +709,8 @@
       "Sekarang jam sebelas.",
       "지금은 11시예요."
      ],
-     "mx": "축구는 한 팀에 [[sebelas]] 명이에요."
+     "mx": "축구는 한 팀에 [[sebelas]] 명이에요.",
+     "ipa": "sêbêlas"
     },
     {
      "w": "belas",
@@ -695,7 +720,8 @@
       "Umurnya dua belas tahun.",
       "그 아이는 열두 살이에요."
      ],
-     "mx": "12를 말할 때는 2를 뜻하는 말 뒤에 [[belas]]를 붙여요."
+     "mx": "12를 말할 때는 2를 뜻하는 말 뒤에 [[belas]]를 붙여요.",
+     "ipa": "bêlas"
     },
     {
      "w": "puluh",
@@ -715,7 +741,8 @@
       "Buku ini punya seratus halaman.",
       "이 책은 100쪽이에요."
      ],
-     "mx": "시험에서 [[seratus]]점을 받았어요."
+     "mx": "시험에서 [[seratus]]점을 받았어요.",
+     "ipa": "sêratus"
     },
     {
      "w": "ribu",
@@ -745,7 +772,8 @@
       "Saya minum setengah gelas.",
       "저는 반 컵을 마셨어요."
      ],
-     "mx": "피자를 [[setengah]]만 먹고 남겼어요."
+     "mx": "피자를 [[setengah]]만 먹고 남겼어요.",
+     "ipa": "sêtêngah"
     },
     {
      "w": "pertama",
@@ -755,7 +783,8 @@
       "Ini pertama kali saya ke Bali.",
       "발리에 가는 건 이번이 처음이에요."
      ],
-     "mx": "마라톤에서 [[pertama]]로 들어왔어요."
+     "mx": "마라톤에서 [[pertama]]로 들어왔어요.",
+     "ipa": "pêrtama"
     },
     {
      "w": "kedua",
@@ -765,7 +794,8 @@
       "Dia anak kedua.",
       "그는 둘째 아이예요."
      ],
-     "mx": "[[kedua]] 시도에서야 성공했어요."
+     "mx": "[[kedua]] 시도에서야 성공했어요.",
+     "ipa": "kêdua"
     },
     {
      "w": "banyak",
@@ -785,7 +815,8 @@
       "Saya bisa sedikit bahasa Indonesia.",
       "저는 인도네시아어를 조금 할 수 있어요."
      ],
-     "mx": "설탕은 [[sedikit]]만 넣어 주세요."
+     "mx": "설탕은 [[sedikit]]만 넣어 주세요.",
+     "ipa": "sêdikit"
     },
     {
      "w": "beberapa",
@@ -795,7 +826,8 @@
       "Ada beberapa masalah.",
       "몇 가지 문제가 있어요."
      ],
-     "mx": "상자에서 사과 [[beberapa]] 개를 꺼냈어요."
+     "mx": "상자에서 사과 [[beberapa]] 개를 꺼냈어요.",
+     "ipa": "bêbêrapa"
     },
     {
      "w": "kurang",
@@ -815,7 +847,8 @@
       "Ini lebih murah.",
       "이게 더 싸요."
      ],
-     "mx": "어제보다 오늘이 [[lebih]] 추워요."
+     "mx": "어제보다 오늘이 [[lebih]] 추워요.",
+     "ipa": "lêbih"
     }
    ]
   },
@@ -851,7 +884,8 @@
       "Kereta datang lima menit lagi.",
       "기차는 5분 뒤에 와요."
      ],
-     "mx": "라면은 3[[menit]]만 끓이면 돼요."
+     "mx": "라면은 3[[menit]]만 끓이면 돼요.",
+     "ipa": "mênit"
     },
     {
      "w": "hari",
@@ -905,7 +939,8 @@
       "지금 저는 바빠요."
      ],
      "u": "Sekarang",
-     "mx": "나중 말고 [[sekarang]] 해 주세요."
+     "mx": "나중 말고 [[sekarang]] 해 주세요.",
+     "ipa": "sêkarang"
     },
     {
      "w": "besok",
@@ -916,7 +951,8 @@
       "내일은 월요일이에요."
      ],
      "u": "Besok",
-     "mx": "오늘은 늦었으니 [[besok]] 다시 올게요."
+     "mx": "오늘은 늦었으니 [[besok]] 다시 올게요.",
+     "ipa": "bésok"
     },
     {
      "w": "kemarin",
@@ -927,7 +963,8 @@
       "어제 저는 아팠어요."
      ],
      "u": "Kemarin",
-     "mx": "[[kemarin]] 본 영화가 아직도 생각나요."
+     "mx": "[[kemarin]] 본 영화가 아직도 생각나요.",
+     "ipa": "kêmarin"
     },
     {
      "w": "lusa",
@@ -990,7 +1027,8 @@
       "Dia berolahraga setiap sore.",
       "그는 매일 오후에 운동해요."
      ],
-     "mx": "[[sore]] 무렵이면 노을이 예뻐요."
+     "mx": "[[sore]] 무렵이면 노을이 예뻐요.",
+     "ipa": "soré"
     },
     {
      "w": "malam",
@@ -1011,7 +1049,8 @@
       "Rapatnya hari Senin.",
       "회의는 월요일이에요."
      ],
-     "mx": "주말이 끝나고 [[Senin]]이 오면 피곤해요."
+     "mx": "주말이 끝나고 [[Senin]]이 오면 피곤해요.",
+     "ipa": "Sênin"
     },
     {
      "w": "Selasa",
@@ -1021,7 +1060,8 @@
       "Saya ada kelas hari Selasa.",
       "화요일에 수업이 있어요."
      ],
-     "mx": "월요일 다음 날, [[Selasa]]에 만나요."
+     "mx": "월요일 다음 날, [[Selasa]]에 만나요.",
+     "ipa": "Sêlasa"
     },
     {
      "w": "Rabu",
@@ -1110,7 +1150,8 @@
       "우리 가족은 부산에 살아요."
      ],
      "u": "Keluarga",
-     "mx": "명절에는 온 [[keluarga]]가 모여요."
+     "mx": "명절에는 온 [[keluarga]]가 모여요.",
+     "ipa": "kêluarga"
     },
     {
      "w": "ayah",
@@ -1187,7 +1228,8 @@
       "할아버지는 신문 읽기를 좋아하세요."
      ],
      "u": "Kakek",
-     "mx": "[[kakek]]는 지팡이를 짚고 산책하세요."
+     "mx": "[[kakek]]는 지팡이를 짚고 산책하세요.",
+     "ipa": "kakék"
     },
     {
      "w": "nenek",
@@ -1198,7 +1240,8 @@
       "할머니는 시골에 사세요."
      ],
      "u": "Nenek",
-     "mx": "[[nenek]]의 옛날이야기가 정말 재미있어요."
+     "mx": "[[nenek]]의 옛날이야기가 정말 재미있어요.",
+     "ipa": "nénék"
     },
     {
      "w": "suami",
@@ -1253,7 +1296,8 @@
       "사촌은 저와 동갑이에요."
      ],
      "u": "Sepupu",
-     "mx": "방학 때 [[sepupu]]랑 한방에서 잤어요."
+     "mx": "방학 때 [[sepupu]]랑 한방에서 잤어요.",
+     "ipa": "sêpupu"
     },
     {
      "w": "laki-laki",
@@ -1274,7 +1318,8 @@
       "저 여자는 제 친구예요."
      ],
      "u": "Perempuan",
-     "mx": "저희 반은 [[perempuan]] 학생이 더 많아요."
+     "mx": "저희 반은 [[perempuan]] 학생이 더 많아요.",
+     "ipa": "pêrêmpuan"
     },
     {
      "w": "bayi",
@@ -1295,7 +1340,8 @@
       "Dia teman baik saya.",
       "그는 제 좋은 친구예요."
      ],
-     "mx": "주말에 [[teman]]이랑 영화를 봤어요."
+     "mx": "주말에 [[teman]]이랑 영화를 봤어요.",
+     "ipa": "têman"
     },
     {
      "w": "pacar",
@@ -1327,7 +1373,8 @@
       "우리 이웃은 친절해요."
      ],
      "u": "Tetangga",
-     "mx": "[[tetangga]]가 떡을 나눠 줬어요."
+     "mx": "[[tetangga]]가 떡을 나눠 줬어요.",
+     "ipa": "têtangga"
     },
     {
      "w": "menikah",
@@ -1338,7 +1385,8 @@
       "그들은 5월에 결혼할 거예요."
      ],
      "et": "어근: nikah",
-     "mx": "두 사람은 내년 봄에 [[menikah]]할 거래요."
+     "mx": "두 사람은 내년 봄에 [[menikah]]할 거래요.",
+     "ipa": "mênikah"
     },
     {
      "w": "umur",
@@ -1436,7 +1484,8 @@
       "Kami pergi ke pasar.",
       "우리는 시장에 가요."
      ],
-     "mx": "주말에 어디로 [[pergi]]할까?"
+     "mx": "주말에 어디로 [[pergi]]할까?",
+     "ipa": "pêrgi"
     },
     {
      "w": "datang",
@@ -1477,7 +1526,8 @@
       "버스에 많은 사람이 서 있어요."
      ],
      "et": "어근: diri",
-     "mx": "애국가가 나오자 모두 [[berdiri]]했어요."
+     "mx": "애국가가 나오자 모두 [[berdiri]]했어요.",
+     "ipa": "bêrdiri"
     },
     {
      "w": "berjalan",
@@ -1488,7 +1538,8 @@
       "우리는 공원을 걸어요."
      ],
      "et": "어근: jalan",
-     "mx": "버스를 놓쳐서 집까지 [[berjalan]]했어요."
+     "mx": "버스를 놓쳐서 집까지 [[berjalan]]했어요.",
+     "ipa": "bêrjalan"
     },
     {
      "w": "berlari",
@@ -1499,7 +1550,8 @@
       "그 개는 빨리 달려요."
      ],
      "et": "어근: lari",
-     "mx": "지각할까 봐 역까지 [[berlari]]했어요."
+     "mx": "지각할까 봐 역까지 [[berlari]]했어요.",
+     "ipa": "bêrlari"
     },
     {
      "w": "melihat",
@@ -1510,7 +1562,8 @@
       "저는 별을 봐요."
      ],
      "et": "어근: lihat",
-     "mx": "창밖으로 첫눈을 [[melihat]]했어요."
+     "mx": "창밖으로 첫눈을 [[melihat]]했어요.",
+     "ipa": "mêlihat"
     },
     {
      "w": "mendengar",
@@ -1521,7 +1574,8 @@
       "이상한 소리를 들었어요."
      ],
      "et": "어근: dengar",
-     "mx": "이어폰 때문에 부르는 소리를 [[mendengar]]하지 못했어요."
+     "mx": "이어폰 때문에 부르는 소리를 [[mendengar]]하지 못했어요.",
+     "ipa": "mêndêngar"
     },
     {
      "w": "berbicara",
@@ -1532,7 +1586,8 @@
       "그는 천천히 말해요."
      ],
      "et": "어근: bicara",
-     "mx": "친구와 한 시간이나 [[berbicara]]했어요."
+     "mx": "친구와 한 시간이나 [[berbicara]]했어요.",
+     "ipa": "bêrbicara"
     },
     {
      "w": "membaca",
@@ -1543,7 +1598,8 @@
       "아버지가 신문을 읽으세요."
      ],
      "et": "어근: baca",
-     "mx": "자기 전에 소설을 [[membaca]]해요."
+     "mx": "자기 전에 소설을 [[membaca]]해요.",
+     "ipa": "mêmbaca"
     },
     {
      "w": "menulis",
@@ -1554,7 +1610,8 @@
       "그는 편지를 써요."
      ],
      "et": "어근: tulis",
-     "mx": "매일 밤 일기를 [[menulis]]해요."
+     "mx": "매일 밤 일기를 [[menulis]]해요.",
+     "ipa": "mênulis"
     },
     {
      "w": "belajar",
@@ -1565,7 +1622,8 @@
       "저는 매일 공부해요."
      ],
      "et": "어근: ajar",
-     "mx": "시험 때문에 밤새 [[belajar]]했어요."
+     "mx": "시험 때문에 밤새 [[belajar]]했어요.",
+     "ipa": "bêlajar"
     },
     {
      "w": "bekerja",
@@ -1576,7 +1634,8 @@
       "누나는 병원에서 일해요."
      ],
      "et": "어근: kerja",
-     "mx": "오빠는 은행에서 [[bekerja]]해요."
+     "mx": "오빠는 은행에서 [[bekerja]]해요.",
+     "ipa": "bêkêrja"
     },
     {
      "w": "tinggal",
@@ -1597,7 +1656,8 @@
       "어머니가 채소를 사세요."
      ],
      "et": "어근: beli",
-     "mx": "세일할 때 운동화를 [[membeli]]했어요."
+     "mx": "세일할 때 운동화를 [[membeli]]했어요.",
+     "ipa": "mêmbêli"
     },
     {
      "w": "menjual",
@@ -1608,7 +1668,8 @@
       "그 가게는 신발을 팔아요."
      ],
      "et": "어근: jual",
-     "mx": "안 쓰는 책을 중고로 [[menjual]]했어요."
+     "mx": "안 쓰는 책을 중고로 [[menjual]]했어요.",
+     "ipa": "mênjual"
     },
     {
      "w": "memberi",
@@ -1619,7 +1680,8 @@
       "그가 저에게 선물을 줬어요."
      ],
      "et": "어근: beri",
-     "mx": "길고양이에게 밥을 [[memberi]]했어요."
+     "mx": "길고양이에게 밥을 [[memberi]]했어요.",
+     "ipa": "mêmbêri"
     },
     {
      "w": "mau",
@@ -1679,7 +1741,8 @@
       "Ibu membeli beras.",
       "어머니가 쌀을 사세요."
      ],
-     "mx": "마트에서 [[beras]] 한 포대를 샀어요."
+     "mx": "마트에서 [[beras]] 한 포대를 샀어요.",
+     "ipa": "bêras"
     },
     {
      "w": "mi",
@@ -1760,7 +1823,8 @@
       "Saya mau telur rebus.",
       "삶은 달걀을 주세요."
      ],
-     "mx": "라면에 [[telur]] 하나를 풀었어요."
+     "mx": "라면에 [[telur]] 하나를 풀었어요.",
+     "ipa": "têlur"
     },
     {
      "w": "sayur",
@@ -1802,7 +1866,8 @@
       "Saya minum air jeruk.",
       "저는 오렌지 주스를 마셔요."
      ],
-     "mx": "겨울에는 따뜻한 방에서 [[jeruk]]을 까먹어요."
+     "mx": "겨울에는 따뜻한 방에서 [[jeruk]]을 까먹어요.",
+     "ipa": "jêruk"
     },
     {
      "w": "mangga",
@@ -1834,7 +1899,8 @@
       "이 차는 아직 뜨거워요."
      ],
      "u": "Teh",
-     "mx": "녹차나 홍차 같은 [[teh]]를 즐겨 마셔요."
+     "mx": "녹차나 홍차 같은 [[teh]]를 즐겨 마셔요.",
+     "ipa": "téh"
     },
     {
      "w": "kopi",
@@ -1911,7 +1977,8 @@
       "Masakan Ibu enak sekali.",
       "어머니 요리는 정말 맛있어요."
      ],
-     "mx": "이 집 김치찌개 진짜 [[enak]]해요."
+     "mx": "이 집 김치찌개 진짜 [[enak]]해요.",
+     "ipa": "énak"
     },
     {
      "w": "manis",
@@ -1931,7 +1998,8 @@
       "Jangan terlalu pedas, ya.",
       "너무 맵지 않게 해 주세요."
      ],
-     "mx": "불닭볶음면은 [[pedas]]해서 눈물이 나요."
+     "mx": "불닭볶음면은 [[pedas]]해서 눈물이 나요.",
+     "ipa": "pêdas"
     },
     {
      "w": "asin",
@@ -2011,7 +2079,8 @@
       "Terima kasih, saya sudah kenyang.",
       "감사합니다, 배불러요."
      ],
-     "mx": "뷔페에서 세 접시를 먹었더니 [[kenyang]]해요."
+     "mx": "뷔페에서 세 접시를 먹었더니 [[kenyang]]해요.",
+     "ipa": "kênyang"
     },
     {
      "w": "rasa",
@@ -2043,7 +2112,8 @@
       "그 식당은 늘 붐벼요."
      ],
      "u": "Restoran",
-     "mx": "기념일이라 분위기 좋은 [[restoran]]을 예약했어요."
+     "mx": "기념일이라 분위기 좋은 [[restoran]]을 예약했어요.",
+     "ipa": "réstoran"
     },
     {
      "w": "menu",
@@ -2053,7 +2123,8 @@
       "Boleh saya lihat menu?",
       "메뉴를 볼 수 있을까요?"
      ],
-     "mx": "자리에 앉자 직원이 [[menu]]를 건넸어요."
+     "mx": "자리에 앉자 직원이 [[menu]]를 건넸어요.",
+     "ipa": "ménu"
     },
     {
      "w": "pesan",
@@ -2063,7 +2134,8 @@
       "Saya mau pesan satu porsi sate.",
       "사테 1인분 주문할게요."
      ],
-     "mx": "배달 앱으로 치킨을 [[pesan]]했어요."
+     "mx": "배달 앱으로 치킨을 [[pesan]]했어요.",
+     "ipa": "pêsan"
     },
     {
      "w": "porsi",
@@ -2095,7 +2167,8 @@
       "그 잔은 깨졌어요."
      ],
      "u": "Gelas",
-     "mx": "[[gelas]]에 주스를 가득 따랐어요."
+     "mx": "[[gelas]]에 주스를 가득 따랐어요.",
+     "ipa": "gêlas"
     },
     {
      "w": "sendok",
@@ -2105,7 +2178,8 @@
       "Saya perlu sendok.",
       "숟가락이 필요해요."
      ],
-     "mx": "국은 [[sendok]]으로 떠먹어요."
+     "mx": "국은 [[sendok]]으로 떠먹어요.",
+     "ipa": "séndok"
     },
     {
      "w": "garpu",
@@ -2147,7 +2221,8 @@
       "Dia suka pisang goreng.",
       "그는 바나나튀김을 좋아해요."
      ],
-     "mx": "감자를 기름에 [[goreng]]했어요."
+     "mx": "감자를 기름에 [[goreng]]했어요.",
+     "ipa": "goréng"
     },
     {
      "w": "bayar",
@@ -2226,7 +2301,8 @@
       "그 창문은 열려 있어요."
      ],
      "u": "Jendela",
-     "mx": "환기하려고 [[jendela]]를 활짝 열었어요."
+     "mx": "환기하려고 [[jendela]]를 활짝 열었어요.",
+     "ipa": "jêndéla"
     },
     {
      "w": "meja",
@@ -2236,7 +2312,8 @@
       "Kunci ada di atas meja.",
       "열쇠는 탁자 위에 있어요."
      ],
-     "mx": "[[meja]] 위를 깨끗이 정리했어요."
+     "mx": "[[meja]] 위를 깨끗이 정리했어요.",
+     "ipa": "méja"
     },
     {
      "w": "kursi",
@@ -2258,7 +2335,8 @@
       "그 침대는 커요."
      ],
      "u": "Tempat tidur",
-     "mx": "피곤해서 [[tempat tidur]]에 쓰러졌어요."
+     "mx": "피곤해서 [[tempat tidur]]에 쓰러졌어요.",
+     "ipa": "têmpat tidur"
     },
     {
      "w": "bantal",
@@ -2279,7 +2357,8 @@
       "Baju ada di lemari.",
       "옷은 옷장에 있어요."
      ],
-     "mx": "겨울옷을 [[lemari]]에 넣었어요."
+     "mx": "겨울옷을 [[lemari]]에 넣었어요.",
+     "ipa": "lêmari"
     },
     {
      "w": "lampu",
@@ -2381,7 +2460,8 @@
       "Dia melihat cermin.",
       "그는 거울을 봐요."
      ],
-     "mx": "외출 전에 [[cermin]]을 한 번 봐요."
+     "mx": "외출 전에 [[cermin]]을 한 번 봐요.",
+     "ipa": "cêrmin"
     },
     {
      "w": "kipas",
@@ -2437,7 +2517,8 @@
       "Gajah itu besar.",
       "코끼리는 커요."
      ],
-     "mx": "수박이 정말 [[besar]]하네요."
+     "mx": "수박이 정말 [[besar]]하네요.",
+     "ipa": "bêsar"
     },
     {
      "w": "kecil",
@@ -2447,7 +2528,8 @@
       "Sepatu ini terlalu kecil.",
       "이 신발은 너무 작아요."
      ],
-     "mx": "개미는 아주 [[kecil]]해요."
+     "mx": "개미는 아주 [[kecil]]해요.",
+     "ipa": "kêcil"
     },
     {
      "w": "tinggi",
@@ -2467,7 +2549,8 @@
       "Harganya cukup rendah.",
       "가격이 꽤 낮아요."
      ],
-     "mx": "천장이 [[rendah]]해서 머리를 부딪쳤어요."
+     "mx": "천장이 [[rendah]]해서 머리를 부딪쳤어요.",
+     "ipa": "rêndah"
     },
     {
      "w": "pendek",
@@ -2477,7 +2560,8 @@
       "Rambutnya pendek.",
       "그의 머리는 짧아요."
      ],
-     "mx": "겨울에는 해가 [[pendek]]해요."
+     "mx": "겨울에는 해가 [[pendek]]해요.",
+     "ipa": "péndék"
     },
     {
      "w": "panjang",
@@ -2577,7 +2661,8 @@
       "Kota ini bersih.",
       "이 도시는 깨끗해요."
      ],
-     "mx": "청소를 마치니 방이 [[bersih]]해요."
+     "mx": "청소를 마치니 방이 [[bersih]]해요.",
+     "ipa": "bêrsih"
     },
     {
      "w": "kotor",
@@ -2617,7 +2702,8 @@
       "Kereta ini cepat.",
       "이 기차는 빨라요."
      ],
-     "mx": "치타는 정말 [[cepat]]해요."
+     "mx": "치타는 정말 [[cepat]]해요.",
+     "ipa": "cêpat"
     },
     {
      "w": "lambat",
@@ -2637,7 +2723,8 @@
       "Koper saya berat.",
       "제 여행 가방은 무거워요."
      ],
-     "mx": "책가방이 돌덩이처럼 [[berat]]해요."
+     "mx": "책가방이 돌덩이처럼 [[berat]]해요.",
+     "ipa": "bêrat"
     },
     {
      "w": "ringan",
@@ -2657,7 +2744,8 @@
       "Bus itu penuh.",
       "그 버스는 꽉 찼어요."
      ],
-     "mx": "출근길 지하철은 늘 [[penuh]]해요."
+     "mx": "출근길 지하철은 늘 [[penuh]]해요.",
+     "ipa": "pênuh"
     },
     {
      "w": "kosong",
@@ -2677,7 +2765,8 @@
       "Jawaban kamu benar.",
       "네 대답이 맞아."
      ],
-     "mx": "네 말이 [[benar]]해."
+     "mx": "네 말이 [[benar]]해.",
+     "ipa": "bênar"
     }
    ]
   },
@@ -2694,7 +2783,8 @@
       "그 학교는 우리 집에서 가까워요."
      ],
      "u": "Sekolah",
-     "mx": "[[sekolah]] 종이 울리자 아이들이 뛰어나왔어요."
+     "mx": "[[sekolah]] 종이 울리자 아이들이 뛰어나왔어요.",
+     "ipa": "sêkolah"
     },
     {
      "w": "universitas",
@@ -2704,7 +2794,8 @@
       "Dia kuliah di universitas negeri.",
       "그는 국립대학에 다녀요."
      ],
-     "mx": "수능이 끝나고 [[universitas]]에 원서를 냈어요."
+     "mx": "수능이 끝나고 [[universitas]]에 원서를 냈어요.",
+     "ipa": "univêrsitas"
     },
     {
      "w": "kelas",
@@ -2715,7 +2806,8 @@
       "수업은 9시에 시작해요."
      ],
      "u": "Kelas",
-     "mx": "[[kelas]]가 끝나면 매점에 가자."
+     "mx": "[[kelas]]가 끝나면 매점에 가자.",
+     "ipa": "kêlas"
     },
     {
      "w": "guru",
@@ -2737,7 +2829,8 @@
       "그 교수는 경제학을 가르쳐요."
      ],
      "u": "Dosen",
-     "mx": "[[dosen]]의 강의가 길어졌어요."
+     "mx": "[[dosen]]의 강의가 길어졌어요.",
+     "ipa": "dosén"
     },
     {
      "w": "murid",
@@ -2770,7 +2863,8 @@
      ],
      "u": "Pelajaran",
      "et": "어근: ajar",
-     "mx": "제일 좋아하는 [[pelajaran]]은 역사예요."
+     "mx": "제일 좋아하는 [[pelajaran]]은 역사예요.",
+     "ipa": "pêlajaran"
     },
     {
      "w": "bahasa",
@@ -2841,7 +2935,8 @@
       "Boleh pinjam pena?",
       "펜 좀 빌려도 될까요?"
      ],
-     "mx": "서명하게 [[pena]] 좀 빌려 주세요."
+     "mx": "서명하게 [[pena]] 좀 빌려 주세요.",
+     "ipa": "péna"
     },
     {
      "w": "pensil",
@@ -2851,7 +2946,8 @@
       "Tulis dengan pensil.",
       "연필로 쓰세요."
      ],
-     "mx": "[[pensil]]로 써야 지울 수 있어요."
+     "mx": "[[pensil]]로 써야 지울 수 있어요.",
+     "ipa": "pénsil"
     },
     {
      "w": "kertas",
@@ -2861,7 +2957,8 @@
       "Saya perlu selembar kertas.",
       "종이 한 장이 필요해요."
      ],
-     "mx": "[[kertas]]로 비행기를 접었어요."
+     "mx": "[[kertas]]로 비행기를 접었어요.",
+     "ipa": "kêrtas"
     },
     {
      "w": "ujian",
@@ -2905,7 +3002,8 @@
       "질문 있어요?"
      ],
      "et": "어근: tanya",
-     "mx": "발표가 끝나고 [[pertanyaan]]이 쏟아졌어요."
+     "mx": "발표가 끝나고 [[pertanyaan]]이 쏟아졌어요.",
+     "ipa": "pêrtanyaan"
     },
     {
      "w": "jawaban",
@@ -2927,7 +3025,8 @@
       "그는 도서관에서 공부해요."
      ],
      "et": "어근: pustaka",
-     "mx": "조용한 [[perpustakaan]]에서 공부했어요."
+     "mx": "조용한 [[perpustakaan]]에서 공부했어요.",
+     "ipa": "pêrpustakaan"
     },
     {
      "w": "libur",
@@ -2965,7 +3064,8 @@
       "이해하셨어요?"
      ],
      "et": "어근: erti",
-     "mx": "설명을 두 번 듣고서야 [[mengerti]]했어요."
+     "mx": "설명을 두 번 듣고서야 [[mengerti]]했어요.",
+     "ipa": "mêngêrti"
     },
     {
      "w": "tahu",
@@ -3006,7 +3106,8 @@
       "그 학생이 선생님께 질문해요."
      ],
      "et": "어근: tanya",
-     "mx": "길을 몰라서 지나가는 분께 [[bertanya]]했어요."
+     "mx": "길을 몰라서 지나가는 분께 [[bertanya]]했어요.",
+     "ipa": "bêrtanya"
     },
     {
      "w": "menjawab",
@@ -3017,7 +3118,8 @@
       "그는 빨리 대답해요."
      ],
      "et": "어근: jawab",
-     "mx": "전화를 걸었지만 아무도 [[menjawab]]하지 않았어요."
+     "mx": "전화를 걸었지만 아무도 [[menjawab]]하지 않았어요.",
+     "ipa": "mênjawab"
     },
     {
      "w": "mencari",
@@ -3028,7 +3130,8 @@
       "저는 열쇠를 찾는 중이에요."
      ],
      "et": "어근: cari",
-     "mx": "사라진 안경을 온 집안에서 [[mencari]]했어요."
+     "mx": "사라진 안경을 온 집안에서 [[mencari]]했어요.",
+     "ipa": "mêncari"
     },
     {
      "w": "menunggu",
@@ -3039,7 +3142,8 @@
       "우리는 버스를 기다려요."
      ],
      "et": "어근: tunggu",
-     "mx": "역 앞에서 친구를 삼십 분이나 [[menunggu]]했어요."
+     "mx": "역 앞에서 친구를 삼십 분이나 [[menunggu]]했어요.",
+     "ipa": "mênunggu"
     },
     {
      "w": "membawa",
@@ -3050,7 +3154,8 @@
       "우산 가져가는 것 잊지 마."
      ],
      "et": "어근: bawa",
-     "mx": "소풍에 도시락을 [[membawa]]했어요."
+     "mx": "소풍에 도시락을 [[membawa]]했어요.",
+     "ipa": "mêmbawa"
     },
     {
      "w": "mengambil",
@@ -3061,7 +3166,8 @@
       "그가 잔을 집어요."
      ],
      "et": "어근: ambil",
-     "mx": "냉장고에서 물을 [[mengambil]]했어요."
+     "mx": "냉장고에서 물을 [[mengambil]]했어요.",
+     "ipa": "mêngambil"
     },
     {
      "w": "membuka",
@@ -3072,7 +3178,8 @@
       "가게는 9시에 문을 열어요."
      ],
      "et": "어근: buka",
-     "mx": "선물 상자를 조심스럽게 [[membuka]]했어요."
+     "mx": "선물 상자를 조심스럽게 [[membuka]]했어요.",
+     "ipa": "mêmbuka"
     },
     {
      "w": "menutup",
@@ -3083,7 +3190,8 @@
       "창문 닫는 것 좀 도와줘요."
      ],
      "et": "어근: tutup",
-     "mx": "바람이 들어와서 창문을 [[menutup]]했어요."
+     "mx": "바람이 들어와서 창문을 [[menutup]]했어요.",
+     "ipa": "mênutup"
     },
     {
      "w": "membantu",
@@ -3094,7 +3202,8 @@
       "저는 어머니를 돕고 싶어요."
      ],
      "et": "어근: bantu",
-     "mx": "이삿짐 나르는 걸 [[membantu]]했어요."
+     "mx": "이삿짐 나르는 걸 [[membantu]]했어요.",
+     "ipa": "mêmbantu"
     },
     {
      "w": "memakai",
@@ -3105,7 +3214,8 @@
       "그는 안경을 써요."
      ],
      "et": "어근: pakai",
-     "mx": "추워서 장갑을 [[memakai]]했어요."
+     "mx": "추워서 장갑을 [[memakai]]했어요.",
+     "ipa": "mêmakai"
     },
     {
      "w": "bermain",
@@ -3116,7 +3226,8 @@
       "아이들이 공놀이를 해요."
      ],
      "et": "어근: main",
-     "mx": "강아지와 마당에서 [[bermain]]했어요."
+     "mx": "강아지와 마당에서 [[bermain]]했어요.",
+     "ipa": "bêrmain"
     },
     {
      "w": "menonton",
@@ -3127,7 +3238,8 @@
       "우리는 영화를 봐요."
      ],
      "et": "어근: tonton",
-     "mx": "밤새 드라마를 [[menonton]]했어요."
+     "mx": "밤새 드라마를 [[menonton]]했어요.",
+     "ipa": "mênonton"
     },
     {
      "w": "bernyanyi",
@@ -3138,7 +3250,8 @@
       "그는 노래하는 걸 좋아해요."
      ],
      "et": "어근: nyanyi",
-     "mx": "샤워하면서 큰 소리로 [[bernyanyi]]했어요."
+     "mx": "샤워하면서 큰 소리로 [[bernyanyi]]했어요.",
+     "ipa": "bêrnyanyi"
     },
     {
      "w": "berenang",
@@ -3149,7 +3262,8 @@
       "저는 수영을 못 해요."
      ],
      "et": "어근: renang",
-     "mx": "여름마다 계곡에서 [[berenang]]해요."
+     "mx": "여름마다 계곡에서 [[berenang]]해요.",
+     "ipa": "bêrênang"
     },
     {
      "w": "suka",
@@ -3209,7 +3323,8 @@
       "Pekerjaan saya sudah selesai.",
       "제 일은 끝났어요."
      ],
-     "mx": "드디어 보고서가 [[selesai]]됐어요."
+     "mx": "드디어 보고서가 [[selesai]]됐어요.",
+     "ipa": "sêlêsai"
     },
     {
      "w": "coba",
@@ -3237,7 +3352,8 @@
       "이곳은 아름다워요."
      ],
      "u": "Tempat",
-     "mx": "여기는 사진 찍기 좋은 [[tempat]]이에요."
+     "mx": "여기는 사진 찍기 좋은 [[tempat]]이에요.",
+     "ipa": "têmpat"
     },
     {
      "w": "pasar",
@@ -3289,7 +3405,8 @@
       "Saya beli obat di apotek.",
       "약국에서 약을 사요."
      ],
-     "mx": "처방전을 들고 [[apotek]]에 갔어요."
+     "mx": "처방전을 들고 [[apotek]]에 갔어요.",
+     "ipa": "apoték"
     },
     {
      "w": "bank",
@@ -3341,7 +3458,8 @@
       "Saya menginap di hotel.",
       "저는 호텔에 묵어요."
      ],
-     "mx": "여행 첫날은 바다가 보이는 [[hotel]]에서 잤어요."
+     "mx": "여행 첫날은 바다가 보이는 [[hotel]]에서 잤어요.",
+     "ipa": "hotél"
     },
     {
      "w": "taman",
@@ -3383,7 +3501,8 @@
       "그 마을은 조용해요."
      ],
      "u": "Desa",
-     "mx": "할머니가 사시는 [[desa]]는 공기가 좋아요."
+     "mx": "할머니가 사시는 [[desa]]는 공기가 좋아요.",
+     "ipa": "désa"
     },
     {
      "w": "negara",
@@ -3393,7 +3512,8 @@
       "Indonesia adalah negara kepulauan.",
       "인도네시아는 섬나라예요."
      ],
-     "mx": "월드컵에는 여러 [[negara]]가 참가해요."
+     "mx": "월드컵에는 여러 [[negara]]가 참가해요.",
+     "ipa": "nêgara"
     },
     {
      "w": "kiri",
@@ -3433,7 +3553,8 @@
       "Saya menunggu di depan hotel.",
       "호텔 앞에서 기다려요."
      ],
-     "mx": "극장 [[depan]]에서 만나자."
+     "mx": "극장 [[depan]]에서 만나자.",
+     "ipa": "dêpan"
     },
     {
      "w": "belakang",
@@ -3443,7 +3564,8 @@
       "Dapur ada di belakang.",
       "부엌은 뒤쪽에 있어요."
      ],
-     "mx": "내 [[belakang]]에 누가 서 있는 것 같아."
+     "mx": "내 [[belakang]]에 누가 서 있는 것 같아.",
+     "ipa": "bêlakang"
     },
     {
      "w": "atas",
@@ -3473,7 +3595,8 @@
       "Rumah saya dekat.",
       "우리 집은 가까워요."
      ],
-     "mx": "편의점이 집에서 [[dekat]]해서 편해요."
+     "mx": "편의점이 집에서 [[dekat]]해서 편해요.",
+     "ipa": "dêkat"
     },
     {
      "w": "jauh",
@@ -3509,7 +3632,8 @@
       "Banyak orang naik sepeda motor.",
       "많은 사람이 오토바이를 타요."
      ],
-     "mx": "배달 기사가 [[sepeda motor]]를 타고 왔어요."
+     "mx": "배달 기사가 [[sepeda motor]]를 타고 왔어요.",
+     "ipa": "sêpéda motor"
     },
     {
      "w": "sepeda",
@@ -3519,7 +3643,8 @@
       "Saya punya sepeda merah.",
       "저는 빨간 자전거가 있어요."
      ],
-     "mx": "강변에서 [[sepeda]] 페달을 밟았어요."
+     "mx": "강변에서 [[sepeda]] 페달을 밟았어요.",
+     "ipa": "sêpéda"
     },
     {
      "w": "bus",
@@ -3540,7 +3665,8 @@
       "Kami naik kereta ke Bandung.",
       "우리는 기차를 타고 반둥에 가요."
      ],
-     "mx": "[[kereta]]가 터널을 지나갔어요."
+     "mx": "[[kereta]]가 터널을 지나갔어요.",
+     "ipa": "kêréta"
     },
     {
      "w": "taksi",
@@ -3561,7 +3687,8 @@
       "비행기가 곧 출발해요."
      ],
      "u": "Pesawat",
-     "mx": "[[pesawat]] 창밖으로 구름이 보였어요."
+     "mx": "[[pesawat]] 창밖으로 구름이 보였어요.",
+     "ipa": "pêsawat"
     },
     {
      "w": "kapal",
@@ -3582,7 +3709,8 @@
       "Saya sudah beli tiket.",
       "저는 표를 샀어요."
      ],
-     "mx": "콘서트 [[tiket]]이 1분 만에 매진됐어요."
+     "mx": "콘서트 [[tiket]]이 1분 만에 매진됐어요.",
+     "ipa": "tikét"
     },
     {
      "w": "paspor",
@@ -3603,7 +3731,8 @@
       "제 여행 가방이 없어졌어요."
      ],
      "u": "Koper",
-     "mx": "바퀴 달린 [[koper]]를 끌고 공항에 갔어요."
+     "mx": "바퀴 달린 [[koper]]를 끌고 공항에 갔어요.",
+     "ipa": "kopêr"
     },
     {
      "w": "tas",
@@ -3644,7 +3773,8 @@
       "Jam berapa kita berangkat?",
       "몇 시에 출발해요?"
      ],
-     "mx": "새벽 여섯 시에 여행지로 [[berangkat]]했어요."
+     "mx": "새벽 여섯 시에 여행지로 [[berangkat]]했어요.",
+     "ipa": "bêrangkat"
     },
     {
      "w": "tiba",
@@ -3665,7 +3795,8 @@
       "그 사거리에서 도세요."
      ],
      "u": "Belok",
-     "mx": "저 모퉁이에서 왼쪽으로 [[belok]]해 주세요."
+     "mx": "저 모퉁이에서 왼쪽으로 [[belok]]해 주세요.",
+     "ipa": "bélok"
     },
     {
      "w": "berhenti",
@@ -3676,7 +3807,8 @@
       "여기서 세워 주세요."
      ],
      "et": "어근: henti",
-     "mx": "빨간불이면 차가 [[berhenti]]해요."
+     "mx": "빨간불이면 차가 [[berhenti]]해요.",
+     "ipa": "bêrhênti"
     },
     {
      "w": "macet",
@@ -3686,7 +3818,8 @@
       "Jakarta sering macet.",
       "자카르타는 자주 길이 막혀요."
      ],
-     "mx": "명절이라 고속도로가 [[macet]]해요."
+     "mx": "명절이라 고속도로가 [[macet]]해요.",
+     "ipa": "macêt"
     },
     {
      "w": "liburan",
@@ -3738,7 +3871,8 @@
       "Saya lihat peta di ponsel.",
       "휴대폰으로 지도를 봐요."
      ],
-     "mx": "[[peta]]를 펴고 지금 위치를 확인했어요."
+     "mx": "[[peta]]를 펴고 지금 위치를 확인했어요.",
+     "ipa": "péta"
     },
     {
      "w": "halte",
@@ -3749,7 +3883,8 @@
       "정류장은 학교 앞에 있어요."
      ],
      "u": "Halte",
-     "mx": "[[halte]]에서 버스를 기다렸어요."
+     "mx": "[[halte]]에서 버스를 기다렸어요.",
+     "ipa": "haltê"
     }
    ]
   },
@@ -3847,7 +3982,8 @@
       "거스름돈 여기 있어요."
      ],
      "et": "어근: kembali",
-     "mx": "만 원을 내고 [[kembalian]]을 받았어요."
+     "mx": "만 원을 내고 [[kembalian]]을 받았어요.",
+     "ipa": "kêmbalian"
     },
     {
      "w": "dompet",
@@ -3858,7 +3994,8 @@
       "지갑을 두고 왔어요."
      ],
      "u": "Dompet",
-     "mx": "[[dompet]] 속에 가족사진을 넣고 다녀요."
+     "mx": "[[dompet]] 속에 가족사진을 넣고 다녀요.",
+     "ipa": "dompét"
     },
     {
      "w": "pembeli",
@@ -3870,7 +4007,8 @@
      ],
      "u": "Pembeli",
      "et": "어근: beli",
-     "mx": "가게에 [[pembeli]]가 줄을 섰어요."
+     "mx": "가게에 [[pembeli]]가 줄을 섰어요.",
+     "ipa": "pêmbêli"
     },
     {
      "w": "penjual",
@@ -3882,7 +4020,8 @@
      ],
      "u": "Penjual",
      "et": "어근: jual",
-     "mx": "[[penjual]]이 덤을 하나 더 줬어요."
+     "mx": "[[penjual]]이 덤을 하나 더 줬어요.",
+     "ipa": "pênjual"
     },
     {
      "w": "pilih",
@@ -3913,7 +4052,8 @@
       "Dia memakai kemeja putih.",
       "그는 흰 셔츠를 입었어요."
      ],
-     "mx": "면접이라 [[kemeja]]를 다려 입었어요."
+     "mx": "면접이라 [[kemeja]]를 다려 입었어요.",
+     "ipa": "kêméja"
     },
     {
      "w": "celana",
@@ -3924,7 +4064,8 @@
       "이 바지는 너무 길어요."
      ],
      "u": "Celana",
-     "mx": "살이 쪄서 [[celana]] 단추가 안 잠겨요."
+     "mx": "살이 쪄서 [[celana]] 단추가 안 잠겨요.",
+     "ipa": "cêlana"
     },
     {
      "w": "rok",
@@ -3945,7 +4086,8 @@
       "Lepas sepatu di sini.",
       "여기서 신발을 벗으세요."
      ],
-     "mx": "새 [[sepatu]]를 신었더니 뒤꿈치가 까졌어요."
+     "mx": "새 [[sepatu]]를 신었더니 뒤꿈치가 까졌어요.",
+     "ipa": "sêpatu"
     },
     {
      "w": "sandal",
@@ -3976,7 +4118,8 @@
       "Bawa jaket karena dingin.",
       "추우니까 재킷을 가져가."
      ],
-     "mx": "저녁에는 쌀쌀하니 [[jaket]]을 챙겨."
+     "mx": "저녁에는 쌀쌀하니 [[jaket]]을 챙겨.",
+     "ipa": "jakét"
     },
     {
      "w": "kacamata",
@@ -4046,7 +4189,8 @@
       "머리가 아파요."
      ],
      "u": "Kepala",
-     "mx": "[[kepala]]를 쓰다듬어 줬어요."
+     "mx": "[[kepala]]를 쓰다듬어 줬어요.",
+     "ipa": "kêpala"
     },
     {
      "w": "rambut",
@@ -4100,7 +4244,8 @@
       "왼쪽 귀가 아파요."
      ],
      "u": "Telinga",
-     "mx": "이어폰을 [[telinga]]에 꽂았어요."
+     "mx": "이어폰을 [[telinga]]에 꽂았어요.",
+     "ipa": "têlinga"
     },
     {
      "w": "gigi",
@@ -4122,7 +4267,8 @@
       "목이 뻣뻣해요."
      ],
      "u": "Leher",
-     "mx": "[[leher]]에 목도리를 둘렀어요."
+     "mx": "[[leher]]에 목도리를 둘렀어요.",
+     "ipa": "léhér"
     },
     {
      "w": "tangan",
@@ -4154,7 +4300,8 @@
       "배가 아파요."
      ],
      "u": "Perut",
-     "mx": "너무 웃어서 [[perut]]이 당겨요."
+     "mx": "너무 웃어서 [[perut]]이 당겨요.",
+     "ipa": "pêrut"
     },
     {
      "w": "punggung",
@@ -4207,7 +4354,8 @@
       "Semoga Anda selalu sehat.",
       "늘 건강하시길 바라요."
      ],
-     "mx": "할아버지는 여전히 [[sehat]]하세요."
+     "mx": "할아버지는 여전히 [[sehat]]하세요.",
+     "ipa": "séhat"
     },
     {
      "w": "demam",
@@ -4217,7 +4365,8 @@
       "Anak itu demam.",
       "그 아이는 열이 나요."
      ],
-     "mx": "이마가 뜨겁더니 [[demam]]이 났어요."
+     "mx": "이마가 뜨겁더니 [[demam]]이 났어요.",
+     "ipa": "dêmam"
     },
     {
      "w": "batuk",
@@ -4237,7 +4386,8 @@
       "Dia sedang pilek.",
       "그는 감기에 걸렸어요."
      ],
-     "mx": "[[pilek]]에 걸려서 휴지를 달고 살아요."
+     "mx": "[[pilek]]에 걸려서 휴지를 달고 살아요.",
+     "ipa": "pilêk"
     },
     {
      "w": "dokter",
@@ -4247,7 +4397,8 @@
       "Saya harus ke dokter.",
       "병원에 가 봐야 해요."
      ],
-     "mx": "[[dokter]]가 청진기를 댔어요."
+     "mx": "[[dokter]]가 청진기를 댔어요.",
+     "ipa": "doktêr"
     },
     {
      "w": "obat",
@@ -4267,7 +4418,8 @@
       "Saya capek sekali.",
       "정말 피곤해요."
      ],
-     "mx": "온종일 걸었더니 [[capek]]해요."
+     "mx": "온종일 걸었더니 [[capek]]해요.",
+     "ipa": "capék"
     },
     {
      "w": "istirahat",
@@ -4379,7 +4531,8 @@
       "Semoga besok cerah.",
       "내일 날씨가 맑기를."
      ],
-     "mx": "비가 그치고 하늘이 [[cerah]]해졌어요."
+     "mx": "비가 그치고 하늘이 [[cerah]]해졌어요.",
+     "ipa": "cêrah"
     },
     {
      "w": "mendung",
@@ -4389,7 +4542,8 @@
       "Hari ini mendung.",
       "오늘은 흐려요."
      ],
-     "mx": "[[mendung]]한 걸 보니 곧 비가 오겠어요."
+     "mx": "[[mendung]]한 걸 보니 곧 비가 오겠어요.",
+     "ipa": "mêndung"
     },
     {
      "w": "banjir",
@@ -4515,7 +4669,8 @@
       "Kebun binatang itu punya banyak hewan.",
       "그 동물원에는 동물이 많아요."
      ],
-     "mx": "다큐멘터리에서 신기한 [[hewan]]을 봤어요."
+     "mx": "다큐멘터리에서 신기한 [[hewan]]을 봤어요.",
+     "ipa": "héwan"
     },
     {
      "w": "anjing",
@@ -4585,7 +4740,8 @@
       "Apel itu merah.",
       "그 사과는 빨개요."
      ],
-     "mx": "부끄러워서 얼굴이 [[merah]]해졌어요."
+     "mx": "부끄러워서 얼굴이 [[merah]]해졌어요.",
+     "ipa": "mérah"
     },
     {
      "w": "biru",
@@ -4645,7 +4801,8 @@
       "Sepatu cokelat itu bagus.",
       "그 갈색 신발은 멋져요."
      ],
-     "mx": "햇볕에 그을려 피부가 [[cokelat]]해졌어요."
+     "mx": "햇볕에 그을려 피부가 [[cokelat]]해졌어요.",
+     "ipa": "cokêlat"
     },
     {
      "w": "gembira",
@@ -4655,7 +4812,8 @@
       "Anak-anak gembira.",
       "아이들이 즐거워해요."
      ],
-     "mx": "소풍 간다는 말에 아이들이 [[gembira]]했어요."
+     "mx": "소풍 간다는 말에 아이들이 [[gembira]]했어요.",
+     "ipa": "gêmbira"
     },
     {
      "w": "sedih",
@@ -4665,7 +4823,8 @@
       "Mengapa kamu sedih?",
       "왜 슬퍼해?"
      ],
-     "mx": "키우던 금붕어가 죽어서 [[sedih]]했어요."
+     "mx": "키우던 금붕어가 죽어서 [[sedih]]했어요.",
+     "ipa": "sêdih"
     },
     {
      "w": "marah",
@@ -4695,7 +4854,8 @@
       "Saya kaget mendengar berita itu.",
       "그 소식을 듣고 놀랐어요."
      ],
-     "mx": "갑자기 뒤에서 불러서 [[kaget]]했어요."
+     "mx": "갑자기 뒤에서 불러서 [[kaget]]했어요.",
+     "ipa": "kagét"
     },
     {
      "w": "malu",
@@ -4832,7 +4992,8 @@
       "무슨 일을 하세요?"
      ],
      "et": "어근: kerja",
-     "mx": "졸업 후에 어떤 [[pekerjaan]]을 할지 고민이에요."
+     "mx": "졸업 후에 어떤 [[pekerjaan]]을 할지 고민이에요.",
+     "ipa": "pêkêrjaan"
     },
     {
      "w": "pegawai",
@@ -4842,7 +5003,8 @@
       "Dia pegawai bank.",
       "그는 은행 직원이에요."
      ],
-     "mx": "구청 [[pegawai]]가 서류를 확인해 줬어요."
+     "mx": "구청 [[pegawai]]가 서류를 확인해 줬어요.",
+     "ipa": "pêgawai"
     },
     {
      "w": "karyawan",
@@ -4863,7 +5025,8 @@
       "저는 한국 회사에서 일해요."
      ],
      "et": "어근: usaha",
-     "mx": "삼촌이 작은 [[perusahaan]]을 차렸어요."
+     "mx": "삼촌이 작은 [[perusahaan]]을 차렸어요.",
+     "ipa": "pêrusahaan"
     },
     {
      "w": "pengusaha",
@@ -4874,7 +5037,8 @@
       "그의 아버지는 사업가예요."
      ],
      "et": "어근: usaha",
-     "mx": "성공한 [[pengusaha]]가 강연을 했어요."
+     "mx": "성공한 [[pengusaha]]가 강연을 했어요.",
+     "ipa": "pêngusaha"
     },
     {
      "w": "perawat",
@@ -4886,7 +5050,8 @@
      ],
      "u": "Perawat",
      "et": "어근: rawat",
-     "mx": "[[perawat]]가 주사를 놓아 줬어요."
+     "mx": "[[perawat]]가 주사를 놓아 줬어요.",
+     "ipa": "pêrawat"
     },
     {
      "w": "polisi",
@@ -4908,7 +5073,8 @@
      ],
      "u": "Petani",
      "et": "어근: tani",
-     "mx": "[[petani]]가 벼를 수확했어요."
+     "mx": "[[petani]]가 벼를 수확했어요.",
+     "ipa": "pêtani"
     },
     {
      "w": "sopir",
@@ -4942,7 +5108,8 @@
      ],
      "u": "Pelayan",
      "et": "어근: layan",
-     "mx": "[[pelayan]]을 불러 물을 더 달라고 했어요."
+     "mx": "[[pelayan]]을 불러 물을 더 달라고 했어요.",
+     "ipa": "pêlayan"
     },
     {
      "w": "rapat",
@@ -4983,7 +5150,8 @@
       "Malam ini saya lembur.",
       "오늘 밤 야근해요."
      ],
-     "mx": "마감 때문에 사흘째 [[lembur]]해요."
+     "mx": "마감 때문에 사흘째 [[lembur]]해요.",
+     "ipa": "lêmbur"
     },
     {
      "w": "telepon",
@@ -4993,7 +5161,8 @@
       "Nomor telepon Anda berapa?",
       "전화번호가 어떻게 되세요?"
      ],
-     "mx": "회의 중이라 [[telepon]]을 못 받았어요."
+     "mx": "회의 중이라 [[telepon]]을 못 받았어요.",
+     "ipa": "télépon"
     },
     {
      "w": "ponsel",
@@ -5004,7 +5173,8 @@
       "제 휴대폰이 꺼졌어요."
      ],
      "u": "Ponsel",
-     "mx": "[[ponsel]] 배터리가 얼마 안 남았어요."
+     "mx": "[[ponsel]] 배터리가 얼마 안 남았어요.",
+     "ipa": "ponsél"
     },
     {
      "w": "nomor",
@@ -5044,7 +5214,8 @@
       "Saya baca berita pagi.",
       "아침 뉴스를 읽어요."
      ],
-     "mx": "저녁 [[berita]]에 우리 동네가 나왔어요."
+     "mx": "저녁 [[berita]]에 우리 동네가 나왔어요.",
+     "ipa": "bêrita"
     },
     {
      "w": "kirim",
@@ -5065,7 +5236,8 @@
       "Sudah terima pesan saya?",
       "내 메시지 받았어?"
      ],
-     "mx": "택배를 잘 [[terima]]했어요."
+     "mx": "택배를 잘 [[terima]]했어요.",
+     "ipa": "têrima"
     },
     {
      "w": "komputer",
@@ -5076,7 +5248,8 @@
       "사무실 컴퓨터가 고장 났어요."
      ],
      "u": "Komputer",
-     "mx": "[[komputer]] 앞에서 하루 종일 일해요."
+     "mx": "[[komputer]] 앞에서 하루 종일 일해요.",
+     "ipa": "komputêr"
     },
     {
      "w": "sandi",
@@ -5112,7 +5285,8 @@
       "Dia pergi ke kantor.",
       "그는 회사에 가요."
      ],
-     "mx": "주말에 부산[[ke]] 갈 거야."
+     "mx": "주말에 부산[[ke]] 갈 거야.",
+     "ipa": "kê"
     },
     {
      "w": "dari",
@@ -5152,7 +5326,8 @@
       "Saya pergi dengan teman.",
       "친구와 함께 가요."
      ],
-     "mx": "저는 빵을 우유[[dengan]] 먹어요."
+     "mx": "저는 빵을 우유[[dengan]] 먹어요.",
+     "ipa": "dêngan"
     },
     {
      "w": "tanpa",
@@ -5192,7 +5367,8 @@
       "Kecil tetapi nyaman.",
       "작지만 편안해요."
      ],
-     "mx": "가고 싶어요. [[tetapi]] 시간이 없어요."
+     "mx": "가고 싶어요. [[tetapi]] 시간이 없어요.",
+     "ipa": "têtapi"
     },
     {
      "w": "karena",
@@ -5202,7 +5378,8 @@
       "Saya pulang karena sakit.",
       "아파서 집에 가요."
      ],
-     "mx": "늦었어요. [[karena]] 차가 막혔거든요."
+     "mx": "늦었어요. [[karena]] 차가 막혔거든요.",
+     "ipa": "karêna"
     },
     {
      "w": "kalau",
@@ -5253,7 +5430,8 @@
       "Mahal sekali!",
       "아주 비싸네!"
      ],
-     "mx": "경치 좋다 [[sekali]]!"
+     "mx": "경치 좋다 [[sekali]]!",
+     "ipa": "sêkali"
     },
     {
      "w": "terlalu",
@@ -5263,7 +5441,8 @@
       "Musiknya terlalu keras.",
       "음악이 너무 커요."
      ],
-     "mx": "목소리가 [[terlalu]] 커서 귀가 아파요."
+     "mx": "목소리가 [[terlalu]] 커서 귀가 아파요.",
+     "ipa": "têrlalu"
     },
     {
      "w": "agak",
@@ -5293,7 +5472,8 @@
       "Dia belum datang.",
       "그는 아직 안 왔어요."
      ],
-     "mx": "밥 먹었냐고? [[belum]], 이따가 먹을 거야."
+     "mx": "밥 먹었냐고? [[belum]], 이따가 먹을 거야.",
+     "ipa": "bêlum"
     },
     {
      "w": "sedang",
@@ -5303,7 +5483,8 @@
       "Ibu sedang tidur.",
       "어머니는 주무시는 중이에요."
      ],
-     "mx": "지금 [[sedang]] 샤워하고 있어서 전화를 못 받아."
+     "mx": "지금 [[sedang]] 샤워하고 있어서 전화를 못 받아.",
+     "ipa": "sêdang"
     },
     {
      "w": "akan",
@@ -5323,7 +5504,8 @@
       "Dia selalu tersenyum.",
       "그는 항상 웃어요."
      ],
-     "mx": "우리 엄마는 [[selalu]] 내 편이에요."
+     "mx": "우리 엄마는 [[selalu]] 내 편이에요.",
+     "ipa": "sêlalu"
     },
     {
      "w": "sering",
@@ -5333,7 +5515,8 @@
       "Kami sering makan bersama.",
       "우리는 자주 함께 먹어요."
      ],
-     "mx": "저는 그 카페에 [[sering]] 가요."
+     "mx": "저는 그 카페에 [[sering]] 가요.",
+     "ipa": "sêring"
     },
     {
      "w": "jangan",
