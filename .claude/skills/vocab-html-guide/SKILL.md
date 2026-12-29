@@ -167,8 +167,12 @@ python -X utf8 enrich_vocab.py data.json out.json --accents accents.txt --jmdict
 
 툴바 '혼합 예문만 보기'(`data-vact=mxonly`, body.mxonly, 저장하지 않음, 쿼리 `mxo=1`)는 카드를 펴기 전에 혼합 예문 줄만 남긴다. 예문만 보기·한글→외국어와 배타적이며, 켜면 숨겨 둔 혼합 예문이 다시 보이고 '혼합 예문 숨기기'를 누르면 꺼진다.
 
+## 품사(`pos`)·유의어(`syn`)와 중국어 품사별 페이지
+`pos` 는 품사 라벨 목록(첫 번째가 대표 품사), `syn` 은 `[유의어, 병음, 한국어 차이 설명]` 목록(없으면 생략). 둘 다 뜻 보기를 켜야 보인다. 툴바 '유의어 숨기기'(`data-vact=syn`, body.nosyn, 쿼리 `syn=0`). 라벨: 명사 동사 조동사 형용사 부사 대명사 수사 양사 전치사 접속사 조사 감탄사 표현.
+`chinese-hsk12-{nouns,verbs,adjectives,adverbs,others}-words.html` 은 `python -X utf8 .claude/skills/vocab-html-guide/split_zh_pos.py`(저장소 루트에서)로 zh-hsk12.json 에서 만든다. 데이터를 고치면 `make_vocab.py` 와 이 스크립트를 모두 다시 돌린다. 유의어 병음이 다음자면(得 děi, 干 gàn) 표제어 표기를 그대로 베끼지 말고 그 뜻의 발음을 쓴다.
+
 ## 쿼리 스트링 옵션
-URL 뒤에 `?옵션=값&…` 을 붙이면 그 열기에만 페이지 옵션이 적용된다(localStorage 저장값은 바꾸지 않고 적용 후 복원). `view=page|scroll`, `sec=섹션id` 또는 `page=번호(1부터)`, `ex=1` 예문만 보기, `mxo=1` 혼합 예문만 보기, `rev=1` 한글→외국어, `mx|nu|emo|read=0|1`(0 숨기기·1 보이기), `open=1|0` 모두 보이기/가리기, `hide=mem|un`. 예: `chinese-hsk12-words.html?view=page&page=5&ex=1&mx=0`. 구현은 vocab.js 끝부분.
+URL 뒤에 `?옵션=값&…` 을 붙이면 그 열기에만 페이지 옵션이 적용된다(localStorage 저장값은 바꾸지 않고 적용 후 복원). `view=page|scroll`, `sec=섹션id` 또는 `page=번호(1부터)`, `ex=1` 예문만 보기, `mxo=1` 혼합 예문만 보기, `rev=1` 한글→외국어, `mx|nu|syn|emo|read=0|1`(0 숨기기·1 보이기), `open=1|0` 모두 보이기/가리기, `hide=mem|un`. 예: `chinese-hsk12-words.html?view=page&page=5&ex=1&mx=0`. 구현은 vocab.js 끝부분.
 버튼을 누를 때마다 현재 옵션이 주소창 쿼리에 자동 반영된다(`history.replaceState`). 기본값(보임·스크롤 모드)은 생략하고 `view=page&page=번호`, `ex=1`, `rev=1`, `mx|nu|emo|read=0` 만 남기며, `sec`·`open`·`hide` 는 일회성이라 지운다. 그 밖의 파라미터와 해시는 유지.
 
 ## 중국어 한자 위 성조 기호(ruby)와 성조 기호 가리기
