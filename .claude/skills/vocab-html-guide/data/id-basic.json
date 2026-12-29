@@ -1,0 +1,5535 @@
+{
+ "title": "인도네시아어 기초 (입문·초급)",
+ "emoji": "🇮🇩",
+ "lang": "id-ID",
+ "sub": "체크하면 뜻과 예문이 보이는 인도네시아어 단어장 — 주제별 500단어",
+ "color": {
+  "main": "#b91c1c",
+  "main_d": "#991b1b",
+  "grad": "#fca5a5",
+  "hover": "#fef2f2",
+  "active": "#fee2e2"
+ },
+ "credit": "인도네시아어는 이 단어장이 기준으로 삼을 만한 공인 급수별 단어 목록을 확인하지 못했습니다. 'BIPA 1·2 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·어근은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 품사는 대표 용법 하나만 표시했습니다. e 가 들어간 단어에는 발음 표시를 붙였습니다(é = '에', ê = '으/어'). 평소 글에서는 그냥 e 로 씁니다. 영어 위키낱말사전(Wiktionary, CC BY-SA 4.0)의 발음 자료와 대조했으며, 자료가 없는 일부(kembalian, mencari, menonton, pilek, sebelas)는 AI 판단입니다. 지역·화자에 따라 다를 수 있습니다.",
+ "sections": [
+  {
+   "id": "a-greet",
+   "title": "인사·기본 표현",
+   "words": [
+    {
+     "w": "halo",
+     "r": "표현·조동사",
+     "m": "안녕(하세요)",
+     "ex": [
+      "Halo, apa kabar?",
+      "안녕하세요, 잘 지내요?"
+     ],
+     "u": "Halo",
+     "mx": "전화를 받자마자 \"[[halo]]?\" 하고 말했어요."
+    },
+    {
+     "w": "selamat pagi",
+     "r": "표현·조동사",
+     "m": "좋은 아침",
+     "ex": [
+      "Selamat pagi, Pak.",
+      "안녕하세요, 선생님(아침 인사)."
+     ],
+     "u": "Selamat pagi",
+     "mx": "출근하면서 동료에게 \"[[selamat pagi]]!\" 하고 웃었어요.",
+     "ipa": "sêlamat pagi"
+    },
+    {
+     "w": "selamat siang",
+     "r": "표현·조동사",
+     "m": "낮 인사",
+     "ex": [
+      "Selamat siang, Bu.",
+      "안녕하세요, 선생님(낮 인사)."
+     ],
+     "u": "Selamat siang",
+     "mx": "점심때 가게에 들어가니 점원이 \"[[selamat siang]]\"이라고 했어요.",
+     "ipa": "sêlamat siang"
+    },
+    {
+     "w": "selamat sore",
+     "r": "표현·조동사",
+     "m": "오후 인사",
+     "ex": [
+      "Selamat sore, semua.",
+      "여러분, 안녕하세요(오후 인사)."
+     ],
+     "u": "Selamat sore",
+     "mx": "해가 기울 무렵 이웃에게 \"[[selamat sore]]\"라고 인사했어요.",
+     "ipa": "sêlamat soré"
+    },
+    {
+     "w": "selamat malam",
+     "r": "표현·조동사",
+     "m": "저녁·밤 인사",
+     "ex": [
+      "Selamat malam, sampai besok.",
+      "좋은 밤 보내세요, 내일 봐요."
+     ],
+     "u": "Selamat malam",
+     "mx": "퇴근이 늦어진 경비 아저씨께 \"[[selamat malam]]\" 하고 지나갔어요.",
+     "ipa": "sêlamat malam"
+    },
+    {
+     "w": "selamat tinggal",
+     "r": "표현·조동사",
+     "m": "안녕히 계세요",
+     "ex": [
+      "Selamat tinggal, teman-teman.",
+      "친구들아, 잘 있어."
+     ],
+     "u": "Selamat tinggal",
+     "mx": "공항에서 손을 흔들며 \"[[selamat tinggal]]\"이라고 했어요.",
+     "ipa": "sêlamat tinggal"
+    },
+    {
+     "w": "sampai jumpa",
+     "r": "표현·조동사",
+     "m": "또 만나요",
+     "ex": [
+      "Sampai jumpa minggu depan.",
+      "다음 주에 또 만나요."
+     ],
+     "u": "Sampai jumpa",
+     "mx": "수업이 끝나자 선생님이 \"[[sampai jumpa]]\"라고 하셨어요."
+    },
+    {
+     "w": "terima kasih",
+     "r": "표현·조동사",
+     "m": "감사합니다",
+     "ex": [
+      "Terima kasih atas bantuan Anda.",
+      "도와주셔서 감사합니다."
+     ],
+     "u": "Terima kasih",
+     "mx": "길을 알려 준 분께 \"[[terima kasih]]\"라고 했어요.",
+     "ipa": "têrima kasih"
+    },
+    {
+     "w": "sama-sama",
+     "r": "표현·조동사",
+     "m": "천만에요",
+     "ex": [
+      "Sama-sama, senang bisa membantu.",
+      "천만에요, 도울 수 있어 기뻐요."
+     ],
+     "u": "Sama-sama",
+     "mx": "고맙다는 말에 웃으며 \"[[sama-sama]]\"라고 답했어요."
+    },
+    {
+     "w": "maaf",
+     "r": "표현·조동사",
+     "m": "미안합니다",
+     "ex": [
+      "Maaf, saya terlambat.",
+      "미안해요, 늦었어요."
+     ],
+     "u": "Maaf",
+     "mx": "발을 밟아서 바로 \"[[maaf]]!\" 하고 말했어요."
+    },
+    {
+     "w": "permisi",
+     "r": "표현·조동사",
+     "m": "실례합니다",
+     "ex": [
+      "Permisi, boleh saya lewat?",
+      "실례합니다, 지나가도 될까요?"
+     ],
+     "u": "Permisi",
+     "mx": "사람들 사이를 지나가며 \"[[permisi]]\"라고 했어요.",
+     "ipa": "pêrmisi"
+    },
+    {
+     "w": "tolong",
+     "r": "표현·조동사",
+     "m": "부탁해요, 도와주세요",
+     "ex": [
+      "Tolong tutup pintu.",
+      "문 좀 닫아 주세요."
+     ],
+     "u": "Tolong",
+     "mx": "짐이 너무 많아서 친구에게 \"[[tolong]]!\" 하고 외쳤어요."
+    },
+    {
+     "w": "silakan",
+     "r": "표현·조동사",
+     "m": "(권하며) 어서 ~하세요",
+     "ex": [
+      "Silakan duduk.",
+      "앉으세요."
+     ],
+     "u": "Silakan",
+     "mx": "주인이 의자를 빼 주며 \"[[silakan]]\"이라고 했어요."
+    },
+    {
+     "w": "ya",
+     "r": "표현·조동사",
+     "m": "네",
+     "ex": [
+      "Ya, saya mengerti.",
+      "네, 이해했어요."
+     ],
+     "u": "Ya",
+     "mx": "커피 마실 거냐는 말에 \"[[ya]]\" 하고 고개를 끄덕였어요."
+    },
+    {
+     "w": "tidak",
+     "r": "표현·조동사",
+     "m": "아니요, ~않다",
+     "ex": [
+      "Saya tidak tahu.",
+      "저는 몰라요."
+     ],
+     "mx": "더 먹겠냐고 물어서 \"[[tidak]], 괜찮아요\" 했어요."
+    },
+    {
+     "w": "bukan",
+     "r": "표현·조동사",
+     "m": "~이(가) 아니다",
+     "ex": [
+      "Ini bukan buku saya.",
+      "이것은 제 책이 아니에요."
+     ],
+     "mx": "\"학생이세요?\"라는 말에 \"[[bukan]], 회사원이에요\" 했어요."
+    },
+    {
+     "w": "apa kabar",
+     "r": "표현·조동사",
+     "m": "잘 지내요?",
+     "ex": [
+      "Apa kabar keluarga Anda?",
+      "가족분들은 잘 지내세요?"
+     ],
+     "u": "Apa kabar",
+     "mx": "오랜만에 만난 친구에게 \"[[apa kabar]]?\" 하고 물었어요."
+    },
+    {
+     "w": "baik",
+     "r": "형용사",
+     "m": "좋다, 잘 지내다",
+     "ex": [
+      "Kabar saya baik.",
+      "저는 잘 지내요."
+     ],
+     "mx": "안부를 묻자 \"[[baik]]!\"이라고 씩씩하게 대답했어요."
+    },
+    {
+     "w": "nama",
+     "r": "명사",
+     "m": "이름",
+     "ex": [
+      "Nama saya Budi.",
+      "제 이름은 부디예요."
+     ],
+     "u": "Nama",
+     "mx": "서류에 [[nama]]와 생년월일을 적었어요."
+    },
+    {
+     "w": "kenal",
+     "r": "동사",
+     "m": "알게 되다, 안면이 있다",
+     "ex": [
+      "Saya kenal dia.",
+      "저는 그 사람을 알아요."
+     ],
+     "mx": "저 사람, 혹시 [[kenal]]하는 사이예요?",
+     "ipa": "kênal"
+    },
+    {
+     "w": "senang",
+     "r": "형용사",
+     "m": "기쁘다",
+     "ex": [
+      "Saya senang bertemu Anda.",
+      "만나서 기뻐요."
+     ],
+     "mx": "합격 소식을 듣고 하루 종일 [[senang]]했어요.",
+     "ipa": "sênang"
+    },
+    {
+     "w": "boleh",
+     "r": "표현·조동사",
+     "m": "~해도 된다",
+     "ex": [
+      "Boleh saya bertanya?",
+      "질문해도 될까요?"
+     ],
+     "u": "Boleh",
+     "mx": "사진을 찍기 전에 \"[[boleh]]?\" 하고 물었어요.",
+     "ipa": "boléh"
+    },
+    {
+     "w": "selamat ulang tahun",
+     "r": "표현·조동사",
+     "m": "생일 축하해요",
+     "ex": [
+      "Selamat ulang tahun, Sari!",
+      "사리야, 생일 축하해!"
+     ],
+     "u": "Selamat ulang tahun",
+     "mx": "케이크 촛불을 켜고 \"[[selamat ulang tahun]]!\"을 불렀어요.",
+     "ipa": "sêlamat ulang tahun"
+    },
+    {
+     "w": "hati-hati",
+     "r": "표현·조동사",
+     "m": "조심하세요",
+     "ex": [
+      "Hati-hati di jalan.",
+      "조심히 가세요."
+     ],
+     "u": "Hati-hati",
+     "mx": "비 오는 날 운전하는 친구에게 \"[[hati-hati]]\"라고 했어요."
+    },
+    {
+     "w": "selamat datang",
+     "r": "표현·조동사",
+     "m": "환영합니다",
+     "ex": [
+      "Selamat datang di Indonesia.",
+      "인도네시아에 오신 것을 환영합니다."
+     ],
+     "u": "Selamat datang",
+     "mx": "호텔 입구에 \"[[selamat datang]]\"이라고 적혀 있었어요.",
+     "ipa": "sêlamat datang"
+    }
+   ],
+   "grp": "입문 · BIPA 1 수준"
+  },
+  {
+   "id": "a-pron",
+   "title": "대명사·의문사",
+   "words": [
+    {
+     "w": "saya",
+     "r": "대명사",
+     "m": "저, 나",
+     "ex": [
+      "Saya orang Korea.",
+      "저는 한국 사람이에요."
+     ],
+     "u": "Saya",
+     "mx": "면접에서는 자신을 [[saya]]라고 말하는 게 좋아요."
+    },
+    {
+     "w": "aku",
+     "r": "대명사",
+     "m": "나(친근한 말)",
+     "ex": [
+      "Aku sayang kamu.",
+      "나는 너를 사랑해."
+     ],
+     "u": "Aku",
+     "mx": "친한 친구 사이에서는 [[aku]]라는 말을 많이 써요."
+    },
+    {
+     "w": "kamu",
+     "r": "대명사",
+     "m": "너",
+     "ex": [
+      "Kamu mau ke mana?",
+      "너 어디 가?"
+     ],
+     "u": "Kamu",
+     "mx": "드라마 주인공이 \"[[kamu]]밖에 없어\"라고 했어요."
+    },
+    {
+     "w": "Anda",
+     "r": "대명사",
+     "m": "당신(정중한 말)",
+     "ex": [
+      "Anda tinggal di mana?",
+      "당신은 어디에 사세요?"
+     ],
+     "mx": "광고에서 손님을 [[Anda]]라고 부르더라고요."
+    },
+    {
+     "w": "dia",
+     "r": "대명사",
+     "m": "그, 그녀",
+     "ex": [
+      "Dia guru saya.",
+      "그분은 제 선생님이에요."
+     ],
+     "u": "Dia",
+     "mx": "사진 속 [[dia]]가 바로 제 첫사랑이에요."
+    },
+    {
+     "w": "kami",
+     "r": "대명사",
+     "m": "우리(듣는 이 제외)",
+     "ex": [
+      "Kami datang dari Seoul.",
+      "우리는 서울에서 왔어요."
+     ],
+     "u": "Kami",
+     "mx": "손님들에게 \"[[kami]]가 준비하겠습니다\"라고 말했어요."
+    },
+    {
+     "w": "kita",
+     "r": "대명사",
+     "m": "우리(듣는 이 포함)",
+     "ex": [
+      "Ayo, kita makan.",
+      "자, 우리 밥 먹자."
+     ],
+     "mx": "친구야, 이번 여행은 [[kita]] 둘만 가자."
+    },
+    {
+     "w": "mereka",
+     "r": "대명사",
+     "m": "그들",
+     "ex": [
+      "Mereka sedang belajar.",
+      "그들은 공부하는 중이에요."
+     ],
+     "u": "Mereka",
+     "mx": "옆 팀 사람들이요? [[mereka]]는 먼저 퇴근했어요.",
+     "ipa": "mêréka"
+    },
+    {
+     "w": "kalian",
+     "r": "대명사",
+     "m": "너희들",
+     "ex": [
+      "Kalian sudah makan?",
+      "너희들 밥 먹었어?"
+     ],
+     "u": "Kalian",
+     "mx": "교실에 들어온 선생님이 \"[[kalian]], 조용!\" 하셨어요."
+    },
+    {
+     "w": "beliau",
+     "r": "대명사",
+     "m": "그분(높임말)",
+     "ex": [
+      "Beliau adalah dokter.",
+      "그분은 의사이십니다."
+     ],
+     "u": "Beliau",
+     "mx": "교수님 이야기를 할 때는 [[beliau]]라고 높여요.",
+     "ipa": "bêliau"
+    },
+    {
+     "w": "ini",
+     "r": "대명사",
+     "m": "이것, 이",
+     "ex": [
+      "Ini rumah saya.",
+      "이것은 우리 집이에요."
+     ],
+     "u": "Ini",
+     "mx": "가게에서 손가락으로 가리키며 \"[[ini]] 주세요\" 했어요."
+    },
+    {
+     "w": "itu",
+     "r": "대명사",
+     "m": "그것, 저것",
+     "ex": [
+      "Itu mobil siapa?",
+      "저것은 누구의 차예요?"
+     ],
+     "u": "Itu",
+     "mx": "진열장 너머를 보며 \"[[itu]]는 뭐예요?\" 했어요."
+    },
+    {
+     "w": "sini",
+     "r": "대명사",
+     "m": "여기",
+     "ex": [
+      "Duduk di sini.",
+      "여기 앉아."
+     ],
+     "mx": "이리 와, [[sini]]에 앉아."
+    },
+    {
+     "w": "situ",
+     "r": "대명사",
+     "m": "거기",
+     "ex": [
+      "Taruh tas di situ.",
+      "가방을 거기에 둬."
+     ],
+     "mx": "네 발 밑, 바로 [[situ]]에 동전이 있어."
+    },
+    {
+     "w": "sana",
+     "r": "대명사",
+     "m": "저기",
+     "ex": [
+      "Toko itu ada di sana.",
+      "그 가게는 저기에 있어요."
+     ],
+     "mx": "손을 멀리 뻗어 \"[[sana]]에 산이 보이죠?\" 했어요."
+    },
+    {
+     "w": "apa",
+     "r": "의문사",
+     "m": "무엇",
+     "ex": [
+      "Apa ini?",
+      "이것은 뭐예요?"
+     ],
+     "u": "Apa",
+     "mx": "상자를 흔들며 \"안에 든 게 [[apa]]지?\" 했어요."
+    },
+    {
+     "w": "siapa",
+     "r": "의문사",
+     "m": "누구",
+     "ex": [
+      "Siapa nama Anda?",
+      "성함이 어떻게 되세요?"
+     ],
+     "u": "Siapa",
+     "mx": "초인종이 울려서 \"[[siapa]]세요?\" 했어요."
+    },
+    {
+     "w": "mana",
+     "r": "의문사",
+     "m": "어느, 어디",
+     "ex": [
+      "Kamu pilih yang mana?",
+      "너는 어느 것을 고를래?"
+     ],
+     "mx": "티셔츠 두 벌 중에 [[mana]]가 더 나아?"
+    },
+    {
+     "w": "kapan",
+     "r": "의문사",
+     "m": "언제",
+     "ex": [
+      "Kapan Anda datang?",
+      "언제 오셨어요?"
+     ],
+     "u": "Kapan",
+     "mx": "방학이 [[kapan]] 시작하는지 달력을 봤어요."
+    },
+    {
+     "w": "mengapa",
+     "r": "의문사",
+     "m": "왜(격식)",
+     "ex": [
+      "Mengapa dia menangis?",
+      "그 사람은 왜 울어요?"
+     ],
+     "u": "Mengapa",
+     "mx": "기자가 \"[[mengapa]] 그런 결정을 하셨습니까?\" 하고 물었어요.",
+     "ipa": "mêngapa"
+    },
+    {
+     "w": "kenapa",
+     "r": "의문사",
+     "m": "왜(구어)",
+     "ex": [
+      "Kenapa kamu diam saja?",
+      "너 왜 가만히 있어?"
+     ],
+     "u": "Kenapa",
+     "mx": "친구 표정이 안 좋아서 \"[[kenapa]]?\" 하고 물었어요.",
+     "ipa": "kênapa"
+    },
+    {
+     "w": "bagaimana",
+     "r": "의문사",
+     "m": "어떻게, 어떤",
+     "ex": [
+      "Bagaimana cuaca hari ini?",
+      "오늘 날씨는 어때요?"
+     ],
+     "u": "Bagaimana",
+     "mx": "새 직장은 [[bagaimana]]? 다닐 만해?"
+    },
+    {
+     "w": "berapa",
+     "r": "의문사",
+     "m": "얼마, 몇",
+     "ex": [
+      "Berapa harga ini?",
+      "이거 얼마예요?"
+     ],
+     "u": "Berapa",
+     "mx": "가격표가 없어서 \"[[berapa]]예요?\" 했어요.",
+     "ipa": "bêrapa"
+    },
+    {
+     "w": "semua",
+     "r": "대명사",
+     "m": "모두, 전부",
+     "ex": [
+      "Semua orang sudah datang.",
+      "모든 사람이 왔어요."
+     ],
+     "u": "Semua",
+     "mx": "접시에 있던 걸 [[semua]] 먹어 버렸어요.",
+     "ipa": "sêmua"
+    },
+    {
+     "w": "sendiri",
+     "r": "대명사",
+     "m": "혼자, 스스로",
+     "ex": [
+      "Saya tinggal sendiri.",
+      "저는 혼자 살아요."
+     ],
+     "mx": "이번 여행은 [[sendiri]] 다녀왔어요.",
+     "ipa": "sêndiri"
+    }
+   ]
+  },
+  {
+   "id": "a-num",
+   "title": "숫자·수량",
+   "words": [
+    {
+     "w": "nol",
+     "r": "수사·수량",
+     "m": "0",
+     "ex": [
+      "Angka terakhir adalah nol.",
+      "마지막 숫자는 0이에요."
+     ],
+     "mx": "통장 잔액이 [[nol]]이 됐어요."
+    },
+    {
+     "w": "satu",
+     "r": "수사·수량",
+     "m": "1, 하나",
+     "ex": [
+      "Saya punya satu adik.",
+      "저는 동생이 한 명 있어요."
+     ],
+     "mx": "남은 표가 딱 [[satu]]뿐이에요."
+    },
+    {
+     "w": "dua",
+     "r": "수사·수량",
+     "m": "2, 둘",
+     "ex": [
+      "Dia membeli dua buku.",
+      "그는 책 두 권을 샀어요."
+     ],
+     "mx": "손가락 [[dua]] 개로 브이를 했어요."
+    },
+    {
+     "w": "tiga",
+     "r": "수사·수량",
+     "m": "3, 셋",
+     "ex": [
+      "Kami menunggu tiga jam.",
+      "우리는 세 시간 기다렸어요."
+     ],
+     "mx": "삼각형에는 꼭짓점이 [[tiga]] 개 있어요."
+    },
+    {
+     "w": "empat",
+     "r": "수사·수량",
+     "m": "4, 넷",
+     "ex": [
+      "Meja ini punya empat kaki.",
+      "이 탁자는 다리가 네 개예요."
+     ],
+     "mx": "네잎클로버는 잎이 [[empat]] 장이에요.",
+     "ipa": "êmpat"
+    },
+    {
+     "w": "lima",
+     "r": "수사·수량",
+     "m": "5, 다섯",
+     "ex": [
+      "Harganya lima ribu rupiah.",
+      "가격은 5천 루피아예요."
+     ],
+     "mx": "한 손의 손가락은 [[lima]] 개예요."
+    },
+    {
+     "w": "enam",
+     "r": "수사·수량",
+     "m": "6, 여섯",
+     "ex": [
+      "Saya bangun jam enam.",
+      "저는 여섯 시에 일어나요."
+     ],
+     "mx": "주사위의 가장 큰 눈은 [[enam]]이에요.",
+     "ipa": "ênam"
+    },
+    {
+     "w": "tujuh",
+     "r": "수사·수량",
+     "m": "7, 일곱",
+     "ex": [
+      "Satu minggu ada tujuh hari.",
+      "일주일은 7일이에요."
+     ],
+     "mx": "무지개는 [[tujuh]] 가지 색이에요."
+    },
+    {
+     "w": "delapan",
+     "r": "수사·수량",
+     "m": "8, 여덟",
+     "ex": [
+      "Kantor buka jam delapan.",
+      "사무실은 여덟 시에 열어요."
+     ],
+     "mx": "문어 다리는 [[delapan]] 개예요.",
+     "ipa": "dêlapan"
+    },
+    {
+     "w": "sembilan",
+     "r": "수사·수량",
+     "m": "9, 아홉",
+     "ex": [
+      "Anak itu berumur sembilan tahun.",
+      "그 아이는 아홉 살이에요."
+     ],
+     "mx": "야구는 한 팀에 [[sembilan]] 명이 뛰어요.",
+     "ipa": "sêmbilan"
+    },
+    {
+     "w": "sepuluh",
+     "r": "수사·수량",
+     "m": "10, 열",
+     "ex": [
+      "Tunggu sepuluh menit.",
+      "10분만 기다려 주세요."
+     ],
+     "mx": "양손의 손가락을 모두 세면 [[sepuluh]]예요.",
+     "ipa": "sêpuluh"
+    },
+    {
+     "w": "sebelas",
+     "r": "수사·수량",
+     "m": "11",
+     "ex": [
+      "Sekarang jam sebelas.",
+      "지금은 11시예요."
+     ],
+     "mx": "축구는 한 팀에 [[sebelas]] 명이에요.",
+     "ipa": "sêbêlas"
+    },
+    {
+     "w": "belas",
+     "r": "수사·수량",
+     "m": "십~(11~19에 붙임)",
+     "ex": [
+      "Umurnya dua belas tahun.",
+      "그 아이는 열두 살이에요."
+     ],
+     "mx": "12를 말할 때는 2를 뜻하는 말 뒤에 [[belas]]를 붙여요.",
+     "ipa": "bêlas"
+    },
+    {
+     "w": "puluh",
+     "r": "수사·수량",
+     "m": "십 단위",
+     "ex": [
+      "Harganya dua puluh ribu.",
+      "가격은 2만이에요."
+     ],
+     "mx": "30을 말할 때는 3을 뜻하는 말 뒤에 [[puluh]]를 붙여요."
+    },
+    {
+     "w": "seratus",
+     "r": "수사·수량",
+     "m": "100",
+     "ex": [
+      "Buku ini punya seratus halaman.",
+      "이 책은 100쪽이에요."
+     ],
+     "mx": "시험에서 [[seratus]]점을 받았어요.",
+     "ipa": "sêratus"
+    },
+    {
+     "w": "ribu",
+     "r": "수사·수량",
+     "m": "천 단위",
+     "ex": [
+      "Ongkosnya tiga ribu rupiah.",
+      "요금은 3천 루피아예요."
+     ],
+     "mx": "지폐에 0이 많아서 [[ribu]] 단위부터 익혔어요."
+    },
+    {
+     "w": "juta",
+     "r": "수사·수량",
+     "m": "백만 단위",
+     "ex": [
+      "Gajinya lima juta rupiah.",
+      "월급은 5백만 루피아예요."
+     ],
+     "mx": "노트북 가격이 루피아로 [[juta]] 단위였어요."
+    },
+    {
+     "w": "setengah",
+     "r": "수사·수량",
+     "m": "절반",
+     "ex": [
+      "Saya minum setengah gelas.",
+      "저는 반 컵을 마셨어요."
+     ],
+     "mx": "피자를 [[setengah]]만 먹고 남겼어요.",
+     "ipa": "sêtêngah"
+    },
+    {
+     "w": "pertama",
+     "r": "수사·수량",
+     "m": "첫 번째",
+     "ex": [
+      "Ini pertama kali saya ke Bali.",
+      "발리에 가는 건 이번이 처음이에요."
+     ],
+     "mx": "마라톤에서 [[pertama]]로 들어왔어요.",
+     "ipa": "pêrtama"
+    },
+    {
+     "w": "kedua",
+     "r": "수사·수량",
+     "m": "두 번째",
+     "ex": [
+      "Dia anak kedua.",
+      "그는 둘째 아이예요."
+     ],
+     "mx": "[[kedua]] 시도에서야 성공했어요.",
+     "ipa": "kêdua"
+    },
+    {
+     "w": "banyak",
+     "r": "형용사",
+     "m": "많다",
+     "ex": [
+      "Di pasar ada banyak orang.",
+      "시장에는 사람이 많아요."
+     ],
+     "mx": "주말이라 공원에 사람이 [[banyak]]해요."
+    },
+    {
+     "w": "sedikit",
+     "r": "형용사",
+     "m": "적다, 조금",
+     "ex": [
+      "Saya bisa sedikit bahasa Indonesia.",
+      "저는 인도네시아어를 조금 할 수 있어요."
+     ],
+     "mx": "설탕은 [[sedikit]]만 넣어 주세요.",
+     "ipa": "sêdikit"
+    },
+    {
+     "w": "beberapa",
+     "r": "수사·수량",
+     "m": "몇몇",
+     "ex": [
+      "Ada beberapa masalah.",
+      "몇 가지 문제가 있어요."
+     ],
+     "mx": "상자에서 사과 [[beberapa]] 개를 꺼냈어요.",
+     "ipa": "bêbêrapa"
+    },
+    {
+     "w": "kurang",
+     "r": "형용사",
+     "m": "부족하다, 덜",
+     "ex": [
+      "Uang saya kurang.",
+      "제 돈이 모자라요."
+     ],
+     "mx": "잠이 [[kurang]]해서 하품이 나와요."
+    },
+    {
+     "w": "lebih",
+     "r": "부사",
+     "m": "더",
+     "ex": [
+      "Ini lebih murah.",
+      "이게 더 싸요."
+     ],
+     "mx": "어제보다 오늘이 [[lebih]] 추워요.",
+     "ipa": "lêbih"
+    }
+   ]
+  },
+  {
+   "id": "a-time",
+   "title": "시간·요일",
+   "words": [
+    {
+     "w": "waktu",
+     "r": "명사",
+     "m": "시간, 때",
+     "ex": [
+      "Saya tidak punya waktu.",
+      "저는 시간이 없어요."
+     ],
+     "mx": "마감까지 [[waktu]]가 얼마 안 남았어요."
+    },
+    {
+     "w": "jam",
+     "r": "명사",
+     "m": "시, 시간, 시계",
+     "ex": [
+      "Sekarang jam berapa?",
+      "지금 몇 시예요?"
+     ],
+     "mx": "약속까지 두 [[jam]]이나 남았어요."
+    },
+    {
+     "w": "menit",
+     "r": "명사",
+     "m": "분",
+     "ex": [
+      "Kereta datang lima menit lagi.",
+      "기차는 5분 뒤에 와요."
+     ],
+     "mx": "라면은 3[[menit]]만 끓이면 돼요.",
+     "ipa": "mênit"
+    },
+    {
+     "w": "hari",
+     "r": "명사",
+     "m": "날, 일",
+     "ex": [
+      "Hari ini sangat panas.",
+      "오늘은 아주 더워요."
+     ],
+     "u": "Hari",
+     "mx": "여행은 딱 3[[hari]] 동안이에요."
+    },
+    {
+     "w": "minggu",
+     "r": "명사",
+     "m": "주, 일요일",
+     "ex": [
+      "Saya libur satu minggu.",
+      "저는 일주일 쉬어요."
+     ],
+     "mx": "휴가를 한 [[minggu]] 냈어요."
+    },
+    {
+     "w": "bulan",
+     "r": "명사",
+     "m": "달, 월",
+     "ex": [
+      "Bulan depan saya pulang.",
+      "다음 달에 저는 돌아가요."
+     ],
+     "u": "Bulan",
+     "mx": "월세는 한 [[bulan]]에 한 번 내요."
+    },
+    {
+     "w": "tahun",
+     "r": "명사",
+     "m": "해, 년",
+     "ex": [
+      "Tahun ini saya belajar bahasa Indonesia.",
+      "올해 저는 인도네시아어를 배워요."
+     ],
+     "u": "Tahun",
+     "mx": "새 [[tahun]]에는 운동을 꼭 할 거예요."
+    },
+    {
+     "w": "sekarang",
+     "r": "부사",
+     "m": "지금",
+     "ex": [
+      "Sekarang saya sibuk.",
+      "지금 저는 바빠요."
+     ],
+     "u": "Sekarang",
+     "mx": "나중 말고 [[sekarang]] 해 주세요.",
+     "ipa": "sêkarang"
+    },
+    {
+     "w": "besok",
+     "r": "부사",
+     "m": "내일",
+     "ex": [
+      "Besok hari Senin.",
+      "내일은 월요일이에요."
+     ],
+     "u": "Besok",
+     "mx": "오늘은 늦었으니 [[besok]] 다시 올게요.",
+     "ipa": "bésok"
+    },
+    {
+     "w": "kemarin",
+     "r": "부사",
+     "m": "어제",
+     "ex": [
+      "Kemarin saya sakit.",
+      "어제 저는 아팠어요."
+     ],
+     "u": "Kemarin",
+     "mx": "[[kemarin]] 본 영화가 아직도 생각나요.",
+     "ipa": "kêmarin"
+    },
+    {
+     "w": "lusa",
+     "r": "부사",
+     "m": "모레",
+     "ex": [
+      "Lusa kami berangkat.",
+      "모레 우리는 출발해요."
+     ],
+     "u": "Lusa",
+     "mx": "내일 다음 날인 [[lusa]]에 만나요."
+    },
+    {
+     "w": "nanti",
+     "r": "부사",
+     "m": "나중에, 이따가",
+     "ex": [
+      "Nanti saya telepon.",
+      "이따가 전화할게요."
+     ],
+     "u": "Nanti",
+     "mx": "설거지는 [[nanti]] 할게."
+    },
+    {
+     "w": "tadi",
+     "r": "부사",
+     "m": "아까",
+     "ex": [
+      "Tadi dia ada di sini.",
+      "아까 그 사람이 여기 있었어요."
+     ],
+     "u": "Tadi",
+     "mx": "[[tadi]] 말한 그 가게가 여기야."
+    },
+    {
+     "w": "pagi",
+     "r": "명사",
+     "m": "아침",
+     "ex": [
+      "Saya minum kopi setiap pagi.",
+      "저는 매일 아침 커피를 마셔요."
+     ],
+     "mx": "[[pagi]]마다 알람 소리에 깨요."
+    },
+    {
+     "w": "siang",
+     "r": "명사",
+     "m": "낮, 점심때",
+     "ex": [
+      "Kita bertemu nanti siang.",
+      "이따 낮에 만나자."
+     ],
+     "mx": "[[siang]]에는 햇볕이 제일 뜨거워요."
+    },
+    {
+     "w": "sore",
+     "r": "명사",
+     "m": "오후 늦게",
+     "ex": [
+      "Dia berolahraga setiap sore.",
+      "그는 매일 오후에 운동해요."
+     ],
+     "mx": "[[sore]] 무렵이면 노을이 예뻐요.",
+     "ipa": "soré"
+    },
+    {
+     "w": "malam",
+     "r": "명사",
+     "m": "밤, 저녁",
+     "ex": [
+      "Malam ini saya di rumah.",
+      "오늘 밤 저는 집에 있어요."
+     ],
+     "u": "Malam",
+     "mx": "[[malam]]이 되니 거리에 불이 켜졌어요."
+    },
+    {
+     "w": "Senin",
+     "r": "명사",
+     "m": "월요일",
+     "ex": [
+      "Rapatnya hari Senin.",
+      "회의는 월요일이에요."
+     ],
+     "mx": "주말이 끝나고 [[Senin]]이 오면 피곤해요.",
+     "ipa": "Sênin"
+    },
+    {
+     "w": "Selasa",
+     "r": "명사",
+     "m": "화요일",
+     "ex": [
+      "Saya ada kelas hari Selasa.",
+      "화요일에 수업이 있어요."
+     ],
+     "mx": "월요일 다음 날, [[Selasa]]에 만나요.",
+     "ipa": "Sêlasa"
+    },
+    {
+     "w": "Rabu",
+     "r": "명사",
+     "m": "수요일",
+     "ex": [
+      "Toko tutup hari Rabu.",
+      "가게는 수요일에 닫아요."
+     ],
+     "mx": "일주일의 가운데인 [[Rabu]]가 되면 힘이 빠져요."
+    },
+    {
+     "w": "Kamis",
+     "r": "명사",
+     "m": "목요일",
+     "ex": [
+      "Ujiannya hari Kamis.",
+      "시험은 목요일이에요."
+     ],
+     "mx": "금요일 하루 전, [[Kamis]]에 발표가 있어요."
+    },
+    {
+     "w": "Jumat",
+     "r": "명사",
+     "m": "금요일",
+     "ex": [
+      "Hari Jumat kami pulang lebih awal.",
+      "금요일에는 일찍 퇴근해요."
+     ],
+     "mx": "[[Jumat]] 저녁은 주말이 시작되는 기분이에요."
+    },
+    {
+     "w": "Sabtu",
+     "r": "명사",
+     "m": "토요일",
+     "ex": [
+      "Sabtu saya tidak bekerja.",
+      "토요일에 저는 일하지 않아요."
+     ],
+     "mx": "[[Sabtu]]에는 늦잠을 자요."
+    },
+    {
+     "w": "awal",
+     "r": "명사",
+     "m": "처음, 초",
+     "ex": [
+      "Dia datang di awal bulan.",
+      "그는 월초에 와요."
+     ],
+     "mx": "[[awal]]에는 다 어렵게 느껴져요."
+    },
+    {
+     "w": "akhir",
+     "r": "명사",
+     "m": "끝, 말",
+     "ex": [
+      "Akhir pekan ini saya santai.",
+      "이번 주말에는 쉬어요."
+     ],
+     "u": "Akhir",
+     "mx": "영화 [[akhir]] 장면에서 눈물이 났어요."
+    }
+   ]
+  },
+  {
+   "id": "a-family",
+   "title": "가족·사람",
+   "words": [
+    {
+     "w": "orang",
+     "r": "명사",
+     "m": "사람",
+     "ex": [
+      "Orang itu sangat ramah.",
+      "그 사람은 아주 친절해요."
+     ],
+     "u": "Orang",
+     "mx": "엘리베이터에 [[orang]]이 꽉 찼어요."
+    },
+    {
+     "w": "keluarga",
+     "r": "명사",
+     "m": "가족",
+     "ex": [
+      "Keluarga saya tinggal di Busan.",
+      "우리 가족은 부산에 살아요."
+     ],
+     "u": "Keluarga",
+     "mx": "명절에는 온 [[keluarga]]가 모여요.",
+     "ipa": "kêluarga"
+    },
+    {
+     "w": "ayah",
+     "r": "명사",
+     "m": "아버지",
+     "ex": [
+      "Ayah saya bekerja di bank.",
+      "아버지는 은행에서 일하세요."
+     ],
+     "u": "Ayah",
+     "mx": "[[ayah]]가 넥타이를 매고 출근하셨어요."
+    },
+    {
+     "w": "ibu",
+     "r": "명사",
+     "m": "어머니, 부인",
+     "ex": [
+      "Ibu sedang memasak.",
+      "어머니는 요리 중이세요."
+     ],
+     "u": "Ibu",
+     "mx": "[[ibu]]가 끓여 준 국이 최고예요."
+    },
+    {
+     "w": "orang tua",
+     "r": "명사",
+     "m": "부모",
+     "ex": [
+      "Orang tua saya sehat.",
+      "부모님은 건강하세요."
+     ],
+     "u": "Orang tua",
+     "mx": "결혼 전에 양가 [[orang tua]]께 인사드렸어요."
+    },
+    {
+     "w": "anak",
+     "r": "명사",
+     "m": "아이, 자녀",
+     "ex": [
+      "Anak itu lucu sekali.",
+      "그 아이는 정말 귀여워요."
+     ],
+     "u": "Anak",
+     "mx": "놀이터에서 [[anak]] 한 명이 그네를 타요."
+    },
+    {
+     "w": "kakak",
+     "r": "명사",
+     "m": "손위 형제자매",
+     "ex": [
+      "Kakak saya sudah menikah.",
+      "제 형(누나)은 결혼했어요."
+     ],
+     "u": "Kakak",
+     "mx": "[[kakak]]가 입던 옷을 물려받았어요."
+    },
+    {
+     "w": "adik",
+     "r": "명사",
+     "m": "동생",
+     "ex": [
+      "Adik saya masih sekolah.",
+      "제 동생은 아직 학생이에요."
+     ],
+     "u": "Adik",
+     "mx": "[[adik]]가 제 과자를 몰래 먹었어요."
+    },
+    {
+     "w": "kakek",
+     "r": "명사",
+     "m": "할아버지",
+     "ex": [
+      "Kakek suka membaca koran.",
+      "할아버지는 신문 읽기를 좋아하세요."
+     ],
+     "u": "Kakek",
+     "mx": "[[kakek]]는 지팡이를 짚고 산책하세요.",
+     "ipa": "kakék"
+    },
+    {
+     "w": "nenek",
+     "r": "명사",
+     "m": "할머니",
+     "ex": [
+      "Nenek tinggal di desa.",
+      "할머니는 시골에 사세요."
+     ],
+     "u": "Nenek",
+     "mx": "[[nenek]]의 옛날이야기가 정말 재미있어요.",
+     "ipa": "nénék"
+    },
+    {
+     "w": "suami",
+     "r": "명사",
+     "m": "남편",
+     "ex": [
+      "Suaminya orang Jepang.",
+      "그녀의 남편은 일본 사람이에요."
+     ],
+     "u": "Suami",
+     "mx": "친구의 [[suami]]는 요리를 잘해요."
+    },
+    {
+     "w": "istri",
+     "r": "명사",
+     "m": "아내",
+     "ex": [
+      "Istri saya guru.",
+      "제 아내는 교사예요."
+     ],
+     "u": "Istri",
+     "mx": "삼촌이 [[istri]]에게 꽃을 선물했어요."
+    },
+    {
+     "w": "paman",
+     "r": "명사",
+     "m": "삼촌, 아저씨",
+     "ex": [
+      "Paman saya tinggal di Jakarta.",
+      "삼촌은 자카르타에 사세요."
+     ],
+     "u": "Paman",
+     "mx": "[[paman]]이 용돈을 주셨어요."
+    },
+    {
+     "w": "bibi",
+     "r": "명사",
+     "m": "이모, 고모",
+     "ex": [
+      "Bibi memberi saya kue.",
+      "이모가 저에게 과자를 주셨어요."
+     ],
+     "u": "Bibi",
+     "mx": "[[bibi]] 댁에 가면 늘 맛있는 게 있어요."
+    },
+    {
+     "w": "sepupu",
+     "r": "명사",
+     "m": "사촌",
+     "ex": [
+      "Sepupu saya seumur dengan saya.",
+      "사촌은 저와 동갑이에요."
+     ],
+     "u": "Sepupu",
+     "mx": "방학 때 [[sepupu]]랑 한방에서 잤어요.",
+     "ipa": "sêpupu"
+    },
+    {
+     "w": "laki-laki",
+     "r": "명사",
+     "m": "남자",
+     "ex": [
+      "Bayinya laki-laki.",
+      "아기는 남자아이예요."
+     ],
+     "mx": "화장실 문에 [[laki-laki]]라고 쓰인 쪽은 남성용이에요."
+    },
+    {
+     "w": "perempuan",
+     "r": "명사",
+     "m": "여자",
+     "ex": [
+      "Perempuan itu teman saya.",
+      "저 여자는 제 친구예요."
+     ],
+     "u": "Perempuan",
+     "mx": "저희 반은 [[perempuan]] 학생이 더 많아요.",
+     "ipa": "pêrêmpuan"
+    },
+    {
+     "w": "bayi",
+     "r": "명사",
+     "m": "아기",
+     "ex": [
+      "Bayi itu sedang tidur.",
+      "아기가 자고 있어요."
+     ],
+     "u": "Bayi",
+     "mx": "[[bayi]]가 방긋 웃었어요."
+    },
+    {
+     "w": "teman",
+     "r": "명사",
+     "m": "친구",
+     "ex": [
+      "Dia teman baik saya.",
+      "그는 제 좋은 친구예요."
+     ],
+     "mx": "주말에 [[teman]]이랑 영화를 봤어요.",
+     "ipa": "têman"
+    },
+    {
+     "w": "pacar",
+     "r": "명사",
+     "m": "애인",
+     "ex": [
+      "Pacarnya sangat baik.",
+      "그 사람의 애인은 아주 착해요."
+     ],
+     "u": "Pacar",
+     "mx": "새 [[pacar]]가 생겼다며 자랑했어요."
+    },
+    {
+     "w": "tamu",
+     "r": "명사",
+     "m": "손님",
+     "ex": [
+      "Ada tamu di depan.",
+      "앞에 손님이 왔어요."
+     ],
+     "mx": "[[tamu]]가 온다고 집을 치웠어요."
+    },
+    {
+     "w": "tetangga",
+     "r": "명사",
+     "m": "이웃",
+     "ex": [
+      "Tetangga kami ramah.",
+      "우리 이웃은 친절해요."
+     ],
+     "u": "Tetangga",
+     "mx": "[[tetangga]]가 떡을 나눠 줬어요.",
+     "ipa": "têtangga"
+    },
+    {
+     "w": "menikah",
+     "r": "동사",
+     "m": "결혼하다",
+     "ex": [
+      "Mereka akan menikah bulan Mei.",
+      "그들은 5월에 결혼할 거예요."
+     ],
+     "et": "어근: nikah",
+     "mx": "두 사람은 내년 봄에 [[menikah]]할 거래요.",
+     "ipa": "mênikah"
+    },
+    {
+     "w": "umur",
+     "r": "명사",
+     "m": "나이",
+     "ex": [
+      "Umur Anda berapa?",
+      "나이가 어떻게 되세요?"
+     ],
+     "u": "Umur",
+     "mx": "놀이기구마다 [[umur]] 제한이 있어요."
+    },
+    {
+     "w": "warga",
+     "r": "명사",
+     "m": "주민, 시민",
+     "ex": [
+      "Warga desa bekerja bersama.",
+      "마을 주민들이 함께 일해요."
+     ],
+     "u": "Warga",
+     "mx": "동네 [[warga]] 모두가 축제에 참여했어요."
+    }
+   ]
+  },
+  {
+   "id": "a-verb1",
+   "title": "기본 동사 1",
+   "words": [
+    {
+     "w": "ada",
+     "r": "동사",
+     "m": "있다",
+     "ex": [
+      "Di meja ada buku.",
+      "탁자 위에 책이 있어요."
+     ],
+     "mx": "냉장고에 우유 [[ada]]? 없으면 사 올게."
+    },
+    {
+     "w": "makan",
+     "r": "동사",
+     "m": "먹다",
+     "ex": [
+      "Saya mau makan nasi.",
+      "저는 밥을 먹고 싶어요."
+     ],
+     "mx": "퇴근하고 같이 저녁 [[makan]]하자."
+    },
+    {
+     "w": "minum",
+     "r": "동사",
+     "m": "마시다",
+     "ex": [
+      "Dia minum teh.",
+      "그는 차를 마셔요."
+     ],
+     "mx": "약은 물이랑 [[minum]]하세요."
+    },
+    {
+     "w": "tidur",
+     "r": "동사",
+     "m": "자다",
+     "ex": [
+      "Anak-anak sudah tidur.",
+      "아이들은 벌써 자요."
+     ],
+     "mx": "어제는 열 시간이나 [[tidur]]했어요."
+    },
+    {
+     "w": "bangun",
+     "r": "동사",
+     "m": "일어나다, 깨다",
+     "ex": [
+      "Saya bangun pagi.",
+      "저는 일찍 일어나요."
+     ],
+     "mx": "알람이 안 울려서 늦게 [[bangun]]했어요."
+    },
+    {
+     "w": "mandi",
+     "r": "동사",
+     "m": "씻다, 목욕하다",
+     "ex": [
+      "Saya mandi dua kali sehari.",
+      "저는 하루에 두 번 씻어요."
+     ],
+     "mx": "땀을 많이 흘려서 바로 [[mandi]]했어요."
+    },
+    {
+     "w": "pergi",
+     "r": "동사",
+     "m": "가다",
+     "ex": [
+      "Kami pergi ke pasar.",
+      "우리는 시장에 가요."
+     ],
+     "mx": "주말에 어디로 [[pergi]]할까?",
+     "ipa": "pêrgi"
+    },
+    {
+     "w": "datang",
+     "r": "동사",
+     "m": "오다",
+     "ex": [
+      "Guru sudah datang.",
+      "선생님이 오셨어요."
+     ],
+     "mx": "택배가 드디어 [[datang]]했어요."
+    },
+    {
+     "w": "pulang",
+     "r": "동사",
+     "m": "돌아가다, 귀가하다",
+     "ex": [
+      "Saya pulang jam enam.",
+      "저는 6시에 귀가해요."
+     ],
+     "mx": "야근 끝나고 겨우 [[pulang]]했어요."
+    },
+    {
+     "w": "duduk",
+     "r": "동사",
+     "m": "앉다",
+     "ex": [
+      "Dia duduk di kursi.",
+      "그는 의자에 앉아 있어요."
+     ],
+     "mx": "빈자리에 얼른 [[duduk]]했어요."
+    },
+    {
+     "w": "berdiri",
+     "r": "동사",
+     "m": "서다",
+     "ex": [
+      "Banyak orang berdiri di bus.",
+      "버스에 많은 사람이 서 있어요."
+     ],
+     "et": "어근: diri",
+     "mx": "애국가가 나오자 모두 [[berdiri]]했어요.",
+     "ipa": "bêrdiri"
+    },
+    {
+     "w": "berjalan",
+     "r": "동사",
+     "m": "걷다",
+     "ex": [
+      "Kami berjalan di taman.",
+      "우리는 공원을 걸어요."
+     ],
+     "et": "어근: jalan",
+     "mx": "버스를 놓쳐서 집까지 [[berjalan]]했어요.",
+     "ipa": "bêrjalan"
+    },
+    {
+     "w": "berlari",
+     "r": "동사",
+     "m": "달리다",
+     "ex": [
+      "Anjing itu berlari cepat.",
+      "그 개는 빨리 달려요."
+     ],
+     "et": "어근: lari",
+     "mx": "지각할까 봐 역까지 [[berlari]]했어요.",
+     "ipa": "bêrlari"
+    },
+    {
+     "w": "melihat",
+     "r": "동사",
+     "m": "보다",
+     "ex": [
+      "Saya melihat bintang.",
+      "저는 별을 봐요."
+     ],
+     "et": "어근: lihat",
+     "mx": "창밖으로 첫눈을 [[melihat]]했어요.",
+     "ipa": "mêlihat"
+    },
+    {
+     "w": "mendengar",
+     "r": "동사",
+     "m": "듣다",
+     "ex": [
+      "Saya mendengar suara aneh.",
+      "이상한 소리를 들었어요."
+     ],
+     "et": "어근: dengar",
+     "mx": "이어폰 때문에 부르는 소리를 [[mendengar]]하지 못했어요.",
+     "ipa": "mêndêngar"
+    },
+    {
+     "w": "berbicara",
+     "r": "동사",
+     "m": "말하다, 이야기하다",
+     "ex": [
+      "Dia berbicara dengan pelan.",
+      "그는 천천히 말해요."
+     ],
+     "et": "어근: bicara",
+     "mx": "친구와 한 시간이나 [[berbicara]]했어요.",
+     "ipa": "bêrbicara"
+    },
+    {
+     "w": "membaca",
+     "r": "동사",
+     "m": "읽다",
+     "ex": [
+      "Ayah membaca koran.",
+      "아버지가 신문을 읽으세요."
+     ],
+     "et": "어근: baca",
+     "mx": "자기 전에 소설을 [[membaca]]해요.",
+     "ipa": "mêmbaca"
+    },
+    {
+     "w": "menulis",
+     "r": "동사",
+     "m": "쓰다",
+     "ex": [
+      "Dia menulis surat.",
+      "그는 편지를 써요."
+     ],
+     "et": "어근: tulis",
+     "mx": "매일 밤 일기를 [[menulis]]해요.",
+     "ipa": "mênulis"
+    },
+    {
+     "w": "belajar",
+     "r": "동사",
+     "m": "배우다, 공부하다",
+     "ex": [
+      "Saya belajar setiap hari.",
+      "저는 매일 공부해요."
+     ],
+     "et": "어근: ajar",
+     "mx": "시험 때문에 밤새 [[belajar]]했어요.",
+     "ipa": "bêlajar"
+    },
+    {
+     "w": "bekerja",
+     "r": "동사",
+     "m": "일하다",
+     "ex": [
+      "Kakak bekerja di rumah sakit.",
+      "누나는 병원에서 일해요."
+     ],
+     "et": "어근: kerja",
+     "mx": "오빠는 은행에서 [[bekerja]]해요.",
+     "ipa": "bêkêrja"
+    },
+    {
+     "w": "tinggal",
+     "r": "동사",
+     "m": "살다, 머물다, 남다",
+     "ex": [
+      "Kami tinggal di apartemen.",
+      "우리는 아파트에 살아요."
+     ],
+     "mx": "저는 바닷가 마을에서 [[tinggal]]해요."
+    },
+    {
+     "w": "membeli",
+     "r": "동사",
+     "m": "사다",
+     "ex": [
+      "Ibu membeli sayur.",
+      "어머니가 채소를 사세요."
+     ],
+     "et": "어근: beli",
+     "mx": "세일할 때 운동화를 [[membeli]]했어요.",
+     "ipa": "mêmbêli"
+    },
+    {
+     "w": "menjual",
+     "r": "동사",
+     "m": "팔다",
+     "ex": [
+      "Toko itu menjual sepatu.",
+      "그 가게는 신발을 팔아요."
+     ],
+     "et": "어근: jual",
+     "mx": "안 쓰는 책을 중고로 [[menjual]]했어요.",
+     "ipa": "mênjual"
+    },
+    {
+     "w": "memberi",
+     "r": "동사",
+     "m": "주다",
+     "ex": [
+      "Dia memberi saya hadiah.",
+      "그가 저에게 선물을 줬어요."
+     ],
+     "et": "어근: beri",
+     "mx": "길고양이에게 밥을 [[memberi]]했어요.",
+     "ipa": "mêmbêri"
+    },
+    {
+     "w": "mau",
+     "r": "표현·조동사",
+     "m": "~하려 하다, 원하다",
+     "ex": [
+      "Saya mau pulang.",
+      "저는 집에 가고 싶어요."
+     ],
+     "mx": "뭐 먹고 싶어? 난 떡볶이 [[mau]]."
+    }
+   ]
+  },
+  {
+   "id": "a-food",
+   "title": "음식·음료",
+   "words": [
+    {
+     "w": "makanan",
+     "r": "명사",
+     "m": "음식",
+     "ex": [
+      "Makanan Indonesia enak.",
+      "인도네시아 음식은 맛있어요."
+     ],
+     "u": "Makanan",
+     "et": "어근: makan",
+     "mx": "여행의 즐거움은 그 나라 [[makanan]]이에요."
+    },
+    {
+     "w": "minuman",
+     "r": "명사",
+     "m": "음료",
+     "ex": [
+      "Minuman ini terlalu manis.",
+      "이 음료는 너무 달아요."
+     ],
+     "u": "Minuman",
+     "et": "어근: minum",
+     "mx": "편의점에서 시원한 [[minuman]]을 골랐어요."
+    },
+    {
+     "w": "nasi",
+     "r": "명사",
+     "m": "밥",
+     "ex": [
+      "Saya makan nasi goreng.",
+      "저는 볶음밥을 먹어요."
+     ],
+     "mx": "갓 지은 [[nasi]]에 김치를 올려 먹었어요."
+    },
+    {
+     "w": "beras",
+     "r": "명사",
+     "m": "쌀",
+     "ex": [
+      "Ibu membeli beras.",
+      "어머니가 쌀을 사세요."
+     ],
+     "mx": "마트에서 [[beras]] 한 포대를 샀어요.",
+     "ipa": "bêras"
+    },
+    {
+     "w": "mi",
+     "r": "명사",
+     "m": "국수",
+     "ex": [
+      "Anak itu suka mi.",
+      "그 아이는 국수를 좋아해요."
+     ],
+     "mx": "야식으로 [[mi]]를 후루룩 먹었어요."
+    },
+    {
+     "w": "roti",
+     "r": "명사",
+     "m": "빵",
+     "ex": [
+      "Sarapan saya roti.",
+      "제 아침은 빵이에요."
+     ],
+     "mx": "빵집에서 갓 구운 [[roti]] 냄새가 나요."
+    },
+    {
+     "w": "daging",
+     "r": "명사",
+     "m": "고기",
+     "ex": [
+      "Saya tidak makan daging.",
+      "저는 고기를 안 먹어요."
+     ],
+     "mx": "불판에 [[daging]]을 올리자 지글지글 소리가 났어요."
+    },
+    {
+     "w": "ayam",
+     "r": "명사",
+     "m": "닭, 닭고기",
+     "ex": [
+      "Ayam goreng itu enak.",
+      "그 닭튀김은 맛있어요."
+     ],
+     "u": "Ayam",
+     "mx": "맥주에는 역시 튀긴 [[ayam]]이죠."
+    },
+    {
+     "w": "sapi",
+     "r": "명사",
+     "m": "소",
+     "ex": [
+      "Ini daging sapi.",
+      "이것은 소고기예요."
+     ],
+     "mx": "목장에서 [[sapi]]가 \"음매\" 하고 울었어요."
+    },
+    {
+     "w": "babi",
+     "r": "명사",
+     "m": "돼지",
+     "ex": [
+      "Makanan ini tidak mengandung babi.",
+      "이 음식에는 돼지고기가 없어요."
+     ],
+     "mx": "돼지 저금통 말고 진짜 [[babi]]를 본 적 있어요?"
+    },
+    {
+     "w": "ikan",
+     "r": "명사",
+     "m": "생선, 물고기",
+     "ex": [
+      "Kami makan ikan bakar.",
+      "우리는 생선구이를 먹어요."
+     ],
+     "mx": "어항 속 [[ikan]]이 헤엄쳐요."
+    },
+    {
+     "w": "telur",
+     "r": "명사",
+     "m": "달걀",
+     "ex": [
+      "Saya mau telur rebus.",
+      "삶은 달걀을 주세요."
+     ],
+     "mx": "라면에 [[telur]] 하나를 풀었어요.",
+     "ipa": "têlur"
+    },
+    {
+     "w": "sayur",
+     "r": "명사",
+     "m": "채소",
+     "ex": [
+      "Sayur baik untuk kesehatan.",
+      "채소는 건강에 좋아요."
+     ],
+     "u": "Sayur",
+     "mx": "고기만 먹지 말고 [[sayur]]도 먹어."
+    },
+    {
+     "w": "buah",
+     "r": "명사",
+     "m": "과일",
+     "ex": [
+      "Dia suka makan buah.",
+      "그는 과일 먹는 것을 좋아해요."
+     ],
+     "mx": "식후에 [[buah]]를 깎아 먹었어요."
+    },
+    {
+     "w": "pisang",
+     "r": "명사",
+     "m": "바나나",
+     "ex": [
+      "Pisang ini sudah matang.",
+      "이 바나나는 익었어요."
+     ],
+     "u": "Pisang",
+     "mx": "원숭이가 [[pisang]] 껍질을 벗겼어요."
+    },
+    {
+     "w": "jeruk",
+     "r": "명사",
+     "m": "귤, 오렌지",
+     "ex": [
+      "Saya minum air jeruk.",
+      "저는 오렌지 주스를 마셔요."
+     ],
+     "mx": "겨울에는 따뜻한 방에서 [[jeruk]]을 까먹어요.",
+     "ipa": "jêruk"
+    },
+    {
+     "w": "mangga",
+     "r": "명사",
+     "m": "망고",
+     "ex": [
+      "Mangga ini manis sekali.",
+      "이 망고는 아주 달아요."
+     ],
+     "u": "Mangga",
+     "mx": "동남아에 가면 [[mangga]]를 실컷 먹고 싶어요."
+    },
+    {
+     "w": "air",
+     "r": "명사",
+     "m": "물",
+     "ex": [
+      "Minta air putih.",
+      "생수(맹물) 좀 주세요."
+     ],
+     "mx": "목이 말라 [[air]]를 벌컥벌컥 마셨어요."
+    },
+    {
+     "w": "teh",
+     "r": "명사",
+     "m": "차",
+     "ex": [
+      "Teh ini masih panas.",
+      "이 차는 아직 뜨거워요."
+     ],
+     "u": "Teh",
+     "mx": "녹차나 홍차 같은 [[teh]]를 즐겨 마셔요.",
+     "ipa": "téh"
+    },
+    {
+     "w": "kopi",
+     "r": "명사",
+     "m": "커피",
+     "ex": [
+      "Saya suka kopi tanpa gula.",
+      "저는 설탕 없는 커피를 좋아해요."
+     ],
+     "mx": "아침에 [[kopi]] 한 잔이 없으면 졸려요."
+    },
+    {
+     "w": "susu",
+     "r": "명사",
+     "m": "우유",
+     "ex": [
+      "Bayi minum susu.",
+      "아기가 우유를 마셔요."
+     ],
+     "mx": "시리얼에 [[susu]]를 부었어요."
+    },
+    {
+     "w": "gula",
+     "r": "명사",
+     "m": "설탕",
+     "ex": [
+      "Jangan terlalu banyak gula.",
+      "설탕을 너무 많이 넣지 마세요."
+     ],
+     "mx": "[[gula]]를 두 숟가락 넣었더니 너무 달아요."
+    },
+    {
+     "w": "garam",
+     "r": "명사",
+     "m": "소금",
+     "ex": [
+      "Sup ini kurang garam.",
+      "이 국은 소금이 덜 들어갔어요."
+     ],
+     "mx": "국이 싱거워서 [[garam]]을 조금 넣었어요."
+    },
+    {
+     "w": "sambal",
+     "r": "명사",
+     "m": "삼발(고추 양념)",
+     "ex": [
+      "Sambal ini sangat pedas.",
+      "이 삼발은 아주 매워요."
+     ],
+     "u": "Sambal",
+     "mx": "매운 걸 좋아해서 [[sambal]]을 듬뿍 올렸어요."
+    },
+    {
+     "w": "sarapan",
+     "r": "명사",
+     "m": "아침 식사",
+     "ex": [
+      "Sudah sarapan?",
+      "아침 먹었어?"
+     ],
+     "mx": "늦잠을 자서 [[sarapan]]을 걸렀어요."
+    }
+   ]
+  },
+  {
+   "id": "a-taste",
+   "title": "맛·식당",
+   "words": [
+    {
+     "w": "enak",
+     "r": "형용사",
+     "m": "맛있다",
+     "ex": [
+      "Masakan Ibu enak sekali.",
+      "어머니 요리는 정말 맛있어요."
+     ],
+     "mx": "이 집 김치찌개 진짜 [[enak]]해요.",
+     "ipa": "énak"
+    },
+    {
+     "w": "manis",
+     "r": "형용사",
+     "m": "달다",
+     "ex": [
+      "Kue ini manis.",
+      "이 케이크는 달아요."
+     ],
+     "mx": "솜사탕은 정말 [[manis]]해요."
+    },
+    {
+     "w": "pedas",
+     "r": "형용사",
+     "m": "맵다",
+     "ex": [
+      "Jangan terlalu pedas, ya.",
+      "너무 맵지 않게 해 주세요."
+     ],
+     "mx": "불닭볶음면은 [[pedas]]해서 눈물이 나요.",
+     "ipa": "pêdas"
+    },
+    {
+     "w": "asin",
+     "r": "형용사",
+     "m": "짜다",
+     "ex": [
+      "Ikan ini asin.",
+      "이 생선은 짜요."
+     ],
+     "mx": "바닷물은 [[asin]]해요."
+    },
+    {
+     "w": "asam",
+     "r": "형용사",
+     "m": "시다",
+     "ex": [
+      "Mangga muda rasanya asam.",
+      "덜 익은 망고는 맛이 셔요."
+     ],
+     "mx": "레몬을 한 입 물었더니 너무 [[asam]]해요."
+    },
+    {
+     "w": "pahit",
+     "r": "형용사",
+     "m": "쓰다",
+     "ex": [
+      "Obat itu pahit.",
+      "그 약은 써요."
+     ],
+     "mx": "진한 한약은 [[pahit]]해요."
+    },
+    {
+     "w": "panas",
+     "r": "형용사",
+     "m": "뜨겁다, 덥다",
+     "ex": [
+      "Hati-hati, supnya panas.",
+      "조심해, 국이 뜨거워."
+     ],
+     "mx": "한여름 낮은 숨이 막히게 [[panas]]해요."
+    },
+    {
+     "w": "dingin",
+     "r": "형용사",
+     "m": "차갑다, 춥다",
+     "ex": [
+      "Saya mau air dingin.",
+      "찬물 주세요."
+     ],
+     "mx": "에어컨을 세게 틀어서 [[dingin]]해요."
+    },
+    {
+     "w": "lapar",
+     "r": "형용사",
+     "m": "배고프다",
+     "ex": [
+      "Saya sudah lapar.",
+      "저는 벌써 배고파요."
+     ],
+     "mx": "점심을 굶었더니 [[lapar]]해요."
+    },
+    {
+     "w": "haus",
+     "r": "형용사",
+     "m": "목마르다",
+     "ex": [
+      "Kamu haus?",
+      "목말라?"
+     ],
+     "mx": "운동을 하고 나니 [[haus]]해요."
+    },
+    {
+     "w": "kenyang",
+     "r": "형용사",
+     "m": "배부르다",
+     "ex": [
+      "Terima kasih, saya sudah kenyang.",
+      "감사합니다, 배불러요."
+     ],
+     "mx": "뷔페에서 세 접시를 먹었더니 [[kenyang]]해요.",
+     "ipa": "kênyang"
+    },
+    {
+     "w": "rasa",
+     "r": "명사",
+     "m": "맛, 느낌",
+     "ex": [
+      "Rasa sup ini enak.",
+      "이 국은 맛이 좋아요."
+     ],
+     "u": "Rasa",
+     "mx": "감기에 걸리니 음식 [[rasa]]를 모르겠어요."
+    },
+    {
+     "w": "warung",
+     "r": "명사",
+     "m": "작은 식당, 가게",
+     "ex": [
+      "Kami makan di warung.",
+      "우리는 작은 식당에서 먹어요."
+     ],
+     "mx": "골목 [[warung]]에서 싸게 한 끼를 해결했어요."
+    },
+    {
+     "w": "restoran",
+     "r": "명사",
+     "m": "레스토랑",
+     "ex": [
+      "Restoran itu selalu ramai.",
+      "그 식당은 늘 붐벼요."
+     ],
+     "u": "Restoran",
+     "mx": "기념일이라 분위기 좋은 [[restoran]]을 예약했어요.",
+     "ipa": "réstoran"
+    },
+    {
+     "w": "menu",
+     "r": "명사",
+     "m": "메뉴",
+     "ex": [
+      "Boleh saya lihat menu?",
+      "메뉴를 볼 수 있을까요?"
+     ],
+     "mx": "자리에 앉자 직원이 [[menu]]를 건넸어요.",
+     "ipa": "ménu"
+    },
+    {
+     "w": "pesan",
+     "r": "동사",
+     "m": "주문하다, 예약하다",
+     "ex": [
+      "Saya mau pesan satu porsi sate.",
+      "사테 1인분 주문할게요."
+     ],
+     "mx": "배달 앱으로 치킨을 [[pesan]]했어요.",
+     "ipa": "pêsan"
+    },
+    {
+     "w": "porsi",
+     "r": "명사",
+     "m": "1인분, (음식의) 양",
+     "ex": [
+      "Porsi di sini besar.",
+      "여기는 양이 많아요."
+     ],
+     "u": "Porsi",
+     "mx": "배고프니까 떡볶이 2[[porsi]] 시키자."
+    },
+    {
+     "w": "piring",
+     "r": "명사",
+     "m": "접시",
+     "ex": [
+      "Tolong ambil piring bersih.",
+      "깨끗한 접시 좀 가져다줘요."
+     ],
+     "mx": "설거지하다가 [[piring]]을 깨뜨렸어요."
+    },
+    {
+     "w": "gelas",
+     "r": "명사",
+     "m": "유리잔",
+     "ex": [
+      "Gelas itu pecah.",
+      "그 잔은 깨졌어요."
+     ],
+     "u": "Gelas",
+     "mx": "[[gelas]]에 주스를 가득 따랐어요.",
+     "ipa": "gêlas"
+    },
+    {
+     "w": "sendok",
+     "r": "명사",
+     "m": "숟가락",
+     "ex": [
+      "Saya perlu sendok.",
+      "숟가락이 필요해요."
+     ],
+     "mx": "국은 [[sendok]]으로 떠먹어요.",
+     "ipa": "séndok"
+    },
+    {
+     "w": "garpu",
+     "r": "명사",
+     "m": "포크",
+     "ex": [
+      "Garpu ada di sebelah piring.",
+      "포크는 접시 옆에 있어요."
+     ],
+     "u": "Garpu",
+     "mx": "파스타를 [[garpu]]로 돌돌 말았어요."
+    },
+    {
+     "w": "pisau",
+     "r": "명사",
+     "m": "칼",
+     "ex": [
+      "Pisau ini tajam.",
+      "이 칼은 날카로워요."
+     ],
+     "u": "Pisau",
+     "mx": "과일을 깎게 [[pisau]] 좀 줘."
+    },
+    {
+     "w": "masak",
+     "r": "동사",
+     "m": "요리하다",
+     "ex": [
+      "Saya bisa masak nasi goreng.",
+      "저는 볶음밥을 만들 수 있어요."
+     ],
+     "mx": "주말에는 아빠가 [[masak]]해요."
+    },
+    {
+     "w": "goreng",
+     "r": "동사",
+     "m": "튀기다, 볶다",
+     "ex": [
+      "Dia suka pisang goreng.",
+      "그는 바나나튀김을 좋아해요."
+     ],
+     "mx": "감자를 기름에 [[goreng]]했어요.",
+     "ipa": "goréng"
+    },
+    {
+     "w": "bayar",
+     "r": "동사",
+     "m": "지불하다",
+     "ex": [
+      "Saya mau bayar sekarang.",
+      "지금 계산할게요."
+     ],
+     "mx": "오늘은 내가 [[bayar]]할게."
+    }
+   ]
+  },
+  {
+   "id": "a-house",
+   "title": "집·생활용품",
+   "words": [
+    {
+     "w": "rumah",
+     "r": "명사",
+     "m": "집",
+     "ex": [
+      "Rumah saya kecil.",
+      "우리 집은 작아요."
+     ],
+     "u": "Rumah",
+     "mx": "퇴근하면 곧장 [[rumah]]로 가요."
+    },
+    {
+     "w": "kamar",
+     "r": "명사",
+     "m": "방",
+     "ex": [
+      "Kamar ini bersih.",
+      "이 방은 깨끗해요."
+     ],
+     "u": "Kamar",
+     "mx": "제 [[kamar]]에는 책이 가득해요."
+    },
+    {
+     "w": "kamar mandi",
+     "r": "명사",
+     "m": "욕실, 화장실",
+     "ex": [
+      "Di mana kamar mandi?",
+      "화장실이 어디예요?"
+     ],
+     "mx": "샤워하러 [[kamar mandi]]에 들어갔어요."
+    },
+    {
+     "w": "dapur",
+     "r": "명사",
+     "m": "부엌",
+     "ex": [
+      "Ibu ada di dapur.",
+      "어머니는 부엌에 계세요."
+     ],
+     "mx": "[[dapur]]에서 맛있는 냄새가 나요."
+    },
+    {
+     "w": "pintu",
+     "r": "명사",
+     "m": "문",
+     "ex": [
+      "Buka pintu, ya.",
+      "문 좀 열어 줘."
+     ],
+     "mx": "[[pintu]]를 두드리는 소리가 났어요."
+    },
+    {
+     "w": "jendela",
+     "r": "명사",
+     "m": "창문",
+     "ex": [
+      "Jendela itu terbuka.",
+      "그 창문은 열려 있어요."
+     ],
+     "u": "Jendela",
+     "mx": "환기하려고 [[jendela]]를 활짝 열었어요.",
+     "ipa": "jêndéla"
+    },
+    {
+     "w": "meja",
+     "r": "명사",
+     "m": "탁자, 책상",
+     "ex": [
+      "Kunci ada di atas meja.",
+      "열쇠는 탁자 위에 있어요."
+     ],
+     "mx": "[[meja]] 위를 깨끗이 정리했어요.",
+     "ipa": "méja"
+    },
+    {
+     "w": "kursi",
+     "r": "명사",
+     "m": "의자",
+     "ex": [
+      "Kursi ini nyaman.",
+      "이 의자는 편해요."
+     ],
+     "u": "Kursi",
+     "mx": "[[kursi]]에 오래 앉아 있었더니 허리가 아파요."
+    },
+    {
+     "w": "tempat tidur",
+     "r": "명사",
+     "m": "침대",
+     "ex": [
+      "Tempat tidur itu besar.",
+      "그 침대는 커요."
+     ],
+     "u": "Tempat tidur",
+     "mx": "피곤해서 [[tempat tidur]]에 쓰러졌어요.",
+     "ipa": "têmpat tidur"
+    },
+    {
+     "w": "bantal",
+     "r": "명사",
+     "m": "베개",
+     "ex": [
+      "Bantal ini terlalu tinggi.",
+      "이 베개는 너무 높아요."
+     ],
+     "u": "Bantal",
+     "mx": "[[bantal]]을 베자마자 잠들었어요."
+    },
+    {
+     "w": "lemari",
+     "r": "명사",
+     "m": "장, 옷장",
+     "ex": [
+      "Baju ada di lemari.",
+      "옷은 옷장에 있어요."
+     ],
+     "mx": "겨울옷을 [[lemari]]에 넣었어요.",
+     "ipa": "lêmari"
+    },
+    {
+     "w": "lampu",
+     "r": "명사",
+     "m": "전등",
+     "ex": [
+      "Tolong matikan lampu.",
+      "불 좀 꺼 주세요."
+     ],
+     "mx": "방이 어두워서 [[lampu]]를 켰어요."
+    },
+    {
+     "w": "kunci",
+     "r": "명사",
+     "m": "열쇠",
+     "ex": [
+      "Saya lupa kunci.",
+      "열쇠를 깜빡했어요."
+     ],
+     "mx": "[[kunci]]가 없어서 집에 못 들어갔어요."
+    },
+    {
+     "w": "lantai",
+     "r": "명사",
+     "m": "바닥, 층",
+     "ex": [
+      "Kantor kami di lantai dua.",
+      "우리 사무실은 2층이에요."
+     ],
+     "mx": "컵을 떨어뜨려 [[lantai]]에 물이 흥건해요."
+    },
+    {
+     "w": "dinding",
+     "r": "명사",
+     "m": "벽",
+     "ex": [
+      "Ada foto di dinding.",
+      "벽에 사진이 있어요."
+     ],
+     "mx": "[[dinding]]에 시계를 걸었어요."
+    },
+    {
+     "w": "atap",
+     "r": "명사",
+     "m": "지붕",
+     "ex": [
+      "Atap rumah itu merah.",
+      "그 집 지붕은 빨개요."
+     ],
+     "u": "Atap",
+     "mx": "[[atap]] 위에 눈이 쌓였어요."
+    },
+    {
+     "w": "halaman",
+     "r": "명사",
+     "m": "마당, 쪽",
+     "ex": [
+      "Anak-anak bermain di halaman.",
+      "아이들이 마당에서 놀아요."
+     ],
+     "mx": "[[halaman]]에 작은 텃밭을 만들었어요."
+    },
+    {
+     "w": "sabun",
+     "r": "명사",
+     "m": "비누",
+     "ex": [
+      "Cuci tangan dengan sabun.",
+      "비누로 손을 씻으세요."
+     ],
+     "mx": "[[sabun]] 거품을 잔뜩 냈어요."
+    },
+    {
+     "w": "handuk",
+     "r": "명사",
+     "m": "수건",
+     "ex": [
+      "Handuk ini basah.",
+      "이 수건은 젖었어요."
+     ],
+     "u": "Handuk",
+     "mx": "젖은 머리를 [[handuk]]으로 닦았어요."
+    },
+    {
+     "w": "sikat gigi",
+     "r": "명사",
+     "m": "칫솔",
+     "ex": [
+      "Saya lupa membawa sikat gigi.",
+      "칫솔을 안 가져왔어요."
+     ],
+     "mx": "[[sikat gigi]]에 치약을 짰어요."
+    },
+    {
+     "w": "cermin",
+     "r": "명사",
+     "m": "거울",
+     "ex": [
+      "Dia melihat cermin.",
+      "그는 거울을 봐요."
+     ],
+     "mx": "외출 전에 [[cermin]]을 한 번 봐요.",
+     "ipa": "cêrmin"
+    },
+    {
+     "w": "kipas",
+     "r": "명사",
+     "m": "부채, 선풍기",
+     "ex": [
+      "Nyalakan kipas angin.",
+      "선풍기를 켜 줘."
+     ],
+     "mx": "더워서 [[kipas]]를 틀었어요."
+    },
+    {
+     "w": "kulkas",
+     "r": "명사",
+     "m": "냉장고",
+     "ex": [
+      "Susu ada di kulkas.",
+      "우유는 냉장고에 있어요."
+     ],
+     "mx": "남은 반찬은 [[kulkas]]에 넣어 두세요."
+    },
+    {
+     "w": "sampah",
+     "r": "명사",
+     "m": "쓰레기",
+     "ex": [
+      "Jangan buang sampah di sini.",
+      "여기에 쓰레기를 버리지 마세요."
+     ],
+     "mx": "[[sampah]]는 분리해서 버려야 해요."
+    },
+    {
+     "w": "cuci",
+     "r": "동사",
+     "m": "씻다, 빨다",
+     "ex": [
+      "Saya cuci baju hari Minggu.",
+      "저는 일요일에 빨래해요."
+     ],
+     "mx": "밥 먹기 전에 손을 [[cuci]]해요."
+    }
+   ]
+  },
+  {
+   "id": "a-adj1",
+   "title": "기본 형용사",
+   "words": [
+    {
+     "w": "besar",
+     "r": "형용사",
+     "m": "크다",
+     "ex": [
+      "Gajah itu besar.",
+      "코끼리는 커요."
+     ],
+     "mx": "수박이 정말 [[besar]]하네요.",
+     "ipa": "bêsar"
+    },
+    {
+     "w": "kecil",
+     "r": "형용사",
+     "m": "작다",
+     "ex": [
+      "Sepatu ini terlalu kecil.",
+      "이 신발은 너무 작아요."
+     ],
+     "mx": "개미는 아주 [[kecil]]해요.",
+     "ipa": "kêcil"
+    },
+    {
+     "w": "tinggi",
+     "r": "형용사",
+     "m": "높다, 키가 크다",
+     "ex": [
+      "Dia tinggi sekali.",
+      "그는 키가 아주 커요."
+     ],
+     "mx": "저 빌딩은 정말 [[tinggi]]해요."
+    },
+    {
+     "w": "rendah",
+     "r": "형용사",
+     "m": "낮다",
+     "ex": [
+      "Harganya cukup rendah.",
+      "가격이 꽤 낮아요."
+     ],
+     "mx": "천장이 [[rendah]]해서 머리를 부딪쳤어요.",
+     "ipa": "rêndah"
+    },
+    {
+     "w": "pendek",
+     "r": "형용사",
+     "m": "짧다, 키가 작다",
+     "ex": [
+      "Rambutnya pendek.",
+      "그의 머리는 짧아요."
+     ],
+     "mx": "겨울에는 해가 [[pendek]]해요.",
+     "ipa": "péndék"
+    },
+    {
+     "w": "panjang",
+     "r": "형용사",
+     "m": "길다",
+     "ex": [
+      "Jalan ini panjang.",
+      "이 길은 길어요."
+     ],
+     "mx": "기린은 목이 [[panjang]]해요."
+    },
+    {
+     "w": "baru",
+     "r": "형용사",
+     "m": "새롭다",
+     "ex": [
+      "Ini tas baru saya.",
+      "이건 제 새 가방이에요."
+     ],
+     "mx": "[[baru]] 휴대폰을 사서 신났어요."
+    },
+    {
+     "w": "lama",
+     "r": "형용사",
+     "m": "오래되다, 오래",
+     "ex": [
+      "Saya sudah lama menunggu.",
+      "저는 오래 기다렸어요."
+     ],
+     "mx": "병원에서 [[lama]] 기다렸어요."
+    },
+    {
+     "w": "muda",
+     "r": "형용사",
+     "m": "젊다",
+     "ex": [
+      "Guru kami masih muda.",
+      "우리 선생님은 아직 젊으세요."
+     ],
+     "mx": "사장님이 생각보다 [[muda]]하시네요."
+    },
+    {
+     "w": "tua",
+     "r": "형용사",
+     "m": "늙다, 오래되다",
+     "ex": [
+      "Pohon itu sudah tua.",
+      "그 나무는 오래됐어요."
+     ],
+     "mx": "마을 입구에 [[tua]]한 느티나무가 있어요."
+    },
+    {
+     "w": "bagus",
+     "r": "형용사",
+     "m": "좋다, 멋지다",
+     "ex": [
+      "Foto ini bagus.",
+      "이 사진은 잘 나왔어요."
+     ],
+     "mx": "와, 그 아이디어 [[bagus]]한데!"
+    },
+    {
+     "w": "buruk",
+     "r": "형용사",
+     "m": "나쁘다",
+     "ex": [
+      "Cuaca hari ini buruk.",
+      "오늘 날씨는 나빠요."
+     ],
+     "mx": "[[buruk]]한 습관은 고치고 싶어요."
+    },
+    {
+     "w": "cantik",
+     "r": "형용사",
+     "m": "예쁘다",
+     "ex": [
+      "Bunga ini cantik.",
+      "이 꽃은 예뻐요."
+     ],
+     "mx": "웨딩드레스를 입은 언니가 정말 [[cantik]]해요."
+    },
+    {
+     "w": "tampan",
+     "r": "형용사",
+     "m": "잘생기다",
+     "ex": [
+      "Aktor itu tampan.",
+      "그 배우는 잘생겼어요."
+     ],
+     "mx": "새로 온 선배가 [[tampan]]해서 다들 쳐다봐요."
+    },
+    {
+     "w": "bersih",
+     "r": "형용사",
+     "m": "깨끗하다",
+     "ex": [
+      "Kota ini bersih.",
+      "이 도시는 깨끗해요."
+     ],
+     "mx": "청소를 마치니 방이 [[bersih]]해요.",
+     "ipa": "bêrsih"
+    },
+    {
+     "w": "kotor",
+     "r": "형용사",
+     "m": "더럽다",
+     "ex": [
+      "Baju saya kotor.",
+      "제 옷이 더러워요."
+     ],
+     "mx": "흙장난을 해서 손이 [[kotor]]해요."
+    },
+    {
+     "w": "mudah",
+     "r": "형용사",
+     "m": "쉽다",
+     "ex": [
+      "Soal ini mudah.",
+      "이 문제는 쉬워요."
+     ],
+     "mx": "이 요리법은 아주 [[mudah]]해요."
+    },
+    {
+     "w": "sulit",
+     "r": "형용사",
+     "m": "어렵다",
+     "ex": [
+      "Bahasa Korea tidak sulit.",
+      "한국어는 어렵지 않아요."
+     ],
+     "mx": "수학 마지막 문제가 [[sulit]]해요."
+    },
+    {
+     "w": "cepat",
+     "r": "형용사",
+     "m": "빠르다",
+     "ex": [
+      "Kereta ini cepat.",
+      "이 기차는 빨라요."
+     ],
+     "mx": "치타는 정말 [[cepat]]해요.",
+     "ipa": "cêpat"
+    },
+    {
+     "w": "lambat",
+     "r": "형용사",
+     "m": "느리다",
+     "ex": [
+      "Internet di sini lambat.",
+      "여기 인터넷은 느려요."
+     ],
+     "mx": "거북이는 걸음이 [[lambat]]해요."
+    },
+    {
+     "w": "berat",
+     "r": "형용사",
+     "m": "무겁다",
+     "ex": [
+      "Koper saya berat.",
+      "제 여행 가방은 무거워요."
+     ],
+     "mx": "책가방이 돌덩이처럼 [[berat]]해요.",
+     "ipa": "bêrat"
+    },
+    {
+     "w": "ringan",
+     "r": "형용사",
+     "m": "가볍다",
+     "ex": [
+      "Tas ini ringan.",
+      "이 가방은 가벼워요."
+     ],
+     "mx": "이 노트북은 깃털처럼 [[ringan]]해요."
+    },
+    {
+     "w": "penuh",
+     "r": "형용사",
+     "m": "가득하다",
+     "ex": [
+      "Bus itu penuh.",
+      "그 버스는 꽉 찼어요."
+     ],
+     "mx": "출근길 지하철은 늘 [[penuh]]해요.",
+     "ipa": "pênuh"
+    },
+    {
+     "w": "kosong",
+     "r": "형용사",
+     "m": "비다",
+     "ex": [
+      "Kursi ini kosong?",
+      "이 자리 비었어요?"
+     ],
+     "mx": "지갑이 텅 [[kosong]]해요."
+    },
+    {
+     "w": "benar",
+     "r": "형용사",
+     "m": "맞다, 옳다",
+     "ex": [
+      "Jawaban kamu benar.",
+      "네 대답이 맞아."
+     ],
+     "mx": "네 말이 [[benar]]해.",
+     "ipa": "bênar"
+    }
+   ]
+  },
+  {
+   "id": "b-school",
+   "title": "학교·공부",
+   "words": [
+    {
+     "w": "sekolah",
+     "r": "명사",
+     "m": "학교",
+     "ex": [
+      "Sekolah itu dekat rumah saya.",
+      "그 학교는 우리 집에서 가까워요."
+     ],
+     "u": "Sekolah",
+     "mx": "[[sekolah]] 종이 울리자 아이들이 뛰어나왔어요.",
+     "ipa": "sêkolah"
+    },
+    {
+     "w": "universitas",
+     "r": "명사",
+     "m": "대학교",
+     "ex": [
+      "Dia kuliah di universitas negeri.",
+      "그는 국립대학에 다녀요."
+     ],
+     "mx": "수능이 끝나고 [[universitas]]에 원서를 냈어요.",
+     "ipa": "univêrsitas"
+    },
+    {
+     "w": "kelas",
+     "r": "명사",
+     "m": "교실, 수업, 학년",
+     "ex": [
+      "Kelas mulai jam sembilan.",
+      "수업은 9시에 시작해요."
+     ],
+     "u": "Kelas",
+     "mx": "[[kelas]]가 끝나면 매점에 가자.",
+     "ipa": "kêlas"
+    },
+    {
+     "w": "guru",
+     "r": "명사",
+     "m": "교사",
+     "ex": [
+      "Guru kami sabar.",
+      "우리 선생님은 참을성이 많아요."
+     ],
+     "u": "Guru",
+     "mx": "[[guru]]께서 칠판에 글씨를 쓰셨어요."
+    },
+    {
+     "w": "dosen",
+     "r": "명사",
+     "m": "대학교수, 강사",
+     "ex": [
+      "Dosen itu mengajar ekonomi.",
+      "그 교수는 경제학을 가르쳐요."
+     ],
+     "u": "Dosen",
+     "mx": "[[dosen]]의 강의가 길어졌어요.",
+     "ipa": "dosén"
+    },
+    {
+     "w": "murid",
+     "r": "명사",
+     "m": "학생(초·중·고)",
+     "ex": [
+      "Murid itu rajin.",
+      "그 학생은 부지런해요."
+     ],
+     "u": "Murid",
+     "mx": "[[murid]] 한 명이 손을 번쩍 들었어요."
+    },
+    {
+     "w": "mahasiswa",
+     "r": "명사",
+     "m": "대학생",
+     "ex": [
+      "Saya mahasiswa.",
+      "저는 대학생이에요."
+     ],
+     "mx": "스무 살에 [[mahasiswa]]가 됐어요."
+    },
+    {
+     "w": "pelajaran",
+     "r": "명사",
+     "m": "수업, 과목",
+     "ex": [
+      "Pelajaran hari ini menarik.",
+      "오늘 수업은 흥미로워요."
+     ],
+     "u": "Pelajaran",
+     "et": "어근: ajar",
+     "mx": "제일 좋아하는 [[pelajaran]]은 역사예요.",
+     "ipa": "pêlajaran"
+    },
+    {
+     "w": "bahasa",
+     "r": "명사",
+     "m": "언어",
+     "ex": [
+      "Saya belajar bahasa Indonesia.",
+      "저는 인도네시아어를 배워요."
+     ],
+     "mx": "여행 가기 전에 그 나라 [[bahasa]]를 조금 익혔어요."
+    },
+    {
+     "w": "kata",
+     "r": "명사",
+     "m": "단어, 말",
+     "ex": [
+      "Apa arti kata ini?",
+      "이 단어는 무슨 뜻이에요?"
+     ],
+     "mx": "모르는 [[kata]]에 형광펜을 칠했어요."
+    },
+    {
+     "w": "kalimat",
+     "r": "명사",
+     "m": "문장",
+     "ex": [
+      "Coba buat satu kalimat.",
+      "문장 하나를 만들어 보세요."
+     ],
+     "mx": "새 단어로 짧은 [[kalimat]]을 만들었어요."
+    },
+    {
+     "w": "arti",
+     "r": "명사",
+     "m": "뜻",
+     "ex": [
+      "Saya tidak tahu artinya.",
+      "저는 그 뜻을 몰라요."
+     ],
+     "mx": "이 표현의 [[arti]]가 뭐예요?"
+    },
+    {
+     "w": "buku",
+     "r": "명사",
+     "m": "책",
+     "ex": [
+      "Buku ini tebal.",
+      "이 책은 두꺼워요."
+     ],
+     "u": "Buku",
+     "mx": "도서관에서 [[buku]] 세 권을 빌렸어요."
+    },
+    {
+     "w": "kamus",
+     "r": "명사",
+     "m": "사전",
+     "ex": [
+      "Cari di kamus.",
+      "사전에서 찾아보세요."
+     ],
+     "mx": "모르는 말은 [[kamus]]에서 찾아요."
+    },
+    {
+     "w": "pena",
+     "r": "명사",
+     "m": "펜",
+     "ex": [
+      "Boleh pinjam pena?",
+      "펜 좀 빌려도 될까요?"
+     ],
+     "mx": "서명하게 [[pena]] 좀 빌려 주세요.",
+     "ipa": "péna"
+    },
+    {
+     "w": "pensil",
+     "r": "명사",
+     "m": "연필",
+     "ex": [
+      "Tulis dengan pensil.",
+      "연필로 쓰세요."
+     ],
+     "mx": "[[pensil]]로 써야 지울 수 있어요.",
+     "ipa": "pénsil"
+    },
+    {
+     "w": "kertas",
+     "r": "명사",
+     "m": "종이",
+     "ex": [
+      "Saya perlu selembar kertas.",
+      "종이 한 장이 필요해요."
+     ],
+     "mx": "[[kertas]]로 비행기를 접었어요.",
+     "ipa": "kêrtas"
+    },
+    {
+     "w": "ujian",
+     "r": "명사",
+     "m": "시험",
+     "ex": [
+      "Besok ada ujian.",
+      "내일 시험이 있어요."
+     ],
+     "et": "어근: uji",
+     "mx": "[[ujian]] 전날은 늘 잠이 안 와요."
+    },
+    {
+     "w": "tugas",
+     "r": "명사",
+     "m": "과제, 임무",
+     "ex": [
+      "Tugas saya belum selesai.",
+      "제 과제는 아직 안 끝났어요."
+     ],
+     "u": "Tugas",
+     "mx": "오늘까지 내야 하는 [[tugas]]가 있어요."
+    },
+    {
+     "w": "nilai",
+     "r": "명사",
+     "m": "점수, 가치",
+     "ex": [
+      "Nilai ujiannya bagus.",
+      "그의 시험 점수는 좋아요."
+     ],
+     "u": "Nilai",
+     "mx": "[[nilai]]가 올라서 칭찬받았어요."
+    },
+    {
+     "w": "pertanyaan",
+     "r": "명사",
+     "m": "질문",
+     "ex": [
+      "Ada pertanyaan?",
+      "질문 있어요?"
+     ],
+     "et": "어근: tanya",
+     "mx": "발표가 끝나고 [[pertanyaan]]이 쏟아졌어요.",
+     "ipa": "pêrtanyaan"
+    },
+    {
+     "w": "jawaban",
+     "r": "명사",
+     "m": "대답, 답",
+     "ex": [
+      "Saya tahu jawaban soal itu.",
+      "저는 그 문제의 답을 알아요."
+     ],
+     "et": "어근: jawab",
+     "mx": "문제집 뒤에서 [[jawaban]]을 확인했어요."
+    },
+    {
+     "w": "perpustakaan",
+     "r": "명사",
+     "m": "도서관",
+     "ex": [
+      "Dia belajar di perpustakaan.",
+      "그는 도서관에서 공부해요."
+     ],
+     "et": "어근: pustaka",
+     "mx": "조용한 [[perpustakaan]]에서 공부했어요.",
+     "ipa": "pêrpustakaan"
+    },
+    {
+     "w": "libur",
+     "r": "동사",
+     "m": "쉬다(휴일·방학)",
+     "ex": [
+      "Besok libur.",
+      "내일은 쉬는 날이에요."
+     ],
+     "mx": "내일은 가게가 [[libur]]해요."
+    },
+    {
+     "w": "lulus",
+     "r": "동사",
+     "m": "졸업하다, 합격하다",
+     "ex": [
+      "Kakak saya sudah lulus.",
+      "우리 언니는 졸업했어요."
+     ],
+     "mx": "드디어 운전면허 시험에 [[lulus]]했어요."
+    }
+   ],
+   "grp": "초급 · BIPA 2 수준"
+  },
+  {
+   "id": "b-verb2",
+   "title": "기본 동사 2",
+   "words": [
+    {
+     "w": "mengerti",
+     "r": "동사",
+     "m": "이해하다",
+     "ex": [
+      "Apakah Anda mengerti?",
+      "이해하셨어요?"
+     ],
+     "et": "어근: erti",
+     "mx": "설명을 두 번 듣고서야 [[mengerti]]했어요.",
+     "ipa": "mêngêrti"
+    },
+    {
+     "w": "tahu",
+     "r": "동사",
+     "m": "알다",
+     "ex": [
+      "Saya tahu tempat itu.",
+      "저는 그곳을 알아요."
+     ],
+     "mx": "혹시 근처 맛집 [[tahu]]해?"
+    },
+    {
+     "w": "lupa",
+     "r": "동사",
+     "m": "잊다",
+     "ex": [
+      "Saya lupa namanya.",
+      "저는 그의 이름을 잊었어요."
+     ],
+     "mx": "우산을 버스에 두고 내린 걸 [[lupa]]했어요."
+    },
+    {
+     "w": "ingat",
+     "r": "동사",
+     "m": "기억하다",
+     "ex": [
+      "Kamu ingat saya?",
+      "나 기억해?"
+     ],
+     "mx": "어릴 때 살던 집을 아직 [[ingat]]해요."
+    },
+    {
+     "w": "bertanya",
+     "r": "동사",
+     "m": "묻다",
+     "ex": [
+      "Murid itu bertanya kepada guru.",
+      "그 학생이 선생님께 질문해요."
+     ],
+     "et": "어근: tanya",
+     "mx": "길을 몰라서 지나가는 분께 [[bertanya]]했어요.",
+     "ipa": "bêrtanya"
+    },
+    {
+     "w": "menjawab",
+     "r": "동사",
+     "m": "대답하다",
+     "ex": [
+      "Dia menjawab dengan cepat.",
+      "그는 빨리 대답해요."
+     ],
+     "et": "어근: jawab",
+     "mx": "전화를 걸었지만 아무도 [[menjawab]]하지 않았어요.",
+     "ipa": "mênjawab"
+    },
+    {
+     "w": "mencari",
+     "r": "동사",
+     "m": "찾다",
+     "ex": [
+      "Saya sedang mencari kunci.",
+      "저는 열쇠를 찾는 중이에요."
+     ],
+     "et": "어근: cari",
+     "mx": "사라진 안경을 온 집안에서 [[mencari]]했어요.",
+     "ipa": "mêncari"
+    },
+    {
+     "w": "menunggu",
+     "r": "동사",
+     "m": "기다리다",
+     "ex": [
+      "Kami menunggu bus.",
+      "우리는 버스를 기다려요."
+     ],
+     "et": "어근: tunggu",
+     "mx": "역 앞에서 친구를 삼십 분이나 [[menunggu]]했어요.",
+     "ipa": "mênunggu"
+    },
+    {
+     "w": "membawa",
+     "r": "동사",
+     "m": "가져가다, 가져오다",
+     "ex": [
+      "Jangan lupa membawa payung.",
+      "우산 가져가는 것 잊지 마."
+     ],
+     "et": "어근: bawa",
+     "mx": "소풍에 도시락을 [[membawa]]했어요.",
+     "ipa": "mêmbawa"
+    },
+    {
+     "w": "mengambil",
+     "r": "동사",
+     "m": "집다, 가져가다",
+     "ex": [
+      "Dia mengambil gelas.",
+      "그가 잔을 집어요."
+     ],
+     "et": "어근: ambil",
+     "mx": "냉장고에서 물을 [[mengambil]]했어요.",
+     "ipa": "mêngambil"
+    },
+    {
+     "w": "membuka",
+     "r": "동사",
+     "m": "열다",
+     "ex": [
+      "Toko membuka pintu jam sembilan.",
+      "가게는 9시에 문을 열어요."
+     ],
+     "et": "어근: buka",
+     "mx": "선물 상자를 조심스럽게 [[membuka]]했어요.",
+     "ipa": "mêmbuka"
+    },
+    {
+     "w": "menutup",
+     "r": "동사",
+     "m": "닫다",
+     "ex": [
+      "Tolong bantu saya menutup jendela.",
+      "창문 닫는 것 좀 도와줘요."
+     ],
+     "et": "어근: tutup",
+     "mx": "바람이 들어와서 창문을 [[menutup]]했어요.",
+     "ipa": "mênutup"
+    },
+    {
+     "w": "membantu",
+     "r": "동사",
+     "m": "돕다",
+     "ex": [
+      "Saya ingin membantu Ibu.",
+      "저는 어머니를 돕고 싶어요."
+     ],
+     "et": "어근: bantu",
+     "mx": "이삿짐 나르는 걸 [[membantu]]했어요.",
+     "ipa": "mêmbantu"
+    },
+    {
+     "w": "memakai",
+     "r": "동사",
+     "m": "입다, 사용하다",
+     "ex": [
+      "Dia memakai kacamata.",
+      "그는 안경을 써요."
+     ],
+     "et": "어근: pakai",
+     "mx": "추워서 장갑을 [[memakai]]했어요.",
+     "ipa": "mêmakai"
+    },
+    {
+     "w": "bermain",
+     "r": "동사",
+     "m": "놀다",
+     "ex": [
+      "Anak-anak bermain bola.",
+      "아이들이 공놀이를 해요."
+     ],
+     "et": "어근: main",
+     "mx": "강아지와 마당에서 [[bermain]]했어요.",
+     "ipa": "bêrmain"
+    },
+    {
+     "w": "menonton",
+     "r": "동사",
+     "m": "(영상·경기를) 보다",
+     "ex": [
+      "Kami menonton film.",
+      "우리는 영화를 봐요."
+     ],
+     "et": "어근: tonton",
+     "mx": "밤새 드라마를 [[menonton]]했어요.",
+     "ipa": "mênonton"
+    },
+    {
+     "w": "bernyanyi",
+     "r": "동사",
+     "m": "노래하다",
+     "ex": [
+      "Dia suka bernyanyi.",
+      "그는 노래하는 걸 좋아해요."
+     ],
+     "et": "어근: nyanyi",
+     "mx": "샤워하면서 큰 소리로 [[bernyanyi]]했어요.",
+     "ipa": "bêrnyanyi"
+    },
+    {
+     "w": "berenang",
+     "r": "동사",
+     "m": "수영하다",
+     "ex": [
+      "Saya tidak bisa berenang.",
+      "저는 수영을 못 해요."
+     ],
+     "et": "어근: renang",
+     "mx": "여름마다 계곡에서 [[berenang]]해요.",
+     "ipa": "bêrênang"
+    },
+    {
+     "w": "suka",
+     "r": "동사",
+     "m": "좋아하다",
+     "ex": [
+      "Saya suka musik Korea.",
+      "저는 한국 음악을 좋아해요."
+     ],
+     "mx": "저는 비 오는 날을 [[suka]]해요."
+    },
+    {
+     "w": "ingin",
+     "r": "동사",
+     "m": "~하고 싶다",
+     "ex": [
+      "Saya ingin pergi ke Bali.",
+      "발리에 가고 싶어요."
+     ],
+     "mx": "올해는 꼭 유럽에 가기를 [[ingin]]해요."
+    },
+    {
+     "w": "bisa",
+     "r": "표현·조동사",
+     "m": "~할 수 있다",
+     "ex": [
+      "Anda bisa bahasa Inggris?",
+      "영어 할 수 있어요?"
+     ],
+     "mx": "피아노 칠 줄 알아? 응, 조금 [[bisa]]."
+    },
+    {
+     "w": "harus",
+     "r": "표현·조동사",
+     "m": "~해야 한다",
+     "ex": [
+      "Kita harus berangkat sekarang.",
+      "우리는 지금 출발해야 해요."
+     ],
+     "mx": "표가 매진되기 전에 [[harus]] 예매해!"
+    },
+    {
+     "w": "mulai",
+     "r": "동사",
+     "m": "시작하다",
+     "ex": [
+      "Film sudah mulai.",
+      "영화가 벌써 시작했어요."
+     ],
+     "mx": "다음 달부터 요가를 [[mulai]]해요."
+    },
+    {
+     "w": "selesai",
+     "r": "동사",
+     "m": "끝나다, 완료되다",
+     "ex": [
+      "Pekerjaan saya sudah selesai.",
+      "제 일은 끝났어요."
+     ],
+     "mx": "드디어 보고서가 [[selesai]]됐어요.",
+     "ipa": "sêlêsai"
+    },
+    {
+     "w": "coba",
+     "r": "동사",
+     "m": "시도하다, ~해 보다",
+     "ex": [
+      "Coba makanan ini.",
+      "이 음식 좀 먹어 봐."
+     ],
+     "u": "Coba",
+     "mx": "새로 생긴 가게, 한번 [[coba]]해 볼까?"
+    }
+   ]
+  },
+  {
+   "id": "b-place",
+   "title": "장소·방향",
+   "words": [
+    {
+     "w": "tempat",
+     "r": "명사",
+     "m": "장소",
+     "ex": [
+      "Tempat ini indah.",
+      "이곳은 아름다워요."
+     ],
+     "u": "Tempat",
+     "mx": "여기는 사진 찍기 좋은 [[tempat]]이에요.",
+     "ipa": "têmpat"
+    },
+    {
+     "w": "pasar",
+     "r": "명사",
+     "m": "시장",
+     "ex": [
+      "Ibu pergi ke pasar.",
+      "어머니는 시장에 가세요."
+     ],
+     "mx": "전통 [[pasar]]에서 호떡을 사 먹었어요."
+    },
+    {
+     "w": "toko",
+     "r": "명사",
+     "m": "가게",
+     "ex": [
+      "Toko buku ada di lantai tiga.",
+      "서점은 3층에 있어요."
+     ],
+     "u": "Toko",
+     "mx": "[[toko]] 문이 닫혀서 그냥 돌아왔어요."
+    },
+    {
+     "w": "kantor",
+     "r": "명사",
+     "m": "사무실, 회사",
+     "ex": [
+      "Ayah masih di kantor.",
+      "아버지는 아직 회사에 계세요."
+     ],
+     "mx": "[[kantor]]에 도착하자마자 컴퓨터를 켰어요."
+    },
+    {
+     "w": "rumah sakit",
+     "r": "명사",
+     "m": "병원",
+     "ex": [
+      "Rumah sakit itu besar.",
+      "그 병원은 커요."
+     ],
+     "u": "Rumah sakit",
+     "mx": "다리를 다쳐 [[rumah sakit]]에 실려 갔어요."
+    },
+    {
+     "w": "apotek",
+     "r": "명사",
+     "m": "약국",
+     "ex": [
+      "Saya beli obat di apotek.",
+      "약국에서 약을 사요."
+     ],
+     "mx": "처방전을 들고 [[apotek]]에 갔어요.",
+     "ipa": "apoték"
+    },
+    {
+     "w": "bank",
+     "r": "명사",
+     "m": "은행",
+     "ex": [
+      "Bank tutup hari Minggu.",
+      "은행은 일요일에 닫아요."
+     ],
+     "u": "Bank",
+     "mx": "통장을 만들러 [[bank]]에 갔어요."
+    },
+    {
+     "w": "kantor pos",
+     "r": "명사",
+     "m": "우체국",
+     "ex": [
+      "Di mana kantor pos?",
+      "우체국이 어디예요?"
+     ],
+     "mx": "소포를 부치러 [[kantor pos]]에 들렀어요."
+    },
+    {
+     "w": "bandara",
+     "r": "명사",
+     "m": "공항",
+     "ex": [
+      "Kami menuju bandara.",
+      "우리는 공항으로 가요."
+     ],
+     "mx": "비행기를 타러 [[bandara]]에 일찍 갔어요."
+    },
+    {
+     "w": "stasiun",
+     "r": "명사",
+     "m": "역",
+     "ex": [
+      "Stasiun itu jauh.",
+      "그 역은 멀어요."
+     ],
+     "u": "Stasiun",
+     "mx": "[[stasiun]]에서 기차표를 끊었어요."
+    },
+    {
+     "w": "hotel",
+     "r": "명사",
+     "m": "호텔",
+     "ex": [
+      "Saya menginap di hotel.",
+      "저는 호텔에 묵어요."
+     ],
+     "mx": "여행 첫날은 바다가 보이는 [[hotel]]에서 잤어요.",
+     "ipa": "hotél"
+    },
+    {
+     "w": "taman",
+     "r": "명사",
+     "m": "공원, 정원",
+     "ex": [
+      "Dia berolahraga di taman.",
+      "그는 공원에서 운동해요."
+     ],
+     "mx": "[[taman]] 벤치에서 도시락을 먹었어요."
+    },
+    {
+     "w": "jalan",
+     "r": "명사",
+     "m": "길, 도로",
+     "ex": [
+      "Jalan ini macet.",
+      "이 길은 막혀요."
+     ],
+     "u": "Jalan",
+     "mx": "[[jalan]]을 건널 때는 좌우를 살펴요."
+    },
+    {
+     "w": "kota",
+     "r": "명사",
+     "m": "도시",
+     "ex": [
+      "Jakarta adalah kota besar.",
+      "자카르타는 큰 도시예요."
+     ],
+     "mx": "시골에서 [[kota]]로 이사 왔어요."
+    },
+    {
+     "w": "desa",
+     "r": "명사",
+     "m": "마을, 시골",
+     "ex": [
+      "Desa itu tenang.",
+      "그 마을은 조용해요."
+     ],
+     "u": "Desa",
+     "mx": "할머니가 사시는 [[desa]]는 공기가 좋아요.",
+     "ipa": "désa"
+    },
+    {
+     "w": "negara",
+     "r": "명사",
+     "m": "나라",
+     "ex": [
+      "Indonesia adalah negara kepulauan.",
+      "인도네시아는 섬나라예요."
+     ],
+     "mx": "월드컵에는 여러 [[negara]]가 참가해요.",
+     "ipa": "nêgara"
+    },
+    {
+     "w": "kiri",
+     "r": "명사",
+     "m": "왼쪽",
+     "ex": [
+      "Belok kiri di sini.",
+      "여기서 좌회전하세요."
+     ],
+     "mx": "왼손잡이라 [[kiri]] 손으로 글씨를 써요."
+    },
+    {
+     "w": "kanan",
+     "r": "명사",
+     "m": "오른쪽",
+     "ex": [
+      "Bank ada di sebelah kanan.",
+      "은행은 오른쪽에 있어요."
+     ],
+     "mx": "심장 반대쪽, [[kanan]] 어깨에 가방을 멨어요."
+    },
+    {
+     "w": "lurus",
+     "r": "형용사",
+     "m": "곧다, 직진",
+     "ex": [
+      "Jalan lurus saja.",
+      "쭉 직진하세요."
+     ],
+     "mx": "길 따라 [[lurus]] 가면 학교가 나와요."
+    },
+    {
+     "w": "depan",
+     "r": "명사",
+     "m": "앞",
+     "ex": [
+      "Saya menunggu di depan hotel.",
+      "호텔 앞에서 기다려요."
+     ],
+     "mx": "극장 [[depan]]에서 만나자.",
+     "ipa": "dêpan"
+    },
+    {
+     "w": "belakang",
+     "r": "명사",
+     "m": "뒤",
+     "ex": [
+      "Dapur ada di belakang.",
+      "부엌은 뒤쪽에 있어요."
+     ],
+     "mx": "내 [[belakang]]에 누가 서 있는 것 같아.",
+     "ipa": "bêlakang"
+    },
+    {
+     "w": "atas",
+     "r": "명사",
+     "m": "위",
+     "ex": [
+      "Buku itu di atas lemari.",
+      "그 책은 장 위에 있어요."
+     ],
+     "mx": "선반 [[atas]]에 상자를 올려 뒀어요."
+    },
+    {
+     "w": "bawah",
+     "r": "명사",
+     "m": "아래",
+     "ex": [
+      "Kucing tidur di bawah meja.",
+      "고양이가 탁자 밑에서 자요."
+     ],
+     "mx": "침대 [[bawah]]에서 잃어버린 양말을 찾았어요."
+    },
+    {
+     "w": "dekat",
+     "r": "형용사",
+     "m": "가깝다",
+     "ex": [
+      "Rumah saya dekat.",
+      "우리 집은 가까워요."
+     ],
+     "mx": "편의점이 집에서 [[dekat]]해서 편해요.",
+     "ipa": "dêkat"
+    },
+    {
+     "w": "jauh",
+     "r": "형용사",
+     "m": "멀다",
+     "ex": [
+      "Apakah pantai itu jauh?",
+      "그 해변은 멀어요?"
+     ],
+     "mx": "회사가 [[jauh]]해서 새벽에 나가요."
+    }
+   ]
+  },
+  {
+   "id": "b-travel",
+   "title": "교통·여행",
+   "words": [
+    {
+     "w": "mobil",
+     "r": "명사",
+     "m": "자동차",
+     "ex": [
+      "Dia punya mobil baru.",
+      "그는 새 차가 있어요."
+     ],
+     "mx": "주말에 [[mobil]]을 몰고 바다에 갔어요."
+    },
+    {
+     "w": "sepeda motor",
+     "r": "명사",
+     "m": "오토바이",
+     "ex": [
+      "Banyak orang naik sepeda motor.",
+      "많은 사람이 오토바이를 타요."
+     ],
+     "mx": "배달 기사가 [[sepeda motor]]를 타고 왔어요.",
+     "ipa": "sêpéda motor"
+    },
+    {
+     "w": "sepeda",
+     "r": "명사",
+     "m": "자전거",
+     "ex": [
+      "Saya punya sepeda merah.",
+      "저는 빨간 자전거가 있어요."
+     ],
+     "mx": "강변에서 [[sepeda]] 페달을 밟았어요.",
+     "ipa": "sêpéda"
+    },
+    {
+     "w": "bus",
+     "r": "명사",
+     "m": "버스",
+     "ex": [
+      "Bus datang terlambat.",
+      "버스가 늦게 와요."
+     ],
+     "u": "Bus",
+     "mx": "[[bus]] 창가 자리에 앉았어요."
+    },
+    {
+     "w": "kereta",
+     "r": "명사",
+     "m": "기차",
+     "ex": [
+      "Kami naik kereta ke Bandung.",
+      "우리는 기차를 타고 반둥에 가요."
+     ],
+     "mx": "[[kereta]]가 터널을 지나갔어요.",
+     "ipa": "kêréta"
+    },
+    {
+     "w": "taksi",
+     "r": "명사",
+     "m": "택시",
+     "ex": [
+      "Tolong panggil taksi.",
+      "택시 좀 불러 주세요."
+     ],
+     "mx": "막차를 놓쳐서 [[taksi]]를 잡았어요."
+    },
+    {
+     "w": "pesawat",
+     "r": "명사",
+     "m": "비행기",
+     "ex": [
+      "Pesawat akan berangkat.",
+      "비행기가 곧 출발해요."
+     ],
+     "u": "Pesawat",
+     "mx": "[[pesawat]] 창밖으로 구름이 보였어요.",
+     "ipa": "pêsawat"
+    },
+    {
+     "w": "kapal",
+     "r": "명사",
+     "m": "배",
+     "ex": [
+      "Kapal itu menuju Lombok.",
+      "그 배는 롬복으로 가요."
+     ],
+     "u": "Kapal",
+     "mx": "항구에 커다란 [[kapal]]이 들어왔어요."
+    },
+    {
+     "w": "tiket",
+     "r": "명사",
+     "m": "표",
+     "ex": [
+      "Saya sudah beli tiket.",
+      "저는 표를 샀어요."
+     ],
+     "mx": "콘서트 [[tiket]]이 1분 만에 매진됐어요.",
+     "ipa": "tikét"
+    },
+    {
+     "w": "paspor",
+     "r": "명사",
+     "m": "여권",
+     "ex": [
+      "Tolong tunjukkan paspor.",
+      "여권을 보여 주세요."
+     ],
+     "mx": "해외여행 전에 [[paspor]] 만료일을 확인했어요."
+    },
+    {
+     "w": "koper",
+     "r": "명사",
+     "m": "여행 가방",
+     "ex": [
+      "Koper saya hilang.",
+      "제 여행 가방이 없어졌어요."
+     ],
+     "u": "Koper",
+     "mx": "바퀴 달린 [[koper]]를 끌고 공항에 갔어요.",
+     "ipa": "kopêr"
+    },
+    {
+     "w": "tas",
+     "r": "명사",
+     "m": "가방",
+     "ex": [
+      "Tas itu milik saya.",
+      "그 가방은 제 거예요."
+     ],
+     "u": "Tas",
+     "mx": "[[tas]] 안에 지갑과 열쇠를 넣었어요."
+    },
+    {
+     "w": "naik",
+     "r": "동사",
+     "m": "타다, 오르다",
+     "ex": [
+      "Saya naik bus ke sekolah.",
+      "저는 버스를 타고 학교에 가요."
+     ],
+     "mx": "계단 대신 엘리베이터를 [[naik]]했어요."
+    },
+    {
+     "w": "turun",
+     "r": "동사",
+     "m": "내리다",
+     "ex": [
+      "Kami turun di halte berikutnya.",
+      "우리는 다음 정류장에서 내려요."
+     ],
+     "mx": "졸다가 한 정거장 지나서 [[turun]]했어요."
+    },
+    {
+     "w": "berangkat",
+     "r": "동사",
+     "m": "출발하다",
+     "ex": [
+      "Jam berapa kita berangkat?",
+      "몇 시에 출발해요?"
+     ],
+     "mx": "새벽 여섯 시에 여행지로 [[berangkat]]했어요.",
+     "ipa": "bêrangkat"
+    },
+    {
+     "w": "tiba",
+     "r": "동사",
+     "m": "도착하다",
+     "ex": [
+      "Dia tiba di bandara tadi pagi.",
+      "그는 오늘 아침 공항에 도착했어요."
+     ],
+     "mx": "다섯 시간 만에 목적지에 [[tiba]]했어요."
+    },
+    {
+     "w": "belok",
+     "r": "동사",
+     "m": "방향을 꺾다",
+     "ex": [
+      "Belok di perempatan itu.",
+      "그 사거리에서 도세요."
+     ],
+     "u": "Belok",
+     "mx": "저 모퉁이에서 왼쪽으로 [[belok]]해 주세요.",
+     "ipa": "bélok"
+    },
+    {
+     "w": "berhenti",
+     "r": "동사",
+     "m": "멈추다",
+     "ex": [
+      "Tolong berhenti di sini.",
+      "여기서 세워 주세요."
+     ],
+     "et": "어근: henti",
+     "mx": "빨간불이면 차가 [[berhenti]]해요.",
+     "ipa": "bêrhênti"
+    },
+    {
+     "w": "macet",
+     "r": "형용사",
+     "m": "(길이) 막히다",
+     "ex": [
+      "Jakarta sering macet.",
+      "자카르타는 자주 길이 막혀요."
+     ],
+     "mx": "명절이라 고속도로가 [[macet]]해요.",
+     "ipa": "macêt"
+    },
+    {
+     "w": "liburan",
+     "r": "명사",
+     "m": "휴가, 방학 여행",
+     "ex": [
+      "Liburan kami menyenangkan.",
+      "우리 휴가는 즐거웠어요."
+     ],
+     "u": "Liburan",
+     "et": "어근: libur",
+     "mx": "[[liburan]] 계획을 세우니 벌써 설레요."
+    },
+    {
+     "w": "wisata",
+     "r": "명사",
+     "m": "관광",
+     "ex": [
+      "Tempat wisata itu terkenal.",
+      "그 관광지는 유명해요."
+     ],
+     "mx": "[[wisata]] 안내소에서 지도를 받았어요."
+    },
+    {
+     "w": "pantai",
+     "r": "명사",
+     "m": "해변",
+     "ex": [
+      "Kami berenang di pantai.",
+      "우리는 해변에서 수영해요."
+     ],
+     "mx": "[[pantai]]에서 모래성을 쌓았어요."
+    },
+    {
+     "w": "pulau",
+     "r": "명사",
+     "m": "섬",
+     "ex": [
+      "Bali adalah pulau yang indah.",
+      "발리는 아름다운 섬이에요."
+     ],
+     "mx": "제주도는 우리나라에서 큰 [[pulau]]예요."
+    },
+    {
+     "w": "peta",
+     "r": "명사",
+     "m": "지도",
+     "ex": [
+      "Saya lihat peta di ponsel.",
+      "휴대폰으로 지도를 봐요."
+     ],
+     "mx": "[[peta]]를 펴고 지금 위치를 확인했어요.",
+     "ipa": "péta"
+    },
+    {
+     "w": "halte",
+     "r": "명사",
+     "m": "버스 정류장",
+     "ex": [
+      "Halte ada di depan sekolah.",
+      "정류장은 학교 앞에 있어요."
+     ],
+     "u": "Halte",
+     "mx": "[[halte]]에서 버스를 기다렸어요.",
+     "ipa": "haltê"
+    }
+   ]
+  },
+  {
+   "id": "b-shop",
+   "title": "쇼핑·돈·옷",
+   "words": [
+    {
+     "w": "uang",
+     "r": "명사",
+     "m": "돈",
+     "ex": [
+      "Saya tidak membawa uang.",
+      "저는 돈을 안 가져왔어요."
+     ],
+     "mx": "[[uang]]을 모아서 카메라를 살 거예요."
+    },
+    {
+     "w": "harga",
+     "r": "명사",
+     "m": "가격",
+     "ex": [
+      "Harga beras naik.",
+      "쌀값이 올랐어요."
+     ],
+     "u": "Harga",
+     "mx": "물건을 사기 전에 [[harga]]를 비교해요."
+    },
+    {
+     "w": "mahal",
+     "r": "형용사",
+     "m": "비싸다",
+     "ex": [
+      "Jam tangan itu mahal.",
+      "그 손목시계는 비싸요."
+     ],
+     "mx": "명품 가방은 너무 [[mahal]]해요."
+    },
+    {
+     "w": "murah",
+     "r": "형용사",
+     "m": "싸다",
+     "ex": [
+      "Buah di sini murah.",
+      "여기 과일은 싸요."
+     ],
+     "mx": "마감 시간에는 빵이 [[murah]]해요."
+    },
+    {
+     "w": "tawar",
+     "r": "동사",
+     "m": "흥정하다",
+     "ex": [
+      "Boleh tawar sedikit?",
+      "조금 깎아도 될까요?"
+     ],
+     "mx": "시장에서 천 원만 깎아 달라고 [[tawar]]했어요."
+    },
+    {
+     "w": "diskon",
+     "r": "명사",
+     "m": "할인",
+     "ex": [
+      "Ada diskon hari ini?",
+      "오늘 할인 있어요?"
+     ],
+     "mx": "50퍼센트 [[diskon]] 표시를 보고 들어갔어요."
+    },
+    {
+     "w": "tunai",
+     "r": "명사",
+     "m": "현금",
+     "ex": [
+      "Saya bayar tunai.",
+      "현금으로 낼게요."
+     ],
+     "mx": "카드가 안 돼서 [[tunai]]를 뽑았어요."
+    },
+    {
+     "w": "kartu",
+     "r": "명사",
+     "m": "카드",
+     "ex": [
+      "Bisa pakai kartu?",
+      "카드 되나요?"
+     ],
+     "mx": "지갑에서 [[kartu]]를 꺼내 긁었어요."
+    },
+    {
+     "w": "kembalian",
+     "r": "명사",
+     "m": "거스름돈",
+     "ex": [
+      "Ini kembalian Anda.",
+      "거스름돈 여기 있어요."
+     ],
+     "et": "어근: kembali",
+     "mx": "만 원을 내고 [[kembalian]]을 받았어요.",
+     "ipa": "kêmbalian"
+    },
+    {
+     "w": "dompet",
+     "r": "명사",
+     "m": "지갑",
+     "ex": [
+      "Dompet saya ketinggalan.",
+      "지갑을 두고 왔어요."
+     ],
+     "u": "Dompet",
+     "mx": "[[dompet]] 속에 가족사진을 넣고 다녀요.",
+     "ipa": "dompét"
+    },
+    {
+     "w": "pembeli",
+     "r": "명사",
+     "m": "구매자, 손님",
+     "ex": [
+      "Pembeli itu sedang memilih.",
+      "그 손님은 고르는 중이에요."
+     ],
+     "u": "Pembeli",
+     "et": "어근: beli",
+     "mx": "가게에 [[pembeli]]가 줄을 섰어요.",
+     "ipa": "pêmbêli"
+    },
+    {
+     "w": "penjual",
+     "r": "명사",
+     "m": "판매자",
+     "ex": [
+      "Penjual itu ramah.",
+      "그 상인은 친절해요."
+     ],
+     "u": "Penjual",
+     "et": "어근: jual",
+     "mx": "[[penjual]]이 덤을 하나 더 줬어요.",
+     "ipa": "pênjual"
+    },
+    {
+     "w": "pilih",
+     "r": "동사",
+     "m": "고르다",
+     "ex": [
+      "Silakan pilih warnanya.",
+      "색깔을 고르세요."
+     ],
+     "mx": "둘 중 하나만 [[pilih]]해."
+    },
+    {
+     "w": "baju",
+     "r": "명사",
+     "m": "옷",
+     "ex": [
+      "Baju ini cocok untuk kamu.",
+      "이 옷은 너에게 어울려."
+     ],
+     "u": "Baju",
+     "mx": "계절이 바뀌어 [[baju]]를 정리했어요."
+    },
+    {
+     "w": "kemeja",
+     "r": "명사",
+     "m": "셔츠",
+     "ex": [
+      "Dia memakai kemeja putih.",
+      "그는 흰 셔츠를 입었어요."
+     ],
+     "mx": "면접이라 [[kemeja]]를 다려 입었어요.",
+     "ipa": "kêméja"
+    },
+    {
+     "w": "celana",
+     "r": "명사",
+     "m": "바지",
+     "ex": [
+      "Celana ini kepanjangan.",
+      "이 바지는 너무 길어요."
+     ],
+     "u": "Celana",
+     "mx": "살이 쪄서 [[celana]] 단추가 안 잠겨요.",
+     "ipa": "cêlana"
+    },
+    {
+     "w": "rok",
+     "r": "명사",
+     "m": "치마",
+     "ex": [
+      "Rok itu bagus.",
+      "그 치마는 예뻐요."
+     ],
+     "u": "Rok",
+     "mx": "바람에 [[rok]] 자락이 펄럭였어요."
+    },
+    {
+     "w": "sepatu",
+     "r": "명사",
+     "m": "신발",
+     "ex": [
+      "Lepas sepatu di sini.",
+      "여기서 신발을 벗으세요."
+     ],
+     "mx": "새 [[sepatu]]를 신었더니 뒤꿈치가 까졌어요.",
+     "ipa": "sêpatu"
+    },
+    {
+     "w": "sandal",
+     "r": "명사",
+     "m": "샌들, 슬리퍼",
+     "ex": [
+      "Saya pakai sandal saja.",
+      "저는 그냥 슬리퍼를 신을게요."
+     ],
+     "mx": "바닷가에서는 [[sandal]]이 편해요."
+    },
+    {
+     "w": "topi",
+     "r": "명사",
+     "m": "모자",
+     "ex": [
+      "Topi itu milik adik.",
+      "그 모자는 동생 거예요."
+     ],
+     "u": "Topi",
+     "mx": "햇볕이 뜨거워서 [[topi]]를 눌러썼어요."
+    },
+    {
+     "w": "jaket",
+     "r": "명사",
+     "m": "재킷",
+     "ex": [
+      "Bawa jaket karena dingin.",
+      "추우니까 재킷을 가져가."
+     ],
+     "mx": "저녁에는 쌀쌀하니 [[jaket]]을 챙겨.",
+     "ipa": "jakét"
+    },
+    {
+     "w": "kacamata",
+     "r": "명사",
+     "m": "안경",
+     "ex": [
+      "Kacamata saya di mana?",
+      "제 안경 어디 있어요?"
+     ],
+     "u": "Kacamata",
+     "mx": "안경점에서 [[kacamata]]를 새로 맞췄어요."
+    },
+    {
+     "w": "ukuran",
+     "r": "명사",
+     "m": "사이즈, 크기",
+     "ex": [
+      "Ada ukuran yang lebih besar?",
+      "더 큰 사이즈 있어요?"
+     ],
+     "et": "어근: ukur",
+     "mx": "옷을 사기 전에 [[ukuran]]을 확인하세요."
+    },
+    {
+     "w": "cocok",
+     "r": "형용사",
+     "m": "어울리다, 맞다",
+     "ex": [
+      "Warna ini cocok sekali.",
+      "이 색은 아주 잘 어울려요."
+     ],
+     "mx": "그 머리 모양, 너한테 정말 [[cocok]]해."
+    },
+    {
+     "w": "hadiah",
+     "r": "명사",
+     "m": "선물, 상",
+     "ex": [
+      "Ini hadiah untuk Anda.",
+      "이건 당신께 드리는 선물이에요."
+     ],
+     "mx": "생일 [[hadiah]]로 향수를 받았어요."
+    }
+   ]
+  },
+  {
+   "id": "b-body",
+   "title": "몸·건강",
+   "words": [
+    {
+     "w": "badan",
+     "r": "명사",
+     "m": "몸",
+     "ex": [
+      "Badan saya capek.",
+      "몸이 피곤해요."
+     ],
+     "u": "Badan",
+     "mx": "운동을 했더니 [[badan]]이 개운해요."
+    },
+    {
+     "w": "kepala",
+     "r": "명사",
+     "m": "머리",
+     "ex": [
+      "Kepala saya sakit.",
+      "머리가 아파요."
+     ],
+     "u": "Kepala",
+     "mx": "[[kepala]]를 쓰다듬어 줬어요.",
+     "ipa": "kêpala"
+    },
+    {
+     "w": "rambut",
+     "r": "명사",
+     "m": "머리카락",
+     "ex": [
+      "Rambutnya hitam.",
+      "그의 머리카락은 검어요."
+     ],
+     "u": "Rambut",
+     "mx": "미용실에서 [[rambut]]을 잘랐어요."
+    },
+    {
+     "w": "mata",
+     "r": "명사",
+     "m": "눈",
+     "ex": [
+      "Matanya besar.",
+      "그의 눈은 커요."
+     ],
+     "u": "Mata",
+     "mx": "화면을 오래 봤더니 [[mata]]가 뻑뻑해요."
+    },
+    {
+     "w": "hidung",
+     "r": "명사",
+     "m": "코",
+     "ex": [
+      "Hidung saya tersumbat.",
+      "코가 막혔어요."
+     ],
+     "u": "Hidung",
+     "mx": "꽃가루 때문에 [[hidung]]이 간지러워요."
+    },
+    {
+     "w": "mulut",
+     "r": "명사",
+     "m": "입",
+     "ex": [
+      "Buka mulut.",
+      "입을 벌리세요."
+     ],
+     "mx": "뜨거운 국물에 [[mulut]] 안을 데었어요."
+    },
+    {
+     "w": "telinga",
+     "r": "명사",
+     "m": "귀",
+     "ex": [
+      "Telinga kiri saya sakit.",
+      "왼쪽 귀가 아파요."
+     ],
+     "u": "Telinga",
+     "mx": "이어폰을 [[telinga]]에 꽂았어요.",
+     "ipa": "têlinga"
+    },
+    {
+     "w": "gigi",
+     "r": "명사",
+     "m": "이, 치아",
+     "ex": [
+      "Gigi saya sakit.",
+      "이가 아파요."
+     ],
+     "u": "Gigi",
+     "mx": "자기 전에 [[gigi]]를 닦아요."
+    },
+    {
+     "w": "leher",
+     "r": "명사",
+     "m": "목",
+     "ex": [
+      "Leher saya kaku.",
+      "목이 뻣뻣해요."
+     ],
+     "u": "Leher",
+     "mx": "[[leher]]에 목도리를 둘렀어요.",
+     "ipa": "léhér"
+    },
+    {
+     "w": "tangan",
+     "r": "명사",
+     "m": "손, 팔",
+     "ex": [
+      "Cuci tangan dulu.",
+      "먼저 손부터 씻어."
+     ],
+     "mx": "[[tangan]]을 흔들어 인사했어요."
+    },
+    {
+     "w": "kaki",
+     "r": "명사",
+     "m": "발, 다리",
+     "ex": [
+      "Kaki saya pegal.",
+      "다리가 뻐근해요."
+     ],
+     "u": "Kaki",
+     "mx": "축구를 하다가 [[kaki]]를 삐었어요."
+    },
+    {
+     "w": "perut",
+     "r": "명사",
+     "m": "배",
+     "ex": [
+      "Perut saya sakit.",
+      "배가 아파요."
+     ],
+     "u": "Perut",
+     "mx": "너무 웃어서 [[perut]]이 당겨요.",
+     "ipa": "pêrut"
+    },
+    {
+     "w": "punggung",
+     "r": "명사",
+     "m": "등",
+     "ex": [
+      "Punggung Ayah sakit.",
+      "아버지는 등이 아프세요."
+     ],
+     "u": "Punggung",
+     "mx": "[[punggung]]이 가려운데 손이 안 닿아요."
+    },
+    {
+     "w": "jantung",
+     "r": "명사",
+     "m": "심장",
+     "ex": [
+      "Jantung saya berdebar.",
+      "심장이 두근거려요."
+     ],
+     "u": "Jantung",
+     "mx": "고백하려니 [[jantung]]이 터질 것 같아요."
+    },
+    {
+     "w": "kulit",
+     "r": "명사",
+     "m": "피부, 껍질",
+     "ex": [
+      "Kulit saya kering.",
+      "피부가 건조해요."
+     ],
+     "u": "Kulit",
+     "mx": "선크림을 안 발라서 [[kulit]]이 탔어요."
+    },
+    {
+     "w": "sakit",
+     "r": "형용사",
+     "m": "아프다",
+     "ex": [
+      "Dia sakit sejak kemarin.",
+      "그는 어제부터 아파요."
+     ],
+     "mx": "어제부터 목이 [[sakit]]해요."
+    },
+    {
+     "w": "sehat",
+     "r": "형용사",
+     "m": "건강하다",
+     "ex": [
+      "Semoga Anda selalu sehat.",
+      "늘 건강하시길 바라요."
+     ],
+     "mx": "할아버지는 여전히 [[sehat]]하세요.",
+     "ipa": "séhat"
+    },
+    {
+     "w": "demam",
+     "r": "명사",
+     "m": "열, 발열",
+     "ex": [
+      "Anak itu demam.",
+      "그 아이는 열이 나요."
+     ],
+     "mx": "이마가 뜨겁더니 [[demam]]이 났어요.",
+     "ipa": "dêmam"
+    },
+    {
+     "w": "batuk",
+     "r": "동사",
+     "m": "기침하다",
+     "ex": [
+      "Saya batuk dan pilek.",
+      "기침과 콧물이 나요."
+     ],
+     "mx": "밤새 콜록콜록 [[batuk]]했어요."
+    },
+    {
+     "w": "pilek",
+     "r": "명사",
+     "m": "감기, 콧물",
+     "ex": [
+      "Dia sedang pilek.",
+      "그는 감기에 걸렸어요."
+     ],
+     "mx": "[[pilek]]에 걸려서 휴지를 달고 살아요.",
+     "ipa": "pilêk"
+    },
+    {
+     "w": "dokter",
+     "r": "명사",
+     "m": "의사",
+     "ex": [
+      "Saya harus ke dokter.",
+      "병원에 가 봐야 해요."
+     ],
+     "mx": "[[dokter]]가 청진기를 댔어요.",
+     "ipa": "doktêr"
+    },
+    {
+     "w": "obat",
+     "r": "명사",
+     "m": "약",
+     "ex": [
+      "Minum obat setelah makan.",
+      "식후에 약을 드세요."
+     ],
+     "mx": "식후 30분에 [[obat]]을 챙겨 먹어요."
+    },
+    {
+     "w": "capek",
+     "r": "형용사",
+     "m": "피곤하다(구어)",
+     "ex": [
+      "Saya capek sekali.",
+      "정말 피곤해요."
+     ],
+     "mx": "온종일 걸었더니 [[capek]]해요.",
+     "ipa": "capék"
+    },
+    {
+     "w": "istirahat",
+     "r": "동사",
+     "m": "쉬다",
+     "ex": [
+      "Anda perlu istirahat.",
+      "쉬셔야 해요."
+     ],
+     "mx": "십 분만 [[istirahat]]하고 다시 하자."
+    },
+    {
+     "w": "olahraga",
+     "r": "명사",
+     "m": "운동",
+     "ex": [
+      "Olahraga baik untuk badan.",
+      "운동은 몸에 좋아요."
+     ],
+     "u": "Olahraga",
+     "mx": "건강을 위해 매일 [[olahraga]]해요."
+    }
+   ]
+  },
+  {
+   "id": "b-nature",
+   "title": "날씨·자연·동물",
+   "words": [
+    {
+     "w": "cuaca",
+     "r": "명사",
+     "m": "날씨",
+     "ex": [
+      "Cuaca hari ini cerah.",
+      "오늘 날씨는 맑아요."
+     ],
+     "u": "Cuaca",
+     "mx": "나들이 전에 [[cuaca]] 예보를 확인했어요."
+    },
+    {
+     "w": "hujan",
+     "r": "명사",
+     "m": "비",
+     "ex": [
+      "Di luar hujan.",
+      "밖에 비가 와요."
+     ],
+     "mx": "[[hujan]]이 와서 우산을 폈어요."
+    },
+    {
+     "w": "matahari",
+     "r": "명사",
+     "m": "해, 태양",
+     "ex": [
+      "Matahari sudah terbit.",
+      "해가 떴어요."
+     ],
+     "u": "Matahari",
+     "mx": "[[matahari]]가 지평선 위로 떠올랐어요."
+    },
+    {
+     "w": "angin",
+     "r": "명사",
+     "m": "바람",
+     "ex": [
+      "Angin malam ini kencang.",
+      "오늘 밤은 바람이 세요."
+     ],
+     "u": "Angin",
+     "mx": "[[angin]]에 모자가 날아갔어요."
+    },
+    {
+     "w": "awan",
+     "r": "명사",
+     "m": "구름",
+     "ex": [
+      "Awan itu putih.",
+      "구름이 하얘요."
+     ],
+     "u": "Awan",
+     "mx": "토끼 모양 [[awan]]이 떠 있어요."
+    },
+    {
+     "w": "langit",
+     "r": "명사",
+     "m": "하늘",
+     "ex": [
+      "Langit sangat biru.",
+      "하늘이 아주 파래요."
+     ],
+     "u": "Langit",
+     "mx": "고개를 들어 가을 [[langit]]을 봤어요."
+    },
+    {
+     "w": "bintang",
+     "r": "명사",
+     "m": "별",
+     "ex": [
+      "Banyak bintang malam ini.",
+      "오늘 밤은 별이 많아요."
+     ],
+     "mx": "시골 밤에는 [[bintang]]이 쏟아질 듯해요."
+    },
+    {
+     "w": "cerah",
+     "r": "형용사",
+     "m": "맑다",
+     "ex": [
+      "Semoga besok cerah.",
+      "내일 날씨가 맑기를."
+     ],
+     "mx": "비가 그치고 하늘이 [[cerah]]해졌어요.",
+     "ipa": "cêrah"
+    },
+    {
+     "w": "mendung",
+     "r": "형용사",
+     "m": "흐리다",
+     "ex": [
+      "Hari ini mendung.",
+      "오늘은 흐려요."
+     ],
+     "mx": "[[mendung]]한 걸 보니 곧 비가 오겠어요.",
+     "ipa": "mêndung"
+    },
+    {
+     "w": "banjir",
+     "r": "명사",
+     "m": "홍수",
+     "ex": [
+      "Jalan itu kena banjir.",
+      "그 길은 물에 잠겼어요."
+     ],
+     "mx": "폭우로 마을에 [[banjir]]가 났어요."
+    },
+    {
+     "w": "musim",
+     "r": "명사",
+     "m": "계절, 철",
+     "ex": [
+      "Sekarang musim hujan.",
+      "지금은 우기예요."
+     ],
+     "mx": "저는 사계절 중 가을 [[musim]]을 제일 좋아해요."
+    },
+    {
+     "w": "gunung",
+     "r": "명사",
+     "m": "산",
+     "ex": [
+      "Gunung itu tinggi.",
+      "그 산은 높아요."
+     ],
+     "u": "Gunung",
+     "mx": "주말에 [[gunung]] 정상까지 올랐어요."
+    },
+    {
+     "w": "laut",
+     "r": "명사",
+     "m": "바다",
+     "ex": [
+      "Saya suka melihat laut.",
+      "바다 보는 걸 좋아해요."
+     ],
+     "mx": "여름 휴가는 [[laut]]으로 갈 거예요."
+    },
+    {
+     "w": "sungai",
+     "r": "명사",
+     "m": "강",
+     "ex": [
+      "Sungai ini panjang.",
+      "이 강은 길어요."
+     ],
+     "u": "Sungai",
+     "mx": "[[sungai]]를 따라 산책로가 있어요."
+    },
+    {
+     "w": "danau",
+     "r": "명사",
+     "m": "호수",
+     "ex": [
+      "Danau Toba sangat luas.",
+      "토바 호수는 아주 넓어요."
+     ],
+     "u": "Danau",
+     "mx": "잔잔한 [[danau]]에서 오리배를 탔어요."
+    },
+    {
+     "w": "hutan",
+     "r": "명사",
+     "m": "숲",
+     "ex": [
+      "Hutan itu lebat.",
+      "그 숲은 울창해요."
+     ],
+     "u": "Hutan",
+     "mx": "[[hutan]]에서 길을 잃을 뻔했어요."
+    },
+    {
+     "w": "pohon",
+     "r": "명사",
+     "m": "나무",
+     "ex": [
+      "Kami duduk di bawah pohon.",
+      "우리는 나무 아래에 앉았어요."
+     ],
+     "mx": "[[pohon]] 그늘에서 낮잠을 잤어요."
+    },
+    {
+     "w": "bunga",
+     "r": "명사",
+     "m": "꽃",
+     "ex": [
+      "Dia menanam bunga.",
+      "그는 꽃을 심어요."
+     ],
+     "mx": "봄이 되니 [[bunga]]가 활짝 피었어요."
+    },
+    {
+     "w": "daun",
+     "r": "명사",
+     "m": "잎",
+     "ex": [
+      "Daun itu jatuh.",
+      "그 잎이 떨어졌어요."
+     ],
+     "u": "Daun",
+     "mx": "가을이라 [[daun]]이 노랗게 물들었어요."
+    },
+    {
+     "w": "tanah",
+     "r": "명사",
+     "m": "땅, 흙",
+     "ex": [
+      "Tanah di sini subur.",
+      "이곳의 땅은 기름져요."
+     ],
+     "u": "Tanah",
+     "mx": "비 온 뒤에는 [[tanah]] 냄새가 나요."
+    },
+    {
+     "w": "hewan",
+     "r": "명사",
+     "m": "동물",
+     "ex": [
+      "Kebun binatang itu punya banyak hewan.",
+      "그 동물원에는 동물이 많아요."
+     ],
+     "mx": "다큐멘터리에서 신기한 [[hewan]]을 봤어요.",
+     "ipa": "héwan"
+    },
+    {
+     "w": "anjing",
+     "r": "명사",
+     "m": "개",
+     "ex": [
+      "Anjing itu jinak.",
+      "그 개는 순해요."
+     ],
+     "u": "Anjing",
+     "mx": "[[anjing]]이 꼬리를 흔들며 달려왔어요."
+    },
+    {
+     "w": "kucing",
+     "r": "명사",
+     "m": "고양이",
+     "ex": [
+      "Kucing saya gemuk.",
+      "제 고양이는 통통해요."
+     ],
+     "u": "Kucing",
+     "mx": "[[kucing]]이 \"야옹\" 하고 다리에 몸을 비볐어요."
+    },
+    {
+     "w": "burung",
+     "r": "명사",
+     "m": "새",
+     "ex": [
+      "Burung itu bernyanyi.",
+      "새가 지저귀어요."
+     ],
+     "u": "Burung",
+     "mx": "아침마다 [[burung]] 지저귀는 소리에 깨요."
+    },
+    {
+     "w": "gajah",
+     "r": "명사",
+     "m": "코끼리",
+     "ex": [
+      "Kami melihat gajah.",
+      "우리는 코끼리를 봤어요."
+     ],
+     "mx": "[[gajah]]는 긴 코로 물을 뿌려요."
+    }
+   ]
+  },
+  {
+   "id": "b-color",
+   "title": "색깔·감정·성격",
+   "words": [
+    {
+     "w": "warna",
+     "r": "명사",
+     "m": "색",
+     "ex": [
+      "Warna apa yang kamu suka?",
+      "무슨 색을 좋아해?"
+     ],
+     "u": "Warna",
+     "mx": "이 옷은 다른 [[warna]]도 있어요?"
+    },
+    {
+     "w": "merah",
+     "r": "형용사",
+     "m": "빨갛다",
+     "ex": [
+      "Apel itu merah.",
+      "그 사과는 빨개요."
+     ],
+     "mx": "부끄러워서 얼굴이 [[merah]]해졌어요.",
+     "ipa": "mérah"
+    },
+    {
+     "w": "biru",
+     "r": "형용사",
+     "m": "파랗다",
+     "ex": [
+      "Dia memakai topi biru.",
+      "그는 파란 모자를 썼어요."
+     ],
+     "mx": "맑은 날 바다는 [[biru]]해요."
+    },
+    {
+     "w": "kuning",
+     "r": "형용사",
+     "m": "노랗다",
+     "ex": [
+      "Pisang berwarna kuning.",
+      "바나나는 노란색이에요."
+     ],
+     "mx": "개나리는 [[kuning]]해요."
+    },
+    {
+     "w": "hijau",
+     "r": "형용사",
+     "m": "초록색이다",
+     "ex": [
+      "Sawah itu hijau.",
+      "그 논은 푸르러요."
+     ],
+     "mx": "봄이 오니 들판이 [[hijau]]해요."
+    },
+    {
+     "w": "putih",
+     "r": "형용사",
+     "m": "하얗다",
+     "ex": [
+      "Gigi anak itu putih.",
+      "그 아이의 이는 하얘요."
+     ],
+     "mx": "밤새 눈이 와서 온 세상이 [[putih]]해요."
+    },
+    {
+     "w": "hitam",
+     "r": "형용사",
+     "m": "검다",
+     "ex": [
+      "Mobilnya hitam.",
+      "그의 차는 검은색이에요."
+     ],
+     "mx": "까마귀는 [[hitam]]해요."
+    },
+    {
+     "w": "cokelat",
+     "r": "형용사",
+     "m": "갈색, 초콜릿",
+     "ex": [
+      "Sepatu cokelat itu bagus.",
+      "그 갈색 신발은 멋져요."
+     ],
+     "mx": "햇볕에 그을려 피부가 [[cokelat]]해졌어요.",
+     "ipa": "cokêlat"
+    },
+    {
+     "w": "gembira",
+     "r": "형용사",
+     "m": "즐겁다",
+     "ex": [
+      "Anak-anak gembira.",
+      "아이들이 즐거워해요."
+     ],
+     "mx": "소풍 간다는 말에 아이들이 [[gembira]]했어요.",
+     "ipa": "gêmbira"
+    },
+    {
+     "w": "sedih",
+     "r": "형용사",
+     "m": "슬프다",
+     "ex": [
+      "Mengapa kamu sedih?",
+      "왜 슬퍼해?"
+     ],
+     "mx": "키우던 금붕어가 죽어서 [[sedih]]했어요.",
+     "ipa": "sêdih"
+    },
+    {
+     "w": "marah",
+     "r": "형용사",
+     "m": "화나다",
+     "ex": [
+      "Ibu marah kepada adik.",
+      "어머니가 동생에게 화나셨어요."
+     ],
+     "mx": "약속을 또 어기니까 친구가 [[marah]]했어요."
+    },
+    {
+     "w": "takut",
+     "r": "형용사",
+     "m": "무섭다, 두려워하다",
+     "ex": [
+      "Dia takut anjing.",
+      "그는 개를 무서워해요."
+     ],
+     "mx": "저는 높은 곳이 [[takut]]해요."
+    },
+    {
+     "w": "kaget",
+     "r": "형용사",
+     "m": "놀라다",
+     "ex": [
+      "Saya kaget mendengar berita itu.",
+      "그 소식을 듣고 놀랐어요."
+     ],
+     "mx": "갑자기 뒤에서 불러서 [[kaget]]했어요.",
+     "ipa": "kagét"
+    },
+    {
+     "w": "malu",
+     "r": "형용사",
+     "m": "부끄럽다",
+     "ex": [
+      "Jangan malu bertanya.",
+      "질문하는 것을 부끄러워하지 마."
+     ],
+     "mx": "사람들 앞에서 넘어져서 [[malu]]했어요."
+    },
+    {
+     "w": "bosan",
+     "r": "형용사",
+     "m": "지루하다",
+     "ex": [
+      "Saya bosan di rumah.",
+      "집에 있으니 지루해요."
+     ],
+     "mx": "똑같은 노래만 들으니 [[bosan]]해요."
+    },
+    {
+     "w": "bingung",
+     "r": "형용사",
+     "m": "헷갈리다, 당황하다",
+     "ex": [
+      "Saya bingung harus pilih yang mana.",
+      "어느 것을 골라야 할지 헷갈려요."
+     ],
+     "mx": "길이 너무 복잡해서 [[bingung]]해요."
+    },
+    {
+     "w": "khawatir",
+     "r": "형용사",
+     "m": "걱정하다",
+     "ex": [
+      "Jangan khawatir.",
+      "걱정하지 마세요."
+     ],
+     "mx": "연락이 안 돼서 엄마가 [[khawatir]]하셨어요."
+    },
+    {
+     "w": "ramah",
+     "r": "형용사",
+     "m": "친절하다, 상냥하다",
+     "ex": [
+      "Orang Bali terkenal ramah.",
+      "발리 사람들은 친절하기로 유명해요."
+     ],
+     "mx": "민박집 주인이 정말 [[ramah]]해요."
+    },
+    {
+     "w": "rajin",
+     "r": "형용사",
+     "m": "부지런하다",
+     "ex": [
+      "Dia rajin belajar.",
+      "그는 열심히 공부해요."
+     ],
+     "mx": "새벽부터 청소하다니 참 [[rajin]]하네."
+    },
+    {
+     "w": "malas",
+     "r": "형용사",
+     "m": "게으르다",
+     "ex": [
+      "Saya malas keluar.",
+      "나가기 귀찮아요."
+     ],
+     "mx": "이불 밖으로 나가기 [[malas]]해요."
+    },
+    {
+     "w": "pintar",
+     "r": "형용사",
+     "m": "똑똑하다",
+     "ex": [
+      "Anak itu pintar.",
+      "그 아이는 똑똑해요."
+     ],
+     "mx": "우리 강아지는 [[pintar]]해서 손도 줘요."
+    },
+    {
+     "w": "sabar",
+     "r": "형용사",
+     "m": "참을성 있다",
+     "ex": [
+      "Harap sabar menunggu.",
+      "참고 기다려 주세요."
+     ],
+     "mx": "낚시는 [[sabar]]해야 잘해요."
+    },
+    {
+     "w": "sibuk",
+     "r": "형용사",
+     "m": "바쁘다",
+     "ex": [
+      "Minggu ini saya sibuk.",
+      "이번 주는 바빠요."
+     ],
+     "mx": "연말에는 회사 일이 [[sibuk]]해요."
+    },
+    {
+     "w": "santai",
+     "r": "형용사",
+     "m": "느긋하다",
+     "ex": [
+      "Hari Minggu kami santai.",
+      "일요일에 우리는 느긋하게 지내요."
+     ],
+     "mx": "휴일에는 소파에서 [[santai]]하게 지내요."
+    },
+    {
+     "w": "lucu",
+     "r": "형용사",
+     "m": "웃기다, 귀엽다",
+     "ex": [
+      "Cerita itu lucu.",
+      "그 이야기는 웃겨요."
+     ],
+     "mx": "아기 판다 영상이 너무 [[lucu]]해요."
+    }
+   ]
+  },
+  {
+   "id": "b-work",
+   "title": "직업·일·통신",
+   "words": [
+    {
+     "w": "pekerjaan",
+     "r": "명사",
+     "m": "일, 직업",
+     "ex": [
+      "Apa pekerjaan Anda?",
+      "무슨 일을 하세요?"
+     ],
+     "et": "어근: kerja",
+     "mx": "졸업 후에 어떤 [[pekerjaan]]을 할지 고민이에요.",
+     "ipa": "pêkêrjaan"
+    },
+    {
+     "w": "pegawai",
+     "r": "명사",
+     "m": "직원",
+     "ex": [
+      "Dia pegawai bank.",
+      "그는 은행 직원이에요."
+     ],
+     "mx": "구청 [[pegawai]]가 서류를 확인해 줬어요.",
+     "ipa": "pêgawai"
+    },
+    {
+     "w": "karyawan",
+     "r": "명사",
+     "m": "회사원, 직원",
+     "ex": [
+      "Perusahaan itu punya banyak karyawan.",
+      "그 회사에는 직원이 많아요."
+     ],
+     "mx": "우리 회사는 [[karyawan]]이 50명이에요."
+    },
+    {
+     "w": "perusahaan",
+     "r": "명사",
+     "m": "회사",
+     "ex": [
+      "Saya bekerja di perusahaan Korea.",
+      "저는 한국 회사에서 일해요."
+     ],
+     "et": "어근: usaha",
+     "mx": "삼촌이 작은 [[perusahaan]]을 차렸어요.",
+     "ipa": "pêrusahaan"
+    },
+    {
+     "w": "pengusaha",
+     "r": "명사",
+     "m": "사업가",
+     "ex": [
+      "Ayahnya seorang pengusaha.",
+      "그의 아버지는 사업가예요."
+     ],
+     "et": "어근: usaha",
+     "mx": "성공한 [[pengusaha]]가 강연을 했어요.",
+     "ipa": "pêngusaha"
+    },
+    {
+     "w": "perawat",
+     "r": "명사",
+     "m": "간호사",
+     "ex": [
+      "Perawat itu baik sekali.",
+      "그 간호사는 아주 친절해요."
+     ],
+     "u": "Perawat",
+     "et": "어근: rawat",
+     "mx": "[[perawat]]가 주사를 놓아 줬어요.",
+     "ipa": "pêrawat"
+    },
+    {
+     "w": "polisi",
+     "r": "명사",
+     "m": "경찰",
+     "ex": [
+      "Tanya saja kepada polisi.",
+      "경찰에게 물어보세요."
+     ],
+     "mx": "길에서 주운 지갑을 [[polisi]]에게 맡겼어요."
+    },
+    {
+     "w": "petani",
+     "r": "명사",
+     "m": "농부",
+     "ex": [
+      "Petani bekerja di sawah.",
+      "농부가 논에서 일해요."
+     ],
+     "u": "Petani",
+     "et": "어근: tani",
+     "mx": "[[petani]]가 벼를 수확했어요.",
+     "ipa": "pêtani"
+    },
+    {
+     "w": "sopir",
+     "r": "명사",
+     "m": "운전기사",
+     "ex": [
+      "Sopir taksi itu sopan.",
+      "그 택시 기사는 예의 발라요."
+     ],
+     "u": "Sopir",
+     "mx": "[[sopir]]에게 목적지를 말했어요."
+    },
+    {
+     "w": "koki",
+     "r": "명사",
+     "m": "요리사",
+     "ex": [
+      "Koki restoran itu terkenal.",
+      "그 식당 요리사는 유명해요."
+     ],
+     "u": "Koki",
+     "mx": "하얀 모자를 쓴 [[koki]]가 나와 인사했어요."
+    },
+    {
+     "w": "pelayan",
+     "r": "명사",
+     "m": "종업원",
+     "ex": [
+      "Pelayan membawa menu.",
+      "종업원이 메뉴를 가져와요."
+     ],
+     "u": "Pelayan",
+     "et": "어근: layan",
+     "mx": "[[pelayan]]을 불러 물을 더 달라고 했어요.",
+     "ipa": "pêlayan"
+    },
+    {
+     "w": "rapat",
+     "r": "명사",
+     "m": "회의",
+     "ex": [
+      "Kami ada rapat siang ini.",
+      "오늘 낮에 회의가 있어요."
+     ],
+     "mx": "[[rapat]]이 길어져서 점심을 못 먹었어요."
+    },
+    {
+     "w": "gaji",
+     "r": "명사",
+     "m": "월급",
+     "ex": [
+      "Gaji dibayar setiap bulan.",
+      "월급은 매달 지급돼요."
+     ],
+     "u": "Gaji",
+     "mx": "첫 [[gaji]]로 부모님께 선물을 했어요."
+    },
+    {
+     "w": "cuti",
+     "r": "명사",
+     "m": "휴가(직장)",
+     "ex": [
+      "Saya ambil cuti tiga hari.",
+      "3일 휴가를 냈어요."
+     ],
+     "mx": "여행 가려고 [[cuti]]를 신청했어요."
+    },
+    {
+     "w": "lembur",
+     "r": "동사",
+     "m": "야근하다",
+     "ex": [
+      "Malam ini saya lembur.",
+      "오늘 밤 야근해요."
+     ],
+     "mx": "마감 때문에 사흘째 [[lembur]]해요.",
+     "ipa": "lêmbur"
+    },
+    {
+     "w": "telepon",
+     "r": "명사",
+     "m": "전화",
+     "ex": [
+      "Nomor telepon Anda berapa?",
+      "전화번호가 어떻게 되세요?"
+     ],
+     "mx": "회의 중이라 [[telepon]]을 못 받았어요.",
+     "ipa": "télépon"
+    },
+    {
+     "w": "ponsel",
+     "r": "명사",
+     "m": "휴대전화",
+     "ex": [
+      "Ponsel saya mati.",
+      "제 휴대폰이 꺼졌어요."
+     ],
+     "u": "Ponsel",
+     "mx": "[[ponsel]] 배터리가 얼마 안 남았어요.",
+     "ipa": "ponsél"
+    },
+    {
+     "w": "nomor",
+     "r": "명사",
+     "m": "번호",
+     "ex": [
+      "Kamar nomor lima.",
+      "5번 방이에요."
+     ],
+     "mx": "은행에서 [[nomor]]표를 뽑았어요."
+    },
+    {
+     "w": "alamat",
+     "r": "명사",
+     "m": "주소",
+     "ex": [
+      "Tulis alamat di sini.",
+      "여기에 주소를 쓰세요."
+     ],
+     "mx": "택배 상자에 [[alamat]]을 적었어요."
+    },
+    {
+     "w": "surat",
+     "r": "명사",
+     "m": "편지, 서류",
+     "ex": [
+      "Ada surat untuk Anda.",
+      "당신에게 온 편지가 있어요."
+     ],
+     "mx": "군대 간 친구에게 [[surat]]을 보냈어요."
+    },
+    {
+     "w": "berita",
+     "r": "명사",
+     "m": "뉴스, 소식",
+     "ex": [
+      "Saya baca berita pagi.",
+      "아침 뉴스를 읽어요."
+     ],
+     "mx": "저녁 [[berita]]에 우리 동네가 나왔어요.",
+     "ipa": "bêrita"
+    },
+    {
+     "w": "kirim",
+     "r": "동사",
+     "m": "보내다",
+     "ex": [
+      "Kirim foto itu ke saya.",
+      "그 사진을 나에게 보내 줘."
+     ],
+     "u": "Kirim",
+     "mx": "사진은 메신저로 [[kirim]]해 줘."
+    },
+    {
+     "w": "terima",
+     "r": "동사",
+     "m": "받다",
+     "ex": [
+      "Sudah terima pesan saya?",
+      "내 메시지 받았어?"
+     ],
+     "mx": "택배를 잘 [[terima]]했어요.",
+     "ipa": "têrima"
+    },
+    {
+     "w": "komputer",
+     "r": "명사",
+     "m": "컴퓨터",
+     "ex": [
+      "Komputer di kantor rusak.",
+      "사무실 컴퓨터가 고장 났어요."
+     ],
+     "u": "Komputer",
+     "mx": "[[komputer]] 앞에서 하루 종일 일해요.",
+     "ipa": "komputêr"
+    },
+    {
+     "w": "sandi",
+     "r": "명사",
+     "m": "암호, 비밀번호",
+     "ex": [
+      "Apa kata sandi Wi-Fi?",
+      "와이파이 비밀번호가 뭐예요?"
+     ],
+     "mx": "[[sandi]]를 세 번 틀려서 계정이 잠겼어요."
+    }
+   ]
+  },
+  {
+   "id": "b-func",
+   "title": "부사·접속사·전치사",
+   "words": [
+    {
+     "w": "di",
+     "r": "전치사",
+     "m": "~에(서)",
+     "ex": [
+      "Saya di rumah.",
+      "저는 집에 있어요."
+     ],
+     "mx": "지금 어디야? 나 카페[[di]] 있어."
+    },
+    {
+     "w": "ke",
+     "r": "전치사",
+     "m": "~(으)로",
+     "ex": [
+      "Dia pergi ke kantor.",
+      "그는 회사에 가요."
+     ],
+     "mx": "주말에 부산[[ke]] 갈 거야.",
+     "ipa": "kê"
+    },
+    {
+     "w": "dari",
+     "r": "전치사",
+     "m": "~에서(부터)",
+     "ex": [
+      "Saya dari Korea.",
+      "저는 한국에서 왔어요."
+     ],
+     "mx": "서울[[dari]] 부산까지 기차로 갔어요."
+    },
+    {
+     "w": "pada",
+     "r": "전치사",
+     "m": "~에(시간·대상)",
+     "ex": [
+      "Kami bertemu pada hari Senin.",
+      "우리는 월요일에 만나요."
+     ],
+     "mx": "회의는 3시[[pada]] 시작해요."
+    },
+    {
+     "w": "untuk",
+     "r": "전치사",
+     "m": "~을 위해",
+     "ex": [
+      "Kopi ini untuk Ayah.",
+      "이 커피는 아버지 드릴 거예요."
+     ],
+     "mx": "이건 너[[untuk]] 준비한 거야."
+    },
+    {
+     "w": "dengan",
+     "r": "전치사",
+     "m": "~와, ~로",
+     "ex": [
+      "Saya pergi dengan teman.",
+      "친구와 함께 가요."
+     ],
+     "mx": "저는 빵을 우유[[dengan]] 먹어요.",
+     "ipa": "dêngan"
+    },
+    {
+     "w": "tanpa",
+     "r": "전치사",
+     "m": "~없이",
+     "ex": [
+      "Es teh tanpa gula.",
+      "설탕 없는 아이스티요."
+     ],
+     "mx": "커피는 설탕 [[tanpa]] 주세요."
+    },
+    {
+     "w": "dan",
+     "r": "접속사",
+     "m": "그리고, ~와",
+     "ex": [
+      "Saya beli roti dan susu.",
+      "빵과 우유를 사요."
+     ],
+     "mx": "떡볶이 [[dan]] 순대를 시켰어요."
+    },
+    {
+     "w": "atau",
+     "r": "접속사",
+     "m": "또는",
+     "ex": [
+      "Mau teh atau kopi?",
+      "차 드실래요, 커피 드실래요?"
+     ],
+     "mx": "짜장면 [[atau]] 짬뽕, 뭐 먹을래?"
+    },
+    {
+     "w": "tetapi",
+     "r": "접속사",
+     "m": "하지만",
+     "ex": [
+      "Kecil tetapi nyaman.",
+      "작지만 편안해요."
+     ],
+     "mx": "가고 싶어요. [[tetapi]] 시간이 없어요.",
+     "ipa": "têtapi"
+    },
+    {
+     "w": "karena",
+     "r": "접속사",
+     "m": "왜냐하면, ~때문에",
+     "ex": [
+      "Saya pulang karena sakit.",
+      "아파서 집에 가요."
+     ],
+     "mx": "늦었어요. [[karena]] 차가 막혔거든요.",
+     "ipa": "karêna"
+    },
+    {
+     "w": "kalau",
+     "r": "접속사",
+     "m": "~(이)면",
+     "ex": [
+      "Kalau hujan, kita di rumah.",
+      "비가 오면 우리는 집에 있자."
+     ],
+     "u": "Kalau",
+     "mx": "[[kalau]] 시간 되면 같이 가자."
+    },
+    {
+     "w": "jadi",
+     "r": "접속사",
+     "m": "그래서",
+     "ex": [
+      "Sudah malam, jadi saya pulang.",
+      "밤이 늦었으니 갈게요."
+     ],
+     "mx": "배가 고팠어요. [[jadi]] 라면을 끓였어요."
+    },
+    {
+     "w": "juga",
+     "r": "부사",
+     "m": "~도",
+     "ex": [
+      "Saya juga suka.",
+      "저도 좋아해요."
+     ],
+     "mx": "너도 가? 그럼 나[[juga]] 갈래."
+    },
+    {
+     "w": "sangat",
+     "r": "부사",
+     "m": "매우(앞에 씀)",
+     "ex": [
+      "Film itu sangat bagus.",
+      "그 영화는 아주 좋아요."
+     ],
+     "mx": "오늘 공연은 [[sangat]] 감동적이었어요."
+    },
+    {
+     "w": "sekali",
+     "r": "부사",
+     "m": "아주(뒤에 씀)",
+     "ex": [
+      "Mahal sekali!",
+      "아주 비싸네!"
+     ],
+     "mx": "경치 좋다 [[sekali]]!",
+     "ipa": "sêkali"
+    },
+    {
+     "w": "terlalu",
+     "r": "부사",
+     "m": "너무",
+     "ex": [
+      "Musiknya terlalu keras.",
+      "음악이 너무 커요."
+     ],
+     "mx": "목소리가 [[terlalu]] 커서 귀가 아파요.",
+     "ipa": "têrlalu"
+    },
+    {
+     "w": "agak",
+     "r": "부사",
+     "m": "약간",
+     "ex": [
+      "Hari ini agak dingin.",
+      "오늘은 약간 추워요."
+     ],
+     "mx": "국이 [[agak]] 짠 것 같아."
+    },
+    {
+     "w": "sudah",
+     "r": "부사",
+     "m": "이미, ~했다",
+     "ex": [
+      "Saya sudah makan.",
+      "저는 밥 먹었어요."
+     ],
+     "mx": "숙제? [[sudah]] 다 했지."
+    },
+    {
+     "w": "belum",
+     "r": "부사",
+     "m": "아직 ~않다",
+     "ex": [
+      "Dia belum datang.",
+      "그는 아직 안 왔어요."
+     ],
+     "mx": "밥 먹었냐고? [[belum]], 이따가 먹을 거야.",
+     "ipa": "bêlum"
+    },
+    {
+     "w": "sedang",
+     "r": "부사",
+     "m": "~하는 중이다",
+     "ex": [
+      "Ibu sedang tidur.",
+      "어머니는 주무시는 중이에요."
+     ],
+     "mx": "지금 [[sedang]] 샤워하고 있어서 전화를 못 받아.",
+     "ipa": "sêdang"
+    },
+    {
+     "w": "akan",
+     "r": "부사",
+     "m": "~할 것이다",
+     "ex": [
+      "Saya akan datang besok.",
+      "내일 올게요."
+     ],
+     "mx": "내년에는 일본어도 [[akan]] 배울 거예요."
+    },
+    {
+     "w": "selalu",
+     "r": "부사",
+     "m": "항상",
+     "ex": [
+      "Dia selalu tersenyum.",
+      "그는 항상 웃어요."
+     ],
+     "mx": "우리 엄마는 [[selalu]] 내 편이에요.",
+     "ipa": "sêlalu"
+    },
+    {
+     "w": "sering",
+     "r": "부사",
+     "m": "자주",
+     "ex": [
+      "Kami sering makan bersama.",
+      "우리는 자주 함께 먹어요."
+     ],
+     "mx": "저는 그 카페에 [[sering]] 가요.",
+     "ipa": "sêring"
+    },
+    {
+     "w": "jangan",
+     "r": "부사",
+     "m": "~하지 마라",
+     "ex": [
+      "Jangan lupa, ya.",
+      "잊지 마."
+     ],
+     "u": "Jangan",
+     "mx": "아이가 찻길로 뛰어가려 해서 \"[[jangan]]!\" 하고 말렸어요."
+    }
+   ]
+  }
+ ]
+}

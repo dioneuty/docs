@@ -130,17 +130,18 @@ svg .dash{stroke-dasharray:6 5}
 [data-theme=dark] .ai li.copied{background:#16341f}
 /* ===== 단어장(체크박스 뜻 가리기) ===== */
 /* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
-.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12);scrollbar-width:none}
-.vtool::-webkit-scrollbar{display:none}
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 html:not(.nav-hidden) .vtool{left:262px}
-.vtool>*,.vtool .vgrp>*{flex:none}
-main section{scroll-margin-top:72px}
+.vtool>*{flex:none}
+main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
+header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 #vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
-/* 좁은 화면: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
-@media(max-width:900px){
+/* 태블릿·스마트폰: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:1180px),(pointer:coarse) and (max-width:1366px){
+  main section{scroll-margin-top:72px}
   #vmenuBtn{display:inline-flex}
-  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
   body.vmenu .vtool{display:flex}
   .vtool .vpsel{max-width:100%}
 }
@@ -211,7 +212,6 @@ main section{scroll-margin-top:72px}
 .vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
 
 /* 급수·섹션 접기 */
-.vtool .vgrp{display:contents}
 main section>h2[role=button]{cursor:pointer;user-select:none}
 body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
 body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
@@ -230,7 +230,6 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
-.vpage .vtool .vgrp{display:contents}
 
 /* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
 .exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
@@ -371,8 +370,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
-    <span class="vgrp"><button data-vact="fold" data-g="0" aria-pressed="false">▾ N5 · 입문</button><button data-vact="fold" data-g="1" aria-pressed="false">▾ N4 · 초급</button><button data-vact="fold" data-g="2" aria-pressed="false">▾ N3 · 중급</button></span>
-    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>
+    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 <header>
@@ -382,7 +380,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
-<section id="n5v-daily" data-g="0">
+<section id="n5v-daily">
   <h2>1. N5 · 일상 동작·활동</h2>
   <p>매일 하는 먹기·마시기·입기 같은 기본 동작과 취미 활동 동사입니다.</p>
   <ul class="vocab">
@@ -413,7 +411,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5v-move" data-g="0">
+<section id="n5v-move">
   <h2>2. N5 · 이동·자세</h2>
   <p>가고 오고 타고 내리는 이동 동사와 서고 앉는 자세 동사입니다. 帰る·入る·走る는 예외 1그룹입니다.</p>
   <ul class="vocab">
@@ -439,7 +437,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5v-talk" data-g="0">
+<section id="n5v-talk">
   <h2>3. N5 · 의사소통·학습·감정</h2>
   <p>말하고 배우고 기억하는 동사와 웃거나 우는 감정 표현 동사입니다. 知る는 예외 1그룹입니다.</p>
   <ul class="vocab">
@@ -464,7 +462,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5v-things" data-g="0">
+<section id="n5v-things">
   <h2>4. N5 · 물건·생활</h2>
   <p>사고 팔고 주고받고, 문을 열고 닫는 등 물건을 다루는 동사입니다.</p>
   <ul class="vocab">
@@ -490,7 +488,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n5v-state" data-g="0">
+<section id="n5v-state">
   <h2>5. N5 · 존재·상태·변화</h2>
   <p>있다/없다, 하다, 되다 같은 가장 기본적인 동사와 상태 변화·자연 현상 동사입니다.</p>
   <ul class="vocab">
@@ -515,7 +513,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-move" data-g="1">
+<section id="n4v-move">
   <h2>6. N4 · 이동·위치 변화</h2>
   <p>가고 오고 멈추고 옮기는 움직임을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -539,7 +537,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-life" data-g="1">
+<section id="n4v-life">
   <h2>7. N4 · 생활·가사</h2>
   <p>집안일과 요리, 옷 입고 벗기 등 일상생활에서 쓰는 동사입니다.</p>
   <ul class="vocab">
@@ -564,7 +562,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-work" data-g="1">
+<section id="n4v-work">
   <h2>8. N4 · 일·학교</h2>
   <p>일하고 배우고 찾고 정하는 활동에 쓰는 동사입니다.</p>
   <ul class="vocab">
@@ -588,7 +586,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-talk" data-g="1">
+<section id="n4v-talk">
   <h2>9. N4 · 의사소통·관계</h2>
   <p>말하고 전하고 감정을 나누는 일에 쓰는 동사입니다.</p>
   <ul class="vocab">
@@ -612,7 +610,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-body" data-g="1">
+<section id="n4v-body">
   <h2>10. N4 · 감정·몸 상태</h2>
   <p>기분과 몸의 상태, 보이고 들리는 것을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -637,7 +635,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-change" data-g="1">
+<section id="n4v-change">
   <h2>11. N4 · 변화·파손·증감</h2>
   <p>상태가 바뀌고 망가지고 늘고 줄어드는 것을 나타내는 동사입니다. 자동사/타동사 쌍이 많습니다.</p>
   <ul class="vocab">
@@ -666,7 +664,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-state" data-g="1">
+<section id="n4v-state">
   <h2>12. N4 · 시작·끝·계속·상태</h2>
   <p>시작하고 끝나고 이어지는 일, 켜고 끄는 일 등에 쓰는 동사입니다.</p>
   <ul class="vocab">
@@ -687,7 +685,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n4v-misc" data-g="1">
+<section id="n4v-misc">
   <h2>13. N4 · 판단·자연·기타</h2>
   <p>생각과 판단, 승부, 날씨와 자연 등 그 밖의 동사를 모았습니다.</p>
   <ul class="vocab">
@@ -715,7 +713,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-body" data-g="2">
+<section id="n3va-body">
   <h2>14. N3 · 몸 동작</h2>
   <p>손·발·눈·몸을 움직이는 동작을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -745,7 +743,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-move" data-g="2">
+<section id="n3va-move">
   <h2>15. N3 · 이동·방향</h2>
   <p>이동하거나 방향을 바꾸는 동작을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -770,7 +768,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-handle" data-g="2">
+<section id="n3va-handle">
   <h2>16. N3 · 물건 다루기</h2>
   <p>물건을 들고, 쌓고, 붙이고, 포장하는 등 손으로 다루는 동사입니다.</p>
   <ul class="vocab">
@@ -794,7 +792,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-cook" data-g="2">
+<section id="n3va-cook">
   <h2>17. N3 · 요리·청소</h2>
   <p>요리하고 빨래·청소를 할 때 쓰는 동사입니다.</p>
   <ul class="vocab">
@@ -814,7 +812,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-nature" data-g="2">
+<section id="n3va-nature">
   <h2>18. N3 · 날씨·자연</h2>
   <p>날씨와 자연, 사물의 변화를 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -841,7 +839,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-life" data-g="2">
+<section id="n3va-life">
   <h2>19. N3 · 생활 동작</h2>
   <p>옷차림, 몸단장, 일상 생활과 관련된 동사입니다.</p>
   <ul class="vocab">
@@ -862,7 +860,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3va-state" data-g="2">
+<section id="n3va-state">
   <h2>20. N3 · 위치·상태 변화</h2>
   <p>물건의 위치나 모양이 바뀌는 자동사·타동사입니다.</p>
   <ul class="vocab">
@@ -889,7 +887,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-think" data-g="2">
+<section id="n3vb-think">
   <h2>21. N3 · 생각·판단·인식</h2>
   <p>믿다, 의심하다, 알아차리다처럼 생각과 판단, 인식에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -909,7 +907,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-study" data-g="2">
+<section id="n3vb-study">
   <h2>22. N3 · 학습·시험·성장</h2>
   <p>배우다, 합격하다, 늘다 등 공부와 시험, 성장에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -932,7 +930,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-emotion" data-g="2">
+<section id="n3vb-emotion">
   <h2>23. N3 · 감정·마음</h2>
   <p>기쁨, 놀람, 고민, 칭찬 등 감정과 마음 상태를 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -952,7 +950,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-talk" data-g="2">
+<section id="n3vb-talk">
   <h2>24. N3 · 말하기·전하기·묻기</h2>
   <p>전하다, 묻다, 거절하다 등 의사소통에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -972,7 +970,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-relation" data-g="2">
+<section id="n3vb-relation">
   <h2>25. N3 · 관계·교류</h2>
   <p>만나다, 돕다, 헤어지다 등 사람 사이의 관계에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -992,7 +990,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-decide" data-g="2">
+<section id="n3vb-decide">
   <h2>26. N3 · 선택·결정·대응</h2>
   <p>요구하다, 피하다, 받아들이다 등 판단과 대응에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -1018,7 +1016,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vb-sense" data-g="2">
+<section id="n3vb-sense">
   <h2>27. N3 · 감각·몸·상태</h2>
   <p>만지다, 식다, 쓰러지다 등 오감과 몸, 상태 변화에 관한 동사입니다.</p>
   <ul class="vocab">
@@ -1038,7 +1036,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-suru" data-g="2">
+<section id="n3vc-suru">
   <h2>28. N3 · する동사 (업무·거래)</h2>
   <p>업무와 거래에서 자주 쓰는 N3 する동사입니다.</p>
   <ul class="vocab">
@@ -1069,7 +1067,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-suru2" data-g="2">
+<section id="n3vc-suru2">
   <h2>29. N3 · する동사 (사회·생활)</h2>
   <p>사회생활과 일상의 변화를 나타내는 N3 する동사입니다.</p>
   <ul class="vocab">
@@ -1100,7 +1098,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-change" data-g="2">
+<section id="n3vc-change">
   <h2>30. N3 · 증감·변화</h2>
   <p>늘고 줄고 오르내리고 자라는 변화를 나타내는 동사입니다. 자동사·타동사 쌍으로 익혀 보세요.</p>
   <ul class="vocab">
@@ -1113,7 +1111,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-begin" data-g="2">
+<section id="n3vc-begin">
   <h2>31. N3 · 진행·발생·소멸</h2>
   <p>일이 진행되고, 일어나고, 사라지고, 끝나는 흐름을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -1127,7 +1125,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-work" data-g="2">
+<section id="n3vc-work">
   <h2>32. N3 · 업무·돈·거래</h2>
   <p>일, 돈, 물건의 주고받음과 관련된 동사입니다.</p>
   <ul class="vocab">
@@ -1144,7 +1142,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-rule" data-g="2">
+<section id="n3vc-rule">
   <h2>33. N3 · 규칙·유지·이용</h2>
   <p>규칙을 지키고, 남기고, 받아들이고, 활용하는 동작을 나타내는 동사입니다.</p>
   <ul class="vocab">
@@ -1155,7 +1153,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vc-state" data-g="2">
+<section id="n3vc-state">
   <h2>34. N3 · 사물의 상태 변화</h2>
   <p>물건이 깨지고 섞이고 쓰러지는 등 상태가 바뀌는 동사입니다. 자동사·타동사 쌍으로 정리했습니다.</p>
   <ul class="vocab">
@@ -1163,7 +1161,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vd-a" data-g="2">
+<section id="n3vd-a">
   <h2>35. N3 · 아~오행 동사</h2>
   <p>읽기가 あ・い・う・え・お로 시작하는 N3 보강 동사입니다.</p>
   <ul class="vocab">
@@ -1190,7 +1188,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vd-b" data-g="2">
+<section id="n3vd-b">
   <h2>36. N3 · か・が・き행 동사</h2>
   <p>읽기가 か・が・き로 시작하는 N3 보강 동사와 する 동사입니다.</p>
   <ul class="vocab">
@@ -1215,7 +1213,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vd-c" data-g="2">
+<section id="n3vd-c">
   <h2>37. N3 · く・け・こ・さ행 동사</h2>
   <p>읽기가 く・け・こ・さ로 시작하는 N3 보강 동사입니다.</p>
   <ul class="vocab">
@@ -1240,7 +1238,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vd-d" data-g="2">
+<section id="n3vd-d">
   <h2>38. N3 · し・す・せ・そ・자행 동사</h2>
   <p>읽기가 し・す・せ・そ・ざ행으로 시작하는 N3 보강 동사와 する 동사입니다.</p>
   <ul class="vocab">
@@ -1265,7 +1263,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3ve-ta" data-g="2">
+<section id="n3ve-ta">
   <h2>39. N3 · 보강 (た・ち・つ행)</h2>
   <p>た・ち・つ행으로 시작하는 N3 수준 동사를 보강한 목록입니다.</p>
   <ul class="vocab">
@@ -1289,7 +1287,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3ve-to" data-g="2">
+<section id="n3ve-to">
   <h2>40. N3 · 보강 (て・と・だ행)</h2>
   <p>て・と・だ・ど행으로 시작하는 N3 수준 동사를 보강한 목록입니다.</p>
   <ul class="vocab">
@@ -1313,7 +1311,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3ve-na" data-g="2">
+<section id="n3ve-na">
   <h2>41. N3 · 보강 (な・に・ぬ・ね・の행)</h2>
   <p>な・に・ぬ・ね・の행으로 시작하는 N3 수준 동사를 보강한 목록입니다.</p>
   <ul class="vocab">
@@ -1338,7 +1336,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3ve-ha" data-g="2">
+<section id="n3ve-ha">
   <h2>42. N3 · 보강 (は・ひ・ふ・へ・ほ・ぶ행)</h2>
   <p>は・ひ・ふ・へ・ほ・ぶ행으로 시작하는 N3 수준 동사를 보강한 목록입니다.</p>
   <ul class="vocab">
@@ -1363,7 +1361,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vf-ma" data-g="2">
+<section id="n3vf-ma">
   <h2>43. N3 · 동작 보강 (ま~も행)</h2>
   <p>ま・み・も행으로 시작하는 N3 수준의 동사를 모았습니다.</p>
   <ul class="vocab">
@@ -1388,7 +1386,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vf-ya" data-g="2">
+<section id="n3vf-ya">
   <h2>44. N3 · 동작·경어 보강 (や~わ행)</h2>
   <p>や・よ・わ행의 동사와 자주 나오는 경어 동사를 모았습니다.</p>
   <ul class="vocab">
@@ -1413,7 +1411,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vf-suru1" data-g="2">
+<section id="n3vf-suru1">
   <h2>45. N3 · する 동사 보강 (ま~よ행)</h2>
   <p>ま~よ행으로 시작하는 する 동사입니다. 예문에서는 명사 부분만 표시합니다.</p>
   <ul class="vocab">
@@ -1437,7 +1435,7 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </ul>
 </section>
 
-<section id="n3vf-suru2" data-g="2">
+<section id="n3vf-suru2">
   <h2>46. N3 · する 동사 보강 (ら~わ행)</h2>
   <p>ら~わ행으로 시작하는 する 동사와 한두 개의 동사입니다.</p>
   <ul class="vocab">
@@ -1498,6 +1496,8 @@ document.addEventListener('click',function(e){
   var KEY='vocab-mem:'+location.pathname;
   var words=[].slice.call(document.querySelectorAll('.vocab .w'));
   var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  /* 외움을 바꾼 시각(기기 간 병합용): {인덱스: 시각} — 양수는 외움, 음수는 해제 */
+  var MTK='vocab-mem-t:'+location.pathname,mt={};try{mt=JSON.parse(localStorage.getItem(MTK)||'{}')}catch(e){}
   var memN=0;
   words.forEach(function(li,i){
     if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
@@ -1509,7 +1509,7 @@ document.addEventListener('click',function(e){
     else if(t.classList.contains('memcb')){
       var i=words.indexOf(li);li.classList.toggle('mem',t.checked);
       if(t.checked){saved[i]=1;memN++}else{delete saved[i];memN--}
-      save();count();
+      mt[i]=t.checked?Date.now():-Date.now();save();count();
     }
   });
   /* 누르고 있는 동안만 잠깐 보기: 가려진 회색 막대를 누르면(뜻 / 한글→외국어 모드에서는 단어) 카드가 임시로 펼쳐지고, 떼면 원래대로 돌아간다.
@@ -1528,7 +1528,7 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){if(peekHeld){peekHeld=false;if(e.target.closest&&e.target.closest('.rv')){e.preventDefault();e.stopPropagation()}}},true);
   document.addEventListener('contextmenu',function(e){if(peekLi||(e.target.closest&&e.target.closest('.vocab .w:not(.on) .mean, .vrev .vocab .w:not(.on) .rv')))e.preventDefault()});
   function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}touch()}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}touch()}
   function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
   /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
   var secs=[].slice.call(document.querySelectorAll('main section'));
@@ -1536,12 +1536,8 @@ document.addEventListener('click',function(e){
   var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
   var FK='vocab-fold:'+location.pathname;
   function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
-  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);syncGrp();saveFold()}
-  function syncGrp(){[].forEach.call(document.querySelectorAll('[data-vact=fold]'),function(b){
-    var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});
-    var all=PM?(secs[cur]&&secs[cur].dataset.g===b.dataset.g):(ss.length&&ss.every(function(s){return s.classList.contains('fold')}));
-    b.setAttribute('aria-pressed',all);b.textContent=((all&&!PM)?'▸ ':'▾ ')+b.textContent.slice(2)})}
-  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}});syncGrp()}catch(e){}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
   document.addEventListener('click',function(e){
     var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
     var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
@@ -1551,10 +1547,9 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
-    if(a==='fold'&&PM){var fi=secs.findIndex(function(s){return s.dataset.g===b.dataset.g});if(fi>=0)goPage(fi);return}
-    if(a==='fold'){var ss=secs.filter(function(s){return s.dataset.g===b.dataset.g});var f=!ss.every(function(s){return s.classList.contains('fold')});ss.forEach(function(s){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});syncGrp();saveFold()}
     if(a==='sync'){syncClick();return}
-    if(a==='syncnow'){pull(true);return}
+    if(a==='syncnow'){sync(true);return}
+    if(a==='syncload'){loadServer();return}
     if(a==='view'){setView(!PM);return}
     if(a==='prev'){goPage(cur-1);return}
     if(a==='next'){goPage(cur+1);return}
@@ -1607,12 +1602,12 @@ document.addEventListener('click',function(e){
   function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
     if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
     [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
-    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});syncGrp();fixNav()}
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
   function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
   function setView(p){PM=p;document.body.classList.toggle('vpage',p);
     [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
     try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
-    if(p){showPage();secs[cur].scrollIntoView()}else{syncGrp()}}
+    if(p){showPage();secs[cur].scrollIntoView()}}
   document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
   document.addEventListener('keydown',function(e){
     if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
@@ -1626,8 +1621,10 @@ document.addEventListener('click',function(e){
   if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
   document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
-  /* 상단 툴바: 마우스 휠로 가로 이동 (스크롤바는 숨김) */
-  var vt=document.querySelector('.vtool');if(vt)vt.addEventListener('wheel',function(e){if(vt.scrollWidth>vt.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){vt.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  /* 상단 툴바가 여러 줄이 되면 그 높이만큼 헤더·섹션 여백을 늘려 가려지지 않게 한다 (⚙ 드롭다운 모드에서는 해제) */
+  var vt=document.querySelector('.vtool');
+  function fitBar(){var r=document.documentElement.style;if(vmb&&getComputedStyle(vmb).display!=='none')r.removeProperty('--vth');else{vmenu(false);r.setProperty('--vth',vt.offsetHeight+'px')}}
+  if(vt){fitBar();window.addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe(vt)}
   /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
   var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
   function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
@@ -1637,7 +1634,7 @@ document.addEventListener('click',function(e){
     var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;
     var vs=ss.getVoices(),pre=lang.slice(0,2).toLowerCase();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
-    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 일본어 음성을 설치해 보세요.');
+    if(v)u.voice=v;else if(vs.length)msg('이 기기에는 '+lang+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     u.onstart=function(){btn.classList.add('playing')};
     u.onend=u.onerror=function(){btn.classList.remove('playing')};
     ss.speak(u);
@@ -1648,43 +1645,61 @@ document.addEventListener('click',function(e){
   if('speechSynthesis' in window)window.speechSynthesis.getVoices();
 
   /* ☁ Firebase 동기화 (페이지에 window.VSYNC_CONFIG 가 있을 때만). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를
-     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 충돌은 "마지막으로 바꾼 쪽 우선"(clientMs 비교). */
+     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 외움은 단어별 변경 시각(mt)으로 양쪽을 병합하고,
+     접힘·보기 모드·페이지는 "마지막으로 바꾼 쪽 우선"(clientMs 비교). 저장은 항상 트랜잭션으로 읽고 병합한 뒤 쓴다. */
   var SYNC=window.VSYNC_CONFIG||null,ready=false,applying=false,sdk=null,fbUser=null,auth=null,db=null,pushT=null;
-  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow');
+  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow'),sload=document.getElementById('vsyncLoad');
   var PAGEKEY=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'').replace(/[^A-Za-z0-9_-]/g,'_');
   var TK='vocab-sync-ts:'+location.pathname;
-  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(sync,1500)}}
   function localState(){return{mem:Object.keys(saved).map(Number).sort(function(a,b){return a-b}),fold:secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id}),view:PM?'page':'scroll',page:cur,n:words.length}}
-  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser}
+  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser;if(sload)sload.hidden=!fbUser}
   function loadSdk(){if(window.__vsdk)return Promise.resolve(window.__vsdk);var B='https://www.gstatic.com/firebasejs/13.5.0/';
     return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){var a=m[0],u=m[1],f=m[2];
-      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,setDoc:f.setDoc,serverTimestamp:f.serverTimestamp}})}
+      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,runTransaction:f.runTransaction,serverTimestamp:f.serverTimestamp}})}
   function initSdk(){if(!SYNC)return Promise.resolve();if(sdk)return Promise.resolve();
     return loadSdk().then(function(s){sdk=s;var app=sdk.initializeApp(SYNC);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
-      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)pull(false)})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
+      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)sync()})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
   function ref(){return sdk.doc(db,'users',fbUser.uid,'vocab',PAGEKEY)}
-  function push(){if(!fbUser||!sdk)return;var st=localState();st.clientMs=+localStorage.getItem(TK)||Date.now();st.updatedAt=sdk.serverTimestamp();
-    return sdk.setDoc(ref(),st).then(function(){msg('☁ 저장됨')}).catch(function(e){msg('☁ 저장 실패: '+(e.code||e.message))})}
-  function applyRemote(r){applying=true;try{
-    saved={};(r.mem||[]).forEach(function(i){saved[i]=1});memN=0;
+  /* 외움 병합: 단어마다 더 나중에 바꾼 쪽을 따른다. 시각 기록이 없는 예전 외움은 시각 1(합집합) */
+  function stamps(mem,t){var o={};(mem||[]).forEach(function(i){o[i]=1});Object.keys(t||{}).forEach(function(i){o[i]=t[i]});return o}
+  function merge(x,y){var o={};[x,y].forEach(function(m){Object.keys(m).forEach(function(i){var v=m[i],w=o[i];if(w===undefined||Math.abs(v)>Math.abs(w)||(Math.abs(v)===Math.abs(w)&&v>w))o[i]=v})});return o}
+  function localStamps(){return stamps(Object.keys(saved),mt)}
+  function checked(t){return Object.keys(t).filter(function(i){return t[i]>0}).map(Number).sort(function(a,b){return a-b})}
+  function setMem(t){mt=t;saved={};checked(t).forEach(function(i){saved[i]=1});memN=0;
     words.forEach(function(li,i){var on=!!saved[i];li.classList.toggle('mem',on);li.querySelector('.memcb').checked=on;if(on)memN++});
-    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count();
+    try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}count()}
+  function applyView(r){applying=true;try{
     secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
     saveFold();
     if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
-    setView(r.view==='page');syncGrp();
+    setView(r.view==='page');
     try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
   }finally{applying=false}}
-  function pull(manual){if(!fbUser||!sdk)return;
+  /* 서버 단어 수가 더 많으면 이 화면이 예전 단어장이므로 건드리지 않는다 (단어를 뒤에 추가한 경우는 병합) */
+  function stale(r){if(r.n>words.length){msg('☁ 서버 기록의 단어 수가 더 많습니다. 새로고침한 뒤 다시 동기화해 주세요.');return true}return false}
+  function fail(t){return function(e){msg('☁ '+t+' 실패: '+(e.code||e.message))}}
+  /* 서버와 병합해 양쪽에 반영. 트랜잭션은 다시 실행될 수 있어 화면 반영은 끝난 뒤에 한다 */
+  function sync(manual){if(!fbUser||!sdk)return;
+    var lt=+localStorage.getItem(TK)||0,doc=ref();
+    return sdk.runTransaction(db,function(tx){return tx.get(doc).then(function(snap){
+      var r=snap.exists()?snap.data():null;if(r&&r.n>words.length)return{r:r};
+      var t=merge(localStamps(),r?stamps(r.mem,r.mt):{}),newer=!!r&&(r.clientMs||0)>lt,st=localState();
+      if(newer){st.fold=r.fold||[];st.view=r.view;st.page=r.page}
+      st.mem=checked(t);st.mt=t;st.clientMs=newer?r.clientMs:(lt||Date.now());st.updatedAt=sdk.serverTimestamp();
+      tx.set(doc,st);return{r:r,t:t,newer:newer}})}).then(function(x){
+      if(x.r&&stale(x.r))return;
+      setMem(merge(localStamps(),x.t));
+      if(x.newer&&(+localStorage.getItem(TK)||0)===lt)applyView(x.r);
+      msg(manual?'☁ 동기화했습니다':'☁ 저장됨')}).catch(fail('동기화'))}
+  /* 서버에서 불러오기: 병합하지 않고 이 기기의 기록을 서버 기록으로 바꾼다 */
+  function loadServer(){if(!fbUser||!sdk)return;
+    if(!confirm('이 기기의 외움·접힘·보기 모드를 서버 기록으로 바꿀까요? 서버에 없는 이 기기의 기록은 사라집니다.'))return;
+    clearTimeout(pushT);
     return sdk.getDoc(ref()).then(function(snap){
-      if(!snap.exists()){return push()}
-      var r=snap.data(),lt=+localStorage.getItem(TK)||0,rt=r.clientMs||0;
-      if(r.n!==words.length){msg('☁ 서버 기록과 단어 수가 달라 동기화를 건너뜁니다');return}
-      if(!lt&&Object.keys(saved).length){var u={};(r.mem||[]).forEach(function(i){u[i]=1});Object.keys(saved).forEach(function(i){u[i]=1});r.mem=Object.keys(u).map(Number);r.clientMs=Date.now();applyRemote(r);msg('☁ 이 기기의 기록과 서버 기록을 합쳤습니다');return push()}
-      if(rt>lt){applyRemote(r);msg('☁ 서버 기록을 불러왔습니다')}
-      else if(lt>rt){return push()}
-      else if(manual)msg('☁ 이미 최신입니다')
-    }).catch(function(e){msg('☁ 불러오기 실패: '+(e.code||e.message))})}
+      if(!snap.exists()){msg('☁ 서버에 저장된 기록이 없습니다');return}
+      var r=snap.data();if(stale(r))return;
+      setMem(stamps(r.mem,r.mt));applyView(r);msg('☁ 서버 기록을 불러왔습니다')}).catch(fail('불러오기'))}
   function syncClick(){
     if(!sdk){msg('☁ 동기화 모듈을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');initSdk();return}
     if(fbUser){if(confirm('로그아웃하고 이 기기의 동기화를 끌까요? (기기에 저장된 기록은 그대로 남습니다)'))sdk.signOut(auth);return}

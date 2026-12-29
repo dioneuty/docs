@@ -76,13 +76,6 @@ def main(data,out):
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
   </div>
 '''
-    gl=[];cur=-1
-    for s in d['sections']:
-        if s.get('grp'): gl.append(s['grp']);cur=len(gl)-1
-        s['_g']=max(cur,0)
-    if len(gl)>1:
-        gb=''.join(f'<button data-vact="fold" data-g="{i}" aria-pressed="false">▾ {E(g)}</button>' for i,g in enumerate(gl))
-        tool=tool.replace('    <span class="vsay-msg"','    <span class="vgrp">'+gb+'</span>\n    <span class="vsay-msg"',1)
     body='';n=0
     for k,s in enumerate(d['sections']):
         lis=''
@@ -106,8 +99,8 @@ def main(data,out):
             rb=rubyw(w) if lang.startswith('zh') else None
             if rb is None and lang.startswith('zh'): MISS.append('ruby:'+w['w'])
             jp=rb or E(w["w"]);rdh=f'<span class="rd">{ipa}{pitch(w.get("r",""),w.get("a"))}</span>'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
-        body+=f'<section id="{s["id"]}" data-g="{s["_g"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en","id")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
+        body+=f'<section id="{s["id"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if d.get('credit'):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'
     elif any(w.get('a') or w.get('k') for s in d['sections'] for w in s['words']):
@@ -123,7 +116,7 @@ def main(data,out):
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
     if fb:
-        tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금</button>\n    <span class="vsay-msg"',1)
+        tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>\n    <span class="vsay-msg"',1)
     t=t.replace('<header>','<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>\n'+tool+'<header>',1)
     css=open(os.path.join(H,'vocab.css'),encoding='utf-8').read();js=open(os.path.join(H,'vocab.js'),encoding='utf-8').read()
     t=t.replace('</style>',css+'</style>',1).replace('</body>',('<script>window.VSYNC_CONFIG='+json.dumps(fb,ensure_ascii=False)+';</script>\n' if fb else '')+'<script>\n'+js+'</script>\n</body>',1)
