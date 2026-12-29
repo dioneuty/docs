@@ -43,7 +43,7 @@ def main(argv):
                 if o: problems.append(('이질문자',s['id'],k+' '+''.join(o)))
             if 'mx' in w:
                 for e in mx_errors(w,d.get('lang','')): problems.append((e,s['id'],k))
-            if 'syn' in w and not all(len(x)==2 and x[0].lower()!=k.lower() and re.search('[A-Za-z0-9]',x[0]) and not re.search('[가-힣]',x[0]) and re.search('[가-힣]',x[1]) and not odd_chars(x[1]) and not re.search(r'[\u4e00-\u9fff]',x[1]) for x in w['syn']): problems.append(('유의어형식',s['id'],k))
+            if d.get('lang','').startswith('en') and 'syn' in w and not all(len(x)==2 and x[0].lower()!=k.lower() and re.search('[A-Za-z0-9]',x[0]) and not re.search('[가-힣]',x[0]) and re.search('[가-힣]',x[1]) and not odd_chars(x[1]) and not re.search(r'[\u4e00-\u9fff]',x[1]) for x in w['syn']): problems.append(('유의어형식',s['id'],k))
             if k in seen or k in ex: dup+=1;problems.append(('중복',s['id'],k));continue
             seen[k]=s['id'];keep.append(w)
         if fix: s['words']=keep

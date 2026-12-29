@@ -112,11 +112,15 @@ def build(d,out,mig=None):
                 ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span>{mxh}</div>'
             et=''
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''
-            if w.get('k') or w.get('et'):
-                et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
+            pos=''.join(f'<span class="kind">{E(p)}</span>' for p in w.get('pos',[]))
+            if pos or w.get('k') or w.get('et'):
+                et='<div class="et">'+pos+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
             nu=f'<div class="nu"><span class="nul">뉘앙스</span>{E(w["nu"])}</div>' if w.get('nu') else ''
             et+=nu
-            if w.get('syn'): et+='<div class="syn"><span class="nul">유의어</span>'+', '.join(f'<b>{E(x)}</b> {E(k)}' for x,k in w['syn'])+'</div>'
+            if w.get('syn'):
+                # 항목: 영어 [단어, 뜻] · 중국어 [단어, 병음, 뜻]
+                zl=' lang="zh-CN"' if lang.startswith('zh') else ''
+                et+='<div class="syn"><span class="syl">유의어</span>'+''.join(f'<span class="syi"><b{zl}>{E(x[0])}</b> '+(f'<span class="py">{E(x[1])}</span> ' if len(x)>2 else '')+f'{E(x[-1])}</span>' for x in w['syn'])+'</div>'
             n+=1
             ipa=f'<span class="ipa">/{E(w["ipa"])}/</span> ' if w.get('ipa') else ''
             cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
@@ -133,6 +137,8 @@ def build(d,out,mig=None):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="tone" aria-pressed="false" title="한자 위 성조 기호 가리기/보이기">성조 기호 가리기</button><button data-vact="shuffle">',1)
     if any(w.get('mx') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="shuffle">',1)
+    if any(w.get('syn') for s in d['sections'] for w in s['words']):
+        tool=tool.replace('<button data-vact="shuffle">','<button data-vact="syn" aria-pressed="false" title="유의어 줄 숨기기/보이기">유의어 숨기기</button><button data-vact="shuffle">',1)
     if any(w.get('nu') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">',1)
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'
