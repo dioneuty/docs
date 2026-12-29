@@ -76,7 +76,18 @@ def parts(data,d,outdir):
         secs=[dict(s,words=[w for w in s['words'] if match(w)]) for s in d['sections']]
         secs=regroup([s for s in secs if s['words']])
         mig={'from':sp['from'],'idx':[old.get(w['w'],-1) for s in secs for w in s['words']]}
-        build(dict(d,title=p['title'],sub=p['sub'],sections=secs),os.path.join(outdir,p['file']),mig)
+        ex=p.get('extra');credit=d.get('credit')
+        if ex:
+            # 다른 데이터의 단어(예: 숙어의 구동사)를 뒤에 붙인다. 외움은 순서 번호라 앞에 끼워 넣지 않는다
+            x=json.load(open(os.path.join(os.path.dirname(data),ex['data']),encoding='utf-8'))
+            more=[dict(s,grp=f"{ex['label']} · {s['grp']}" if s.get('grp') else None,words=[w for w in s['words'] if w['r'] in ex['r']]) for s in x['sections']]
+            grp=None
+            for s in more:  # 급수 라벨은 원래 첫 섹션에만 있을 수 있어 이어받는다
+                if s['grp']: grp=s['grp']
+                else: s['grp']=grp
+            more=regroup([s for s in more if s['words']])
+            mig['idx']+=[-1]*sum(len(s['words']) for s in more);secs+=more
+        build(dict(d,title=p['title'],sub=p['sub'],sections=secs,credit=credit),os.path.join(outdir,p['file']),mig)
 def main(data,out):
     """split 이 있으면 out 은 출력 폴더."""
     d=json.load(open(data,encoding='utf-8'))
