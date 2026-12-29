@@ -10,7 +10,7 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 ## 현재 산출물
 | 페이지 | 데이터 | 규모 |
 |---|---|---|
-| `english-cefr-words.html` 단어 | `vocab-html-guide/data/en-cefr.json` | 3256개(A1 460/A2 558/B1 1150/B2 1088), 172섹션, IPA 포함 |
+| `english-{nouns,verbs,adjectives,adverbs,function}-words.html` 단어(품사별) | `vocab-html-guide/data/en-cefr.json` | 3256개(A1 460/A2 558/B1 1150/B2 1088), 172섹션, IPA 포함 |
 | `english-idioms-words.html` 숙어 | `vocab-html-guide/data/en-idioms.json` | 863개(A1 60/A2 93/B1 334/B2 376), 52섹션, IPA 포함 |
 
 ## 데이터 형식 (공통)
@@ -28,6 +28,8 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 
 - `mx`: 한·영 혼합 예문(필수로 취급, 새 단어에도 채운다). 규칙은 `../vocab-html-guide/SKILL.md` 의 '한·영 혼합 예문' 참고.
 
+- `syn`: 유의어(새 단어에도 채운다). 형식은 `../vocab-html-guide/SKILL.md` 참고.
+
 ## 레벨 기준 (공식 목록 없음 → AI 분류)
 - 참고: Oxford 3000/5000, English Vocabulary Profile, 일반 교재 순서. 출처마다 한 단계 다를 수 있다.
 - A1 최기초·고빈도 / A2 일상 / B1 일상 관용구·중급 구동사 / B2 덜 흔하지만 널리 쓰이는 표현.
@@ -37,7 +39,7 @@ description: 영어 단어장·숙어장 HTML 페이지를 CEFR(A1·A2·B1·B2) 
 1. 레벨별 에이전트 병렬 작성(레벨당 1개). 임시 파일 `data/_xxx-a1.json` 등, 섹션 id 접두사를 레벨마다 다르게(`ia1-`, `ib2-`…). 프롬프트에 넣을 것: 형식 예시, `u` 규칙, 확실한 것만(지어내기 금지), 다른 레벨과 겹치지 않기, 한글 필드에 한자·타 문자 금지, 저장 후 `check_vocab.py` 자체 실행.
 2. 레벨 순서(A1→B2)로 `sections` 를 이어 붙여 최종 JSON 작성.
 3. `cd .claude/skills/vocab-html-guide && python -X utf8 check_vocab.py data/<파일>.json --fix data/<파일>.json` 로 레벨 간 중복 제거(낮은 레벨 우선) 후 다시 `check_vocab.py` 로 0건 확인. 숙어는 실제로 약 20%가 레벨 간 중복이었다(442→350). 목표 수는 중복 제거 뒤 줄어든다는 전제로 잡는다.
-4. 생성: `python -X utf8 make_vocab.py data/<파일>.json ../../../<파일>-words.html` → "밑줄 못 찾은 단어: []".
+4. 생성: `python -X utf8 make_vocab.py data/<파일>.json ../../../<파일>-words.html`(en-cefr 는 `split` 이 있으므로 출력에 `../../..` 폴더를 준다) → "밑줄 못 찾은 단어: []".
 5. `index.html` 의 영어 카드 바로 뒤에 카드 추가, `memory-bank/activeContext.md`·`progress.md` 갱신.
 6. 임시 파일(`data/_*.json`) 삭제.
 

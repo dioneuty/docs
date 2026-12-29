@@ -56,8 +56,34 @@ def pitch(r,acc):
         if n>1 and i==1: hi=False
         out+=f'<span class="{"hi" if hi else "lo"}">{E(x)}</span>'
     return out+'<span class="acc" title="악센트 핵 위치(0=평판형)">['+','.join(map(str,acc))+']</span>'
+def regroup(secs,least=20):
+    """같은 급수의 작은 섹션을 순서대로 합친다(품사 분할 뒤 섹션이 잘게 쪼개지는 것 방지). 단어 순서는 유지."""
+    out=[]
+    for s in secs:
+        last=out[-1] if out else None
+        if last and last.get('grp')==s.get('grp') and len(last['words'])<least:
+            last['words']+=s['words'];last['n']+=1
+        else: out.append(dict(s,words=list(s['words']),n=1))
+    for s in out:
+        if s['n']>1: s['title']+=f" 외 {s['n']-1}개 주제";s.pop('intro',None)
+    return out
+def parts(data,d,outdir):
+    """d['split']: 품사(r)별로 페이지를 나눈다. 예전 통합 페이지의 외움 번호를 옮길 대응표도 만든다."""
+    sp=d['split'];order=json.load(open(os.path.join(os.path.dirname(data),sp['oldorder']),encoding='utf-8'))
+    old={w:i for i,w in enumerate(order)};named=[r for p in sp['parts'] for r in p.get('r',[])]
+    for p in sp['parts']:
+        match=lambda w:w['r'] in p['r'] if p.get('r') else w['r'] not in named
+        secs=[dict(s,words=[w for w in s['words'] if match(w)]) for s in d['sections']]
+        secs=regroup([s for s in secs if s['words']])
+        mig={'from':sp['from'],'idx':[old.get(w['w'],-1) for s in secs for w in s['words']]}
+        build(dict(d,title=p['title'],sub=p['sub'],sections=secs),os.path.join(outdir,p['file']),mig)
 def main(data,out):
-    d=json.load(open(data,encoding='utf-8'));t=open(T,encoding='utf-8').read()
+    """split 이 있으면 out 은 출력 폴더."""
+    d=json.load(open(data,encoding='utf-8'))
+    if d.get('split'): parts(data,d,out)
+    else: build(d,out)
+def build(d,out,mig=None):
+    t=open(T,encoding='utf-8').read()
     c=d.get('color',{})
     t=t.replace('--main:#2563eb;','--main:%s;'%c.get('main','#e11d48')).replace('--main-d:#1e4db7;','--main-d:%s;'%c.get('main_d','#be123c'))
     t=t.replace('#60a5fa',c.get('grad','#fda4af')).replace('#eef3fd',c.get('hover','#fff1f2')).replace('#e1ebfc',c.get('active','#ffe4e6'))
@@ -90,6 +116,7 @@ def main(data,out):
                 et='<div class="et">'+(f'<span class="kind">{E(w["k"])}</span>' if w.get('k') else '')+(E(w['et']) if w.get('et') else '')+'</div>'
             nu=f'<div class="nu"><span class="nul">뉘앙스</span>{E(w["nu"])}</div>' if w.get('nu') else ''
             et+=nu
+            if w.get('syn'): et+='<div class="syn"><span class="nul">유의어</span>'+', '.join(f'<b>{E(x)}</b> {E(k)}' for x,k in w['syn'])+'</div>'
             n+=1
             ipa=f'<span class="ipa">/{E(w["ipa"])}/</span> ' if w.get('ipa') else ''
             cb=f'<input type="checkbox" class="rvcb" id="r{n}" aria-label="뜻 보기">'
@@ -109,12 +136,14 @@ def main(data,out):
     if any(w.get('nu') for s in d['sections'] for w in s['words']):
         tool=tool.replace('<button data-vact="shuffle">','<button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">',1)
         body+='<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>\n'
+    if any(w.get('syn') for s in d['sections'] for w in s['words']):
+        body+='<p class="credit">유의어는 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 뜻과 쓰임이 완전히 같지는 않을 수 있습니다.</p>\n'
     t=re.sub(r'<main>.*?</main>',lambda x:'<main>\n\n'+body+'</main>',t,count=1,flags=re.S)
     if fb:
         tool=tool.replace('    <span class="vsay-msg"','    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>\n    <span class="vsay-msg"',1)
     t=t.replace('<header>','<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>\n'+tool+'<header>',1)
     css=open(os.path.join(H,'vocab.css'),encoding='utf-8').read();js=open(os.path.join(H,'vocab.js'),encoding='utf-8').read()
-    t=t.replace('</style>',css+'</style>',1).replace('</body>',('<script>window.VSYNC_CONFIG='+json.dumps(fb,ensure_ascii=False)+';</script>\n' if fb else '')+'<script>\n'+js+'</script>\n</body>',1)
+    t=t.replace('</style>',css+'</style>',1).replace('</body>',('<script>window.VMIG='+json.dumps(mig,separators=(',',':'))+';</script>\n' if mig else '')+('<script>window.VSYNC_CONFIG='+json.dumps(fb,ensure_ascii=False)+';</script>\n' if fb else '')+'<script>\n'+js+'</script>\n</body>',1)
     open(out,'w',encoding='utf-8').write(t)
     n=sum(len(s['words']) for s in d['sections']);print('밑줄 못 찾은 단어:',MISS);print(out,len(d['sections']),'sections',n,'words')
 if __name__=='__main__':main(sys.argv[1],sys.argv[2])

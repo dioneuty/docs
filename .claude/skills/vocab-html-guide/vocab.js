@@ -6,6 +6,18 @@
   var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   /* 외움을 바꾼 시각(기기 간 병합용): {인덱스: 시각} — 양수는 외움, 음수는 해제 */
   var MTK='vocab-mem-t:'+location.pathname,mt={};try{mt=JSON.parse(localStorage.getItem(MTK)||'{}')}catch(e){}
+  /* 예전 통합 페이지의 외움 옮기기(품사 분할): window.VMIG={from:예전 파일 이름, idx:[이 페이지 n번째 단어의 예전 번호]}.
+     같은 단어에 양쪽 기록이 있으면 더 나중에 바꾼 쪽을 따른다. 예전 기록은 지우지 않는다. */
+  var MIG=window.VMIG||null;
+  function migStamps(mem,t){var o={};if(!MIG)return o;var has={};(mem||[]).forEach(function(i){has[i]=1});
+    MIG.idx.forEach(function(j,i){var v=(t||{})[j]||(has[j]?1:0);if(v)o[i]=v});return o}
+  if(MIG){try{var flag='vocab-mig:'+location.pathname;
+    if(!localStorage.getItem(flag)){
+      var op=location.pathname.replace(/[^\/]*$/,MIG.from+(/\.html$/.test(location.pathname)?'.html':''));
+      var om=JSON.parse(localStorage.getItem('vocab-mem:'+op)||'{}'),ot=JSON.parse(localStorage.getItem('vocab-mem-t:'+op)||'{}');
+      var got=migStamps(Object.keys(om),ot);
+      Object.keys(got).forEach(function(i){var v=got[i];if(mt[i]!==undefined&&Math.abs(mt[i])>=Math.abs(v))return;mt[i]=v;if(v>0)saved[i]=1;else delete saved[i]});
+      localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt));localStorage.setItem(flag,'1')}}catch(e){}}
   var memN=0;
   words.forEach(function(li,i){
     if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
@@ -184,7 +196,14 @@
   function stale(r){if(r.n>words.length){msg('☁ 서버 기록의 단어 수가 더 많습니다. 새로고침한 뒤 다시 동기화해 주세요.');return true}return false}
   function fail(t){return function(e){msg('☁ '+t+' 실패: '+(e.code||e.message))}}
   /* 서버와 병합해 양쪽에 반영. 트랜잭션은 다시 실행될 수 있어 화면 반영은 끝난 뒤에 한다 */
+  function migServer(){if(!MIG)return Promise.resolve();var flag='vocab-mig-s:'+fbUser.uid+':'+location.pathname;
+    try{if(localStorage.getItem(flag))return Promise.resolve()}catch(e){}
+    return sdk.getDoc(sdk.doc(db,'users',fbUser.uid,'vocab',MIG.from)).then(function(snap){
+      if(snap.exists()){var r=snap.data();setMem(merge(localStamps(),migStamps(r.mem,r.mt)))}
+      try{localStorage.setItem(flag,'1')}catch(e){}})}
   function sync(manual){if(!fbUser||!sdk)return;
+    return migServer().then(function(){return syncDoc(manual)}).catch(fail('동기화'))}
+  function syncDoc(manual){
     var lt=+localStorage.getItem(TK)||0,doc=ref();
     return sdk.runTransaction(db,function(tx){return tx.get(doc).then(function(snap){
       var r=snap.exists()?snap.data():null;if(r&&r.n>words.length)return{r:r};

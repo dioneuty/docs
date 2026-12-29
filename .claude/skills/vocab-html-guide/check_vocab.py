@@ -3,6 +3,7 @@
  - 필수 필드(w, r, m, ex[2]) 누락, 단어 중복(전체/제외 목록과), 예문 밑줄 대상(u 또는 w)이 예문에 없는 경우
  - 한글 필드(뜻·번역·제목·소개)에 섞인 엉뚱한 문자(중국어 간체자, 아르메니아 문자 등)
  - 혼합 예문(mx)이 있으면 [[ ]] 개수·표제어 일치·바깥 문장 언어
+ - 유의어(syn)는 [영어, 한글 뜻] 쌍, 표제어와 다른 말
  - --fix: 중복 단어를 앞쪽(낮은 레벨) 우선으로 제거한 파일을 저장
 (Windows 콘솔은 cp949 라 -X utf8 없이 한자를 출력하면 UnicodeEncodeError 가 난다)"""
 import json,re,sys,unicodedata
@@ -42,6 +43,7 @@ def main(argv):
                 if o: problems.append(('이질문자',s['id'],k+' '+''.join(o)))
             if 'mx' in w:
                 for e in mx_errors(w,d.get('lang','')): problems.append((e,s['id'],k))
+            if 'syn' in w and not all(len(x)==2 and x[0].lower()!=k.lower() and re.search('[A-Za-z0-9]',x[0]) and not re.search('[가-힣]',x[0]) and re.search('[가-힣]',x[1]) and not odd_chars(x[1]) and not re.search(r'[\u4e00-\u9fff]',x[1]) for x in w['syn']): problems.append(('유의어형식',s['id'],k))
             if k in seen or k in ex: dup+=1;problems.append(('중복',s['id'],k));continue
             seen[k]=s['id'];keep.append(w)
         if fix: s['words']=keep
