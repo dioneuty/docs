@@ -34,3 +34,4 @@
 - 최근 작업(2026-12-27): 인도네시아어 단어장에 e 발음 표시(é/ê, `ipa` 필드) 추가.
 - 최근 작업(2026-12-30): 영어 단어장을 품사별 5페이지로 분할(english-cefr-words.html 은 안내 페이지, 외움 자동 이전), 영어 단어·숙어에 유의어(syn) 추가. AI 작성+검수 에이전트, 사전 미대조.
 - 최근 작업: 영어 동사 페이지 뒤에 구동사 335개 추가(split part 의 extra, 총 1,155개). 숙어 페이지와 외움 기록은 따로.
+- 최근 작업(2026-12-30): 일본어 페이지 6개(단어장 5종·japanese-vocab-guide) 글꼴 순서에 Meiryo·Noto Sans JP·Yu Gothic 을 Malgun Gothic 앞에 추가. 설치된 PC 에서만 적용(웹폰트 아님). 작업 PC 에는 Meiryo·Noto Sans JP 가 없어 Yu Gothic 으로 표시됨(Meiryo·Noto 렌더링은 미검증).

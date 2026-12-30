@@ -19,3 +19,4 @@ JSON 필드: w(표기) r(읽기) m(뜻) ex([원문, 번역]) u(예문 속 활용
 - 새 페이지는 index.html 카드 추가('🎌 외국어 학습' 등). 외부 데이터는 CC BY-SA 출처를 페이지 끝에 표기.
 - 중국어 품사별 페이지는 zh-hsk12.json 하나에서 `split_zh_pos.py` 로 생성(별도 데이터 파일 없음).
 - 영어 품사별 페이지는 en-cefr.json 의 `split` 설정으로 make_vocab.py 가 생성(출력은 폴더). 예전 외움은 `data/en-cefr-oldorder.json` 대응표로 이전.
+- `lang` 이 ja 인 단어장은 make_vocab.py 가 글꼴 목록에 Meiryo·Noto Sans JP·Yu Gothic 을 Malgun Gothic 앞에 넣는다(japanese-vocab-guide.html 은 직접 수정).

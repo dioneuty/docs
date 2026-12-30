@@ -104,6 +104,9 @@ def build(d,out,mig=None):
     hdr=f"<header>\n  <h1>{d['emoji']} {E(d['title'])} 단어장</h1>\n  <p>{E(d['sub'])}</p>\n</header>"
     t=re.sub(r'<header>.*?</header>',lambda x:hdr,t,count=1,flags=re.S)
     lang=d.get('lang','ja-JP')
+    if lang.startswith('ja'):
+        # 일본어 글자는 Meiryo·Noto Sans JP·Yu Gothic 순으로 우선(한글·영문은 일본어 글꼴 앞뒤의 글꼴이 그대로 맡는다)
+        t=t.replace('"Segoe UI","Malgun Gothic"','"Segoe UI",Meiryo,"Noto Sans JP","Yu Gothic","Malgun Gothic"')
     cfgp=os.path.join(H,'firebase-config.json')
     fb=json.load(open(cfgp,encoding='utf-8')) if os.path.exists(cfgp) and not d.get('nosync') else None
     tool=f'''  <div class="vtool" data-lang="{lang}">
