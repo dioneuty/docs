@@ -76,7 +76,18 @@ def parts(data,d,outdir):
         secs=[dict(s,words=[w for w in s['words'] if match(w)]) for s in d['sections']]
         secs=regroup([s for s in secs if s['words']])
         mig={'from':sp['from'],'idx':[old.get(w['w'],-1) for s in secs for w in s['words']]}
-        build(dict(d,title=p['title'],sub=p['sub'],sections=secs),os.path.join(outdir,p['file']),mig)
+        ex=p.get('extra');credit=d.get('credit')
+        if ex:
+            # 다른 데이터의 단어(예: 숙어의 구동사)를 뒤에 붙인다. 외움은 순서 번호라 앞에 끼워 넣지 않는다
+            x=json.load(open(os.path.join(os.path.dirname(data),ex['data']),encoding='utf-8'))
+            more=[dict(s,grp=f"{ex['label']} · {s['grp']}" if s.get('grp') else None,words=[w for w in s['words'] if w['r'] in ex['r']]) for s in x['sections']]
+            grp=None
+            for s in more:  # 급수 라벨은 원래 첫 섹션에만 있을 수 있어 이어받는다
+                if s['grp']: grp=s['grp']
+                else: s['grp']=grp
+            more=regroup([s for s in more if s['words']])
+            mig['idx']+=[-1]*sum(len(s['words']) for s in more);secs+=more
+        build(dict(d,title=p['title'],sub=p['sub'],sections=secs,credit=credit),os.path.join(outdir,p['file']),mig)
 def main(data,out):
     """split 이 있으면 out 은 출력 폴더."""
     d=json.load(open(data,encoding='utf-8'))
@@ -93,6 +104,9 @@ def build(d,out,mig=None):
     hdr=f"<header>\n  <h1>{d['emoji']} {E(d['title'])} 단어장</h1>\n  <p>{E(d['sub'])}</p>\n</header>"
     t=re.sub(r'<header>.*?</header>',lambda x:hdr,t,count=1,flags=re.S)
     lang=d.get('lang','ja-JP')
+    if lang.startswith('ja'):
+        # 일본어 글자는 Meiryo·Noto Sans JP·Yu Gothic 순으로 우선(한글·영문은 일본어 글꼴 앞뒤의 글꼴이 그대로 맡는다)
+        t=t.replace('"Segoe UI","Malgun Gothic"','"Segoe UI",Meiryo,"Noto Sans JP","Yu Gothic","Malgun Gothic"')
     cfgp=os.path.join(H,'firebase-config.json')
     fb=json.load(open(cfgp,encoding='utf-8')) if os.path.exists(cfgp) and not d.get('nosync') else None
     tool=f'''  <div class="vtool" data-lang="{lang}">

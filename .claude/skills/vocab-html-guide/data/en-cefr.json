@@ -58860,10 +58860,17 @@
    {
     "file": "english-verbs-words.html",
     "title": "영어 동사 CEFR A1~B2",
-    "sub": "체크하면 뜻과 예문이 보이는 영어 동사 단어장 — 유럽 공통 참조 기준(CEFR) A1·A2·B1·B2",
+    "sub": "체크하면 뜻과 예문이 보이는 영어 동사 단어장 — 유럽 공통 참조 기준(CEFR) A1·A2·B1·B2 (뒤쪽에 구동사 335개)",
     "r": [
      "동사"
-    ]
+    ],
+    "extra": {
+     "data": "en-idioms.json",
+     "r": [
+      "구동사"
+     ],
+     "label": "구동사"
+    }
    },
    {
     "file": "english-adjectives-words.html",
