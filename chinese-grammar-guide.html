@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 중국어 어순·문법</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#ea580c;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#c2410c;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#fdba74);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"🀄 중국어 어순·문법";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#fff7ed;color:var(--main-d)}
+nav a.active{background:#ffedd5;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+main section u,.fig tspan{text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:2px;text-underline-offset:4px}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <a href="#why">1. 왜 어순인가</a>
+  <a href="#svo">2. 기본 어순</a>
+  <a href="#de">3. 꾸밈말과 的</a>
+  <a href="#adverbial">4. 시간·장소의 자리</a>
+  <a href="#predicate">5. 是 와 很</a>
+  <a href="#negation">6. 부정 不 · 没</a>
+  <a href="#question">7. 의문문</a>
+  <a href="#measure">8. 수량사</a>
+  <a href="#aspect">9. 了 · 过 · 着 · 在</a>
+  <a href="#complement">10. 보어</a>
+  <a href="#modal">11. 조동사·전치사</a>
+  <a href="#special">12. 把 · 被 · 比</a>
+  <a href="#cheat">13. 치트시트</a>
+  <a href="#refs">14. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>🀄 그림으로 배우는 중국어 어순·문법</h1>
+  <p>조사 없는 언어, 자리만 알면 문장이 됩니다</p>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>1. 중국어는 왜 어순이 중요할까?</h2>
+<div class="story">📖 <b>이런 경험 있으신가요?</b><br>단어는 다 아는데 문장을 만들면 이상해요. 한국어는 "은·는·을·를" 조사가 역할을 알려 주지만, <b>중국어는 단어가 놓인 자리</b>가 역할을 알려 줍니다. 단어 모양도 시제나 높임에 따라 변하지 않아요.</div>
+<figure class="fig"><svg viewBox="0 0 860 220" width="860"><text x="10" y="22" class="b">같은 단어, 자리만 바꾸면 뜻이 달라져요</text><rect x="104" y="32" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="51" text-anchor="middle" class="s">주어</text><text x="204" y="79" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="204" y="100" text-anchor="middle" class="s">wǒ 나는</text><path class="arr" d="M307 72 H326"/><rect x="330" y="32" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="51" text-anchor="middle" class="s">동사</text><text x="430" y="79" text-anchor="middle" class="b" style="font-size:20px">爱</text><text x="430" y="100" text-anchor="middle" class="s">ài 사랑해</text><path class="arr" d="M533 72 H552"/><rect x="556" y="32" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="51" text-anchor="middle" class="s">목적어</text><text x="656" y="79" text-anchor="middle" class="b" style="font-size:20px">她</text><text x="656" y="100" text-anchor="middle" class="s">tā 그녀를</text><rect x="104" y="126" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="145" text-anchor="middle" class="s">주어</text><text x="204" y="173" text-anchor="middle" class="b" style="font-size:20px">她</text><text x="204" y="194" text-anchor="middle" class="s">tā 그녀는</text><path class="arr" d="M307 166 H326"/><rect x="330" y="126" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="145" text-anchor="middle" class="s">동사</text><text x="430" y="173" text-anchor="middle" class="b" style="font-size:20px">爱</text><text x="430" y="194" text-anchor="middle" class="s">ài 사랑해</text><path class="arr" d="M533 166 H552"/><rect x="556" y="126" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="145" text-anchor="middle" class="s">목적어</text><text x="656" y="173" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="656" y="194" text-anchor="middle" class="s">wǒ 나를</text></svg><figcaption>앞에 오면 "하는 사람", 동사 뒤에 오면 "당하는 대상"</figcaption></figure>
+<table>
+<tr><th></th><th>한국어</th><th>중국어</th></tr>
+<tr><td>역할 표시</td><td>조사(은/는, 을/를)</td><td>자리(어순)</td></tr>
+<tr><td>기본 순서</td><td>주어 + 목적어 + 동사</td><td>주어 + 동사 + 목적어</td></tr>
+<tr><td>시제</td><td>어미가 변함(먹었다)</td><td>단어는 그대로, 시간말·조사(了 등)를 더함</td></tr>
+</table>
+<div class="tip">💡 한 줄 요약: <b>중국어 문법 = 단어를 어느 자리에 놓는가</b></div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>어순 감 잡기</b><span>내가 만든 중국어 문장 10개의 어순을 검사해줘. 틀린 문장만 고치고, 어느 자리가 왜 틀렸는지 한국어로 한 줄씩 설명해줘. 확실하지 않으면 그렇다고 말해줘.</span></li><li data-copy><b>한국어와 비교</b><span>"나는 어제 도서관에서 친구와 중국어를 공부했다"를 중국어로 옮기고, 한국어 어절이 중국어의 어느 자리로 갔는지 표로 보여줘.</span></li><li data-copy><b>퀴즈</b><span>HSK 1급 단어만 써서 단어 카드 순서 맞추기 문제를 5개 내줘. 내가 답하기 전에는 정답을 보여주지 마.</span></li></ul></div>
+</section>
+
+<section id="svo">
+  <h2>2. 기본 어순: 주어 + 동사 + 목적어</h2>
+<p>뼈대는 영어와 비슷하게 <b>누가 → 한다 → 무엇을</b> 순서입니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="104" y="8" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="27" text-anchor="middle" class="s">주어(누가)</text><text x="204" y="55" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="204" y="76" text-anchor="middle" class="s">wǒ 나는</text><path class="arr" d="M307 48 H326"/><rect x="330" y="8" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="27" text-anchor="middle" class="s">동사(한다)</text><text x="430" y="55" text-anchor="middle" class="b" style="font-size:20px">喝</text><text x="430" y="76" text-anchor="middle" class="s">hē 마신다</text><path class="arr" d="M533 48 H552"/><rect x="556" y="8" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="27" text-anchor="middle" class="s">목적어(무엇을)</text><text x="656" y="55" text-anchor="middle" class="b" style="font-size:20px">茶</text><text x="656" y="76" text-anchor="middle" class="s">chá 차를</text></svg><figcaption>我喝茶。 나는 차를 마신다.</figcaption></figure>
+<table>
+<tr><th>문장</th><th>병음</th><th>뜻</th></tr>
+<tr><td>他看书。</td><td>Tā kàn shū.</td><td>그는 책을 본다.</td></tr>
+<tr><td>我们学习汉语。</td><td>Wǒmen xuéxí Hànyǔ.</td><td>우리는 중국어를 공부한다.</td></tr>
+<tr><td>妈妈做饭。</td><td>Māma zuò fàn.</td><td>엄마는 밥을 한다.</td></tr>
+</table>
+<h3>강조하고 싶으면 화제를 맨 앞에</h3><p>이미 아는 대상을 "그건 말이야" 하고 꺼낼 때는 목적어가 앞으로 나올 수 있어요. <b>这本书我看过。</b> (이 책은 내가 본 적 있어.)</p>
+<div class="tip">💡 처음에는 "주어 → 동사 → 목적어" 뼈대를 먼저 세우고, 꾸미는 말을 끼워 넣으세요.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>뼈대 찾기</b><span>다음 중국어 문장에서 주어·동사·목적어만 남기고 꾸미는 말을 지워줘. 지운 부분이 무엇을 꾸몄는지도 설명해줘: 我昨天在家看了一本很有意思的书。</span></li><li data-copy><b>문장 늘리기</b><span>我喝茶。 에서 시작해 한 번에 한 가지씩(시간, 장소, 함께하는 사람) 넣어 문장을 늘려줘. 단계마다 병음과 뜻을 붙여줘.</span></li><li data-copy><b>내 문장 만들기</b><span>내 일과를 말할 수 있도록 주어+동사+목적어 문장을 같이 만들어줘. 내가 한국어로 하나씩 말하면 중국어로 바꾸기 전에 먼저 내 답을 기다려줘.</span></li></ul></div>
+</section>
+
+<section id="de">
+  <h2>3. 꾸미는 말은 앞에: 的</h2>
+<p>명사를 꾸미는 말은 길어도 <b>명사 앞</b>에 옵니다. 연결 고리가 <b>的(de)</b>예요.</p>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="104" y="8" width="200" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="204" y="27" text-anchor="middle" class="s">꾸미는 말</text><text x="204" y="55" text-anchor="middle" class="b" style="font-size:20px">我买</text><text x="204" y="76" text-anchor="middle" class="s">wǒ mǎi 내가 산</text><path class="arr" d="M307 48 H326"/><rect x="330" y="8" width="200" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="430" y="27" text-anchor="middle" class="s">연결</text><text x="430" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">的</tspan></text><text x="430" y="76" text-anchor="middle" class="s">de</text><path class="arr" d="M533 48 H552"/><rect x="556" y="8" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="27" text-anchor="middle" class="s">중심 명사</text><text x="656" y="55" text-anchor="middle" class="b" style="font-size:20px">衣服</text><text x="656" y="76" text-anchor="middle" class="s">yīfu 옷</text></svg><figcaption>我买<u>的</u>衣服 = 내가 산 옷</figcaption></figure>
+<table>
+<tr><th>형태</th><th>예</th><th>뜻</th></tr>
+<tr><td>소유</td><td>我<u>的</u>手机</td><td>내 휴대폰</td></tr>
+<tr><td>형용사(很 포함)</td><td>很漂亮<u>的</u>花</td><td>아주 예쁜 꽃</td></tr>
+<tr><td>동사구</td><td>昨天来<u>的</u>人</td><td>어제 온 사람</td></tr>
+<tr><td>的 생략: 가까운 관계</td><td>我妈妈 · 我们学校</td><td>우리 엄마 · 우리 학교</td></tr>
+<tr><td>的 생략: 한 글자 형용사</td><td>新书 · 好人</td><td>새 책 · 좋은 사람</td></tr>
+</table>
+<h3>的 · 地 · 得 는 소리는 같고 자리가 달라요</h3>
+<table>
+<tr><th>글자</th><th>자리</th><th>예</th></tr>
+<tr><td><u>的</u></td><td><b>명사</b> 앞</td><td>漂亮<b><u>的</u></b>衣服</td></tr>
+<tr><td><u>地</u></td><td><b>동사</b> 앞</td><td>高兴<b><u>地</u></b>说 (기쁘게 말하다)</td></tr>
+<tr><td><u>得</u></td><td><b>동사·형용사</b> 뒤</td><td>跑<b><u>得</u></b>快 (빨리 달린다)</td></tr>
+</table>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>的 넣을까 말까</b><span>다음 표현마다 的 가 꼭 필요한지, 생략할 수 있는지 이유와 함께 알려줘: 我朋友, 红色衣服, 很好朋友, 老师书.</span></li><li data-copy><b>긴 꾸밈말</b><span>"내가 어제 시장에서 산 빨간 가방"을 중국어로 만들고 꾸밈말이 쌓이는 순서를 설명해줘.</span></li><li data-copy><b>的地得 퀴즈</b><span>的·地·得 빈칸 문제를 10개 내줘. 한 문제씩 내고 내 답을 채점한 뒤 다음으로 넘어가줘.</span></li></ul></div>
+</section>
+
+<section id="adverbial">
+  <h2>4. 시간·장소·방식은 동사 앞</h2>
+<p>한국어 감각대로 문장 끝에 붙이면 틀리기 쉬운 곳입니다. <b>언제·어디서·누구와</b>는 대부분 <b>동사 앞</b>에 옵니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 196" width="860"><rect x="11" y="8" width="190" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="106" y="27" text-anchor="middle" class="s">누가</text><text x="106" y="55" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="106" y="76" text-anchor="middle" class="s">wǒ 나는</text><path class="arr" d="M204 48 H223"/><rect x="227" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="322" y="27" text-anchor="middle" class="s">언제</text><text x="322" y="55" text-anchor="middle" class="b" style="font-size:20px">明天</text><text x="322" y="76" text-anchor="middle" class="s">míngtiān 내일</text><path class="arr" d="M420 48 H439"/><rect x="443" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="538" y="27" text-anchor="middle" class="s">어디서</text><text x="538" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">在</tspan>学校</text><text x="538" y="76" text-anchor="middle" class="s">zài xuéxiào</text><path class="arr" d="M636 48 H655"/><rect x="659" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="754" y="27" text-anchor="middle" class="s">누구와</text><text x="754" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">跟</tspan>朋友</text><text x="754" y="76" text-anchor="middle" class="s">gēn péngyou</text><rect x="217" y="102" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="317" y="121" text-anchor="middle" class="s">동사</text><text x="317" y="149" text-anchor="middle" class="b" style="font-size:20px">学习</text><text x="317" y="170" text-anchor="middle" class="s">xuéxí 공부한다</text><path class="arr" d="M420 142 H439"/><rect x="443" y="102" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="543" y="121" text-anchor="middle" class="s">목적어</text><text x="543" y="149" text-anchor="middle" class="b" style="font-size:20px">汉语</text><text x="543" y="170" text-anchor="middle" class="s">Hànyǔ 중국어를</text></svg><figcaption>我明天<u>在</u>学校<u>跟</u>朋友学习汉语。</figcaption></figure>
+<table>
+<tr><th>말</th><th>자리</th><th>예</th></tr>
+<tr><td>시점(언제)</td><td>주어 앞이나 뒤</td><td><b>明天</b>我去。 / 我<b>明天</b>去。</td></tr>
+<tr><td>장소(<u>在</u>~)</td><td>동사 앞</td><td>我<b>在家</b>吃饭。</td></tr>
+<tr><td>부사(都·也·就·还)</td><td>동사 앞</td><td>我们<b><u>都</u></b>喜欢。</td></tr>
+<tr><td>기간(얼마 동안)</td><td>동사 <b>뒤</b></td><td>我学<u>了</u><b>两年</b>。</td></tr>
+<tr><td>횟수(몇 번)</td><td>동사 <b>뒤</b></td><td>我去<u>过</u><b>三次</b>。</td></tr>
+</table>
+<div class="warn">⚠ "我吃饭<u>在</u>家"처럼 장소를 뒤에 두면 틀려요. <b>我<u>在</u>家吃饭</b>. 다만 住<u>在</u>北京, 放<u>在</u>桌子上처럼 동작 뒤에 "도착하는 곳"을 말할 때는 <u>在</u>~ 가 뒤에 옵니다.</div>
+<div class="tip">💡 <b>시점은 앞, 기간·횟수는 뒤</b></div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>어순 교정</b><span>"我学习汉语在图书馆昨天"을 올바른 어순으로 고치고, 각 덩어리가 왜 그 자리에 가는지 설명해줘.</span></li><li data-copy><b>시점과 기간</b><span>시점(昨天, 八点)과 기간(两个小时, 三年)을 섞은 작문 문제 5개를 내줘. 내 답을 보기 전에는 정답을 말하지 마.</span></li><li data-copy><b>일과 말하기</b><span>내 하루 일과를 "누가-언제-어디서-동사-목적어" 순서의 중국어 문장으로 바꿔줘. 내가 말하지 않은 내용은 지어내지 마.</span></li></ul></div>
+</section>
+
+<section id="predicate">
+  <h2>5. "~이다"와 "~하다": 是 · 很</h2>
+<p>명사로 설명할 때는 <b><u>是</u></b>, 형용사로 상태를 말할 때는 是 없이 보통 <b><u>很</u></b> 을 앞에 둡니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 244" width="860"><text x="10" y="22" class="b">명사 서술: 是</text><rect x="104" y="32" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="51" text-anchor="middle" class="s">주어</text><text x="204" y="79" text-anchor="middle" class="b" style="font-size:20px">他</text><text x="204" y="100" text-anchor="middle" class="s">tā 그는</text><path class="arr" d="M307 72 H326"/><rect x="330" y="32" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="51" text-anchor="middle" class="s">~이다</text><text x="430" y="79" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">是</tspan></text><text x="430" y="100" text-anchor="middle" class="s">shì</text><path class="arr" d="M533 72 H552"/><rect x="556" y="32" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="51" text-anchor="middle" class="s">명사</text><text x="656" y="79" text-anchor="middle" class="b" style="font-size:20px">学生</text><text x="656" y="100" text-anchor="middle" class="s">xuésheng 학생</text><text x="10" y="140" class="b">형용사 서술: 是 없이</text><rect x="104" y="150" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="169" text-anchor="middle" class="s">주어</text><text x="204" y="197" text-anchor="middle" class="b" style="font-size:20px">他</text><text x="204" y="218" text-anchor="middle" class="s">tā 그는</text><path class="arr" d="M307 190 H326"/><rect x="330" y="150" width="200" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="430" y="169" text-anchor="middle" class="s">정도</text><text x="430" y="197" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">很</tspan></text><text x="430" y="218" text-anchor="middle" class="s">hěn</text><path class="arr" d="M533 190 H552"/><rect x="556" y="150" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="169" text-anchor="middle" class="s">형용사</text><text x="656" y="197" text-anchor="middle" class="b" style="font-size:20px">高</text><text x="656" y="218" text-anchor="middle" class="s">gāo 키가 크다</text></svg><figcaption>他<u>是</u>学生。 / 他<u>很</u>高。</figcaption></figure>
+<table>
+<tr><th>맞음</th><th>틀림</th><th>이유</th></tr>
+<tr><td>天气<u>很</u>好。</td><td>天气<u>是</u>好。</td><td>형용사 술어에는 보통 是 를 쓰지 않음</td></tr>
+<tr><td>我<u>是</u>韩国人。</td><td>我<u>很</u>韩国人。</td><td>명사에는 是</td></tr>
+<tr><td>他<u>不</u>高。</td><td>他<u>不是</u>高。</td><td>형용사 부정은 不</td></tr>
+</table>
+<div class="warn">⚠ 很 은 "아주"라는 뜻이지만, 이 자리에서는 강조 없이 문장을 자연스럽게 이어 주는 역할을 할 때가 많아요. 很 없이 "他高"라고 하면 "(다른 사람보다) 그가 크다"처럼 비교하는 느낌이 납니다.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>是 넣을까</b><span>형용사 술어와 명사 술어를 섞어 10문장을 한국어로 주고, 내가 중국어로 바꾸면 是/很 사용만 집중해서 채점해줘.</span></li><li data-copy><b>정도부사 비교</b><span>很, 非常, 太…了, 有点儿, 比较 의 차이를 같은 문장(天气热)으로 비교해줘.</span></li><li data-copy><b>예외 확인</b><span>是 와 형용사가 함께 쓰이는 "是…的" 표현이 있다면 언제 쓰는지 예문 3개로 설명해줘. 확실하지 않은 부분은 표시해줘.</span></li></ul></div>
+</section>
+
+<section id="negation">
+  <h2>6. 부정: 不 와 没</h2>
+<p>부정하는 말은 <b>동사·형용사 앞</b>에 옵니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 196" width="860"><rect x="104" y="8" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="27" text-anchor="middle" class="s">주어</text><text x="204" y="55" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="204" y="76" text-anchor="middle" class="s">wǒ</text><path class="arr" d="M307 48 H326"/><rect x="330" y="8" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="27" text-anchor="middle" class="s">부정</text><text x="430" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">不</tspan></text><text x="430" y="76" text-anchor="middle" class="s">bù 안 ~</text><path class="arr" d="M533 48 H552"/><rect x="556" y="8" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="27" text-anchor="middle" class="s">동사</text><text x="656" y="55" text-anchor="middle" class="b" style="font-size:20px">去</text><text x="656" y="76" text-anchor="middle" class="s">qù 가</text><rect x="104" y="102" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="121" text-anchor="middle" class="s">주어</text><text x="204" y="149" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="204" y="170" text-anchor="middle" class="s">wǒ</text><path class="arr" d="M307 142 H326"/><rect x="330" y="102" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="121" text-anchor="middle" class="s">부정</text><text x="430" y="149" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">没</tspan></text><text x="430" y="170" text-anchor="middle" class="s">méi 안 ~했</text><path class="arr" d="M533 142 H552"/><rect x="556" y="102" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="121" text-anchor="middle" class="s">동사</text><text x="656" y="149" text-anchor="middle" class="b" style="font-size:20px">去</text><text x="656" y="170" text-anchor="middle" class="s">qù 가</text></svg><figcaption>我<u>不</u>去。(안 가) / 我<u>没</u>去。(안 갔어)</figcaption></figure>
+<table>
+<tr><th></th><th>不 (bù)</th><th>没(有) (méi yǒu)</th></tr>
+<tr><td>주로</td><td>습관·의지·성질·앞으로의 일</td><td>이미 일어난 일이 없음, 가지고 있지 않음</td></tr>
+<tr><td>예</td><td>我<u>不</u>喝酒。나는 술을 안 마셔.</td><td>我<u>没</u>喝酒。나는 술 안 마셨어.</td></tr>
+<tr><td>고정</td><td><u>不是</u>, <u>不</u>知道</td><td><b>有</b>의 부정은 항상 <u>没有</u></td></tr>
+</table>
+<div class="warn">⚠ 没 로 과거를 부정할 때는 완료의 <b>了</b> 를 빼요. 我<u>没</u>去。(○) 我<u>没</u>去<u>了</u>。(×)</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>不와 没 고르기</b><span>"안 먹어 / 안 먹었어 / 못 먹었어 / 먹은 적 없어"를 각각 중국어로 만들고 차이를 설명해줘.</span></li><li data-copy><b>빈칸 퀴즈</b><span>不 와 没 중 하나를 넣는 빈칸 문제 10개를 내줘. 답은 내가 다 푼 뒤에 알려줘.</span></li><li data-copy><b>부정 위치</b><span>都, 很, 太 가 不 의 앞에 올 때와 뒤에 올 때 뜻이 어떻게 달라지는지 예문으로 비교해줘.</span></li></ul></div>
+</section>
+
+<section id="question">
+  <h2>7. 의문문: 어순은 그대로</h2>
+<p>영어처럼 순서를 뒤집지 않아요. <b>평서문 그대로</b> 두고 끝에 吗 를 붙이거나, <b>답이 들어갈 자리</b>에 의문사를 넣습니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 244" width="860"><text x="10" y="22" class="b">평서문</text><rect x="104" y="32" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="51" text-anchor="middle" class="s">주어</text><text x="204" y="79" text-anchor="middle" class="b" style="font-size:20px">你</text><text x="204" y="100" text-anchor="middle" class="s">nǐ 너</text><path class="arr" d="M307 72 H326"/><rect x="330" y="32" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="51" text-anchor="middle" class="s">동사</text><text x="430" y="79" text-anchor="middle" class="b" style="font-size:20px">喜欢</text><text x="430" y="100" text-anchor="middle" class="s">xǐhuan 좋아해</text><path class="arr" d="M533 72 H552"/><rect x="556" y="32" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="51" text-anchor="middle" class="s">목적어</text><text x="656" y="79" text-anchor="middle" class="b" style="font-size:20px">茶</text><text x="656" y="100" text-anchor="middle" class="s">chá 차</text><text x="10" y="140" class="b">의문사 의문문: 茶 자리에 <tspan style="text-decoration:underline">什么</tspan></text><rect x="104" y="150" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="169" text-anchor="middle" class="s">주어</text><text x="204" y="197" text-anchor="middle" class="b" style="font-size:20px">你</text><text x="204" y="218" text-anchor="middle" class="s">nǐ</text><path class="arr" d="M307 190 H326"/><rect x="330" y="150" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="169" text-anchor="middle" class="s">동사</text><text x="430" y="197" text-anchor="middle" class="b" style="font-size:20px">喜欢</text><text x="430" y="218" text-anchor="middle" class="s">xǐhuan</text><path class="arr" d="M533 190 H552"/><rect x="556" y="150" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="656" y="169" text-anchor="middle" class="s">의문사</text><text x="656" y="197" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">什么</tspan></text><text x="656" y="218" text-anchor="middle" class="s">shénme 무엇</text></svg><figcaption>你喜欢<u>什么</u>？ 너는 뭘 좋아해?</figcaption></figure>
+<table>
+<tr><th>방식</th><th>예</th><th>뜻</th></tr>
+<tr><td>吗</td><td>你喜欢茶<u>吗</u>？</td><td>차 좋아해?</td></tr>
+<tr><td>긍정+부정(吗 없이)</td><td>你<u>喜不喜欢</u>茶？</td><td>좋아해, 안 좋아해?</td></tr>
+<tr><td>선택 还是</td><td>你喝茶<u>还是</u>喝咖啡？</td><td>차 마실래 커피 마실래?</td></tr>
+<tr><td>되묻기 呢</td><td>我很好，你<u>呢</u>？</td><td>난 잘 지내, 너는?</td></tr>
+<tr><td>추측 확인 吧</td><td>你是韩国人<u>吧</u>？</td><td>한국 사람이지?</td></tr>
+<tr><td>의문사</td><td><u>谁</u> · <u>什么</u> · <u>哪儿</u> · <u>什么时候</u> · <u>为什么</u> · <u>怎么</u> · <u>多少</u></td><td>누구·무엇·어디·언제·왜·어떻게·얼마</td></tr>
+</table>
+<div class="warn">⚠ 의문사나 "<u>喜不喜欢</u>" 을 쓴 문장에는 <b>吗 를 또 붙이지 않아요</b>. 你喜欢<u>什么</u><u>吗</u>？는 "뭐 좋아하는 거라도 있어?"처럼 다른 뜻이 됩니다.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>질문 만들기</b><span>다음 답이 나오도록 중국어 질문을 만들게 해줘: 我明天跟朋友去北京。 밑줄 칠 부분은 내가 고를게.</span></li><li data-copy><b>역할 연기</b><span>가게에서 물건 사는 상황으로 중국어 대화를 하자. 한 번에 한 문장만 말하고 내 대답을 기다려줘. 틀리면 바로 고쳐줘.</span></li><li data-copy><b>비교 설명</b><span>吗, 吧, 呢 의 차이를 같은 상황의 예문으로 설명해줘.</span></li></ul></div>
+</section>
+
+<section id="measure">
+  <h2>8. 수 + 양사 + 명사</h2>
+<p>숫자나 这·那 뒤에는 보통 <b>양사</b>(세는 말)가 필요합니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="11" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="106" y="27" text-anchor="middle" class="s">지시</text><text x="106" y="55" text-anchor="middle" class="b" style="font-size:20px">这</text><text x="106" y="76" text-anchor="middle" class="s">zhè 이</text><path class="arr" d="M204 48 H223"/><rect x="227" y="8" width="190" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="322" y="27" text-anchor="middle" class="s">수</text><text x="322" y="55" text-anchor="middle" class="b" style="font-size:20px">三</text><text x="322" y="76" text-anchor="middle" class="s">sān 세</text><path class="arr" d="M420 48 H439"/><rect x="443" y="8" width="190" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="538" y="27" text-anchor="middle" class="s">양사</text><text x="538" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">本</tspan></text><text x="538" y="76" text-anchor="middle" class="s">běn 권</text><path class="arr" d="M636 48 H655"/><rect x="659" y="8" width="190" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="754" y="27" text-anchor="middle" class="s">명사</text><text x="754" y="55" text-anchor="middle" class="b" style="font-size:20px">书</text><text x="754" y="76" text-anchor="middle" class="s">shū 책</text></svg><figcaption>这三<u>本</u>书 = 이 책 세 권</figcaption></figure>
+<table>
+<tr><th>양사</th><th>주로 세는 것</th><th>예</th></tr>
+<tr><td>个 (gè)</td><td>사람·일반</td><td>一<u>个</u>人</td></tr>
+<tr><td>本 (běn)</td><td>책</td><td>两<u>本</u>书</td></tr>
+<tr><td>张 (zhāng)</td><td>평평한 것</td><td>一<u>张</u>纸, 一<u>张</u>桌子</td></tr>
+<tr><td>条 (tiáo)</td><td>길고 가는 것</td><td>一<u>条</u>河, 一<u>条</u>裤子</td></tr>
+<tr><td>件 (jiàn)</td><td>옷(상의)·일</td><td>一<u>件</u>衣服, 一<u>件</u>事</td></tr>
+<tr><td>只 (zhī)</td><td>동물·짝의 하나</td><td>一<u>只</u>猫</td></tr>
+<tr><td>杯 (bēi)</td><td>잔</td><td>一<u>杯</u>水</td></tr>
+</table>
+<div class="tip">💡 "둘"을 양사 앞에 쓸 때는 보통 二 이 아니라 <b>两</b>(liǎng): <u>两个</u>人. 순서를 말할 때는 第二<u>个</u>.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>양사 암기</b><span>내가 아는 명사 20개를 줄 테니 각각 알맞은 양사를 표로 정리해줘. 여러 개가 가능하면 모두 적어줘.</span></li><li data-copy><b>빈칸 퀴즈</b><span>양사 빈칸 문제 10개를 하나씩 내고 틀리면 이유를 설명해줘.</span></li><li data-copy><b>주문 연습</b><span>식당에서 여러 음식을 수량과 함께 주문하는 대화를 만들어줘. 병음과 뜻을 붙여줘.</span></li></ul></div>
+</section>
+
+<section id="aspect">
+  <h2>9. 동작의 상태: 了 · 过 · 着 · 在</h2>
+<p>중국어는 과거형이 없고 <b>동작이 어떤 상태인지</b>를 덧붙입니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="11" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="106" y="27" text-anchor="middle" class="s">진행 (동사 앞)</text><text x="106" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">在</tspan>看</text><text x="106" y="76" text-anchor="middle" class="s">zài kàn 보는 중</text><path class="arr" d="M204 48 H223"/><rect x="227" y="8" width="190" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="322" y="27" text-anchor="middle" class="s">완료 (동사 뒤)</text><text x="322" y="55" text-anchor="middle" class="b" style="font-size:20px">看<tspan style="text-decoration:underline">了</tspan></text><text x="322" y="76" text-anchor="middle" class="s">kàn le 봤다</text><path class="arr" d="M420 48 H439"/><rect x="443" y="8" width="190" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="538" y="27" text-anchor="middle" class="s">경험 (동사 뒤)</text><text x="538" y="55" text-anchor="middle" class="b" style="font-size:20px">看<tspan style="text-decoration:underline">过</tspan></text><text x="538" y="76" text-anchor="middle" class="s">kàn guo 본 적 있다</text><path class="arr" d="M636 48 H655"/><rect x="659" y="8" width="190" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="754" y="27" text-anchor="middle" class="s">지속 (동사 뒤)</text><text x="754" y="55" text-anchor="middle" class="b" style="font-size:20px">看<tspan style="text-decoration:underline">着</tspan></text><text x="754" y="76" text-anchor="middle" class="s">kàn zhe 보면서</text></svg><figcaption>看(보다) 하나에 상태만 바꿔 붙여요</figcaption></figure>
+<table>
+<tr><th>표지</th><th>뜻</th><th>예</th><th>부정</th></tr>
+<tr><td>在 / 正在</td><td>~하는 중</td><td>我<u>在</u>看电视。</td><td>我<u>没在</u>看电视。</td></tr>
+<tr><td>了</td><td>동작의 완료</td><td>我买<u>了</u>一本书。</td><td>我<u>没</u>买书。</td></tr>
+<tr><td>过</td><td>~한 적 있다</td><td>我去<u>过</u>中国。</td><td>我<u>没</u>去<u>过</u>中国。</td></tr>
+<tr><td>着</td><td>상태가 이어짐</td><td>门开<u>着</u>。</td><td>门<u>没</u>开<u>着</u>。</td></tr>
+</table>
+<h3>문장 끝의 了: 상황이 바뀌었다</h3><p><b>下雨<u>了</u>。</b> 비가 오네(아까는 안 왔는데). <b>我不去<u>了</u>。</b> 안 갈래(마음이 바뀜).</p>
+<div class="warn">⚠ 了 = 과거가 아니에요. <b>明天吃<u>了</u>饭就去。</b> (내일 밥 먹고 나서 갈게)처럼 미래에도 씁니다. 습관을 말하는 과거(예전에 자주 갔다)에는 보통 붙이지 않아요.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>了 검사</b><span>내가 쓴 일기(중국어)에서 了 사용이 어색한 곳만 표시하고, 빼야 하는지 옮겨야 하는지 설명해줘.</span></li><li data-copy><b>네 가지 비교</b><span>동사 吃 로 在, 了, 过, 着 문장을 각각 만들고, 안 되는 조합이 있으면 이유를 말해줘.</span></li><li data-copy><b>부정 연습</b><span>了·过 가 있는 문장 10개를 주고 내가 부정문으로 바꾸면 채점해줘.</span></li></ul></div>
+</section>
+
+<section id="complement">
+  <h2>10. 보어: 동사 뒤에서 결과를 말해요</h2>
+<p>보어는 동사 <b>뒤</b>에 붙어 "그래서 어떻게 됐는지"를 알려 줍니다.</p>
+<figure class="fig"><svg viewBox="0 0 860 196" width="860"><rect x="104" y="8" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="204" y="27" text-anchor="middle" class="s">동작</text><text x="204" y="55" text-anchor="middle" class="b" style="font-size:20px">听</text><text x="204" y="76" text-anchor="middle" class="s">tīng 듣다</text><path class="arr" d="M307 48 H326"/><rect x="330" y="8" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="27" text-anchor="middle" class="s">결과</text><text x="430" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">懂</tspan></text><text x="430" y="76" text-anchor="middle" class="s">dǒng 알다</text><path class="arr" d="M533 48 H552"/><rect x="556" y="8" width="200" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="656" y="27" text-anchor="middle" class="s">완료</text><text x="656" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">了</tspan></text><text x="656" y="76" text-anchor="middle" class="s">le</text><rect x="104" y="102" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="204" y="121" text-anchor="middle" class="s">동작</text><text x="204" y="149" text-anchor="middle" class="b" style="font-size:20px">走</text><text x="204" y="170" text-anchor="middle" class="s">zǒu 걷다</text><path class="arr" d="M307 142 H326"/><rect x="330" y="102" width="200" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="430" y="121" text-anchor="middle" class="s">방향</text><text x="430" y="149" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">进</tspan></text><text x="430" y="170" text-anchor="middle" class="s">jìn 들어</text><path class="arr" d="M533 142 H552"/><rect x="556" y="102" width="200" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="656" y="121" text-anchor="middle" class="s">방향</text><text x="656" y="149" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">来</tspan></text><text x="656" y="170" text-anchor="middle" class="s">lái 오다</text></svg><figcaption>听<u>懂</u><u>了</u>(알아들었다) / 走<u>进来</u>(걸어 들어오다)</figcaption></figure>
+<table>
+<tr><th>종류</th><th>틀</th><th>예</th><th>뜻</th></tr>
+<tr><td>결과</td><td>동사+결과</td><td>做<u>完</u>, 看<u>见</u>, 找<u>到</u></td><td>다 하다, 보이다, 찾아내다</td></tr>
+<tr><td>가능</td><td>동사+得/不+결과</td><td>听<u>得懂</u> / 听<u>不懂</u></td><td>알아들을 수 있다 / 없다</td></tr>
+<tr><td>정도</td><td>동사+得+평가</td><td>说<u>得</u>很好</td><td>말을 잘한다</td></tr>
+<tr><td>방향</td><td>동사+来/去 등</td><td>拿<u>来</u>, 跑<u>出去</u></td><td>가져오다, 뛰어나가다</td></tr>
+<tr><td>시간의 양</td><td>동사+기간</td><td>等了<u>一个小时</u></td><td>한 시간 기다렸다</td></tr>
+</table>
+<div class="warn">⚠ 동사에 목적어가 있고 得 를 쓰려면 동사를 한 번 더 씁니다: <b>他说汉语说<u>得</u>很好。</b> (또는 他汉语说<u>得</u>很好。)</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>결과보어 묶음</b><span>동사 看, 听, 找, 做, 吃 에 자주 붙는 결과보어를 표로 정리하고 예문을 하나씩 달아줘.</span></li><li data-copy><b>못 하는 이유</b><span>不能听, 听不懂, 没听懂 의 차이를 상황과 함께 설명해줘.</span></li><li data-copy><b>得 문장 교정</b><span>"他跑快得", "我说汉语得很好" 같은 틀린 문장을 고치고 규칙을 알려줘.</span></li></ul></div>
+</section>
+
+<section id="modal">
+  <h2>11. 조동사와 전치사도 동사 앞</h2>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="11" y="8" width="190" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="106" y="27" text-anchor="middle" class="s">주어</text><text x="106" y="55" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="106" y="76" text-anchor="middle" class="s">wǒ</text><path class="arr" d="M204 48 H223"/><rect x="227" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="322" y="27" text-anchor="middle" class="s">조동사</text><text x="322" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">想</tspan></text><text x="322" y="76" text-anchor="middle" class="s">xiǎng ~싶다</text><path class="arr" d="M420 48 H439"/><rect x="443" y="8" width="190" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="538" y="27" text-anchor="middle" class="s">전치사구</text><text x="538" y="55" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">给</tspan>妈妈</text><text x="538" y="76" text-anchor="middle" class="s">gěi māma 엄마께</text><path class="arr" d="M636 48 H655"/><rect x="659" y="8" width="190" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="754" y="27" text-anchor="middle" class="s">동사</text><text x="754" y="55" text-anchor="middle" class="b" style="font-size:20px">打电话</text><text x="754" y="76" text-anchor="middle" class="s">dǎ diànhuà</text></svg><figcaption>我<u>想</u><u>给</u>妈妈打电话。 나는 엄마께 전화하고 싶다.</figcaption></figure>
+<table>
+<tr><th>조동사</th><th>뜻</th><th>예</th></tr>
+<tr><td>想 / 要</td><td>~하고 싶다 / ~하려 한다</td><td>我<u>想</u>喝水。我<u>要</u>回家。</td></tr>
+<tr><td>会</td><td>배워서 할 줄 안다 / ~할 것이다</td><td>我<u>会</u>游泳。明天<u>会</u>下雨。</td></tr>
+<tr><td>能</td><td>능력·조건상 할 수 있다</td><td>我今天不<u>能</u>来。</td></tr>
+<tr><td>可以</td><td>해도 된다</td><td>这儿<u>可以</u>拍照吗？</td></tr>
+<tr><td>应该 / 得(děi)</td><td>해야 한다</td><td>你<u>应该</u>休息。我<u>得</u>走了。</td></tr>
+</table>
+<table>
+<tr><th>전치사</th><th>뜻</th><th>예</th></tr>
+<tr><td>在</td><td>~에서</td><td><u>在</u>公司工作</td></tr>
+<tr><td>跟</td><td>~와</td><td><u>跟</u>他聊天</td></tr>
+<tr><td>给</td><td>~에게</td><td><u>给</u>你介绍</td></tr>
+<tr><td>从 … 到 …</td><td>~부터 ~까지</td><td><u>从</u>九点<u>到</u>五点</td></tr>
+<tr><td>离</td><td>~에서(거리)</td><td>我家<u>离</u>学校很近。</td></tr>
+<tr><td>对</td><td>~에게, ~에 대해</td><td>他<u>对</u>我很好。</td></tr>
+</table>
+<div class="tip">💡 한국어 "엄마<b>에게</b>"는 뒤에 붙지만 중국어 <b>给</b>妈妈 는 앞에 붙어요.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>会·能·可以</b><span>"수영할 줄 알아 / 지금은 수영 못 해 / 여기서 수영해도 돼?"를 중국어로 만들고 왜 다른 조동사를 쓰는지 설명해줘.</span></li><li data-copy><b>전치사 고르기</b><span>在, 跟, 给, 从, 离, 对 빈칸 문제를 10개 내줘. 내가 다 풀고 나서 채점해줘.</span></li><li data-copy><b>부정 자리</b><span>조동사와 전치사가 함께 있는 문장에서 不 를 어디에 놓아야 하는지 예문으로 설명해줘.</span></li></ul></div>
+</section>
+
+<section id="special">
+  <h2>12. 특수 구문: 把 · 被 · 比</h2>
+<figure class="fig"><svg viewBox="0 0 860 362" width="860"><text x="10" y="22" class="b">把: 대상을 어떻게 했는지</text><rect x="104" y="32" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="51" text-anchor="middle" class="s">주어</text><text x="204" y="79" text-anchor="middle" class="b" style="font-size:20px">我</text><text x="204" y="100" text-anchor="middle" class="s">wǒ</text><path class="arr" d="M307 72 H326"/><rect x="330" y="32" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="51" text-anchor="middle" class="s">把+대상</text><text x="430" y="79" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">把</tspan>门</text><text x="430" y="100" text-anchor="middle" class="s">bǎ mén 문을</text><path class="arr" d="M533 72 H552"/><rect x="556" y="32" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="51" text-anchor="middle" class="s">동사+결과</text><text x="656" y="79" text-anchor="middle" class="b" style="font-size:20px">关上了</text><text x="656" y="100" text-anchor="middle" class="s">guānshang le</text><text x="10" y="140" class="b">被: 당했다</text><rect x="104" y="150" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="204" y="169" text-anchor="middle" class="s">당하는 것</text><text x="204" y="197" text-anchor="middle" class="b" style="font-size:20px">杯子</text><text x="204" y="218" text-anchor="middle" class="s">bēizi 컵이</text><path class="arr" d="M307 190 H326"/><rect x="330" y="150" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="169" text-anchor="middle" class="s">被+한 사람</text><text x="430" y="197" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">被</tspan>他</text><text x="430" y="218" text-anchor="middle" class="s">bèi tā</text><path class="arr" d="M533 190 H552"/><rect x="556" y="150" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="169" text-anchor="middle" class="s">동사+결과</text><text x="656" y="197" text-anchor="middle" class="b" style="font-size:20px">打破了</text><text x="656" y="218" text-anchor="middle" class="s">dǎpò le</text><text x="10" y="258" class="b">比: ~보다</text><rect x="104" y="268" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="287" text-anchor="middle" class="s">A</text><text x="204" y="315" text-anchor="middle" class="b" style="font-size:20px">今天</text><text x="204" y="336" text-anchor="middle" class="s">jīntiān</text><path class="arr" d="M307 308 H326"/><rect x="330" y="268" width="200" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="430" y="287" text-anchor="middle" class="s">比+B</text><text x="430" y="315" text-anchor="middle" class="b" style="font-size:20px"><tspan style="text-decoration:underline">比</tspan>昨天</text><text x="430" y="336" text-anchor="middle" class="s">bǐ zuótiān</text><path class="arr" d="M533 308 H552"/><rect x="556" y="268" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="656" y="287" text-anchor="middle" class="s">형용사</text><text x="656" y="315" text-anchor="middle" class="b" style="font-size:20px">热</text><text x="656" y="336" text-anchor="middle" class="s">rè 덥다</text></svg><figcaption>세 구문 모두 핵심 말이 동사·형용사 앞에 옵니다</figcaption></figure>
+<table>
+<tr><th>구문</th><th>틀</th><th>예</th><th>주의</th></tr>
+<tr><td>把</td><td>주어 + 把 + 대상 + 동사 + 기타</td><td>请<u>把</u>书给我。</td><td>동사만 덩그러니 끝낼 수 없음(×我<u>把</u>门关)</td></tr>
+<tr><td>被</td><td>대상 + 被 + (행위자) + 동사 + 기타</td><td>我的手机<u>被</u>偷了。</td><td>행위자는 생략 가능</td></tr>
+<tr><td>比</td><td>A 比 B 형용사 (+차이)</td><td>他<u>比</u>我高一点儿。</td><td>很 을 넣지 않음(×他<u>比</u>我很高) → 高得多</td></tr>
+</table>
+<p>"A가 B만큼 ~하지 않다"는 <b>A 没有 B 형용사</b>: 今天<u>没有</u>昨天热。</p>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>把 문장 변환</b><span>"我关了门", "他喝完了咖啡" 같은 문장을 把 구문으로 바꾸고, 바꿀 수 없는 문장은 이유를 알려줘.</span></li><li data-copy><b>被 뉘앙스</b><span>被 구문이 주로 어떤 느낌으로 쓰이는지, 被 없이 말하는 게 더 자연스러운 경우를 예문으로 보여줘.</span></li><li data-copy><b>비교 연습</b><span>키·날씨·가격으로 比, 没有, 跟…一样 문장을 만들게 하고 내 답을 채점해줘.</span></li></ul></div>
+</section>
+
+<section id="cheat">
+  <h2>13. 치트시트 · 자주 틀리는 것</h2>
+<figure class="fig"><svg viewBox="0 0 860 126" width="860"><text x="10" y="22" class="b">문장 조립 순서</text><rect x="10" y="32" width="147" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="83" y="51" text-anchor="middle" class="s">①</text><text x="83" y="79" text-anchor="middle" class="b" style="font-size:20px">주어</text><text x="83" y="100" text-anchor="middle" class="s">누가</text><path class="arr" d="M160 72 H179"/><rect x="183" y="32" width="147" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="256" y="51" text-anchor="middle" class="s">②</text><text x="256" y="79" text-anchor="middle" class="b" style="font-size:20px">시간·부사</text><text x="256" y="100" text-anchor="middle" class="s">언제</text><path class="arr" d="M333 72 H352"/><rect x="356" y="32" width="147" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="429" y="51" text-anchor="middle" class="s">③</text><text x="429" y="79" text-anchor="middle" class="b" style="font-size:20px">조동·전치사</text><text x="429" y="100" text-anchor="middle" class="s">어디서·누구와</text><path class="arr" d="M506 72 H525"/><rect x="529" y="32" width="147" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="602" y="51" text-anchor="middle" class="s">④</text><text x="602" y="79" text-anchor="middle" class="b" style="font-size:20px">동사+보어</text><text x="602" y="100" text-anchor="middle" class="s">어떻게 됐나</text><path class="arr" d="M679 72 H698"/><rect x="702" y="32" width="147" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="775" y="51" text-anchor="middle" class="s">⑤</text><text x="775" y="79" text-anchor="middle" class="b" style="font-size:20px">목적어</text><text x="775" y="100" text-anchor="middle" class="s">무엇을</text></svg><figcaption>부정(不·没)은 보통 ②~③ 자리, 吗 는 맨 끝</figcaption></figure>
+<table>
+<tr><th>틀린 문장</th><th>바른 문장</th><th>이유</th></tr>
+<tr><td>我吃饭<u>在</u>家。</td><td>我<u>在</u>家吃饭。</td><td>장소는 동사 앞</td></tr>
+<tr><td>我见面他。</td><td>我<u>跟</u>他见面。</td><td>见面 은 뒤에 목적어를 받지 않음</td></tr>
+<tr><td>天气<u>是很</u>好。</td><td>天气<u>很</u>好。</td><td>형용사 술어에 是 불필요</td></tr>
+<tr><td>我<u>没</u>去<u>了</u>。</td><td>我<u>没</u>去。</td><td>没 와 완료의 了 를 함께 쓰지 않음</td></tr>
+<tr><td>他<u>比</u>我很高。</td><td>他<u>比</u>我高得多。</td><td>比 문장에 很 불가</td></tr>
+<tr><td>我学汉语<u>了</u>两年。</td><td>我学<u>了</u>两年汉语。</td><td>기간은 동사 뒤, 목적어 앞</td></tr>
+<tr><td>你去哪儿<u>吗</u>？</td><td>你去哪儿？</td><td>의문사 문장에 吗 불필요</td></tr>
+</table>
+<h3>학습 순서</h3><ol><li>기본 어순 → 是/很 → 不/没 → 吗·의문사</li><li>시간·장소 자리 → 的 → 양사</li><li>了·过·着·在 → 조동사·전치사</li><li>보어 → 把·被·比</li></ol>
+<div class="tip">💡 단어는 <a href="chinese-hsk1234-words.html">HSK 1~4급 단어장</a>의 예문과 함께 보면서, 예문마다 "주어·동사·목적어"를 찾아보세요.</div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>오답 노트</b><span>내가 지금까지 틀린 문장을 붙여 넣을게. 위 표처럼 "틀린 문장 / 바른 문장 / 이유"로 정리해줘. 내가 주지 않은 문장은 추가하지 마.</span></li><li data-copy><b>종합 테스트</b><span>어순·不没·了·比·把 를 섞은 문제 15개를 내줘. 한 문제씩 진행하고 끝에 약한 유형을 알려줘.</span></li><li data-copy><b>주간 계획</b><span>HSK 3급 수준의 문법을 2주 동안 하루 20분씩 복습하는 계획을 짜줘.</span></li></ul></div>
+</section>
+
+<section id="refs">
+  <h2>14. 참고하면 좋은 자료</h2>
+<figure class="fig"><svg viewBox="0 0 860 102" width="860"><rect x="104" y="8" width="200" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="204" y="27" text-anchor="middle" class="s">익히기</text><text x="204" y="55" text-anchor="middle" class="b" style="font-size:20px">이 가이드</text><text x="204" y="76" text-anchor="middle" class="s">어순의 뼈대</text><path class="arr" d="M307 48 H326"/><rect x="330" y="8" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="430" y="27" text-anchor="middle" class="s">쓰기</text><text x="430" y="55" text-anchor="middle" class="b" style="font-size:20px">단어장 예문</text><text x="430" y="76" text-anchor="middle" class="s">문장 속에서 확인</text><path class="arr" d="M533 48 H552"/><rect x="556" y="8" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="656" y="27" text-anchor="middle" class="s">확인</text><text x="656" y="55" text-anchor="middle" class="b" style="font-size:20px">문법서·사전</text><text x="656" y="76" text-anchor="middle" class="s">예외 찾기</text></svg><figcaption>가이드 → 예문 → 사전 순서로</figcaption></figure>
+<p>주소와 출판 정보는 작성 시점 기준이며 이번에 접속해 확인하지는 않았습니다.</p><div class="refs"><div class="ref"><span class="t"><span class="badge free">무료</span>Chinese Grammar Wiki (영어)</span><span class="d">수준별 문법 항목과 예문</span><a href="https://resources.allsetlearning.com/chinese/grammar" target="_blank" rel="noopener">resources.allsetlearning.com/chinese/grammar</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>MDBG 사전 (영어)</span><span class="d">CC-CEDICT 기반 중국어 사전</span><a href="https://www.mdbg.net" target="_blank" rel="noopener">mdbg.net</a></div><div class="ref"><span class="t"><span class="badge book">책</span>实用现代汉语语法</span><span class="d">刘月华 외, 商务印书馆. 상세한 중급 이상 문법서(중국어)</span></div></div>
+<div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(클릭하면 복사)</small></div><ul><li data-copy><b>자료 검증</b><span>이 문법 설명이 맞는지 확인하고 싶어. 설명을 붙여 넣으면 맞는 부분, 예외가 있는 부분, 확실하지 않은 부분을 나눠 알려줘.</span></li><li data-copy><b>읽기 연습</b><span>HSK 2급 단어 위주의 짧은 글을 써 주고, 글 속 문법 항목을 이 가이드의 섹션 제목과 연결해줘.</span></li><li data-copy><b>실력 점검</b><span>어순 실력을 진단하는 문제 10개를 내고, 결과에 따라 다시 볼 섹션을 추천해줘.</span></li></ul></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+</body>
+</html>
