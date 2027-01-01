@@ -1,4 +1,4 @@
-"""중국어 HSK 데이터(zh-hsk12.json)를 대표 품사(pos[0])별 단어장 5장으로 생성한다.
+"""중국어 HSK 데이터(zh-hsk1234.json)를 대표 품사(pos[0])별 단어장 5장으로 생성한다.
 사용(저장소 루트에서): python -X utf8 .claude/skills/vocab-html-guide/split_zh_pos.py
 원본 데이터는 하나만 두고, 단어를 고치면 이 스크립트와 make_vocab.py 를 다시 돌린다."""
 import json,os,tempfile,make_vocab
@@ -10,10 +10,11 @@ PAGES=[ # 파일 접미사, 이름, 대표 품사, 이모지, 색(main, main_d, 
  ('adverbs','부사',('부사',),'⚡',('#2563eb','#1d4ed8','#93c5fd','#eff6ff','#dbeafe')),
  ('others','기타 품사',('대명사','수사','양사','전치사','접속사','조사','감탄사','표현'),'🧩',('#b45309','#92400e','#fcd34d','#fffbeb','#fef3c7')),
 ]
+OLD={'nouns':543,'verbs':326,'adjectives':120,'adverbs':77,'others':190} # 이름을 바꾸기 전(hsk12) 페이지의 단어 수
 SMALL=8 # 이보다 작은 주제 섹션은 급수별 '그 밖의 주제'로 합친다
 def sections(d,key,labels):
     out=[]
-    for lv in ('1','2'):
+    for lv in ('1','2','3','4'):
         src=[(s,[w for w in s['words'] if w['pos'][0] in labels]) for s in d['sections'] if s['id'].startswith(f'h{lv}-')]
         if key=='others':
             secs=[{'id':f'h{lv}-p{i}','title':f'HSK{lv} · {p}','words':[w for _,ws in src for w in ws if w['pos'][0]==p]} for i,p in enumerate(labels)]
@@ -26,16 +27,16 @@ def sections(d,key,labels):
         out+=secs
     return out
 def main():
-    d=json.load(open(os.path.join(H,'data','zh-hsk12.json'),encoding='utf-8'))
+    d=json.load(open(os.path.join(H,'data','zh-hsk1234.json'),encoding='utf-8'))
     known={p for x in PAGES for p in x[2]}
     bad=[w['w'] for s in d['sections'] for w in s['words'] if not w.get('pos') or w['pos'][0] not in known]
     if bad: raise SystemExit('pos 없음/알 수 없는 품사: %s'%bad)
     for key,name,labels,emo,c in PAGES:
         secs=sections(d,key,labels);n=sum(len(s['words']) for s in secs)
-        page=dict(d,title=f'HSK 1~2급 {name}',emoji=emo,sections=secs,
-            sub=f'중국어 HSK 3.0 1~2급 중 대표 품사가 {name}인 단어 {n}개 — 체크하면 뜻·예문·유의어가 보입니다',
+        page=dict(d,migfrom={'from':f'chinese-hsk12-{key}-words','n':OLD[key]},title=f'HSK 1~4급 {name}',emoji=emo,sections=secs,
+            sub=f'중국어 HSK 3.0 1~4급 중 대표 품사가 {name}인 단어 {n}개 — 체크하면 뜻·예문·유의어가 보입니다',
             color=dict(zip(('main','main_d','grad','hover','active'),c)))
         with tempfile.TemporaryDirectory() as t:
             p=os.path.join(t,'d.json');json.dump(page,open(p,'w',encoding='utf-8'),ensure_ascii=False)
-            make_vocab.MISS.clear();make_vocab.main(p,f'chinese-hsk12-{key}-words.html')
+            make_vocab.MISS.clear();make_vocab.main(p,f'chinese-hsk1234-{key}-words.html')
 if __name__=='__main__': main()

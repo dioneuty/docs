@@ -94,6 +94,8 @@ def main(data,out):
     if d.get('split'): parts(data,d,out)
     else: build(d,out)
 def build(d,out,mig=None):
+    if mig is None and d.get('migfrom'):  # 파일 이름을 바꾼 페이지: 앞 n개 단어의 외움을 옛 경로에서 옮긴다
+        mig={'from':d['migfrom']['from'],'idx':list(range(d['migfrom']['n']))}
     t=open(T,encoding='utf-8').read()
     c=d.get('color',{})
     t=t.replace('--main:#2563eb;','--main:%s;'%c.get('main','#e11d48')).replace('--main-d:#1e4db7;','--main-d:%s;'%c.get('main_d','#be123c'))
