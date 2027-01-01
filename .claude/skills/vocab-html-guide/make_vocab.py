@@ -122,7 +122,7 @@ def build(d,out,mig=None):
         for w in s['words']:
             ex=''
             if w.get('ex'):
-                mxh=f'<span class="mx"><span class="mxl">혼합</span>{mixed(w["mx"],w if lang.startswith("zh") else None)}</span>' if w.get('mx') else ''
+                mxh=f'<span class="mx"><span class="mxl">혼합</span>{mixed(w["mx"],w if lang.startswith("zh") else None)}<button class="say" data-mx="{A(w["mx"])}" aria-label="혼합 예문 듣기">🔊</button></span>' if w.get('mx') else ''
                 ex=f'<div class="ex"><span class="ja">{ul(w,w.get("exw") or w["ex"][0])}</span><button class="say" data-say="{A(w["ex"][0])}" aria-label="예문 듣기">🔊</button><span class="ko">{E(w["ex"][1])}</span>{mxh}</div>'
             et=''
             emo=f'<span class="emo" aria-hidden="true">{w["emo"]}</span>' if w.get('emo') else ''

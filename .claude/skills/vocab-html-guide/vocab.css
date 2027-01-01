@@ -106,7 +106,7 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .exonly .vocab .w:not(.on) .wh,.exonly .vocab .w:not(.on) .mr{display:none}
 
 /* 혼합 예문만 보기: 펼치기 전에는 윗줄과 외국어 예문·번역을 숨기고 혼합 예문 줄만 남긴다 */
-.mxonly .vocab .w:not(.on) .wh,.mxonly .vocab .w:not(.on) .mr,.mxonly .vocab .w:not(.on) .ex .ja,.mxonly .vocab .w:not(.on) .ex .say,.mxonly .vocab .w:not(.on) .ex .ko{display:none}
+.mxonly .vocab .w:not(.on) .wh,.mxonly .vocab .w:not(.on) .mr,.mxonly .vocab .w:not(.on) .ex .ja,.mxonly .vocab .w:not(.on) .ex>.say,.mxonly .vocab .w:not(.on) .ex .ko{display:none}
 
 /* 카드 구성: 윗줄(단어·뜻) / 아랫줄: 뜻 보기 체크박스 + 예문 + 오른쪽 끝 외움 */
 .vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
