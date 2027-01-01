@@ -1333,7 +1333,7 @@ document.addEventListener('click',function(e){
   function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
   /* parts: [[읽을 글, 언어], …] 를 차례로 읽는다. 혼합 예문은 한국어와 외국어 음성을 번갈아 쓴다 */
   var queue=[],sayN=0;
-  function say(parts,btn){
+  function say(parts,btn,fallback){
     if(!('speechSynthesis' in window)){msg('이 브라우저는 음성 재생을 지원하지 않습니다.');return}
     var ss=window.speechSynthesis,id=++sayN,vs=ss.getVoices(),none=[];ss.cancel();
     [].forEach.call(document.querySelectorAll('.say.playing'),function(b){b.classList.remove('playing')});
@@ -1341,10 +1341,11 @@ document.addEventListener('click',function(e){
     /* queue 에 잡아 두지 않으면 Chrome 이 재생 전에 utterance 를 버려 end 가 오지 않을 수 있다 */
     queue=parts.map(function(p,i){
       var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=0.9;
-      var pre=p[1].slice(0,2).toLowerCase(),v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
+      var pre=p[1].slice(0,2).toLowerCase(),v=p[2]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
       if(v)u.voice=v;else if(vs.length&&none.indexOf(p[1])<0)none.push(p[1]);
       u.onstart=function(){if(id===sayN)btn.classList.add('playing')};
-      u.onerror=done;if(i===parts.length-1)u.onend=done;
+      u.onerror=function(e){if(id!==sayN)return;if(fallback&&e.error!=='canceled'&&e.error!=='interrupted')say(fallback,btn);else done()};
+      if(i===parts.length-1)u.onend=done;
       return u});
     if(none.length)msg('이 기기에는 '+none.join(', ')+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
     queue.forEach(function(u){ss.speak(u)});
@@ -1356,8 +1357,20 @@ document.addEventListener('click',function(e){
       return[x.trim(),'ko-KR']
     }).filter(function(p,i){return i%2||/[0-9A-Za-z가-힣]/.test(p[0])});
   }
+  /* 여러 언어를 읽는 Multilingual 음성(Edge 등)이 있으면 문장 전체를 한 번에 읽는다. 조각으로 나눠 읽을 때의 끊김이 없다 */
+  function multiVoice(){
+    var l=('speechSynthesis' in window?window.speechSynthesis.getVoices():[]).filter(function(v){return /multilingual/i.test(v.name)});
+    function named(n){return l.filter(function(v){return v.name.indexOf(n)>=0})[0]}
+    return named('William')||named('Hyunsu')||l[0];
+  }
+  function sayMx(s,btn){
+    var v=multiVoice(),parts=mxParts(s);
+    if(!v){say(parts,btn);return}
+    var text=s.replace(/\[\[(.*?)\]\]/g,function(_,x){var a=x.split('|');return a[1]||a[0]});
+    say([[text,v.lang,v]],btn,parts);
+  }
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.say');if(!b)return;e.preventDefault();say(b.dataset.mx?mxParts(b.dataset.mx):[[b.dataset.say,lang]],b);
+    var b=e.target.closest('.say');if(!b)return;e.preventDefault();if(b.dataset.mx)sayMx(b.dataset.mx,b);else say([[b.dataset.say,lang]],b);
   });
   if('speechSynthesis' in window)window.speechSynthesis.getVoices();
 
