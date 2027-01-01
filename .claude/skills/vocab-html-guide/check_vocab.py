@@ -20,8 +20,10 @@ def mx_errors(w,lang):
     err=[];t=found[0].split('|')[0];k=w['w']
     phrase=lang.startswith('en') and ' ' in k and set(t.lower().split())&set(k.lower().split())  # 숙어는 활용형·my/his 등 실제 형태 허용
     if lang[:2] in ('en','zh','id') and not phrase and t.lower() not in (k.lower(),re.sub('^be ','',k.lower())): err.append('mx표제어불일치')
+    base=[re.sub('^(el|la|los|las) ','',x).lower() for x in k.split(', ')]  # 스페인어: 관사를 빼고, 남녀형은 둘 중 하나
+    if lang.startswith('es') and t.lower() not in base+[k.lower()]: err.append('mx표제어불일치')
     if not re.search('[가-힣]',out): err.append('mx한국어없음')
-    if lang[:2] in ('en','id') and re.search('[a-z]{2,}',out): err.append('mx바깥외국어')
+    if lang[:2] in ('en','id','es') and re.search('[a-z]{2,}',out): err.append('mx바깥외국어')
     if odd_chars(out) or (not lang.startswith('ja') and re.search('[\u4e00-\u9fff]',out)): err.append('mx이질문자')
     return err
 def main(argv):
@@ -43,7 +45,7 @@ def main(argv):
                 if o: problems.append(('이질문자',s['id'],k+' '+''.join(o)))
             if 'mx' in w:
                 for e in mx_errors(w,d.get('lang','')): problems.append((e,s['id'],k))
-            if d.get('lang','').startswith('en') and 'syn' in w and not all(len(x)==2 and x[0].lower()!=k.lower() and re.search('[A-Za-z0-9]',x[0]) and not re.search('[가-힣]',x[0]) and re.search('[가-힣]',x[1]) and not odd_chars(x[1]) and not re.search(r'[\u4e00-\u9fff]',x[1]) for x in w['syn']): problems.append(('유의어형식',s['id'],k))
+            if d.get('lang','').startswith(('en','es')) and 'syn' in w and not all(len(x)==2 and x[0].lower()!=k.lower() and re.search('[A-Za-z0-9]',x[0]) and not re.search('[가-힣]',x[0]) and re.search('[가-힣]',x[1]) and not odd_chars(x[1]) and not re.search(r'[\u4e00-\u9fff]',x[1]) for x in w['syn']): problems.append(('유의어형식',s['id'],k))
             if k in seen or k in ex: dup+=1;problems.append(('중복',s['id'],k));continue
             seen[k]=s['id'];keep.append(w)
         if fix: s['words']=keep

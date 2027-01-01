@@ -1,0 +1,1560 @@
+{
+ "title": "스페인어 동사 (A1)",
+ "emoji": "🇪🇸",
+ "lang": "es-ES",
+ "sub": "원형과 예문 속 활용형을 함께 보는 단어장 — 107개",
+ "color": {
+  "main": "#0f766e",
+  "main_d": "#115e59",
+  "grad": "#5eead4",
+  "hover": "#f0fdfa",
+  "active": "#ccfbf1"
+ },
+ "credit": "'A1 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·혼합 예문은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 예문은 스페인(유럽) 스페인어 기준이며 중남미에서는 단어나 쓰임이 다를 수 있습니다.",
+ "sections": [
+  {
+   "id": "v-basic",
+   "title": "꼭 알아야 할 기본 동사",
+   "words": [
+    {
+     "w": "ser",
+     "r": "동사",
+     "m": "~이다 (불규칙)",
+     "ex": [
+      "Yo soy estudiante.",
+      "저는 학생이에요."
+     ],
+     "u": "soy",
+     "mx": "누군가에게 좋은 친구 [[ser]], 즉 좋은 친구이기란 생각보다 어려운 일이에요.",
+     "nu": "직업·국적·성격처럼 본질적인 특성에는 ser, 상태나 위치에는 estar 를 씁니다. 시각과 날짜를 말할 때도 ser 를 씁니다."
+    },
+    {
+     "w": "estar",
+     "r": "동사",
+     "m": "있다·~한 상태이다 (불규칙)",
+     "ex": [
+      "Hoy estoy muy cansado.",
+      "오늘 저는 아주 피곤해요."
+     ],
+     "u": "estoy",
+     "mx": "지금 어디에 [[estar]], 그러니까 있는지 지도로 보내 줄래요?",
+     "nu": "위치와 일시적인 상태에 씁니다. 'estar + 현재분사'(estoy comiendo)는 '~하는 중이다'라는 뜻입니다."
+    },
+    {
+     "w": "tener",
+     "r": "동사",
+     "m": "가지다 (불규칙, e→ie)",
+     "ex": [
+      "Tengo dos hermanos.",
+      "저는 형제가 두 명 있어요."
+     ],
+     "u": "Tengo",
+     "mx": "마당 있는 집을 [[tener]]하는 게 제 오랜 꿈이에요.",
+     "nu": "나이·배고픔·추위도 tener 로 말합니다(tengo veinte años, tengo hambre). 'tener que + 원형'은 '~해야 한다'입니다."
+    },
+    {
+     "w": "haber",
+     "r": "동사",
+     "m": "~이 있다 (불규칙)",
+     "ex": [
+      "En mi barrio hay un parque.",
+      "우리 동네에는 공원이 하나 있어요."
+     ],
+     "u": "hay",
+     "mx": "냉장고에 먹을 게 [[haber]], 즉 있는지 한번 확인해 봐요.",
+     "nu": "'있다'의 뜻으로는 현재형 hay 가 단수·복수 모두에 쓰입니다. 완료 시제를 만드는 조동사이기도 합니다(he comido)."
+    },
+    {
+     "w": "hacer",
+     "r": "동사",
+     "m": "하다·만들다 (불규칙)",
+     "ex": [
+      "Por la tarde hago los deberes.",
+      "오후에 저는 숙제를 해요."
+     ],
+     "u": "hago",
+     "mx": "주말에는 아이들과 함께 쿠키를 [[hacer]]하기로 했어요.",
+     "nu": "날씨를 말할 때도 씁니다(hace frío, hace calor). 1인칭 현재는 hago 입니다."
+    },
+    {
+     "w": "ir",
+     "r": "동사",
+     "m": "가다 (불규칙)",
+     "ex": [
+      "Los sábados voy al mercado.",
+      "토요일마다 저는 시장에 가요."
+     ],
+     "u": "voy",
+     "mx": "내일은 비가 온다니까 공원에 [[ir]]하는 건 미뤄요.",
+     "nu": "'ir a + 원형'은 가까운 미래(~할 것이다)를 나타냅니다. '가 버리다'를 강조할 때는 irse 를 씁니다."
+    },
+    {
+     "w": "poder",
+     "r": "동사",
+     "m": "할 수 있다 (o→ue)",
+     "ex": [
+      "Hoy no puedo salir.",
+      "오늘은 나갈 수 없어요."
+     ],
+     "u": "puedo",
+     "mx": "표가 다 팔려서 공연장에 들어가는 건 [[poder]], 그러니까 할 수가 없게 됐어요.",
+     "nu": "뒤에 전치사 없이 동사 원형이 바로 옵니다(puedo ir). '할 줄 안다'는 배운 능력이면 보통 saber 를 씁니다."
+    },
+    {
+     "w": "querer",
+     "r": "동사",
+     "m": "원하다·사랑하다 (e→ie)",
+     "ex": [
+      "Quiero un vaso de agua.",
+      "물 한 잔 마시고 싶어요."
+     ],
+     "u": "Quiero",
+     "mx": "생일 선물로 뭘 [[querer]]하는지 미리 말해 줘요.",
+     "nu": "사람에게 쓰면 '사랑하다'라는 뜻이며 'te quiero'는 가족·연인에게 흔히 씁니다. 정중한 주문에는 quería 나 quisiera 도 씁니다.",
+     "syn": [
+      [
+       "desear",
+       "바라다"
+      ]
+     ]
+    },
+    {
+     "w": "saber",
+     "r": "동사",
+     "m": "알다·할 줄 알다 (불규칙)",
+     "ex": [
+      "No sé su número de teléfono.",
+      "저는 그 사람의 전화번호를 몰라요."
+     ],
+     "u": "sé",
+     "mx": "그 사람이 어디 사는지 [[saber]], 즉 아는 사람 있어요?",
+     "nu": "정보나 기술을 알 때는 saber, 사람·장소를 경험으로 알 때는 conocer 를 씁니다."
+    },
+    {
+     "w": "conocer",
+     "r": "동사",
+     "m": "알다·만나 보다 (불규칙)",
+     "ex": [
+      "Conozco muy bien Madrid.",
+      "저는 마드리드를 아주 잘 알아요."
+     ],
+     "u": "Conozco",
+     "mx": "이번 모임에서 새로운 사람들을 [[conocer]]하고 싶어요.",
+     "nu": "특정한 사람이 목적어면 앞에 a 를 붙입니다(conozco a Juan). 1인칭 현재는 conozco 입니다."
+    },
+    {
+     "w": "dar",
+     "r": "동사",
+     "m": "주다 (불규칙)",
+     "ex": [
+      "Siempre doy las gracias.",
+      "저는 항상 감사 인사를 해요."
+     ],
+     "u": "doy",
+     "mx": "길을 알려 준 분께 작은 선물을 [[dar]]하고 왔어요.",
+     "nu": "'dar un paseo'(산책하다)처럼 명사와 묶어 쓰는 표현이 많습니다. 1인칭 현재는 doy 입니다.",
+     "syn": [
+      [
+       "entregar",
+       "건네주다"
+      ],
+      [
+       "regalar",
+       "선물하다"
+      ]
+     ]
+    },
+    {
+     "w": "ver",
+     "r": "동사",
+     "m": "보다 (불규칙)",
+     "ex": [
+      "Desde mi ventana veo el mar.",
+      "제 창문에서는 바다가 보여요."
+     ],
+     "u": "veo",
+     "mx": "오늘 밤에는 집에서 영화나 한 편 [[ver]]하면 어때요?",
+     "nu": "ver 는 눈에 들어와 보는 것, mirar 는 의식적으로 바라보는 것에 가깝습니다. 영화나 경기 시청에는 ver 를 흔히 씁니다."
+    },
+    {
+     "w": "poner",
+     "r": "동사",
+     "m": "놓다·두다 (불규칙)",
+     "ex": [
+      "Pongo las llaves en la mesa.",
+      "저는 열쇠를 탁자 위에 놓아요."
+     ],
+     "u": "Pongo",
+     "mx": "식탁에 컵을 [[poner]]해 주면 제가 물을 따를게요.",
+     "nu": "'poner la mesa'는 '상을 차리다', 'poner la tele'는 'TV를 켜다'입니다. 1인칭 현재는 pongo 입니다.",
+     "syn": [
+      [
+       "colocar",
+       "배치하다"
+      ]
+     ]
+    },
+    {
+     "w": "venir",
+     "r": "동사",
+     "m": "오다 (불규칙, e→ie)",
+     "ex": [
+      "¿Vienes a mi fiesta?",
+      "제 파티에 올 거예요?"
+     ],
+     "u": "Vienes",
+     "mx": "다음 주에 우리 집에 [[venir]]할 수 있어요?",
+     "nu": "말하는 사람 쪽으로 오는 움직임에 씁니다. 상대에게 '지금 갈게'라고 할 때는 보통 venir 가 아니라 'Ya voy'라고 합니다."
+    },
+    {
+     "w": "deber",
+     "r": "동사",
+     "m": "~해야 한다·빚지다",
+     "ex": [
+      "Debes dormir más.",
+      "잠을 더 자야 해요."
+     ],
+     "u": "Debes",
+     "mx": "지난번에 친구에게 밥값을 [[deber]]해서 이번엔 제가 사야 해요.",
+     "nu": "'deber + 원형'은 의무를, 'deber de + 원형'은 추측을 나타내는 것이 원칙이지만 일상에서는 섞어 쓰기도 합니다."
+    },
+    {
+     "w": "necesitar",
+     "r": "동사",
+     "m": "필요하다",
+     "ex": [
+      "Necesito un bolígrafo.",
+      "저는 볼펜이 필요해요."
+     ],
+     "u": "Necesito",
+     "mx": "이사를 하려면 일손이 더 [[necesitar]], 즉 필요할 것 같아요.",
+     "nu": "뒤에 전치사 없이 명사나 원형이 바로 옵니다(necesito descansar)."
+    },
+    {
+     "w": "llevar",
+     "r": "동사",
+     "m": "가지고 가다·입고 있다",
+     "ex": [
+      "Hoy llevo una camisa azul.",
+      "오늘 저는 파란 셔츠를 입고 있어요."
+     ],
+     "u": "llevo",
+     "mx": "비가 올지도 모르니 우산을 [[llevar]]하고 나가요.",
+     "nu": "이곳에서 다른 곳으로 가져갈 때는 llevar, 이쪽으로 가져올 때는 traer 를 씁니다. 'llevo dos años aquí'처럼 기간도 나타냅니다."
+    }
+   ]
+  },
+  {
+   "id": "v-daily",
+   "title": "하루 일과 (재귀 동사)",
+   "words": [
+    {
+     "w": "llamarse",
+     "r": "재귀 동사",
+     "m": "이름이 ~이다",
+     "ex": [
+      "Me llamo Lucía.",
+      "제 이름은 루시아예요."
+     ],
+     "u": "Me llamo",
+     "mx": "새로 온 강아지가 뭐라고 [[llamarse]], 즉 이름이 뭔지 궁금해요.",
+     "nu": "재귀대명사가 주어에 맞게 바뀝니다(me llamo, te llamas, se llama). 이름을 물을 때는 '¿Cómo te llamas?'라고 합니다."
+    },
+    {
+     "w": "despertarse",
+     "r": "재귀 동사",
+     "m": "잠에서 깨다 (e→ie)",
+     "ex": [
+      "Me despierto a las siete.",
+      "저는 7시에 잠에서 깨요."
+     ],
+     "u": "Me despierto",
+     "mx": "알람 없이 [[despertarse]]하는 아침이 제일 행복해요.",
+     "nu": "눈이 떠지는 것이 despertarse, 침대에서 몸을 일으키는 것이 levantarse 입니다."
+    },
+    {
+     "w": "levantarse",
+     "r": "재귀 동사",
+     "m": "일어나다",
+     "ex": [
+      "Los domingos me levanto tarde.",
+      "일요일에는 늦게 일어나요."
+     ],
+     "u": "me levanto",
+     "mx": "눈은 떴는데 침대에서 [[levantarse]]하기가 너무 힘들어요.",
+     "nu": "재귀형이 아닌 levantar 는 '들어 올리다'입니다(levantar la mano: 손을 들다)."
+    },
+    {
+     "w": "ducharse",
+     "r": "재귀 동사",
+     "m": "샤워하다",
+     "ex": [
+      "Me ducho por la mañana.",
+      "저는 아침에 샤워해요."
+     ],
+     "u": "Me ducho",
+     "mx": "운동하고 땀이 나서 얼른 [[ducharse]]하고 싶어요.",
+     "nu": "재귀대명사를 원형 뒤에 붙이거나 활용 동사 앞에 둡니다(voy a ducharme / me voy a duchar)."
+    },
+    {
+     "w": "bañarse",
+     "r": "재귀 동사",
+     "m": "목욕하다·물놀이하다",
+     "ex": [
+      "En verano nos bañamos en el mar.",
+      "여름에 우리는 바다에서 수영해요."
+     ],
+     "u": "nos bañamos",
+     "mx": "날이 더우니 계곡에 가서 [[bañarse]]하면 좋겠어요.",
+     "nu": "욕조 목욕뿐 아니라 바다나 수영장에 몸을 담그고 노는 것도 뜻합니다. 수영 동작 자체는 nadar 입니다."
+    },
+    {
+     "w": "lavarse",
+     "r": "재귀 동사",
+     "m": "씻다",
+     "ex": [
+      "Me lavo las manos antes de comer.",
+      "저는 식사 전에 손을 씻어요."
+     ],
+     "u": "Me lavo",
+     "mx": "밖에서 돌아오면 손부터 [[lavarse]]하는 습관을 들여요.",
+     "nu": "신체 부위 앞에는 소유사 대신 정관사를 씁니다(me lavo las manos)."
+    },
+    {
+     "w": "cepillarse",
+     "r": "재귀 동사",
+     "m": "솔질하다·빗다",
+     "ex": [
+      "Me cepillo los dientes tres veces al día.",
+      "저는 하루에 세 번 이를 닦아요."
+     ],
+     "u": "Me cepillo",
+     "mx": "자기 전에 꼭 이를 [[cepillarse]]하라고 아이에게 말해요.",
+     "nu": "이를 닦을 때는 'cepillarse los dientes'처럼 정관사를 씁니다. lavarse los dientes 라고도 합니다."
+    },
+    {
+     "w": "afeitarse",
+     "r": "재귀 동사",
+     "m": "면도하다",
+     "ex": [
+      "Mi padre se afeita todos los días.",
+      "아버지는 매일 면도해요."
+     ],
+     "u": "se afeita",
+     "mx": "면접이 있어서 아침에 깔끔하게 [[afeitarse]]했어요.",
+     "nu": "남을 면도해 줄 때는 재귀형이 아닌 afeitar 를 씁니다. 중남미에서는 rasurarse 도 씁니다.",
+     "syn": [
+      [
+       "rasurarse",
+       "면도하다"
+      ]
+     ]
+    },
+    {
+     "w": "maquillarse",
+     "r": "재귀 동사",
+     "m": "화장하다",
+     "ex": [
+      "Mi hermana se maquilla en el baño.",
+      "언니는 욕실에서 화장해요."
+     ],
+     "u": "se maquilla",
+     "mx": "지하철에서 [[maquillarse]]하는 사람을 봤어요.",
+     "nu": "남에게 화장해 줄 때는 재귀형이 아닌 maquillar 를 씁니다.",
+     "syn": [
+      [
+       "pintarse",
+       "화장하다"
+      ]
+     ]
+    },
+    {
+     "w": "vestirse",
+     "r": "재귀 동사",
+     "m": "옷을 입다 (e→i)",
+     "ex": [
+      "Me visto rápido.",
+      "저는 옷을 빨리 입어요."
+     ],
+     "u": "Me visto",
+     "mx": "늦잠을 자서 [[vestirse]]하자마자 뛰어나갔어요.",
+     "nu": "e→i 로 바뀝니다(me visto). 'vestirse de negro'처럼 de 와 함께 옷차림을 말합니다."
+    },
+    {
+     "w": "ponerse",
+     "r": "재귀 동사",
+     "m": "입다·착용하다 (불규칙)",
+     "ex": [
+      "Cuando hace frío me pongo el abrigo.",
+      "추울 때는 외투를 입어요."
+     ],
+     "u": "me pongo",
+     "mx": "결혼식에 갈 때는 어떤 옷을 [[ponerse]]하면 좋을까요?",
+     "nu": "옷·신발 앞에는 정관사를 씁니다(me pongo los zapatos). 'ponerse + 형용사'는 '~해지다'라는 뜻도 있습니다."
+    },
+    {
+     "w": "quitarse",
+     "r": "재귀 동사",
+     "m": "벗다",
+     "ex": [
+      "En casa me quito los zapatos.",
+      "저는 집에서 신발을 벗어요."
+     ],
+     "u": "me quito",
+     "mx": "실내에서는 모자를 [[quitarse]]하는 게 예의라고 배웠어요.",
+     "nu": "ponerse 의 반대말이며, 벗는 물건 앞에는 정관사를 씁니다.",
+     "syn": [
+      [
+       "sacarse",
+       "벗다(주로 중남미)"
+      ]
+     ]
+    },
+    {
+     "w": "sentarse",
+     "r": "재귀 동사",
+     "m": "앉다 (e→ie)",
+     "ex": [
+      "Siempre me siento cerca de la ventana.",
+      "저는 항상 창가에 앉아요."
+     ],
+     "u": "me siento",
+     "mx": "다리가 아프니 저 벤치에 잠깐 [[sentarse]]해요.",
+     "nu": "'me siento'는 sentarse(앉다)와 sentirse(느끼다)의 1인칭 현재가 같으므로 문맥으로 구별합니다."
+    },
+    {
+     "w": "acostarse",
+     "r": "재귀 동사",
+     "m": "잠자리에 들다 (o→ue)",
+     "ex": [
+      "Me acuesto a las once.",
+      "저는 11시에 잠자리에 들어요."
+     ],
+     "u": "Me acuesto",
+     "mx": "내일 일찍 나가야 해서 오늘은 일찍 [[acostarse]]해야 해요.",
+     "nu": "잠자리에 눕는 것이 acostarse, 실제로 잠이 드는 것은 dormirse 입니다."
+    },
+    {
+     "w": "dormirse",
+     "r": "재귀 동사",
+     "m": "잠들다 (o→ue)",
+     "ex": [
+      "El bebé se duerme en el coche.",
+      "아기가 차에서 잠들어요."
+     ],
+     "u": "se duerme",
+     "mx": "수업 시간에 깜빡 [[dormirse]]하는 바람에 혼났어요.",
+     "nu": "dormir 는 '자다', dormirse 는 '잠들다'로 상태의 시작을 나타냅니다."
+    },
+    {
+     "w": "irse",
+     "r": "재귀 동사",
+     "m": "떠나다·가 버리다 (불규칙)",
+     "ex": [
+      "Ya me voy a casa.",
+      "이제 저는 집에 가요."
+     ],
+     "u": "me voy",
+     "mx": "파티가 아직 한창인데 벌써 [[irse]]하려고요?",
+     "nu": "ir 는 목적지로 가는 것, irse 는 지금 있는 곳을 떠나는 것에 초점이 있습니다.",
+     "syn": [
+      [
+       "marcharse",
+       "떠나다"
+      ]
+     ]
+    },
+    {
+     "w": "quedarse",
+     "r": "재귀 동사",
+     "m": "머물다·남다",
+     "ex": [
+      "Hoy me quedo en casa.",
+      "오늘은 집에 있을 거예요."
+     ],
+     "u": "me quedo",
+     "mx": "밖이 너무 추워서 그냥 숙소에 [[quedarse]]하기로 했어요.",
+     "nu": "'quedarse con'은 '~을 가지다·고르다'라는 뜻입니다. 재귀형이 아닌 quedar 는 '만나기로 하다'로도 씁니다.",
+     "syn": [
+      [
+       "permanecer",
+       "머무르다"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-home",
+   "title": "집과 생활",
+   "words": [
+    {
+     "w": "vivir",
+     "r": "동사",
+     "m": "살다",
+     "ex": [
+      "Vivo en Sevilla.",
+      "저는 세비야에 살아요."
+     ],
+     "u": "Vivo",
+     "mx": "은퇴하면 바닷가 마을에서 [[vivir]]하고 싶어요.",
+     "nu": "-ir 동사의 규칙 활용 본보기입니다. 사는 곳은 전치사 en 과 함께 말합니다."
+    },
+    {
+     "w": "desayunar",
+     "r": "동사",
+     "m": "아침을 먹다",
+     "ex": [
+      "Desayuno café con leche.",
+      "저는 아침으로 우유를 넣은 커피를 마셔요."
+     ],
+     "u": "Desayuno",
+     "mx": "바빠도 [[desayunar]]하는 시간은 꼭 챙기려고 해요.",
+     "nu": "동사 자체에 '아침'의 뜻이 있어, 먹은 음식을 바로 목적어로 씁니다(desayuno fruta)."
+    },
+    {
+     "w": "comer",
+     "r": "동사",
+     "m": "먹다·점심을 먹다",
+     "ex": [
+      "Comemos a las dos.",
+      "우리는 2시에 점심을 먹어요."
+     ],
+     "u": "Comemos",
+     "mx": "이따가 회사 근처에서 같이 점심 [[comer]]할래요?",
+     "nu": "스페인에서는 comer 가 특히 '점심을 먹다'를 뜻합니다. 중남미에서는 점심에 almorzar 를 흔히 씁니다."
+    },
+    {
+     "w": "cenar",
+     "r": "동사",
+     "m": "저녁을 먹다",
+     "ex": [
+      "En España cenamos tarde.",
+      "스페인에서는 저녁을 늦게 먹어요."
+     ],
+     "u": "cenamos",
+     "mx": "오늘은 야근이라 밖에서 [[cenar]]하고 들어갈게요.",
+     "nu": "동사 자체에 '저녁'의 뜻이 있습니다. 스페인의 저녁 식사 시간은 대체로 밤 9시 이후로 늦은 편입니다."
+    },
+    {
+     "w": "beber",
+     "r": "동사",
+     "m": "마시다",
+     "ex": [
+      "Bebo mucha agua.",
+      "저는 물을 많이 마셔요."
+     ],
+     "u": "Bebo",
+     "mx": "더운 날에는 물을 자주 [[beber]]해야 해요.",
+     "nu": "목적어 없이 beber 라고만 하면 '술을 마시다'로 이해되기도 합니다. 중남미에서는 일상적으로 tomar 를 더 많이 씁니다.",
+     "syn": [
+      [
+       "tomar",
+       "마시다"
+      ]
+     ]
+    },
+    {
+     "w": "tomar",
+     "r": "동사",
+     "m": "먹다·마시다·타다",
+     "ex": [
+      "¿Tomas un café conmigo?",
+      "저와 커피 한 잔 할래요?"
+     ],
+     "u": "Tomas",
+     "mx": "시간이 없으니 택시를 [[tomar]]하는 게 낫겠어요.",
+     "nu": "음료, 교통수단, 햇볕(tomar el sol) 등 폭넓게 씁니다. 교통수단을 탈 때 스페인에서는 coger 도 흔하지만 중남미 일부에서는 coger 가 비속어이므로 tomar 가 안전합니다."
+    },
+    {
+     "w": "cocinar",
+     "r": "동사",
+     "m": "요리하다",
+     "ex": [
+      "Mi abuelo cocina muy bien.",
+      "할아버지는 요리를 아주 잘해요."
+     ],
+     "u": "cocina",
+     "mx": "주말마다 새로운 음식을 [[cocinar]]하는 게 취미예요.",
+     "nu": "요리 행위 전반을 말합니다. 끼니를 차려 준비한다는 뜻은 preparar 도 씁니다.",
+     "syn": [
+      [
+       "guisar",
+       "끓여 요리하다"
+      ]
+     ]
+    },
+    {
+     "w": "preparar",
+     "r": "동사",
+     "m": "준비하다",
+     "ex": [
+      "Preparo la cena a las ocho.",
+      "저는 8시에 저녁을 준비해요."
+     ],
+     "u": "Preparo",
+     "mx": "시험을 [[preparar]]하느라 요즘 밤늦게까지 깨어 있어요.",
+     "nu": "음식뿐 아니라 시험·여행 준비에도 씁니다. '~할 준비를 하다'는 prepararse para 입니다."
+    },
+    {
+     "w": "limpiar",
+     "r": "동사",
+     "m": "청소하다",
+     "ex": [
+      "Limpio mi habitación los sábados.",
+      "저는 토요일마다 제 방을 청소해요."
+     ],
+     "u": "Limpio",
+     "mx": "손님이 오기 전에 거실을 [[limpiar]]해 놓아요.",
+     "nu": "형용사 limpio(깨끗한)와 짝을 이룹니다. 반대말은 ensuciar(더럽히다)입니다."
+    },
+    {
+     "w": "lavar",
+     "r": "동사",
+     "m": "빨다·씻다",
+     "ex": [
+      "Lavo la ropa los domingos.",
+      "저는 일요일마다 빨래를 해요."
+     ],
+     "u": "Lavo",
+     "mx": "흰옷은 따로 [[lavar]]하는 게 좋아요.",
+     "nu": "남이나 물건을 씻을 때 씁니다. 자기 몸을 씻을 때는 lavarse 입니다."
+    },
+    {
+     "w": "fregar",
+     "r": "동사",
+     "m": "닦다·설거지하다 (e→ie)",
+     "ex": [
+      "Después de comer friego los platos.",
+      "식사 후에 저는 설거지를 해요."
+     ],
+     "u": "friego",
+     "mx": "요리는 제가 했으니 [[fregar]]하는 건 당신 차례예요.",
+     "nu": "e→ie 로 바뀝니다(friego). 스페인에서 설거지는 'fregar los platos', 중남미에서는 'lavar los platos'가 흔합니다."
+    },
+    {
+     "w": "dormir",
+     "r": "동사",
+     "m": "자다 (o→ue)",
+     "ex": [
+      "Duermo ocho horas.",
+      "저는 8시간 자요."
+     ],
+     "u": "Duermo",
+     "mx": "커피를 늦게 마셨더니 [[dormir]]하기가 힘드네요.",
+     "nu": "o→ue 로 바뀝니다(duermo). '낮잠을 자다'는 'dormir la siesta'입니다."
+    },
+    {
+     "w": "descansar",
+     "r": "동사",
+     "m": "쉬다",
+     "ex": [
+      "Después del trabajo descanso un poco.",
+      "퇴근 후에 저는 조금 쉬어요."
+     ],
+     "u": "descanso",
+     "mx": "많이 걸었으니 그늘에서 좀 [[descansar]]해요.",
+     "nu": "그 자체로 '쉬다'이며 재귀대명사 없이 씁니다. 밤 인사로 'Que descanses'(푹 쉬어)도 씁니다.",
+     "syn": [
+      [
+       "reposar",
+       "휴식하다"
+      ]
+     ]
+    },
+    {
+     "w": "abrir",
+     "r": "동사",
+     "m": "열다",
+     "ex": [
+      "Abro la ventana por la mañana.",
+      "저는 아침에 창문을 열어요."
+     ],
+     "u": "Abro",
+     "mx": "손이 미끄러워서 병뚜껑을 [[abrir]]할 수가 없어요.",
+     "nu": "과거분사가 불규칙형 abierto 입니다."
+    },
+    {
+     "w": "cerrar",
+     "r": "동사",
+     "m": "닫다 (e→ie)",
+     "ex": [
+      "La tienda cierra a las nueve.",
+      "가게는 9시에 문을 닫아요."
+     ],
+     "u": "cierra",
+     "mx": "에어컨을 켰으니 문을 꼭 [[cerrar]]해 주세요.",
+     "nu": "e→ie 로 바뀝니다(cierro). 수도꼭지를 잠글 때도 cerrar 를 씁니다."
+    },
+    {
+     "w": "encender",
+     "r": "동사",
+     "m": "켜다 (e→ie)",
+     "ex": [
+      "Enciendo la luz.",
+      "저는 불을 켜요."
+     ],
+     "u": "Enciendo",
+     "mx": "방이 어두우니까 스탠드를 [[encender]]해 줄래요?",
+     "nu": "불이나 전자기기를 켤 때 씁니다. 중남미에서는 prender 를 흔히 씁니다.",
+     "syn": [
+      [
+       "prender",
+       "켜다"
+      ]
+     ]
+    },
+    {
+     "w": "apagar",
+     "r": "동사",
+     "m": "끄다",
+     "ex": [
+      "Apago el móvil en clase.",
+      "저는 수업 중에 휴대폰을 꺼요."
+     ],
+     "u": "Apago",
+     "mx": "영화관에서는 휴대폰을 [[apagar]]하는 게 기본이에요.",
+     "nu": "encender 의 반대말이며 불을 끄는 데에도 씁니다. 점 과거 1인칭은 apagué 로 적습니다."
+    }
+   ]
+  },
+  {
+   "id": "v-study",
+   "title": "공부·일·의사소통",
+   "words": [
+    {
+     "w": "estudiar",
+     "r": "동사",
+     "m": "공부하다",
+     "ex": [
+      "Estudio español en la universidad.",
+      "저는 대학에서 스페인어를 공부해요."
+     ],
+     "u": "Estudio",
+     "mx": "도서관에 가면 집보다 [[estudiar]]하기가 훨씬 잘돼요.",
+     "nu": "전공을 말할 때도 씁니다(estudio Medicina). 배워서 익힌다는 결과는 aprender 입니다."
+    },
+    {
+     "w": "aprender",
+     "r": "동사",
+     "m": "배우다",
+     "ex": [
+      "Aprendo palabras nuevas cada día.",
+      "저는 매일 새 단어를 배워요."
+     ],
+     "u": "Aprendo",
+     "mx": "요즘 기타를 [[aprender]]하는 재미에 푹 빠졌어요.",
+     "nu": "동사 원형이 뒤에 올 때는 a 를 넣습니다(aprendo a nadar)."
+    },
+    {
+     "w": "enseñar",
+     "r": "동사",
+     "m": "가르치다·보여 주다",
+     "ex": [
+      "Marta enseña inglés en un colegio.",
+      "마르타는 학교에서 영어를 가르쳐요."
+     ],
+     "u": "enseña",
+     "mx": "할머니께 스마트폰 쓰는 법을 [[enseñar]]해 드렸어요.",
+     "nu": "동사 원형이 뒤에 올 때는 a 를 넣습니다(te enseño a cocinar). '보여 주다'의 뜻으로도 흔히 씁니다.",
+     "syn": [
+      [
+       "mostrar",
+       "보여 주다"
+      ]
+     ]
+    },
+    {
+     "w": "trabajar",
+     "r": "동사",
+     "m": "일하다",
+     "ex": [
+      "Mi madre trabaja en un hospital.",
+      "어머니는 병원에서 일해요."
+     ],
+     "u": "trabaja",
+     "mx": "집에서 [[trabajar]]하면 출퇴근 시간이 절약돼요.",
+     "nu": "직업을 말할 때는 'trabajar de + 직업', 직장은 'trabajar en + 장소'를 씁니다."
+    },
+    {
+     "w": "leer",
+     "r": "동사",
+     "m": "읽다",
+     "ex": [
+      "Leo el periódico en el metro.",
+      "저는 지하철에서 신문을 읽어요."
+     ],
+     "u": "Leo",
+     "mx": "자기 전에 소설을 몇 쪽 [[leer]]하면 마음이 편해져요.",
+     "nu": "점 과거 3인칭은 leyó, leyeron 처럼 y 가 들어갑니다."
+    },
+    {
+     "w": "escribir",
+     "r": "동사",
+     "m": "쓰다",
+     "ex": [
+      "Escribo un correo a mi jefe.",
+      "저는 상사에게 이메일을 써요."
+     ],
+     "u": "Escribo",
+     "mx": "새해에는 매일 일기를 [[escribir]]하기로 마음먹었어요.",
+     "nu": "과거분사가 불규칙형 escrito 입니다. '철자가 어떻게 되나요?'는 '¿Cómo se escribe?'라고 합니다."
+    },
+    {
+     "w": "hablar",
+     "r": "동사",
+     "m": "말하다",
+     "ex": [
+      "Hablo un poco de español.",
+      "저는 스페인어를 조금 해요."
+     ],
+     "u": "Hablo",
+     "mx": "시간 있을 때 잠깐 [[hablar]]할 수 있을까요?",
+     "nu": "언어를 hablar 바로 뒤에 쓰면 보통 관사를 생략합니다(hablo español). 대화 상대는 con, 화제는 de 를 씁니다.",
+     "syn": [
+      [
+       "conversar",
+       "대화하다"
+      ]
+     ]
+    },
+    {
+     "w": "decir",
+     "r": "동사",
+     "m": "말하다 (불규칙, e→i)",
+     "ex": [
+      "Siempre digo la verdad.",
+      "저는 항상 진실을 말해요."
+     ],
+     "u": "digo",
+     "mx": "하고 싶은 말이 있으면 솔직하게 [[decir]]해 주세요.",
+     "nu": "decir 는 내용을 '말하다', hablar 는 말하는 행위나 언어 구사에 씁니다. 1인칭 현재는 digo 입니다."
+    },
+    {
+     "w": "escuchar",
+     "r": "동사",
+     "m": "듣다",
+     "ex": [
+      "Escucho la radio en el coche.",
+      "저는 차에서 라디오를 들어요."
+     ],
+     "u": "Escucho",
+     "mx": "산책하면서 음악을 [[escuchar]]하는 걸 좋아해요.",
+     "nu": "귀 기울여 듣는 것이 escuchar, 소리가 들리는 것이 oír 입니다. 중남미에서는 '들리다'에도 escuchar 를 자주 씁니다."
+    },
+    {
+     "w": "oír",
+     "r": "동사",
+     "m": "들리다·듣다 (불규칙)",
+     "ex": [
+      "Desde aquí oigo las campanas.",
+      "여기서는 종소리가 들려요."
+     ],
+     "u": "oigo",
+     "mx": "밤에 이상한 소리를 [[oír]]해서 잠을 설쳤어요.",
+     "nu": "활용이 불규칙합니다(oigo, oyes, oye). 의식적으로 귀 기울이는 것은 escuchar 입니다."
+    },
+    {
+     "w": "preguntar",
+     "r": "동사",
+     "m": "묻다",
+     "ex": [
+      "El alumno pregunta mucho.",
+      "그 학생은 질문을 많이 해요."
+     ],
+     "u": "pregunta",
+     "mx": "모르는 게 있으면 언제든지 [[preguntar]]하세요.",
+     "nu": "정보를 묻는 것은 preguntar, 물건이나 행동을 요청하는 것은 pedir 입니다. 안부를 물을 때는 preguntar por 를 씁니다."
+    },
+    {
+     "w": "llamar",
+     "r": "동사",
+     "m": "부르다·전화하다",
+     "ex": [
+      "Llamo a mi madre por la noche.",
+      "저는 밤에 어머니께 전화해요."
+     ],
+     "u": "Llamo",
+     "mx": "도착하면 바로 [[llamar]]해 주세요.",
+     "nu": "'llamar por teléfono'는 '전화하다', 'llamar a la puerta'는 '문을 두드리다'입니다.",
+     "syn": [
+      [
+       "telefonear",
+       "전화하다"
+      ]
+     ]
+    },
+    {
+     "w": "repetir",
+     "r": "동사",
+     "m": "반복하다 (e→i)",
+     "ex": [
+      "El profesor repite la pregunta.",
+      "선생님이 질문을 다시 말해요."
+     ],
+     "u": "repite",
+     "mx": "잘 못 들었는데 한 번만 더 [[repetir]]해 주실래요?",
+     "nu": "e→i 로 바뀝니다(repito). 식사 때 '더 먹다'라는 뜻으로도 씁니다."
+    },
+    {
+     "w": "entender",
+     "r": "동사",
+     "m": "이해하다 (e→ie)",
+     "ex": [
+      "No entiendo esta frase.",
+      "저는 이 문장을 이해하지 못해요."
+     ],
+     "u": "entiendo",
+     "mx": "설명을 들으니 이제야 [[entender]]하겠어요.",
+     "nu": "e→ie 로 바뀝니다(entiendo). '이해 못 했어요'는 'No entiendo'라고 합니다.",
+     "syn": [
+      [
+       "comprender",
+       "이해하다"
+      ]
+     ]
+    },
+    {
+     "w": "empezar",
+     "r": "동사",
+     "m": "시작하다 (e→ie)",
+     "ex": [
+      "La clase empieza a las nueve.",
+      "수업은 9시에 시작해요."
+     ],
+     "u": "empieza",
+     "mx": "새 운동은 내일부터 [[empezar]]하려고 해요.",
+     "nu": "동사 원형이 뒤에 올 때는 a 를 넣습니다(empiezo a trabajar).",
+     "syn": [
+      [
+       "comenzar",
+       "시작하다"
+      ]
+     ]
+    },
+    {
+     "w": "terminar",
+     "r": "동사",
+     "m": "끝나다·끝내다",
+     "ex": [
+      "La película termina a las diez.",
+      "영화는 10시에 끝나요."
+     ],
+     "u": "termina",
+     "mx": "숙제를 다 [[terminar]]하면 게임해도 돼요.",
+     "nu": "'terminar de + 원형'은 '~하기를 마치다'입니다.",
+     "syn": [
+      [
+       "acabar",
+       "끝내다"
+      ],
+      [
+       "finalizar",
+       "종료하다"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v-move",
+   "title": "이동·여행·쇼핑",
+   "words": [
+    {
+     "w": "caminar",
+     "r": "동사",
+     "m": "걷다",
+     "ex": [
+      "Caminamos por la playa.",
+      "우리는 해변을 걸어요."
+     ],
+     "u": "Caminamos",
+     "mx": "날씨가 좋아서 집까지 [[caminar]]하기로 했어요.",
+     "nu": "스페인에서는 andar 도 '걷다'로 아주 흔히 씁니다.",
+     "syn": [
+      [
+       "andar",
+       "걷다"
+      ]
+     ]
+    },
+    {
+     "w": "correr",
+     "r": "동사",
+     "m": "달리다",
+     "ex": [
+      "Corro en el parque.",
+      "저는 공원에서 달려요."
+     ],
+     "u": "Corro",
+     "mx": "버스를 놓칠까 봐 정류장까지 [[correr]]했어요.",
+     "nu": "규칙 -er 동사입니다. '서두르다'라는 뜻으로 '¡Corre!'라고 재촉하기도 합니다."
+    },
+    {
+     "w": "salir",
+     "r": "동사",
+     "m": "나가다·출발하다 (불규칙)",
+     "ex": [
+      "El tren sale a las cinco.",
+      "기차는 5시에 출발해요."
+     ],
+     "u": "sale",
+     "mx": "퇴근길에 비가 와서 [[salir]]하기가 망설여졌어요.",
+     "nu": "'~에서 나가다'는 salir de 를 씁니다. 1인칭 현재는 salgo 이며, 'salir con'은 '~와 사귀다'라는 뜻도 있습니다."
+    },
+    {
+     "w": "entrar",
+     "r": "동사",
+     "m": "들어가다·들어오다",
+     "ex": [
+      "El gato entra por la ventana.",
+      "고양이가 창문으로 들어와요."
+     ],
+     "u": "entra",
+     "mx": "공사 중이라 그 건물에는 [[entrar]]할 수 없어요.",
+     "nu": "스페인에서는 'entrar en', 중남미에서는 'entrar a'를 흔히 씁니다.",
+     "syn": [
+      [
+       "ingresar",
+       "들어가다·입장하다"
+      ]
+     ]
+    },
+    {
+     "w": "llegar",
+     "r": "동사",
+     "m": "도착하다",
+     "ex": [
+      "Pablo siempre llega tarde.",
+      "파블로는 항상 늦게 도착해요."
+     ],
+     "u": "llega",
+     "mx": "길이 막혀서 제시간에 [[llegar]]하기 어렵겠어요.",
+     "nu": "도착하는 곳에는 전치사 a 를 씁니다(llego a casa)."
+    },
+    {
+     "w": "volver",
+     "r": "동사",
+     "m": "돌아오다 (o→ue)",
+     "ex": [
+      "Vuelvo a casa a las seis.",
+      "저는 6시에 집에 돌아와요."
+     ],
+     "u": "Vuelvo",
+     "mx": "그 식당은 맛있어서 꼭 다시 [[volver]]하고 싶어요.",
+     "nu": "'volver a + 원형'은 '다시 ~하다'입니다. 과거분사는 vuelto 입니다.",
+     "syn": [
+      [
+       "regresar",
+       "돌아오다"
+      ]
+     ]
+    },
+    {
+     "w": "viajar",
+     "r": "동사",
+     "m": "여행하다",
+     "ex": [
+      "En agosto viajamos a Italia.",
+      "8월에 우리는 이탈리아로 여행 가요."
+     ],
+     "u": "viajamos",
+     "mx": "적금을 모아서 내년에는 유럽으로 [[viajar]]하고 싶어요.",
+     "nu": "목적지에는 a, 돌아다니는 지역에는 por 를 씁니다(viajo por España). 교통수단은 en 으로 말합니다."
+    },
+    {
+     "w": "visitar",
+     "r": "동사",
+     "m": "방문하다",
+     "ex": [
+      "Visito a mis abuelos los domingos.",
+      "저는 일요일마다 조부모님을 찾아뵈어요."
+     ],
+     "u": "Visito",
+     "mx": "이번 연휴에 고향 친구를 [[visitar]]할 생각이에요.",
+     "nu": "사람을 목적어로 할 때는 앞에 a 를 붙입니다(visito a mi tía)."
+    },
+    {
+     "w": "conducir",
+     "r": "동사",
+     "m": "운전하다 (불규칙)",
+     "ex": [
+      "Conduzco con cuidado.",
+      "저는 조심해서 운전해요."
+     ],
+     "u": "Conduzco",
+     "mx": "비 오는 밤에 [[conducir]]하는 건 아직 무서워요.",
+     "nu": "1인칭 현재는 conduzco 입니다. 중남미에서는 manejar 를 흔히 씁니다.",
+     "syn": [
+      [
+       "manejar",
+       "운전하다"
+      ]
+     ]
+    },
+    {
+     "w": "subir",
+     "r": "동사",
+     "m": "올라가다·타다",
+     "ex": [
+      "Subo las escaleras.",
+      "저는 계단을 올라가요."
+     ],
+     "u": "Subo",
+     "mx": "엘리베이터가 고장 나서 10층까지 걸어서 [[subir]]했어요.",
+     "nu": "탈것에 탈 때는 'subir a'를 씁니다. '가격이 오르다'라는 뜻도 있습니다."
+    },
+    {
+     "w": "bajar",
+     "r": "동사",
+     "m": "내려가다·내리다",
+     "ex": [
+      "Bajamos del autobús aquí.",
+      "우리는 여기서 버스에서 내려요."
+     ],
+     "u": "Bajamos",
+     "mx": "다음 정류장에서 [[bajar]]해야 하니까 준비해요.",
+     "nu": "탈것에서 내릴 때는 'bajar de'를 씁니다. bajarse 도 같은 뜻으로 흔히 씁니다.",
+     "syn": [
+      [
+       "descender",
+       "내려가다"
+      ]
+     ]
+    },
+    {
+     "w": "buscar",
+     "r": "동사",
+     "m": "찾다",
+     "ex": [
+      "Busco la estación de metro.",
+      "저는 지하철역을 찾고 있어요."
+     ],
+     "u": "Busco",
+     "mx": "새로 살 방을 [[buscar]]하는 중이에요.",
+     "nu": "'~을 찾다'에 전치사 por 를 붙이지 않습니다(busco mi móvil). 찾아서 발견하면 encontrar 입니다."
+    },
+    {
+     "w": "encontrar",
+     "r": "동사",
+     "m": "찾아내다·발견하다 (o→ue)",
+     "ex": [
+      "No encuentro mis gafas.",
+      "제 안경을 못 찾겠어요."
+     ],
+     "u": "encuentro",
+     "mx": "잃어버린 지갑을 [[encontrar]]해서 정말 다행이에요.",
+     "nu": "o→ue 로 바뀝니다(encuentro). 재귀형 encontrarse 는 '~한 상태이다·우연히 만나다'라는 뜻입니다.",
+     "syn": [
+      [
+       "hallar",
+       "발견하다"
+      ]
+     ]
+    },
+    {
+     "w": "esperar",
+     "r": "동사",
+     "m": "기다리다·바라다",
+     "ex": [
+      "Espero el autobús.",
+      "저는 버스를 기다려요."
+     ],
+     "u": "Espero",
+     "mx": "역 앞에서 [[esperar]]하고 있을 테니 천천히 와요.",
+     "nu": "사람을 기다릴 때는 a 를 붙입니다(espero a Juan). '바라다'일 때는 'espero que + 접속법'을 씁니다.",
+     "syn": [
+      [
+       "aguardar",
+       "기다리다"
+      ]
+     ]
+    },
+    {
+     "w": "comprar",
+     "r": "동사",
+     "m": "사다",
+     "ex": [
+      "Compro pan en la panadería.",
+      "저는 빵집에서 빵을 사요."
+     ],
+     "u": "Compro",
+     "mx": "퇴근길에 우유 좀 [[comprar]]해 올래요?",
+     "nu": "'장을 보다'는 'hacer la compra'라고 합니다. 반대말은 vender(팔다)입니다.",
+     "syn": [
+      [
+       "adquirir",
+       "구입하다(격식)"
+      ]
+     ]
+    },
+    {
+     "w": "pagar",
+     "r": "동사",
+     "m": "지불하다",
+     "ex": [
+      "¿Puedo pagar con tarjeta?",
+      "카드로 계산해도 될까요?"
+     ],
+     "u": "pagar",
+     "mx": "오늘 점심값은 제가 [[pagar]]할게요.",
+     "nu": "현금은 'pagar en efectivo', 카드는 'pagar con tarjeta'라고 합니다. 점 과거 1인칭은 pagué 입니다.",
+     "syn": [
+      [
+       "abonar",
+       "납부하다(격식)"
+      ]
+     ]
+    },
+    {
+     "w": "costar",
+     "r": "동사",
+     "m": "값이 ~이다 (o→ue)",
+     "ex": [
+      "Este libro cuesta diez euros.",
+      "이 책은 10유로예요."
+     ],
+     "u": "cuesta",
+     "mx": "저 가방이 얼마나 [[costar]], 즉 값이 얼마인지 점원에게 물어봤어요.",
+     "nu": "가격을 물을 때는 '¿Cuánto cuesta?', 복수이면 '¿Cuánto cuestan?'입니다. '~하기 힘들다'라는 뜻도 있습니다(me cuesta).",
+     "syn": [
+      [
+       "valer",
+       "값이 ~이다"
+      ]
+     ]
+    },
+    {
+     "w": "pedir",
+     "r": "동사",
+     "m": "주문하다·부탁하다 (e→i)",
+     "ex": [
+      "En el bar pido un zumo.",
+      "저는 바에서 주스를 주문해요."
+     ],
+     "u": "pido",
+     "mx": "배가 너무 고프니 음식부터 [[pedir]]합시다.",
+     "nu": "e→i 로 바뀝니다(pido). 요청은 pedir, 질문은 preguntar 를 씁니다."
+    }
+   ]
+  },
+  {
+   "id": "v-leisure",
+   "title": "여가·감정·생각",
+   "words": [
+    {
+     "w": "gustar",
+     "r": "동사",
+     "m": "마음에 들다·좋아하다",
+     "ex": [
+      "Me gusta el chocolate.",
+      "저는 초콜릿을 좋아해요."
+     ],
+     "u": "gusta",
+     "mx": "제가 만든 음식이 손님들에게 [[gustar]], 그러니까 마음에 들었으면 좋겠어요.",
+     "nu": "좋아하는 대상이 주어라서 단수면 gusta, 복수면 gustan 을 씁니다(me gustan los gatos)."
+    },
+    {
+     "w": "encantar",
+     "r": "동사",
+     "m": "아주 좋아하다",
+     "ex": [
+      "Me encanta la música española.",
+      "저는 스페인 음악을 정말 좋아해요."
+     ],
+     "u": "encanta",
+     "mx": "그 선물은 아이에게 [[encantar]], 즉 아이 마음에 쏙 들 게 분명해요.",
+     "nu": "gustar 와 같은 구조로 씁니다. 이미 '아주'의 뜻이 있어 보통 mucho 를 덧붙이지 않습니다."
+    },
+    {
+     "w": "preferir",
+     "r": "동사",
+     "m": "더 좋아하다 (e→ie)",
+     "ex": [
+      "Prefiero el té.",
+      "저는 차가 더 좋아요."
+     ],
+     "u": "Prefiero",
+     "mx": "산과 바다 중에 어디를 [[preferir]]하세요?",
+     "nu": "비교 대상에는 que 가 아니라 a 를 씁니다(prefiero el té al café)."
+    },
+    {
+     "w": "jugar",
+     "r": "동사",
+     "m": "놀다·경기하다 (u→ue)",
+     "ex": [
+      "Juego al fútbol los viernes.",
+      "저는 금요일마다 축구를 해요."
+     ],
+     "u": "Juego",
+     "mx": "비가 그치면 밖에서 같이 [[jugar]]하자.",
+     "nu": "운동이나 놀이 앞에는 'jugar al'처럼 a 를 씁니다. 중남미 일부에서는 a 없이 쓰기도 합니다. 악기 연주는 tocar 입니다."
+    },
+    {
+     "w": "cantar",
+     "r": "동사",
+     "m": "노래하다",
+     "ex": [
+      "Ana canta en un coro.",
+      "아나는 합창단에서 노래해요."
+     ],
+     "u": "canta",
+     "mx": "노래방에 가면 아빠는 꼭 옛날 노래를 [[cantar]]해요.",
+     "nu": "규칙 -ar 동사입니다. 관련 명사는 la canción(노래)이고, 가수는 cantante 입니다."
+    },
+    {
+     "w": "bailar",
+     "r": "동사",
+     "m": "춤추다",
+     "ex": [
+      "Bailamos toda la noche.",
+      "우리는 밤새 춤춰요."
+     ],
+     "u": "Bailamos",
+     "mx": "음악이 신나니까 저절로 [[bailar]]하고 싶어져요.",
+     "nu": "무용 예술을 말할 때는 danzar 나 명사 la danza 도 씁니다.",
+     "syn": [
+      [
+       "danzar",
+       "춤추다(문어적)"
+      ]
+     ]
+    },
+    {
+     "w": "tocar",
+     "r": "동사",
+     "m": "만지다·연주하다",
+     "ex": [
+      "Mi hijo sabe tocar la guitarra.",
+      "제 아들은 기타를 칠 줄 알아요."
+     ],
+     "u": "tocar",
+     "mx": "전시품은 눈으로만 보고 [[tocar]]하지 마세요.",
+     "nu": "악기 연주에는 tocar 를 씁니다(tocar el piano). 'te toca'는 '네 차례야'라는 뜻입니다."
+    },
+    {
+     "w": "nadar",
+     "r": "동사",
+     "m": "수영하다",
+     "ex": [
+      "Nado en la piscina.",
+      "저는 수영장에서 수영해요."
+     ],
+     "u": "Nado",
+     "mx": "물이 무섭지만 올여름엔 [[nadar]]하는 법을 배울 거예요.",
+     "nu": "헤엄치는 동작을 말합니다. 물에 들어가 노는 것은 bañarse 라고 합니다."
+    },
+    {
+     "w": "mirar",
+     "r": "동사",
+     "m": "바라보다·보다",
+     "ex": [
+      "Miro las fotos.",
+      "저는 사진을 봐요."
+     ],
+     "u": "Miro",
+     "mx": "창밖을 멍하니 [[mirar]]하다가 내릴 곳을 지나쳤어요.",
+     "nu": "의식적으로 바라보는 것이며, 사람을 볼 때는 a 를 붙입니다(miro a Ana).",
+     "syn": [
+      [
+       "observar",
+       "관찰하다"
+      ]
+     ]
+    },
+    {
+     "w": "pensar",
+     "r": "동사",
+     "m": "생각하다 (e→ie)",
+     "ex": [
+      "Pienso mucho en mi familia.",
+      "저는 가족 생각을 많이 해요."
+     ],
+     "u": "Pienso",
+     "mx": "결정하기 전에 하루만 더 [[pensar]]해 볼게요.",
+     "nu": "'~을 생각하다'는 pensar en, 의견은 pensar que, '~할 생각이다'는 'pensar + 원형'을 씁니다.",
+     "syn": [
+      [
+       "reflexionar",
+       "숙고하다"
+      ]
+     ]
+    },
+    {
+     "w": "creer",
+     "r": "동사",
+     "m": "믿다·~라고 생각하다",
+     "ex": [
+      "Creo que hoy va a llover.",
+      "오늘 비가 올 것 같아요."
+     ],
+     "u": "Creo",
+     "mx": "직접 보기 전에는 그 소문을 [[creer]]하기 어려워요.",
+     "nu": "'creo que' 뒤에는 직설법, 'no creo que' 뒤에는 접속법을 씁니다."
+    },
+    {
+     "w": "recordar",
+     "r": "동사",
+     "m": "기억하다 (o→ue)",
+     "ex": [
+      "No recuerdo su nombre.",
+      "저는 그 사람의 이름이 기억나지 않아요."
+     ],
+     "u": "recuerdo",
+     "mx": "어릴 때 살던 동네를 지금도 [[recordar]]할 수 있어요.",
+     "nu": "o→ue 로 바뀝니다(recuerdo). '상기시키다'라는 뜻도 있으며, 'acordarse de'도 '기억하다'입니다.",
+     "syn": [
+      [
+       "acordarse de",
+       "~을 기억하다"
+      ]
+     ]
+    },
+    {
+     "w": "olvidar",
+     "r": "동사",
+     "m": "잊다",
+     "ex": [
+      "Siempre olvido el paraguas.",
+      "저는 항상 우산을 잊어버려요."
+     ],
+     "u": "olvido",
+     "mx": "친구 생일을 [[olvidar]]하지 않으려고 달력에 적었어요.",
+     "nu": "'olvidar algo'와 'olvidarse de algo'를 모두 씁니다. 재귀형에는 전치사 de 가 필요합니다."
+    },
+    {
+     "w": "sentirse",
+     "r": "재귀 동사",
+     "m": "기분이 ~하다 (e→ie)",
+     "ex": [
+      "Hoy me siento muy bien.",
+      "오늘은 기분이 아주 좋아요."
+     ],
+     "u": "me siento",
+     "mx": "푹 자고 나니 몸이 훨씬 가볍게 [[sentirse]], 즉 느껴져요.",
+     "nu": "뒤에 형용사나 bien·mal 이 옵니다. 재귀형이 아닌 sentir 는 주로 명사를 목적어로 취합니다(siento frío)."
+    },
+    {
+     "w": "divertirse",
+     "r": "재귀 동사",
+     "m": "즐겁게 보내다 (e→ie)",
+     "ex": [
+      "Nos divertimos mucho en la fiesta.",
+      "우리는 파티에서 아주 즐겁게 놀아요."
+     ],
+     "u": "Nos divertimos",
+     "mx": "여행 가서 마음껏 [[divertirse]]하고 와요.",
+     "nu": "e→ie 로 바뀝니다(me divierto). '즐거운 시간 보내'는 '¡Que te diviertas!'라고 합니다.",
+     "syn": [
+      [
+       "pasarlo bien",
+       "즐거운 시간을 보내다"
+      ]
+     ]
+    },
+    {
+     "w": "aburrirse",
+     "r": "재귀 동사",
+     "m": "지루해하다",
+     "ex": [
+      "En casa me aburro.",
+      "저는 집에 있으면 심심해요."
+     ],
+     "u": "me aburro",
+     "mx": "기차가 오래 걸려도 책이 있으면 [[aburrirse]]하지 않아요.",
+     "nu": "'estar aburrido'는 '지루해하고 있다', 'ser aburrido'는 '지루한 사람·것이다'입니다."
+    },
+    {
+     "w": "enfadarse",
+     "r": "재귀 동사",
+     "m": "화내다",
+     "ex": [
+      "Mi jefe se enfada mucho.",
+      "제 상사는 화를 자주 내요."
+     ],
+     "u": "se enfada",
+     "mx": "사소한 일로 [[enfadarse]]하지 않으려고 노력해요.",
+     "nu": "화나는 상대에는 con 을 씁니다. 중남미에서는 enojarse 를 더 흔히 씁니다.",
+     "syn": [
+      [
+       "enojarse",
+       "화내다"
+      ]
+     ]
+    },
+    {
+     "w": "preocuparse",
+     "r": "재귀 동사",
+     "m": "걱정하다",
+     "ex": [
+      "Mi madre se preocupa por mí.",
+      "어머니는 저를 걱정해요."
+     ],
+     "u": "se preocupa",
+     "mx": "별일 아니니까 너무 [[preocuparse]]하지 마세요.",
+     "nu": "걱정하는 대상에는 por 를 씁니다. '걱정하지 마'는 'No te preocupes'입니다.",
+     "syn": [
+      [
+       "inquietarse",
+       "불안해하다"
+      ]
+     ]
+    },
+    {
+     "w": "casarse",
+     "r": "재귀 동사",
+     "m": "결혼하다",
+     "ex": [
+      "Laura se casa en junio.",
+      "라우라는 6월에 결혼해요."
+     ],
+     "u": "se casa",
+     "mx": "두 사람은 내년 봄에 [[casarse]]하기로 약속했대요.",
+     "nu": "'~와 결혼하다'는 'casarse con'입니다."
+    },
+    {
+     "w": "ayudar",
+     "r": "동사",
+     "m": "돕다",
+     "ex": [
+      "Ayudo a mi padre en la cocina.",
+      "저는 부엌에서 아버지를 도와요."
+     ],
+     "u": "Ayudo",
+     "mx": "짐이 무거워 보여서 [[ayudar]]해 드렸어요.",
+     "nu": "동사 원형이 뒤에 올 때는 a 를 넣습니다(te ayudo a estudiar).",
+     "syn": [
+      [
+       "auxiliar",
+       "돕다(격식)"
+      ]
+     ]
+    },
+    {
+     "w": "doler",
+     "r": "동사",
+     "m": "아프다 (o→ue)",
+     "ex": [
+      "Me duele la cabeza.",
+      "머리가 아파요."
+     ],
+     "u": "duele",
+     "mx": "새 신발을 신었더니 발이 [[doler]], 그러니까 아프기 시작했어요.",
+     "nu": "gustar 처럼 아픈 부위가 주어이며, 복수면 duelen 을 씁니다(me duelen los pies). 부위 앞에는 정관사를 씁니다."
+    },
+    {
+     "w": "llover",
+     "r": "동사",
+     "m": "비가 오다 (o→ue)",
+     "ex": [
+      "En Galicia llueve mucho.",
+      "갈리시아에는 비가 많이 와요."
+     ],
+     "u": "llueve",
+     "mx": "소풍 날에는 제발 [[llover]]하지 않았으면 좋겠어요.",
+     "nu": "날씨 동사라 보통 3인칭 단수로만 씁니다(llueve). 명사는 la lluvia(비)입니다."
+    }
+   ]
+  }
+ ]
+}

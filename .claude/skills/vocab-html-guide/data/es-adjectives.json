@@ -1,0 +1,1364 @@
+{
+ "title": "스페인어 형용사 (A1)",
+ "emoji": "🇪🇸",
+ "lang": "es-ES",
+ "sub": "남성·여성형을 함께 보는 단어장 — 85개",
+ "color": {
+  "main": "#7c3aed",
+  "main_d": "#6d28d9",
+  "grad": "#c4b5fd",
+  "hover": "#f5f3ff",
+  "active": "#ede9fe"
+ },
+ "credit": "'A1 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·혼합 예문은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 예문은 스페인(유럽) 스페인어 기준이며 중남미에서는 단어나 쓰임이 다를 수 있습니다.",
+ "sections": [
+  {
+   "id": "adj-size",
+   "title": "크기·모양·정도",
+   "words": [
+    {
+     "w": "grande",
+     "r": "형용사",
+     "m": "큰·커다란",
+     "ex": [
+      "Mi casa es grande.",
+      "우리 집은 커요."
+     ],
+     "u": "grande",
+     "mx": "이사 간 집은 거실이 [[grande]]해서 친구 열 명이 앉아도 넉넉했다.",
+     "nu": "단수 명사 앞에서는 남녀 모두 gran이 되며, un gran hombre(위대한 사람)처럼 '위대한·훌륭한'이라는 뜻이 되는 경우가 많아요."
+    },
+    {
+     "w": "pequeño, pequeña",
+     "r": "형용사",
+     "m": "작은",
+     "ex": [
+      "Tengo un perro pequeño.",
+      "저는 작은 개를 키워요."
+     ],
+     "u": "pequeño",
+     "mx": "상자가 너무 [[pequeño]]해서 신발이 들어가지 않았다.",
+     "nu": "명사 뒤에 두는 것이 보통이에요. 중남미에서는 '작은'의 뜻으로 chico도 자주 써요.",
+     "syn": [
+      [
+       "chico",
+       "작은"
+      ]
+     ]
+    },
+    {
+     "w": "alto, alta",
+     "r": "형용사",
+     "m": "키가 큰·높은",
+     "ex": [
+      "Mi hermano es muy alto.",
+      "우리 형은 키가 아주 커요."
+     ],
+     "u": "alto",
+     "mx": "그 선수는 워낙 [[alto]]해서 문을 지날 때마다 고개를 숙인다.",
+     "nu": "사람의 키뿐 아니라 가격·온도·목소리 크기가 '높다, 크다'고 할 때도 써요."
+    },
+    {
+     "w": "bajo, baja",
+     "r": "형용사",
+     "m": "키가 작은·낮은",
+     "ex": [
+      "Ana es un poco baja.",
+      "아나는 키가 조금 작아요."
+     ],
+     "u": "baja",
+     "mx": "의자가 너무 [[bajo]]해서 식탁에 앉으니 턱이 접시에 닿을 것 같았다.",
+     "nu": "사람에게는 ser와 함께 '키가 작다'는 뜻이에요. 전치사 bajo는 '~아래에'라는 뜻이니 구별하세요."
+    },
+    {
+     "w": "largo, larga",
+     "r": "형용사",
+     "m": "긴",
+     "ex": [
+      "Lucía tiene el pelo largo.",
+      "루시아는 머리가 길어요."
+     ],
+     "u": "largo",
+     "mx": "줄이 너무 [[largo]]해서 우리는 식당을 포기했다.",
+     "nu": "영어 large와 달리 '큰'이 아니라 '긴'이라는 뜻이에요."
+    },
+    {
+     "w": "corto, corta",
+     "r": "형용사",
+     "m": "짧은",
+     "ex": [
+      "Esta falda es muy corta.",
+      "이 치마는 아주 짧아요."
+     ],
+     "u": "corta",
+     "mx": "휴가가 너무 [[corto]]해서 짐을 풀자마자 다시 싸야 했다.",
+     "nu": "길이나 시간이 짧을 때 써요. 사람의 키가 작다고 할 때는 보통 bajo를 써요.",
+     "syn": [
+      [
+       "breve",
+       "짧은·간결한"
+      ]
+     ]
+    },
+    {
+     "w": "ancho, ancha",
+     "r": "형용사",
+     "m": "넓은·폭이 넓은",
+     "ex": [
+      "La calle es muy ancha.",
+      "그 거리는 아주 넓어요."
+     ],
+     "u": "ancha",
+     "mx": "바지통이 [[ancho]]해서 걸을 때마다 펄럭거린다.",
+     "nu": "옷에 쓰면 '품이 크다, 헐렁하다'는 뜻이 돼요.",
+     "syn": [
+      [
+       "amplio",
+       "넓은"
+      ]
+     ]
+    },
+    {
+     "w": "estrecho, estrecha",
+     "r": "형용사",
+     "m": "좁은",
+     "ex": [
+      "El pasillo es estrecho.",
+      "복도가 좁아요."
+     ],
+     "u": "estrecho",
+     "mx": "골목이 [[estrecho]]해서 자동차 두 대가 지나갈 수 없다.",
+     "nu": "옷에 쓰면 '꽉 끼는'이라는 뜻도 돼요. 반대말은 ancho예요.",
+     "syn": [
+      [
+       "angosto",
+       "좁은"
+      ]
+     ]
+    },
+    {
+     "w": "gordo, gorda",
+     "r": "형용사",
+     "m": "뚱뚱한·살찐",
+     "ex": [
+      "Mi gato está muy gordo.",
+      "우리 고양이는 아주 뚱뚱해요."
+     ],
+     "u": "gordo",
+     "mx": "겨울 내내 먹고 자기만 한 강아지가 눈에 띄게 [[gordo]]해졌다.",
+     "nu": "사람에게 직접 쓰면 무례하게 들릴 수 있어 상황과 친밀도를 살펴야 해요."
+    },
+    {
+     "w": "delgado, delgada",
+     "r": "형용사",
+     "m": "마른·날씬한",
+     "ex": [
+      "Marta es alta y delgada.",
+      "마르타는 키가 크고 날씬해요."
+     ],
+     "u": "delgada",
+     "mx": "그는 밥을 두 그릇씩 먹는데도 여전히 [[delgado]]하다.",
+     "nu": "비교적 중립적인 표현이에요. flaco는 '비쩍 마른'처럼 더 구어적인 느낌이고, 중남미에서는 애칭으로도 써요.",
+     "syn": [
+      [
+       "flaco",
+       "마른·깡마른"
+      ]
+     ]
+    },
+    {
+     "w": "pesado, pesada",
+     "r": "형용사",
+     "m": "무거운",
+     "ex": [
+      "La maleta es muy pesada.",
+      "여행 가방이 아주 무거워요."
+     ],
+     "u": "pesada",
+     "mx": "가방에 사전을 세 권 넣었더니 [[pesado]]해서 어깨가 아팠다.",
+     "nu": "사람에게 ser pesado라고 하면 '귀찮게 구는, 성가신'이라는 뜻이 돼요."
+    },
+    {
+     "w": "ligero, ligera",
+     "r": "형용사",
+     "m": "가벼운",
+     "ex": [
+      "Este ordenador es muy ligero.",
+      "이 컴퓨터는 아주 가벼워요."
+     ],
+     "u": "ligero",
+     "mx": "점심을 [[ligero]]한 샐러드로 때웠더니 금방 배가 고파졌다.",
+     "nu": "음식·옷·잠에도 써요. 중남미에서는 '가벼운'의 뜻으로 liviano도 자주 써요.",
+     "syn": [
+      [
+       "liviano",
+       "가벼운"
+      ]
+     ]
+    },
+    {
+     "w": "redondo, redonda",
+     "r": "형용사",
+     "m": "둥근",
+     "ex": [
+      "Queremos una mesa redonda.",
+      "저희는 둥근 탁자를 원해요."
+     ],
+     "u": "redonda",
+     "mx": "아이는 접시를 대고 [[redondo]]한 모양을 그렸다.",
+     "nu": "명사의 성·수에 맞춰 redondos, redondas로 바꿔요. '왕복표'는 스페인에서 billete de ida y vuelta라고 해요.",
+     "syn": [
+      [
+       "circular",
+       "원형의"
+      ]
+     ]
+    },
+    {
+     "w": "cuadrado, cuadrada",
+     "r": "형용사",
+     "m": "네모난·정사각형의",
+     "ex": [
+      "El salón es casi cuadrado.",
+      "거실은 거의 정사각형이에요."
+     ],
+     "u": "cuadrado",
+     "mx": "그 식당 접시는 둥글지 않고 [[cuadrado]]해서 눈에 띄었다.",
+     "nu": "넓이 단위 '제곱미터'를 metro cuadrado라고 해요."
+    },
+    {
+     "w": "lleno, llena",
+     "r": "형용사",
+     "m": "가득 찬",
+     "ex": [
+      "El autobús está lleno.",
+      "버스가 만원이에요."
+     ],
+     "u": "lleno",
+     "mx": "주말이라 영화관이 [[lleno]]해서 표를 구할 수 없었다.",
+     "nu": "'~로 가득 찬'은 lleno de를 써요. 상태를 말하므로 보통 estar와 함께 써요."
+    },
+    {
+     "w": "vacío, vacía",
+     "r": "형용사",
+     "m": "텅 빈",
+     "ex": [
+      "La nevera está vacía.",
+      "냉장고가 비어 있어요."
+     ],
+     "u": "vacía",
+     "mx": "월급날 전이라 내 지갑은 [[vacío]]하다.",
+     "nu": "i에 강세 부호가 있어요. 상태를 말할 때는 estar와 함께 써요."
+    },
+    {
+     "w": "enorme",
+     "r": "형용사",
+     "m": "거대한·아주 큰",
+     "ex": [
+      "Madrid tiene un parque enorme.",
+      "마드리드에는 아주 큰 공원이 있어요."
+     ],
+     "u": "enorme",
+     "mx": "공룡 뼈가 어찌나 [[enorme]]한지 아이들이 입을 다물지 못했다.",
+     "nu": "이미 '아주 크다'는 뜻이라 보통 muy를 붙이지 않아요. 남녀 형태가 같아요.",
+     "syn": [
+      [
+       "gigante",
+       "거대한"
+      ],
+      [
+       "inmenso",
+       "막대한·광대한"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adj-quality",
+   "title": "평가·상태",
+   "words": [
+    {
+     "w": "bueno, buena",
+     "r": "형용사",
+     "m": "좋은·착한",
+     "ex": [
+      "Esta paella está muy buena.",
+      "이 파에야는 아주 맛있어요."
+     ],
+     "u": "buena",
+     "mx": "그분은 이웃의 짐을 늘 들어 주는 [[bueno]]한 사람이다.",
+     "nu": "남성 단수 명사 앞에서는 buen이 돼요. estar bueno는 음식이 맛있다는 뜻이며, 사람에게 쓰면 외모를 노골적으로 평하는 말이 될 수 있어요."
+    },
+    {
+     "w": "malo, mala",
+     "r": "형용사",
+     "m": "나쁜",
+     "ex": [
+      "Hoy el tiempo es malo.",
+      "오늘은 날씨가 나빠요."
+     ],
+     "u": "malo",
+     "mx": "약속을 세 번이나 어긴 건 정말 [[malo]]한 습관이다.",
+     "nu": "남성 단수 명사 앞에서는 mal이 돼요. estar malo는 '몸이 아프다'는 뜻으로도 써요."
+    },
+    {
+     "w": "nuevo, nueva",
+     "r": "형용사",
+     "m": "새로운",
+     "ex": [
+      "Tengo un móvil nuevo.",
+      "저는 새 휴대전화가 있어요."
+     ],
+     "u": "nuevo",
+     "mx": "오늘 [[nuevo]]한 직원이 들어와서 다 같이 점심을 먹었다.",
+     "nu": "명사 앞의 un nuevo coche는 '바꾼(다른) 차', 뒤의 un coche nuevo는 '새 차'라는 느낌이 강해요."
+    },
+    {
+     "w": "viejo, vieja",
+     "r": "형용사",
+     "m": "낡은·늙은",
+     "ex": [
+      "Mi coche es muy viejo.",
+      "제 차는 아주 낡았어요."
+     ],
+     "u": "viejo",
+     "mx": "할머니 댁 라디오는 [[viejo]]하지만 아직도 소리가 잘 난다.",
+     "nu": "사람에게는 실례가 될 수 있어 mayor를 쓰는 편이 정중해요.",
+     "syn": [
+      [
+       "antiguo",
+       "오래된·옛날의"
+      ]
+     ]
+    },
+    {
+     "w": "joven",
+     "r": "형용사",
+     "m": "젊은·어린",
+     "ex": [
+      "Mi profesora es muy joven.",
+      "우리 선생님은 아주 젊으세요."
+     ],
+     "u": "joven",
+     "mx": "사장이 생각보다 [[joven]]해서 처음에는 신입 사원인 줄 알았다.",
+     "nu": "남녀 형태가 같고 복수형은 jóvenes로 강세 부호가 생겨요."
+    },
+    {
+     "w": "bonito, bonita",
+     "r": "형용사",
+     "m": "예쁜·아름다운",
+     "ex": [
+      "Sevilla es una ciudad bonita.",
+      "세비야는 아름다운 도시예요."
+     ],
+     "u": "bonita",
+     "mx": "창밖 노을이 너무 [[bonito]]해서 사진을 여러 장 찍었다.",
+     "nu": "사물·장소·사람에 두루 써요. 스페인에서는 사람 외모에 guapo를 자주 써요.",
+     "syn": [
+      [
+       "lindo",
+       "예쁜"
+      ],
+      [
+       "precioso",
+       "아주 아름다운"
+      ]
+     ]
+    },
+    {
+     "w": "feo, fea",
+     "r": "형용사",
+     "m": "못생긴·보기 싫은",
+     "ex": [
+      "Ese sofá es un poco feo.",
+      "그 소파는 조금 못생겼어요."
+     ],
+     "u": "feo",
+     "mx": "새로 산 모자가 거울로 보니 너무 [[feo]]해서 바로 환불했다.",
+     "nu": "행동에 대해 써서 '보기 안 좋은, 예의 없는'이라는 뜻으로도 말해요."
+    },
+    {
+     "w": "fácil",
+     "r": "형용사",
+     "m": "쉬운",
+     "ex": [
+      "El examen es fácil.",
+      "시험이 쉬워요."
+     ],
+     "u": "fácil",
+     "mx": "설명서대로 하니 조립이 [[fácil]]해서 십 분 만에 끝났다.",
+     "nu": "'~하기 쉽다'는 es fácil 뒤에 동사원형을 붙여요. 남녀 형태가 같아요.",
+     "syn": [
+      [
+       "sencillo",
+       "간단한"
+      ]
+     ]
+    },
+    {
+     "w": "difícil",
+     "r": "형용사",
+     "m": "어려운",
+     "ex": [
+      "Para mí, el chino es difícil.",
+      "저에게 중국어는 어려워요."
+     ],
+     "u": "difícil",
+     "mx": "이번 수학 문제는 너무 [[difícil]]해서 아무도 풀지 못했다.",
+     "nu": "'~하기 어렵다'는 es difícil 뒤에 동사원형을 붙여요. 복수형은 difíciles예요.",
+     "syn": [
+      [
+       "complicado",
+       "복잡한·까다로운"
+      ]
+     ]
+    },
+    {
+     "w": "caro, cara",
+     "r": "형용사",
+     "m": "비싼",
+     "ex": [
+      "Este hotel es muy caro.",
+      "이 호텔은 아주 비싸요."
+     ],
+     "u": "caro",
+     "mx": "공항 커피는 밥값만큼 [[caro]]하다.",
+     "nu": "명사 cara(얼굴)와 철자가 같으니 문맥으로 구별하세요. 값을 말할 때는 ser와 estar를 모두 써요.",
+     "syn": [
+      [
+       "costoso",
+       "값비싼"
+      ]
+     ]
+    },
+    {
+     "w": "barato, barata",
+     "r": "형용사",
+     "m": "싼·저렴한",
+     "ex": [
+      "La fruta aquí es barata.",
+      "여기는 과일이 싸요."
+     ],
+     "u": "barata",
+     "mx": "시장 채소가 [[barato]]해서 장바구니를 가득 채웠다.",
+     "nu": "값이 내려간 상태를 말할 때는 estar barato를 자주 써요.",
+     "syn": [
+      [
+       "económico",
+       "저렴한"
+      ]
+     ]
+    },
+    {
+     "w": "limpio, limpia",
+     "r": "형용사",
+     "m": "깨끗한",
+     "ex": [
+      "La habitación está limpia.",
+      "방이 깨끗해요."
+     ],
+     "u": "limpia",
+     "mx": "대청소를 하고 나니 창문이 [[limpio]]해졌다.",
+     "nu": "상태를 말할 때는 estar limpio를 써요. 동사 limpiar는 '청소하다'예요."
+    },
+    {
+     "w": "sucio, sucia",
+     "r": "형용사",
+     "m": "더러운",
+     "ex": [
+      "El suelo está sucio.",
+      "바닥이 더러워요."
+     ],
+     "u": "sucio",
+     "mx": "축구를 하고 돌아온 아이의 옷이 흙투성이라 몹시 [[sucio]]했다.",
+     "nu": "상태를 말할 때는 estar sucio를 써요. 반대말은 limpio예요."
+    },
+    {
+     "w": "caliente",
+     "r": "형용사",
+     "m": "뜨거운",
+     "ex": [
+      "La sopa está muy caliente.",
+      "수프가 아주 뜨거워요."
+     ],
+     "u": "caliente",
+     "mx": "방금 구운 빵이라 아직 [[caliente]]하다.",
+     "nu": "만져서 뜨거운 것에 쓰고, 날씨가 덥다고 할 때는 hace calor라고 해요. 사람에게 estar caliente라고 하면 성적인 뜻이 될 수 있어요."
+    },
+    {
+     "w": "frío, fría",
+     "r": "형용사",
+     "m": "차가운",
+     "ex": [
+      "Quiero una cerveza fría.",
+      "시원한 맥주 한 잔 주세요."
+     ],
+     "u": "fría",
+     "mx": "국이 다 식어서 [[frío]]해졌으니 다시 데우자.",
+     "nu": "'나 추워'는 estoy frío가 아니라 tengo frío라고 해요.",
+     "syn": [
+      [
+       "helado",
+       "얼음처럼 찬"
+      ]
+     ]
+    },
+    {
+     "w": "importante",
+     "r": "형용사",
+     "m": "중요한",
+     "ex": [
+      "Dormir bien es muy importante.",
+      "잠을 잘 자는 것은 아주 중요해요."
+     ],
+     "u": "importante",
+     "mx": "이번 면접은 나에게 아주 [[importante]]해서 며칠 전부터 준비했다.",
+     "nu": "Lo importante es ~는 '중요한 것은 ~'이라는 뜻으로 자주 써요."
+    },
+    {
+     "w": "rápido, rápida",
+     "r": "형용사",
+     "m": "빠른",
+     "ex": [
+      "El tren es muy rápido.",
+      "기차는 아주 빨라요."
+     ],
+     "u": "rápido",
+     "mx": "그 배달 기사는 [[rápido]]해서 음식이 식기 전에 도착한다.",
+     "nu": "부사로 '빨리'라는 뜻일 때는 rápido 그대로 쓸 수 있어요.",
+     "syn": [
+      [
+       "veloz",
+       "빠른·신속한"
+      ]
+     ]
+    },
+    {
+     "w": "lento, lenta",
+     "r": "형용사",
+     "m": "느린",
+     "ex": [
+      "Mi ordenador es muy lento.",
+      "제 컴퓨터는 아주 느려요."
+     ],
+     "u": "lento",
+     "mx": "퇴근 시간이라 버스가 거북이처럼 [[lento]]하다.",
+     "nu": "반대말은 rápido예요. 부사는 lentamente 또는 despacio를 써요."
+    },
+    {
+     "w": "rico, rica",
+     "r": "형용사",
+     "m": "맛있는·부유한",
+     "ex": [
+      "¡Qué rica está la tarta!",
+      "케이크가 정말 맛있어요!"
+     ],
+     "u": "rica",
+     "mx": "엄마가 끓인 찌개는 언제 먹어도 [[rico]]하다.",
+     "nu": "estar rico는 '맛있다', ser rico는 '부유하다'는 뜻으로 동사에 따라 달라져요.",
+     "syn": [
+      [
+       "delicioso",
+       "맛있는"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adj-color",
+   "title": "색깔·외모",
+   "words": [
+    {
+     "w": "blanco, blanca",
+     "r": "형용사",
+     "m": "흰색의",
+     "ex": [
+      "Llevo una camisa blanca.",
+      "저는 흰 셔츠를 입고 있어요."
+     ],
+     "u": "blanca",
+     "mx": "밤새 눈이 와서 마당이 온통 [[blanco]]해졌다.",
+     "nu": "색 형용사는 명사 뒤에 두고 성·수를 맞춰요."
+    },
+    {
+     "w": "negro, negra",
+     "r": "형용사",
+     "m": "검은색의",
+     "ex": [
+      "Tengo un gato negro.",
+      "저는 검은 고양이를 키워요."
+     ],
+     "u": "negro",
+     "mx": "연기 때문에 벽이 [[negro]]하게 그을렸다.",
+     "nu": "색 형용사로 명사 뒤에 두어요. 사람을 가리켜 쓸 때는 맥락에 따라 민감할 수 있어요."
+    },
+    {
+     "w": "rojo, roja",
+     "r": "형용사",
+     "m": "빨간색의",
+     "ex": [
+      "Quiero el vestido rojo.",
+      "빨간 원피스를 원해요."
+     ],
+     "u": "rojo",
+     "mx": "매운 음식을 먹은 그의 얼굴이 [[rojo]]해졌다.",
+     "nu": "ponerse rojo는 '얼굴이 빨개지다'라는 뜻이에요. 적포도주는 vino rojo가 아니라 vino tinto예요.",
+     "syn": [
+      [
+       "colorado",
+       "붉은"
+      ]
+     ]
+    },
+    {
+     "w": "azul",
+     "r": "형용사",
+     "m": "파란색의",
+     "ex": [
+      "Hoy el cielo está azul.",
+      "오늘은 하늘이 파래요."
+     ],
+     "u": "azul",
+     "mx": "비가 그치자 하늘이 다시 [[azul]]해졌다.",
+     "nu": "남녀 형태가 같고 복수형은 azules예요."
+    },
+    {
+     "w": "verde",
+     "r": "형용사",
+     "m": "초록색의",
+     "ex": [
+      "Mi padre tiene los ojos verdes.",
+      "우리 아버지는 눈이 초록색이에요."
+     ],
+     "u": "verdes",
+     "mx": "봄이 되자 산이 온통 [[verde]]해졌다.",
+     "nu": "과일에 estar verde라고 하면 '덜 익었다'는 뜻이에요."
+    },
+    {
+     "w": "amarillo, amarilla",
+     "r": "형용사",
+     "m": "노란색의",
+     "ex": [
+      "El taxi es amarillo.",
+      "그 택시는 노란색이에요."
+     ],
+     "u": "amarillo",
+     "mx": "가을이 되니 은행잎이 [[amarillo]]하게 물들었다.",
+     "nu": "명사의 성·수에 맞춰 amarillos, amarillas로 바꿔요."
+    },
+    {
+     "w": "gris",
+     "r": "형용사",
+     "m": "회색의",
+     "ex": [
+      "Hoy llevo un abrigo gris.",
+      "오늘은 회색 외투를 입었어요."
+     ],
+     "u": "gris",
+     "mx": "매연이 심한 날은 하늘이 [[gris]]해서 기분까지 가라앉는다.",
+     "nu": "남녀 형태가 같고 복수형은 grises예요."
+    },
+    {
+     "w": "marrón",
+     "r": "형용사",
+     "m": "갈색의",
+     "ex": [
+      "Busco unos zapatos marrones.",
+      "저는 갈색 구두를 찾고 있어요."
+     ],
+     "u": "marrones",
+     "mx": "흰 운동화가 진흙탕을 지나며 [[marrón]]색이 되었다.",
+     "nu": "복수형은 marrones로 강세 부호가 없어져요. 중남미에서는 café를 쓰는 곳도 많아요."
+    },
+    {
+     "w": "rosa",
+     "r": "형용사",
+     "m": "분홍색의",
+     "ex": [
+      "La niña tiene una mochila rosa.",
+      "그 여자아이는 분홍색 책가방이 있어요."
+     ],
+     "u": "rosa",
+     "mx": "벚꽃이 피어 거리가 [[rosa]]색으로 물들었다.",
+     "nu": "명사에서 온 색 이름이라 성에 따라 변하지 않고, 복수 명사 뒤에서도 rosa 그대로 쓰는 일이 많아요.",
+     "syn": [
+      [
+       "rosado",
+       "분홍빛의"
+      ]
+     ]
+    },
+    {
+     "w": "naranja",
+     "r": "형용사",
+     "m": "주황색의",
+     "ex": [
+      "Me gusta tu bolso naranja.",
+      "당신의 주황색 가방이 마음에 들어요."
+     ],
+     "u": "naranja",
+     "mx": "해 질 무렵 바다가 [[naranja]]색으로 빛났다.",
+     "nu": "명사 naranja(오렌지)에서 온 색 이름이라 남녀 형태가 같아요.",
+     "syn": [
+      [
+       "anaranjado",
+       "주황빛의"
+      ]
+     ]
+    },
+    {
+     "w": "morado, morada",
+     "r": "형용사",
+     "m": "보라색의",
+     "ex": [
+      "Mi madre lleva una falda morada.",
+      "우리 어머니는 보라색 치마를 입고 계세요."
+     ],
+     "u": "morada",
+     "mx": "추운 데 오래 있었더니 입술이 [[morado]]해졌다.",
+     "nu": "'보라색'을 violeta라고도 해요.",
+     "syn": [
+      [
+       "violeta",
+       "보라색의"
+      ]
+     ]
+    },
+    {
+     "w": "claro, clara",
+     "r": "형용사",
+     "m": "밝은·연한",
+     "ex": [
+      "Prefiero los colores claros.",
+      "저는 밝은 색을 더 좋아해요."
+     ],
+     "u": "claros",
+     "mx": "벽을 [[claro]]한 색으로 칠하니 방이 넓어 보인다.",
+     "nu": "색 이름 뒤에 붙여 azul claro(연파랑)처럼 써요. 대답으로 ¡Claro!는 '물론이죠'예요."
+    },
+    {
+     "w": "oscuro, oscura",
+     "r": "형용사",
+     "m": "어두운·짙은",
+     "ex": [
+      "La cocina es un poco oscura.",
+      "부엌이 조금 어두워요."
+     ],
+     "u": "oscura",
+     "mx": "전등이 나가서 복도가 [[oscuro]]해졌다.",
+     "nu": "색 이름 뒤에 붙여 verde oscuro(짙은 초록)처럼 써요. 반대말은 claro예요."
+    },
+    {
+     "w": "rubio, rubia",
+     "r": "형용사",
+     "m": "금발의",
+     "ex": [
+      "Mi prima es rubia.",
+      "제 사촌은 금발이에요."
+     ],
+     "u": "rubia",
+     "mx": "그 아기는 머리카락이 햇빛처럼 [[rubio]]하다.",
+     "nu": "머리색이나 사람에게 써요. 멕시코에서는 güero라는 말도 흔히 써요."
+    },
+    {
+     "w": "moreno, morena",
+     "r": "형용사",
+     "m": "갈색 머리의·피부가 가무잡잡한",
+     "ex": [
+      "Carlos es moreno y alto.",
+      "카를로스는 피부가 가무잡잡하고 키가 커요."
+     ],
+     "u": "moreno",
+     "mx": "여름 내내 바다에서 지냈더니 [[moreno]]해져서 돌아왔다.",
+     "nu": "estar moreno는 '햇볕에 탔다', ser moreno는 '원래 머리색이나 피부가 짙다'는 뜻이에요."
+    },
+    {
+     "w": "guapo, guapa",
+     "r": "형용사",
+     "m": "잘생긴·예쁜",
+     "ex": [
+      "Tu novio es muy guapo.",
+      "당신 남자 친구는 아주 잘생겼어요."
+     ],
+     "u": "guapo",
+     "mx": "정장을 차려입으니 오늘따라 [[guapo]]해 보인다.",
+     "nu": "주로 사람에게 써요. 스페인에서는 ¡Hola, guapa!처럼 친근하게 부르기도 해요.",
+     "syn": [
+      [
+       "atractivo",
+       "매력적인"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adj-feeling",
+   "title": "감정·성격",
+   "words": [
+    {
+     "w": "contento, contenta",
+     "r": "형용사",
+     "m": "만족한·기쁜",
+     "ex": [
+      "Estoy muy contento con mi trabajo.",
+      "저는 제 일에 아주 만족해요."
+     ],
+     "u": "contento",
+     "mx": "선물을 받은 아이가 [[contento]]해서 펄쩍펄쩍 뛰었다.",
+     "nu": "ser가 아니라 estar와 함께 써요. '~에 만족하다'는 contento con을 써요.",
+     "syn": [
+      [
+       "satisfecho",
+       "만족한"
+      ]
+     ]
+    },
+    {
+     "w": "feliz",
+     "r": "형용사",
+     "m": "행복한",
+     "ex": [
+      "Los niños están felices.",
+      "아이들이 행복해해요."
+     ],
+     "u": "felices",
+     "mx": "가족이 모두 모인 저녁이라 할머니는 [[feliz]]해 보였다.",
+     "nu": "복수형은 felices로 z가 c로 바뀌어요. ¡Feliz cumpleaños!는 '생일 축하해'예요.",
+     "syn": [
+      [
+       "dichoso",
+       "행복한"
+      ]
+     ]
+    },
+    {
+     "w": "triste",
+     "r": "형용사",
+     "m": "슬픈",
+     "ex": [
+      "¿Por qué estás triste?",
+      "왜 슬퍼하세요?"
+     ],
+     "u": "triste",
+     "mx": "친한 친구가 이사를 가서 며칠 동안 [[triste]]했다.",
+     "nu": "지금의 기분은 estar triste, 성격이나 내용이 슬픈 것은 ser triste를 써요.",
+     "syn": [
+      [
+       "apenado",
+       "슬퍼하는"
+      ]
+     ]
+    },
+    {
+     "w": "cansado, cansada",
+     "r": "형용사",
+     "m": "피곤한",
+     "ex": [
+      "Hoy estoy muy cansada.",
+      "오늘은 아주 피곤해요."
+     ],
+     "u": "cansada",
+     "mx": "밤새 일했더니 너무 [[cansado]]해서 서 있기도 힘들다.",
+     "nu": "estar cansado는 '피곤하다'이고, ser cansado는 어떤 일이 '피곤하게 만든다'는 뜻이에요.",
+     "syn": [
+      [
+       "agotado",
+       "녹초가 된"
+      ]
+     ]
+    },
+    {
+     "w": "enfadado, enfadada",
+     "r": "형용사",
+     "m": "화난",
+     "ex": [
+      "Mi madre está enfadada.",
+      "어머니가 화가 나셨어요."
+     ],
+     "u": "enfadada",
+     "mx": "약속에 한 시간이나 늦었더니 친구가 [[enfadado]]해서 말도 안 한다.",
+     "nu": "주로 스페인에서 쓰고, 중남미에서는 enojado가 더 흔해요. '~에게 화나다'는 enfadado con이에요.",
+     "syn": [
+      [
+       "enojado",
+       "화난"
+      ]
+     ]
+    },
+    {
+     "w": "nervioso, nerviosa",
+     "r": "형용사",
+     "m": "긴장한·초조한",
+     "ex": [
+      "Antes del examen estoy nervioso.",
+      "시험 전에는 긴장돼요."
+     ],
+     "u": "nervioso",
+     "mx": "발표 차례가 다가오자 [[nervioso]]해서 손에 땀이 났다.",
+     "nu": "ponerse nervioso는 '긴장하게 되다'라는 뜻으로 자주 써요.",
+     "syn": [
+      [
+       "inquieto",
+       "불안한"
+      ]
+     ]
+    },
+    {
+     "w": "tranquilo, tranquila",
+     "r": "형용사",
+     "m": "차분한·조용한",
+     "ex": [
+      "Vivo en un barrio tranquilo.",
+      "저는 조용한 동네에 살아요."
+     ],
+     "u": "tranquilo",
+     "mx": "시골의 밤은 풀벌레 소리만 들릴 만큼 [[tranquilo]]하다.",
+     "nu": "¡Tranquilo!는 '진정해, 걱정 마'라는 뜻으로 자주 써요.",
+     "syn": [
+      [
+       "sereno",
+       "침착한"
+      ]
+     ]
+    },
+    {
+     "w": "preocupado, preocupada",
+     "r": "형용사",
+     "m": "걱정하는",
+     "ex": [
+      "Mi padre está preocupado.",
+      "아버지가 걱정하고 계세요."
+     ],
+     "u": "preocupado",
+     "mx": "아이가 밤늦도록 안 들어와서 부모님은 [[preocupado]]하셨다.",
+     "nu": "'~ 때문에 걱정하다'는 preocupado por를 써요.",
+     "syn": [
+      [
+       "inquieto",
+       "불안한"
+      ]
+     ]
+    },
+    {
+     "w": "aburrido, aburrida",
+     "r": "형용사",
+     "m": "지루한·심심한",
+     "ex": [
+      "La película es aburrida.",
+      "그 영화는 지루해요."
+     ],
+     "u": "aburrida",
+     "mx": "회의가 너무 [[aburrido]]해서 자꾸 하품이 나왔다.",
+     "nu": "estar aburrido는 '심심하다·지겹다', ser aburrido는 '재미없는 사람·것'이라는 뜻이에요."
+    },
+    {
+     "w": "divertido, divertida",
+     "r": "형용사",
+     "m": "재미있는",
+     "ex": [
+      "El juego es muy divertido.",
+      "그 게임은 아주 재미있어요."
+     ],
+     "u": "divertido",
+     "mx": "삼촌 이야기는 늘 [[divertido]]해서 다들 배꼽을 잡는다.",
+     "nu": "funny와 fun의 뜻을 모두 담아요. 반대말은 aburrido예요.",
+     "syn": [
+      [
+       "entretenido",
+       "재미있는·심심찮은"
+      ],
+      [
+       "gracioso",
+       "웃기는"
+      ]
+     ]
+    },
+    {
+     "w": "simpático, simpática",
+     "r": "형용사",
+     "m": "상냥한·호감 가는",
+     "ex": [
+      "Tu hermana es muy simpática.",
+      "당신 여동생은 아주 상냥해요."
+     ],
+     "u": "simpática",
+     "mx": "처음 만난 옆집 사람이 [[simpático]]해서 금방 친해졌다.",
+     "nu": "영어 sympathetic(동정적인)과 달리 '성격이 좋고 호감 가는'이라는 뜻이에요.",
+     "syn": [
+      [
+       "agradable",
+       "상냥한·기분 좋은"
+      ]
+     ]
+    },
+    {
+     "w": "antipático, antipática",
+     "r": "형용사",
+     "m": "불친절한·비호감인",
+     "ex": [
+      "El camarero es un poco antipático.",
+      "그 종업원은 조금 불친절해요."
+     ],
+     "u": "antipático",
+     "mx": "인사를 해도 본 척도 안 하니 참 [[antipático]]하다.",
+     "nu": "사람의 태도가 정이 안 가고 불친절할 때 써요. 반대말은 simpático예요.",
+     "syn": [
+      [
+       "desagradable",
+       "불쾌한"
+      ]
+     ]
+    },
+    {
+     "w": "amable",
+     "r": "형용사",
+     "m": "친절한",
+     "ex": [
+      "Gracias, es usted muy amable.",
+      "감사합니다, 정말 친절하시네요."
+     ],
+     "u": "amable",
+     "mx": "길을 직접 데려다준 행인이 정말 [[amable]]했다.",
+     "nu": "남녀 형태가 같아요. Muy amable은 감사 인사로 자주 써요.",
+     "syn": [
+      [
+       "atento",
+       "친절하고 배려하는"
+      ]
+     ]
+    },
+    {
+     "w": "inteligente",
+     "r": "형용사",
+     "m": "똑똑한",
+     "ex": [
+      "Los delfines son muy inteligentes.",
+      "돌고래는 아주 똑똑해요."
+     ],
+     "u": "inteligentes",
+     "mx": "그 개는 문을 혼자 열 만큼 [[inteligente]]하다.",
+     "nu": "남녀 형태가 같아요. listo도 '똑똑한'이지만 estar listo는 '준비됐다'는 뜻이에요.",
+     "syn": [
+      [
+       "listo",
+       "똑똑한"
+      ]
+     ]
+    },
+    {
+     "w": "trabajador, trabajadora",
+     "r": "형용사",
+     "m": "부지런한·성실한",
+     "ex": [
+      "Laura es muy trabajadora.",
+      "라우라는 아주 성실해요."
+     ],
+     "u": "trabajadora",
+     "mx": "주말에도 가게 문을 여는 그분은 정말 [[trabajador]]하다.",
+     "nu": "명사로는 '노동자'라는 뜻도 있어요. 여성형은 a를 덧붙인 trabajadora예요.",
+     "syn": [
+      [
+       "diligente",
+       "부지런한"
+      ]
+     ]
+    },
+    {
+     "w": "vago, vaga",
+     "r": "형용사",
+     "m": "게으른",
+     "ex": [
+      "Mi hermano es un poco vago.",
+      "우리 형은 조금 게을러요."
+     ],
+     "u": "vago",
+     "mx": "리모컨을 가지러 일어나기도 싫어할 만큼 [[vago]]하다.",
+     "nu": "스페인에서 흔한 구어 표현이에요. '모호한'이라는 뜻도 있고, 중립적인 말로는 perezoso가 있어요.",
+     "syn": [
+      [
+       "perezoso",
+       "게으른"
+      ],
+      [
+       "holgazán",
+       "빈둥거리는·게으른"
+      ]
+     ]
+    },
+    {
+     "w": "tímido, tímida",
+     "r": "형용사",
+     "m": "수줍은·내성적인",
+     "ex": [
+      "El niño es muy tímido.",
+      "그 아이는 아주 수줍음이 많아요."
+     ],
+     "u": "tímido",
+     "mx": "그 학생은 [[tímido]]해서 손을 들고 질문하지 못한다.",
+     "nu": "성격을 말할 때는 ser tímido를 써요.",
+     "syn": [
+      [
+       "vergonzoso",
+       "부끄럼을 타는"
+      ]
+     ]
+    },
+    {
+     "w": "enfermo, enferma",
+     "r": "형용사",
+     "m": "아픈",
+     "ex": [
+      "Pablo está enfermo hoy.",
+      "파블로는 오늘 아파요."
+     ],
+     "u": "enfermo",
+     "mx": "동생이 [[enfermo]]해서 오늘은 학교에 가지 못했다.",
+     "nu": "상태는 estar enfermo로 말해요. ser un enfermo는 '환자이다' 또는 비난의 뜻이 될 수 있어요.",
+     "syn": [
+      [
+       "malo",
+       "아픈"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adj-nationality",
+   "title": "국적",
+   "words": [
+    {
+     "w": "coreano, coreana",
+     "r": "형용사",
+     "m": "한국의·한국인의",
+     "ex": [
+      "Soy coreano y vivo en Madrid.",
+      "저는 한국인이고 마드리드에 살아요."
+     ],
+     "u": "coreano",
+     "mx": "김치를 담그는 [[coreano]]식 방법을 외국인 친구에게 알려 주었다.",
+     "nu": "국적 형용사는 소문자로 써요. 남성형 coreano는 '한국어'를 뜻하기도 해요.",
+     "syn": [
+      [
+       "surcoreano",
+       "대한민국의"
+      ]
+     ]
+    },
+    {
+     "w": "español, española",
+     "r": "형용사",
+     "m": "스페인의·스페인인의",
+     "ex": [
+      "Me encanta la comida española.",
+      "저는 스페인 음식을 아주 좋아해요."
+     ],
+     "u": "española",
+     "mx": "우리는 주말에 [[español]]식 오믈렛을 만들어 먹었다.",
+     "nu": "국적 형용사는 소문자로 쓰고, 여성형은 española예요. el español은 '스페인어'예요."
+    },
+    {
+     "w": "japonés, japonesa",
+     "r": "형용사",
+     "m": "일본의·일본인의",
+     "ex": [
+      "Mi amiga Yuki es japonesa.",
+      "제 친구 유키는 일본인이에요."
+     ],
+     "u": "japonesa",
+     "mx": "회사 근처에 새로 생긴 [[japonés]] 식당은 초밥이 맛있다.",
+     "nu": "여성형 japonesa와 복수형 japoneses에는 강세 부호가 없어요.",
+     "syn": [
+      [
+       "nipón",
+       "일본의"
+      ]
+     ]
+    },
+    {
+     "w": "chino, china",
+     "r": "형용사",
+     "m": "중국의·중국인의",
+     "ex": [
+      "Hay un restaurante chino cerca.",
+      "근처에 중국 음식점이 있어요."
+     ],
+     "u": "chino",
+     "mx": "설날에 [[chino]]식 만두를 빚어 먹었다.",
+     "nu": "국적 형용사는 소문자로 써요. 아시아인을 뭉뚱그려 chino라고 부르는 것은 실례가 될 수 있어요."
+    },
+    {
+     "w": "inglés, inglesa",
+     "r": "형용사",
+     "m": "영국의·영국인의",
+     "ex": [
+      "Mi profesor es inglés.",
+      "우리 선생님은 영국인이에요."
+     ],
+     "u": "inglés",
+     "mx": "그는 오후마다 [[inglés]]식으로 홍차를 마신다.",
+     "nu": "엄밀히는 '잉글랜드의'이며 영국 전체는 británico예요. 여성형 inglesa에는 강세 부호가 없어요."
+    },
+    {
+     "w": "estadounidense",
+     "r": "형용사",
+     "m": "미국의·미국인의",
+     "ex": [
+      "John es estadounidense.",
+      "존은 미국인이에요."
+     ],
+     "u": "estadounidense",
+     "mx": "그 영화는 [[estadounidense]] 감독이 만든 작품이다.",
+     "nu": "남녀 형태가 같아요. americano는 아메리카 대륙 전체를 뜻할 수 있어 이 말이 더 정확해요.",
+     "syn": [
+      [
+       "norteamericano",
+       "북미의·미국의"
+      ]
+     ]
+    },
+    {
+     "w": "francés, francesa",
+     "r": "형용사",
+     "m": "프랑스의·프랑스인의",
+     "ex": [
+      "Marie es francesa, de París.",
+      "마리는 파리에서 온 프랑스인이에요."
+     ],
+     "u": "francesa",
+     "mx": "빵집에서 [[francés]]식 바게트를 갓 구워 팔고 있었다.",
+     "nu": "여성형 francesa와 복수형 franceses에는 강세 부호가 없어요.",
+     "syn": [
+      [
+       "galo",
+       "프랑스의"
+      ]
+     ]
+    },
+    {
+     "w": "alemán, alemana",
+     "r": "형용사",
+     "m": "독일의·독일인의",
+     "ex": [
+      "Tengo un coche alemán.",
+      "저는 독일 차가 있어요."
+     ],
+     "u": "alemán",
+     "mx": "아버지는 [[alemán]]제 공구가 튼튼하다며 아끼신다.",
+     "nu": "여성형 alemana와 복수형 alemanes에는 강세 부호가 없어요.",
+     "syn": [
+      [
+       "germano",
+       "독일의"
+      ]
+     ]
+    },
+    {
+     "w": "italiano, italiana",
+     "r": "형용사",
+     "m": "이탈리아의·이탈리아인의",
+     "ex": [
+      "Nos gusta el café italiano.",
+      "우리는 이탈리아 커피를 좋아해요."
+     ],
+     "u": "italiano",
+     "mx": "생일에는 [[italiano]]식 식당에서 파스타를 먹기로 했다.",
+     "nu": "국적 형용사는 소문자로 써요. el italiano는 '이탈리아어'예요."
+    },
+    {
+     "w": "portugués, portuguesa",
+     "r": "형용사",
+     "m": "포르투갈의·포르투갈인의",
+     "ex": [
+      "Mi vecina es portuguesa.",
+      "제 이웃은 포르투갈인이에요."
+     ],
+     "u": "portuguesa",
+     "mx": "리스본에서 [[portugués]]식 에그타르트를 맛보았다.",
+     "nu": "여성형 portuguesa와 복수형 portugueses에는 강세 부호가 없어요.",
+     "syn": [
+      [
+       "luso",
+       "포르투갈의"
+      ]
+     ]
+    },
+    {
+     "w": "mexicano, mexicana",
+     "r": "형용사",
+     "m": "멕시코의·멕시코인의",
+     "ex": [
+      "Diego es mexicano.",
+      "디에고는 멕시코인이에요."
+     ],
+     "u": "mexicano",
+     "mx": "친구가 타코를 곁들인 [[mexicano]]식 저녁을 차려 주었다.",
+     "nu": "스페인어에서는 x를 쓰지만 발음은 '메히카노'처럼 h에 가까워요."
+    },
+    {
+     "w": "argentino, argentina",
+     "r": "형용사",
+     "m": "아르헨티나의·아르헨티나인의",
+     "ex": [
+      "Escucho música argentina.",
+      "저는 아르헨티나 음악을 들어요."
+     ],
+     "u": "argentina",
+     "mx": "그 춤은 [[argentino]]식 탱고라고 했다.",
+     "nu": "국적 형용사는 소문자로 쓰고 나라 이름 Argentina만 대문자로 써요."
+    },
+    {
+     "w": "brasileño, brasileña",
+     "r": "형용사",
+     "m": "브라질의·브라질인의",
+     "ex": [
+      "Paulo es un estudiante brasileño.",
+      "파울루는 브라질 학생이에요."
+     ],
+     "u": "brasileño",
+     "mx": "축제에서 [[brasileño]]식 삼바 공연을 보았다.",
+     "nu": "중남미에서는 brasilero라고 하는 곳도 있어요.",
+     "syn": [
+      [
+       "brasilero",
+       "브라질의"
+      ]
+     ]
+    },
+    {
+     "w": "ruso, rusa",
+     "r": "형용사",
+     "m": "러시아의·러시아인의",
+     "ex": [
+      "Olga es rusa.",
+      "올가는 러시아인이에요."
+     ],
+     "u": "rusa",
+     "mx": "서재에는 [[ruso]] 작가들의 두꺼운 소설이 꽂혀 있다.",
+     "nu": "국적 형용사는 소문자로 써요. el ruso는 '러시아어'예요."
+    },
+    {
+     "w": "extranjero, extranjera",
+     "r": "형용사",
+     "m": "외국의·외국인의",
+     "ex": [
+      "Estudio una lengua extranjera.",
+      "저는 외국어를 공부해요."
+     ],
+     "u": "extranjera",
+     "mx": "명동에는 길을 묻는 [[extranjero]] 관광객이 많다.",
+     "nu": "en el extranjero는 '외국에서'라는 뜻이에요.",
+     "syn": [
+      [
+       "foráneo",
+       "외부의·외국의"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

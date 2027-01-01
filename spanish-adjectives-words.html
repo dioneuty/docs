@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스페인어 형용사 (A1)</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#7c3aed;            /* ← 주제별 액센트 색 (유일하게 바꾸는 변수) */
+  --main-d:#6d28d9;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#c4b5fd);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"🇪🇸 스페인어 형용사 (A1) 단어장";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#f5f3ff;color:var(--main-d)}
+nav a.active{background:#ede9fe;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+/* ===== 단어장(체크박스 뜻 가리기) ===== */
+/* 상단 고정 툴바: ☰·🏠(왼쪽)와 다크모드(오른쪽) 버튼 사이, 사이드바가 열려 있으면 그 오른쪽 */
+.vtool{position:fixed;top:8px;left:156px;right:150px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:calc(100vh - 16px);overflow-y:auto;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+html:not(.nav-hidden) .vtool{left:262px}
+.vtool>*{flex:none}
+main section{scroll-margin-top:calc(var(--vth,52px) + 20px)}
+header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
+#vmenuBtn{display:none;position:fixed;top:14px;left:148px;z-index:50;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#vmenuBtn[aria-expanded=true]{background:var(--main);color:#fff;border-color:var(--main)}
+/* 태블릿·스마트폰: 옵션 바를 ⚙ 버튼으로 여는 드롭다운 패널로 전환 */
+@media(max-width:1180px),(pointer:coarse) and (max-width:1366px){
+  main section{scroll-margin-top:72px}
+  #vmenuBtn{display:inline-flex}
+  .vtool,html:not(.nav-hidden) .vtool{display:none;top:62px;left:8px;right:8px;max-height:calc(100vh - 76px);white-space:normal;padding:12px}
+  body.vmenu .vtool{display:flex}
+  .vtool .vpsel{max-width:100%}
+}
+.vtool button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer}
+.vtool button:hover{border-color:var(--main)}
+.vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.vtool .vcount{margin-left:auto;padding-left:8px;font-size:.9rem;color:var(--mute)}
+.vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.vocab .w.on{border-color:var(--main)}
+.vocab .w.on.mem{border-color:#16a34a}
+.vocab label{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
+.vocab input[type=checkbox]{width:20px;height:20px;accent-color:var(--main);flex:none}
+.vocab .jp{font-size:1.25rem;font-weight:700}
+.vocab .rd{color:var(--mute);font-size:.9rem}
+.vocab .rd .ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","DejaVu Sans",sans-serif;color:var(--main-d);margin-right:4px}
+.vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vocab .mean{font-weight:600}
+.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}
+.vocab .w.mem{border-left:4px solid #16a34a}
+.vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
+.vocab input.memcb{accent-color:#16a34a}
+.hidemem .vocab .w.mem{display:none}
+.hideun .vocab .w:not(.mem){display:none}
+.vocab .ex{grid-column:1/-1;border-left:3px solid var(--main);padding:2px 12px;margin-top:4px;font-size:.95rem}
+.vocab .ex u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main)}
+.vocab .ex .ko{display:block;color:var(--mute);font-size:.88rem}
+/* 가림 상태 (기본): 뜻은 회색 막대, 예문 원문은 보이고 한글 번역만 숨김 */
+.vocab .w:not(.on) .mean{cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;color:transparent;background:var(--line);border-radius:6px;user-select:none;min-width:4em;display:inline-block;width:fit-content}
+.vocab .w:not(.on) .ex .ko{display:none}
+.vocab.noread .rd{visibility:hidden}
+/* 역방향 모드: 한국어 뜻을 보고 외국어를 떠올림 */
+.vrev .vocab .w:not(.on) .mean{color:inherit;background:none;user-select:auto}
+.vrev .vocab .w:not(.on) .jp,.vrev .vocab .w:not(.on) .rd{color:transparent;background:var(--line);border-radius:6px;user-select:none}
+/* 역방향 모드: 가려진 단어의 예문 원문은 숨기고 한글 번역은 보여줌 */
+.vrev .vocab .w:not(.on) .ex .ja{display:none}
+.vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
+@media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}
+
+/* 음성 듣기 버튼 */
+.vocab .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vocab .say{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:30px;height:30px;line-height:1;font-size:14px;cursor:pointer;flex:none;padding:0}
+.vocab .say:hover{border-color:var(--main)}
+.vocab .say.playing{background:var(--main);border-color:var(--main)}
+.vocab .ex .say{width:26px;height:26px;font-size:12px;margin-left:8px;vertical-align:middle}
+.vtool .vsay-msg{font-size:.85rem;color:#b45309;flex-basis:100%;order:9}
+.vtool .vsay-msg:empty{display:none}
+.vrev .vocab .w:not(.on) .wh .say,.vrev .vocab .w:not(.on) .ex .say{display:none}
+
+/* 악센트(높은 모라 위에 선) · 어원 */
+.vocab .rd .hi{border-top:2px solid var(--main);padding-top:1px}
+.vocab .rd .lo{border-top:2px solid transparent;padding-top:1px}
+.vocab .rd .acc{font-size:.72rem;margin-left:4px;color:var(--main);font-weight:700}
+.vocab .et{grid-column:1/-1;font-size:.84rem;color:var(--mute);margin-top:2px}
+.vocab .et .kind{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;color:var(--ink)}
+.vocab .nu{grid-column:1/-1;font-size:.86rem;color:var(--ink);margin-top:3px;line-height:1.55}
+.vocab .nu .nul{display:inline-block;background:var(--soft,var(--bg));border:1px solid var(--main);color:var(--main);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;font-size:.78rem}
+.vocab .w:not(.on) .et,.vocab .w:not(.on) .nu,.vocab .w:not(.on) .syn{display:none}
+.vocab .syn{grid-column:1/-1;font-size:.86rem;color:var(--ink);margin-top:3px;line-height:1.55}
+.vocab .syn .syl{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;font-size:.78rem}
+.vocab .syn .syi{display:inline-block;margin-right:14px}
+.vocab .syn .py{color:var(--mute)}
+.nosyn .vocab .syn{display:none}
+.credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
+.vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
+.vrev .vocab .w:not(.on) .rd .acc{display:none}
+/* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
+.vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+
+/* 급수·섹션 접기 */
+main section>h2[role=button]{cursor:pointer;user-select:none}
+body:not(.vpage) main section>h2[role=button]::after{content:'▾';float:right;font-size:.8em;color:var(--mute)}
+body:not(.vpage) main section.fold>h2[role=button]::after{content:'▸'}
+body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
+
+/* 연상 이모지 */
+.vocab .emo{font-size:1.5rem;line-height:1;flex:none}
+.noemo .vocab .emo{display:none}
+.nonu .vocab .nu{display:none!important}
+
+/* 페이지 모드: 섹션 1개씩 */
+.vpage main section:not(.cur){display:none}
+.vpager,.pgnav{display:none}
+.vpage .vpager{display:inline-flex;gap:6px;align-items:center}
+.vpage .pgnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;color:var(--mute);font-size:.9rem}
+.pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
+.pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
+.vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
+
+/* 예문만 보기: 펼치기 전에는 윗줄(단어·읽기·이모지·단어 음성·뜻 막대)을 통째로 숨기고 예문(밑줄 포함)과 한글 번역 숨김 상태만 남긴다 */
+.exonly .vocab .w:not(.on) .jp,.exonly .vocab .w:not(.on) .rd,.exonly .vocab .w:not(.on) .emo,.exonly .vocab .w:not(.on) .wh .say{display:none}
+.exonly .vocab .w:not(.on) .wh,.exonly .vocab .w:not(.on) .mr{display:none}
+
+/* 혼합 예문만 보기: 펼치기 전에는 윗줄과 외국어 예문·번역을 숨기고 혼합 예문 줄만 남긴다 */
+.mxonly .vocab .w:not(.on) .wh,.mxonly .vocab .w:not(.on) .mr,.mxonly .vocab .w:not(.on) .ex .ja,.mxonly .vocab .w:not(.on) .ex>.say,.mxonly .vocab .w:not(.on) .ex .ko{display:none}
+
+/* 카드 구성: 윗줄(단어·뜻) / 아랫줄: 뜻 보기 체크박스 + 예문 + 오른쪽 끝 외움 */
+.vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+.vocab .exr .rvcb{margin-top:4px}
+.vocab .exr{flex-wrap:wrap}
+.vocab .exr .ex{flex:1 1 180px;min-width:0;margin-top:0}
+.vocab .exr:not(:has(.ex)) .rvcb{margin-top:0}
+.vocab .exr label.mem{margin-left:auto;align-self:flex-start}
+.vocab .mr{justify-content:flex-start}
+
+.vrev .vocab .w:not(.on) .rv{-webkit-touch-callout:none}
+.vocab .ex .mx{display:block;margin-top:3px;font-size:.9rem}
+.vocab .ex .mx u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--main);font-weight:600}
+.vocab .ex .mx rt{font-size:.68em;color:var(--mute);font-weight:400}
+.vocab.noread .ex .mx rt{visibility:hidden}
+.vocab .ex .mxl{display:inline-block;background:var(--soft,var(--bg));border:1px solid var(--main);color:var(--main);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;font-size:.74rem}
+.nomx .vocab .ex .mx,.vrev .vocab .w:not(.on) .ex .mx{display:none!important}
+.vocab .jp ruby{ruby-position:over}
+.vocab .jp:has(ruby){line-height:1.7}
+.vocab .jp rt{font-size:.75em;font-weight:700;color:var(--tone);letter-spacing:0;line-height:1}
+.notone .vocab .jp rt{display:none}
+.vrev .vocab .w:not(.on) .jp rt,.exonly .vocab .w:not(.on) .jp rt{color:transparent}
+.vocab .ex .mx rt.tn{font-size:.8em;font-weight:700;color:var(--tone);letter-spacing:0;line-height:1;visibility:visible}
+.vocab .ex .mx:has(rt.tn){line-height:1.9}
+.notone .vocab .ex .mx rt.tn{display:none}
+:root{--tone:#5fa30f}
+[data-theme=dark]{--tone:#9be32a}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <a href="#adj-size">1. 크기·모양·정도</a>
+  <a href="#adj-quality">2. 평가·상태</a>
+  <a href="#adj-color">3. 색깔·외모</a>
+  <a href="#adj-feeling">4. 감정·성격</a>
+  <a href="#adj-nationality">5. 국적</a>
+</nav>
+
+<div>
+<button id="vmenuBtn" type="button" aria-label="단어 옵션 메뉴" aria-expanded="false" title="옵션">⚙</button>
+  <div class="vtool" data-lang="es-ES">
+    <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
+    <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
+    <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="syn" aria-pressed="false" title="유의어 줄 숨기기/보이기">유의어 숨기기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
+    <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>
+    <span class="vsay-msg" role="status"></span><span class="vcount"></span>
+  </div>
+<header>
+  <h1>🇪🇸 스페인어 형용사 (A1) 단어장</h1>
+  <p>남성·여성형을 함께 보는 단어장 — 85개</p>
+</header>
+
+<main>
+
+<section id="adj-size">
+  <h2>1. 크기·모양·정도</h2>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r1"><span class="jp">grande</span><span class="rd">형용사</span></label><button class="say" data-say="grande" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">큰·커다란</span></div><div class="nu"><span class="nul">뉘앙스</span>단수 명사 앞에서는 남녀 모두 gran이 되며, un gran hombre(위대한 사람)처럼 '위대한·훌륭한'이라는 뜻이 되는 경우가 많아요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r1" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi casa es <u>grande</u>.</span><button class="say" data-say="Mi casa es grande." aria-label="예문 듣기">🔊</button><span class="ko">우리 집은 커요.</span><span class="mx"><span class="mxl">혼합</span>이사 간 집은 거실이 <u>grande</u>해서 친구 열 명이 앉아도 넉넉했다.<button class="say" data-mx="이사 간 집은 거실이 [[grande]]해서 친구 열 명이 앉아도 넉넉했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r2"><span class="jp">pequeño, pequeña</span><span class="rd">형용사</span></label><button class="say" data-say="pequeño, pequeña" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">작은</span></div><div class="nu"><span class="nul">뉘앙스</span>명사 뒤에 두는 것이 보통이에요. 중남미에서는 '작은'의 뜻으로 chico도 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>chico</b> 작은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r2" aria-label="뜻 보기"><div class="ex"><span class="ja">Tengo un perro <u>pequeño</u>.</span><button class="say" data-say="Tengo un perro pequeño." aria-label="예문 듣기">🔊</button><span class="ko">저는 작은 개를 키워요.</span><span class="mx"><span class="mxl">혼합</span>상자가 너무 <u>pequeño</u>해서 신발이 들어가지 않았다.<button class="say" data-mx="상자가 너무 [[pequeño]]해서 신발이 들어가지 않았다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r3"><span class="jp">alto, alta</span><span class="rd">형용사</span></label><button class="say" data-say="alto, alta" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">키가 큰·높은</span></div><div class="nu"><span class="nul">뉘앙스</span>사람의 키뿐 아니라 가격·온도·목소리 크기가 '높다, 크다'고 할 때도 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r3" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi hermano es muy <u>alto</u>.</span><button class="say" data-say="Mi hermano es muy alto." aria-label="예문 듣기">🔊</button><span class="ko">우리 형은 키가 아주 커요.</span><span class="mx"><span class="mxl">혼합</span>그 선수는 워낙 <u>alto</u>해서 문을 지날 때마다 고개를 숙인다.<button class="say" data-mx="그 선수는 워낙 [[alto]]해서 문을 지날 때마다 고개를 숙인다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r4"><span class="jp">bajo, baja</span><span class="rd">형용사</span></label><button class="say" data-say="bajo, baja" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">키가 작은·낮은</span></div><div class="nu"><span class="nul">뉘앙스</span>사람에게는 ser와 함께 '키가 작다'는 뜻이에요. 전치사 bajo는 '~아래에'라는 뜻이니 구별하세요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r4" aria-label="뜻 보기"><div class="ex"><span class="ja">Ana es un poco <u>baja</u>.</span><button class="say" data-say="Ana es un poco baja." aria-label="예문 듣기">🔊</button><span class="ko">아나는 키가 조금 작아요.</span><span class="mx"><span class="mxl">혼합</span>의자가 너무 <u>bajo</u>해서 식탁에 앉으니 턱이 접시에 닿을 것 같았다.<button class="say" data-mx="의자가 너무 [[bajo]]해서 식탁에 앉으니 턱이 접시에 닿을 것 같았다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r5"><span class="jp">largo, larga</span><span class="rd">형용사</span></label><button class="say" data-say="largo, larga" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">긴</span></div><div class="nu"><span class="nul">뉘앙스</span>영어 large와 달리 '큰'이 아니라 '긴'이라는 뜻이에요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r5" aria-label="뜻 보기"><div class="ex"><span class="ja">Lucía tiene el pelo <u>largo</u>.</span><button class="say" data-say="Lucía tiene el pelo largo." aria-label="예문 듣기">🔊</button><span class="ko">루시아는 머리가 길어요.</span><span class="mx"><span class="mxl">혼합</span>줄이 너무 <u>largo</u>해서 우리는 식당을 포기했다.<button class="say" data-mx="줄이 너무 [[largo]]해서 우리는 식당을 포기했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r6"><span class="jp">corto, corta</span><span class="rd">형용사</span></label><button class="say" data-say="corto, corta" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">짧은</span></div><div class="nu"><span class="nul">뉘앙스</span>길이나 시간이 짧을 때 써요. 사람의 키가 작다고 할 때는 보통 bajo를 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>breve</b> 짧은·간결한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r6" aria-label="뜻 보기"><div class="ex"><span class="ja">Esta falda es muy <u>corta</u>.</span><button class="say" data-say="Esta falda es muy corta." aria-label="예문 듣기">🔊</button><span class="ko">이 치마는 아주 짧아요.</span><span class="mx"><span class="mxl">혼합</span>휴가가 너무 <u>corto</u>해서 짐을 풀자마자 다시 싸야 했다.<button class="say" data-mx="휴가가 너무 [[corto]]해서 짐을 풀자마자 다시 싸야 했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r7"><span class="jp">ancho, ancha</span><span class="rd">형용사</span></label><button class="say" data-say="ancho, ancha" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">넓은·폭이 넓은</span></div><div class="nu"><span class="nul">뉘앙스</span>옷에 쓰면 '품이 크다, 헐렁하다'는 뜻이 돼요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>amplio</b> 넓은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r7" aria-label="뜻 보기"><div class="ex"><span class="ja">La calle es muy <u>ancha</u>.</span><button class="say" data-say="La calle es muy ancha." aria-label="예문 듣기">🔊</button><span class="ko">그 거리는 아주 넓어요.</span><span class="mx"><span class="mxl">혼합</span>바지통이 <u>ancho</u>해서 걸을 때마다 펄럭거린다.<button class="say" data-mx="바지통이 [[ancho]]해서 걸을 때마다 펄럭거린다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r8"><span class="jp">estrecho, estrecha</span><span class="rd">형용사</span></label><button class="say" data-say="estrecho, estrecha" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">좁은</span></div><div class="nu"><span class="nul">뉘앙스</span>옷에 쓰면 '꽉 끼는'이라는 뜻도 돼요. 반대말은 ancho예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>angosto</b> 좁은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r8" aria-label="뜻 보기"><div class="ex"><span class="ja">El pasillo es <u>estrecho</u>.</span><button class="say" data-say="El pasillo es estrecho." aria-label="예문 듣기">🔊</button><span class="ko">복도가 좁아요.</span><span class="mx"><span class="mxl">혼합</span>골목이 <u>estrecho</u>해서 자동차 두 대가 지나갈 수 없다.<button class="say" data-mx="골목이 [[estrecho]]해서 자동차 두 대가 지나갈 수 없다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r9"><span class="jp">gordo, gorda</span><span class="rd">형용사</span></label><button class="say" data-say="gordo, gorda" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뚱뚱한·살찐</span></div><div class="nu"><span class="nul">뉘앙스</span>사람에게 직접 쓰면 무례하게 들릴 수 있어 상황과 친밀도를 살펴야 해요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r9" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi gato está muy <u>gordo</u>.</span><button class="say" data-say="Mi gato está muy gordo." aria-label="예문 듣기">🔊</button><span class="ko">우리 고양이는 아주 뚱뚱해요.</span><span class="mx"><span class="mxl">혼합</span>겨울 내내 먹고 자기만 한 강아지가 눈에 띄게 <u>gordo</u>해졌다.<button class="say" data-mx="겨울 내내 먹고 자기만 한 강아지가 눈에 띄게 [[gordo]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r10"><span class="jp">delgado, delgada</span><span class="rd">형용사</span></label><button class="say" data-say="delgado, delgada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">마른·날씬한</span></div><div class="nu"><span class="nul">뉘앙스</span>비교적 중립적인 표현이에요. flaco는 '비쩍 마른'처럼 더 구어적인 느낌이고, 중남미에서는 애칭으로도 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>flaco</b> 마른·깡마른</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r10" aria-label="뜻 보기"><div class="ex"><span class="ja">Marta es alta y <u>delgada</u>.</span><button class="say" data-say="Marta es alta y delgada." aria-label="예문 듣기">🔊</button><span class="ko">마르타는 키가 크고 날씬해요.</span><span class="mx"><span class="mxl">혼합</span>그는 밥을 두 그릇씩 먹는데도 여전히 <u>delgado</u>하다.<button class="say" data-mx="그는 밥을 두 그릇씩 먹는데도 여전히 [[delgado]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r11"><span class="jp">pesado, pesada</span><span class="rd">형용사</span></label><button class="say" data-say="pesado, pesada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">무거운</span></div><div class="nu"><span class="nul">뉘앙스</span>사람에게 ser pesado라고 하면 '귀찮게 구는, 성가신'이라는 뜻이 돼요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r11" aria-label="뜻 보기"><div class="ex"><span class="ja">La maleta es muy <u>pesada</u>.</span><button class="say" data-say="La maleta es muy pesada." aria-label="예문 듣기">🔊</button><span class="ko">여행 가방이 아주 무거워요.</span><span class="mx"><span class="mxl">혼합</span>가방에 사전을 세 권 넣었더니 <u>pesado</u>해서 어깨가 아팠다.<button class="say" data-mx="가방에 사전을 세 권 넣었더니 [[pesado]]해서 어깨가 아팠다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r12"><span class="jp">ligero, ligera</span><span class="rd">형용사</span></label><button class="say" data-say="ligero, ligera" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가벼운</span></div><div class="nu"><span class="nul">뉘앙스</span>음식·옷·잠에도 써요. 중남미에서는 '가벼운'의 뜻으로 liviano도 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>liviano</b> 가벼운</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r12" aria-label="뜻 보기"><div class="ex"><span class="ja">Este ordenador es muy <u>ligero</u>.</span><button class="say" data-say="Este ordenador es muy ligero." aria-label="예문 듣기">🔊</button><span class="ko">이 컴퓨터는 아주 가벼워요.</span><span class="mx"><span class="mxl">혼합</span>점심을 <u>ligero</u>한 샐러드로 때웠더니 금방 배가 고파졌다.<button class="say" data-mx="점심을 [[ligero]]한 샐러드로 때웠더니 금방 배가 고파졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r13"><span class="jp">redondo, redonda</span><span class="rd">형용사</span></label><button class="say" data-say="redondo, redonda" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">둥근</span></div><div class="nu"><span class="nul">뉘앙스</span>명사의 성·수에 맞춰 redondos, redondas로 바꿔요. '왕복표'는 스페인에서 billete de ida y vuelta라고 해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>circular</b> 원형의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r13" aria-label="뜻 보기"><div class="ex"><span class="ja">Queremos una mesa <u>redonda</u>.</span><button class="say" data-say="Queremos una mesa redonda." aria-label="예문 듣기">🔊</button><span class="ko">저희는 둥근 탁자를 원해요.</span><span class="mx"><span class="mxl">혼합</span>아이는 접시를 대고 <u>redondo</u>한 모양을 그렸다.<button class="say" data-mx="아이는 접시를 대고 [[redondo]]한 모양을 그렸다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r14"><span class="jp">cuadrado, cuadrada</span><span class="rd">형용사</span></label><button class="say" data-say="cuadrado, cuadrada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">네모난·정사각형의</span></div><div class="nu"><span class="nul">뉘앙스</span>넓이 단위 '제곱미터'를 metro cuadrado라고 해요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r14" aria-label="뜻 보기"><div class="ex"><span class="ja">El salón es casi <u>cuadrado</u>.</span><button class="say" data-say="El salón es casi cuadrado." aria-label="예문 듣기">🔊</button><span class="ko">거실은 거의 정사각형이에요.</span><span class="mx"><span class="mxl">혼합</span>그 식당 접시는 둥글지 않고 <u>cuadrado</u>해서 눈에 띄었다.<button class="say" data-mx="그 식당 접시는 둥글지 않고 [[cuadrado]]해서 눈에 띄었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r15"><span class="jp">lleno, llena</span><span class="rd">형용사</span></label><button class="say" data-say="lleno, llena" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">가득 찬</span></div><div class="nu"><span class="nul">뉘앙스</span>'~로 가득 찬'은 lleno de를 써요. 상태를 말하므로 보통 estar와 함께 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r15" aria-label="뜻 보기"><div class="ex"><span class="ja">El autobús está <u>lleno</u>.</span><button class="say" data-say="El autobús está lleno." aria-label="예문 듣기">🔊</button><span class="ko">버스가 만원이에요.</span><span class="mx"><span class="mxl">혼합</span>주말이라 영화관이 <u>lleno</u>해서 표를 구할 수 없었다.<button class="say" data-mx="주말이라 영화관이 [[lleno]]해서 표를 구할 수 없었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r16"><span class="jp">vacío, vacía</span><span class="rd">형용사</span></label><button class="say" data-say="vacío, vacía" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">텅 빈</span></div><div class="nu"><span class="nul">뉘앙스</span>i에 강세 부호가 있어요. 상태를 말할 때는 estar와 함께 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r16" aria-label="뜻 보기"><div class="ex"><span class="ja">La nevera está <u>vacía</u>.</span><button class="say" data-say="La nevera está vacía." aria-label="예문 듣기">🔊</button><span class="ko">냉장고가 비어 있어요.</span><span class="mx"><span class="mxl">혼합</span>월급날 전이라 내 지갑은 <u>vacío</u>하다.<button class="say" data-mx="월급날 전이라 내 지갑은 [[vacío]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r17"><span class="jp">enorme</span><span class="rd">형용사</span></label><button class="say" data-say="enorme" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">거대한·아주 큰</span></div><div class="nu"><span class="nul">뉘앙스</span>이미 '아주 크다'는 뜻이라 보통 muy를 붙이지 않아요. 남녀 형태가 같아요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>gigante</b> 거대한</span><span class="syi"><b>inmenso</b> 막대한·광대한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r17" aria-label="뜻 보기"><div class="ex"><span class="ja">Madrid tiene un parque <u>enorme</u>.</span><button class="say" data-say="Madrid tiene un parque enorme." aria-label="예문 듣기">🔊</button><span class="ko">마드리드에는 아주 큰 공원이 있어요.</span><span class="mx"><span class="mxl">혼합</span>공룡 뼈가 어찌나 <u>enorme</u>한지 아이들이 입을 다물지 못했다.<button class="say" data-mx="공룡 뼈가 어찌나 [[enorme]]한지 아이들이 입을 다물지 못했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adj-quality">
+  <h2>2. 평가·상태</h2>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r18"><span class="jp">bueno, buena</span><span class="rd">형용사</span></label><button class="say" data-say="bueno, buena" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">좋은·착한</span></div><div class="nu"><span class="nul">뉘앙스</span>남성 단수 명사 앞에서는 buen이 돼요. estar bueno는 음식이 맛있다는 뜻이며, 사람에게 쓰면 외모를 노골적으로 평하는 말이 될 수 있어요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r18" aria-label="뜻 보기"><div class="ex"><span class="ja">Esta paella está muy <u>buena</u>.</span><button class="say" data-say="Esta paella está muy buena." aria-label="예문 듣기">🔊</button><span class="ko">이 파에야는 아주 맛있어요.</span><span class="mx"><span class="mxl">혼합</span>그분은 이웃의 짐을 늘 들어 주는 <u>bueno</u>한 사람이다.<button class="say" data-mx="그분은 이웃의 짐을 늘 들어 주는 [[bueno]]한 사람이다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r19"><span class="jp">malo, mala</span><span class="rd">형용사</span></label><button class="say" data-say="malo, mala" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">나쁜</span></div><div class="nu"><span class="nul">뉘앙스</span>남성 단수 명사 앞에서는 mal이 돼요. estar malo는 '몸이 아프다'는 뜻으로도 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r19" aria-label="뜻 보기"><div class="ex"><span class="ja">Hoy el tiempo es <u>malo</u>.</span><button class="say" data-say="Hoy el tiempo es malo." aria-label="예문 듣기">🔊</button><span class="ko">오늘은 날씨가 나빠요.</span><span class="mx"><span class="mxl">혼합</span>약속을 세 번이나 어긴 건 정말 <u>malo</u>한 습관이다.<button class="say" data-mx="약속을 세 번이나 어긴 건 정말 [[malo]]한 습관이다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r20"><span class="jp">nuevo, nueva</span><span class="rd">형용사</span></label><button class="say" data-say="nuevo, nueva" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">새로운</span></div><div class="nu"><span class="nul">뉘앙스</span>명사 앞의 un nuevo coche는 '바꾼(다른) 차', 뒤의 un coche nuevo는 '새 차'라는 느낌이 강해요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r20" aria-label="뜻 보기"><div class="ex"><span class="ja">Tengo un móvil <u>nuevo</u>.</span><button class="say" data-say="Tengo un móvil nuevo." aria-label="예문 듣기">🔊</button><span class="ko">저는 새 휴대전화가 있어요.</span><span class="mx"><span class="mxl">혼합</span>오늘 <u>nuevo</u>한 직원이 들어와서 다 같이 점심을 먹었다.<button class="say" data-mx="오늘 [[nuevo]]한 직원이 들어와서 다 같이 점심을 먹었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r21"><span class="jp">viejo, vieja</span><span class="rd">형용사</span></label><button class="say" data-say="viejo, vieja" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">낡은·늙은</span></div><div class="nu"><span class="nul">뉘앙스</span>사람에게는 실례가 될 수 있어 mayor를 쓰는 편이 정중해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>antiguo</b> 오래된·옛날의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r21" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi coche es muy <u>viejo</u>.</span><button class="say" data-say="Mi coche es muy viejo." aria-label="예문 듣기">🔊</button><span class="ko">제 차는 아주 낡았어요.</span><span class="mx"><span class="mxl">혼합</span>할머니 댁 라디오는 <u>viejo</u>하지만 아직도 소리가 잘 난다.<button class="say" data-mx="할머니 댁 라디오는 [[viejo]]하지만 아직도 소리가 잘 난다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r22"><span class="jp">joven</span><span class="rd">형용사</span></label><button class="say" data-say="joven" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">젊은·어린</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같고 복수형은 jóvenes로 강세 부호가 생겨요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r22" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi profesora es muy <u>joven</u>.</span><button class="say" data-say="Mi profesora es muy joven." aria-label="예문 듣기">🔊</button><span class="ko">우리 선생님은 아주 젊으세요.</span><span class="mx"><span class="mxl">혼합</span>사장이 생각보다 <u>joven</u>해서 처음에는 신입 사원인 줄 알았다.<button class="say" data-mx="사장이 생각보다 [[joven]]해서 처음에는 신입 사원인 줄 알았다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r23"><span class="jp">bonito, bonita</span><span class="rd">형용사</span></label><button class="say" data-say="bonito, bonita" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">예쁜·아름다운</span></div><div class="nu"><span class="nul">뉘앙스</span>사물·장소·사람에 두루 써요. 스페인에서는 사람 외모에 guapo를 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>lindo</b> 예쁜</span><span class="syi"><b>precioso</b> 아주 아름다운</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r23" aria-label="뜻 보기"><div class="ex"><span class="ja">Sevilla es una ciudad <u>bonita</u>.</span><button class="say" data-say="Sevilla es una ciudad bonita." aria-label="예문 듣기">🔊</button><span class="ko">세비야는 아름다운 도시예요.</span><span class="mx"><span class="mxl">혼합</span>창밖 노을이 너무 <u>bonito</u>해서 사진을 여러 장 찍었다.<button class="say" data-mx="창밖 노을이 너무 [[bonito]]해서 사진을 여러 장 찍었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r24"><span class="jp">feo, fea</span><span class="rd">형용사</span></label><button class="say" data-say="feo, fea" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">못생긴·보기 싫은</span></div><div class="nu"><span class="nul">뉘앙스</span>행동에 대해 써서 '보기 안 좋은, 예의 없는'이라는 뜻으로도 말해요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r24" aria-label="뜻 보기"><div class="ex"><span class="ja">Ese sofá es un poco <u>feo</u>.</span><button class="say" data-say="Ese sofá es un poco feo." aria-label="예문 듣기">🔊</button><span class="ko">그 소파는 조금 못생겼어요.</span><span class="mx"><span class="mxl">혼합</span>새로 산 모자가 거울로 보니 너무 <u>feo</u>해서 바로 환불했다.<button class="say" data-mx="새로 산 모자가 거울로 보니 너무 [[feo]]해서 바로 환불했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r25"><span class="jp">fácil</span><span class="rd">형용사</span></label><button class="say" data-say="fácil" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">쉬운</span></div><div class="nu"><span class="nul">뉘앙스</span>'~하기 쉽다'는 es fácil 뒤에 동사원형을 붙여요. 남녀 형태가 같아요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>sencillo</b> 간단한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r25" aria-label="뜻 보기"><div class="ex"><span class="ja">El examen es <u>fácil</u>.</span><button class="say" data-say="El examen es fácil." aria-label="예문 듣기">🔊</button><span class="ko">시험이 쉬워요.</span><span class="mx"><span class="mxl">혼합</span>설명서대로 하니 조립이 <u>fácil</u>해서 십 분 만에 끝났다.<button class="say" data-mx="설명서대로 하니 조립이 [[fácil]]해서 십 분 만에 끝났다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r26"><span class="jp">difícil</span><span class="rd">형용사</span></label><button class="say" data-say="difícil" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어려운</span></div><div class="nu"><span class="nul">뉘앙스</span>'~하기 어렵다'는 es difícil 뒤에 동사원형을 붙여요. 복수형은 difíciles예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>complicado</b> 복잡한·까다로운</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r26" aria-label="뜻 보기"><div class="ex"><span class="ja">Para mí, el chino es <u>difícil</u>.</span><button class="say" data-say="Para mí, el chino es difícil." aria-label="예문 듣기">🔊</button><span class="ko">저에게 중국어는 어려워요.</span><span class="mx"><span class="mxl">혼합</span>이번 수학 문제는 너무 <u>difícil</u>해서 아무도 풀지 못했다.<button class="say" data-mx="이번 수학 문제는 너무 [[difícil]]해서 아무도 풀지 못했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r27"><span class="jp">caro, cara</span><span class="rd">형용사</span></label><button class="say" data-say="caro, cara" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">비싼</span></div><div class="nu"><span class="nul">뉘앙스</span>명사 cara(얼굴)와 철자가 같으니 문맥으로 구별하세요. 값을 말할 때는 ser와 estar를 모두 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>costoso</b> 값비싼</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r27" aria-label="뜻 보기"><div class="ex"><span class="ja">Este hotel es muy <u>caro</u>.</span><button class="say" data-say="Este hotel es muy caro." aria-label="예문 듣기">🔊</button><span class="ko">이 호텔은 아주 비싸요.</span><span class="mx"><span class="mxl">혼합</span>공항 커피는 밥값만큼 <u>caro</u>하다.<button class="say" data-mx="공항 커피는 밥값만큼 [[caro]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r28"><span class="jp">barato, barata</span><span class="rd">형용사</span></label><button class="say" data-say="barato, barata" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">싼·저렴한</span></div><div class="nu"><span class="nul">뉘앙스</span>값이 내려간 상태를 말할 때는 estar barato를 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>económico</b> 저렴한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r28" aria-label="뜻 보기"><div class="ex"><span class="ja">La fruta aquí es <u>barata</u>.</span><button class="say" data-say="La fruta aquí es barata." aria-label="예문 듣기">🔊</button><span class="ko">여기는 과일이 싸요.</span><span class="mx"><span class="mxl">혼합</span>시장 채소가 <u>barato</u>해서 장바구니를 가득 채웠다.<button class="say" data-mx="시장 채소가 [[barato]]해서 장바구니를 가득 채웠다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r29"><span class="jp">limpio, limpia</span><span class="rd">형용사</span></label><button class="say" data-say="limpio, limpia" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">깨끗한</span></div><div class="nu"><span class="nul">뉘앙스</span>상태를 말할 때는 estar limpio를 써요. 동사 limpiar는 '청소하다'예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r29" aria-label="뜻 보기"><div class="ex"><span class="ja">La habitación está <u>limpia</u>.</span><button class="say" data-say="La habitación está limpia." aria-label="예문 듣기">🔊</button><span class="ko">방이 깨끗해요.</span><span class="mx"><span class="mxl">혼합</span>대청소를 하고 나니 창문이 <u>limpio</u>해졌다.<button class="say" data-mx="대청소를 하고 나니 창문이 [[limpio]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r30"><span class="jp">sucio, sucia</span><span class="rd">형용사</span></label><button class="say" data-say="sucio, sucia" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">더러운</span></div><div class="nu"><span class="nul">뉘앙스</span>상태를 말할 때는 estar sucio를 써요. 반대말은 limpio예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r30" aria-label="뜻 보기"><div class="ex"><span class="ja">El suelo está <u>sucio</u>.</span><button class="say" data-say="El suelo está sucio." aria-label="예문 듣기">🔊</button><span class="ko">바닥이 더러워요.</span><span class="mx"><span class="mxl">혼합</span>축구를 하고 돌아온 아이의 옷이 흙투성이라 몹시 <u>sucio</u>했다.<button class="say" data-mx="축구를 하고 돌아온 아이의 옷이 흙투성이라 몹시 [[sucio]]했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r31"><span class="jp">caliente</span><span class="rd">형용사</span></label><button class="say" data-say="caliente" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">뜨거운</span></div><div class="nu"><span class="nul">뉘앙스</span>만져서 뜨거운 것에 쓰고, 날씨가 덥다고 할 때는 hace calor라고 해요. 사람에게 estar caliente라고 하면 성적인 뜻이 될 수 있어요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r31" aria-label="뜻 보기"><div class="ex"><span class="ja">La sopa está muy <u>caliente</u>.</span><button class="say" data-say="La sopa está muy caliente." aria-label="예문 듣기">🔊</button><span class="ko">수프가 아주 뜨거워요.</span><span class="mx"><span class="mxl">혼합</span>방금 구운 빵이라 아직 <u>caliente</u>하다.<button class="say" data-mx="방금 구운 빵이라 아직 [[caliente]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r32"><span class="jp">frío, fría</span><span class="rd">형용사</span></label><button class="say" data-say="frío, fría" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">차가운</span></div><div class="nu"><span class="nul">뉘앙스</span>'나 추워'는 estoy frío가 아니라 tengo frío라고 해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>helado</b> 얼음처럼 찬</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r32" aria-label="뜻 보기"><div class="ex"><span class="ja">Quiero una cerveza <u>fría</u>.</span><button class="say" data-say="Quiero una cerveza fría." aria-label="예문 듣기">🔊</button><span class="ko">시원한 맥주 한 잔 주세요.</span><span class="mx"><span class="mxl">혼합</span>국이 다 식어서 <u>frío</u>해졌으니 다시 데우자.<button class="say" data-mx="국이 다 식어서 [[frío]]해졌으니 다시 데우자." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r33"><span class="jp">importante</span><span class="rd">형용사</span></label><button class="say" data-say="importante" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">중요한</span></div><div class="nu"><span class="nul">뉘앙스</span>Lo importante es ~는 '중요한 것은 ~'이라는 뜻으로 자주 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r33" aria-label="뜻 보기"><div class="ex"><span class="ja">Dormir bien es muy <u>importante</u>.</span><button class="say" data-say="Dormir bien es muy importante." aria-label="예문 듣기">🔊</button><span class="ko">잠을 잘 자는 것은 아주 중요해요.</span><span class="mx"><span class="mxl">혼합</span>이번 면접은 나에게 아주 <u>importante</u>해서 며칠 전부터 준비했다.<button class="say" data-mx="이번 면접은 나에게 아주 [[importante]]해서 며칠 전부터 준비했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r34"><span class="jp">rápido, rápida</span><span class="rd">형용사</span></label><button class="say" data-say="rápido, rápida" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빠른</span></div><div class="nu"><span class="nul">뉘앙스</span>부사로 '빨리'라는 뜻일 때는 rápido 그대로 쓸 수 있어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>veloz</b> 빠른·신속한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r34" aria-label="뜻 보기"><div class="ex"><span class="ja">El tren es muy <u>rápido</u>.</span><button class="say" data-say="El tren es muy rápido." aria-label="예문 듣기">🔊</button><span class="ko">기차는 아주 빨라요.</span><span class="mx"><span class="mxl">혼합</span>그 배달 기사는 <u>rápido</u>해서 음식이 식기 전에 도착한다.<button class="say" data-mx="그 배달 기사는 [[rápido]]해서 음식이 식기 전에 도착한다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r35"><span class="jp">lento, lenta</span><span class="rd">형용사</span></label><button class="say" data-say="lento, lenta" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">느린</span></div><div class="nu"><span class="nul">뉘앙스</span>반대말은 rápido예요. 부사는 lentamente 또는 despacio를 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r35" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi ordenador es muy <u>lento</u>.</span><button class="say" data-say="Mi ordenador es muy lento." aria-label="예문 듣기">🔊</button><span class="ko">제 컴퓨터는 아주 느려요.</span><span class="mx"><span class="mxl">혼합</span>퇴근 시간이라 버스가 거북이처럼 <u>lento</u>하다.<button class="say" data-mx="퇴근 시간이라 버스가 거북이처럼 [[lento]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r36"><span class="jp">rico, rica</span><span class="rd">형용사</span></label><button class="say" data-say="rico, rica" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">맛있는·부유한</span></div><div class="nu"><span class="nul">뉘앙스</span>estar rico는 '맛있다', ser rico는 '부유하다'는 뜻으로 동사에 따라 달라져요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>delicioso</b> 맛있는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r36" aria-label="뜻 보기"><div class="ex"><span class="ja">¡Qué <u>rica</u> está la tarta!</span><button class="say" data-say="¡Qué rica está la tarta!" aria-label="예문 듣기">🔊</button><span class="ko">케이크가 정말 맛있어요!</span><span class="mx"><span class="mxl">혼합</span>엄마가 끓인 찌개는 언제 먹어도 <u>rico</u>하다.<button class="say" data-mx="엄마가 끓인 찌개는 언제 먹어도 [[rico]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adj-color">
+  <h2>3. 색깔·외모</h2>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r37"><span class="jp">blanco, blanca</span><span class="rd">형용사</span></label><button class="say" data-say="blanco, blanca" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">흰색의</span></div><div class="nu"><span class="nul">뉘앙스</span>색 형용사는 명사 뒤에 두고 성·수를 맞춰요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r37" aria-label="뜻 보기"><div class="ex"><span class="ja">Llevo una camisa <u>blanca</u>.</span><button class="say" data-say="Llevo una camisa blanca." aria-label="예문 듣기">🔊</button><span class="ko">저는 흰 셔츠를 입고 있어요.</span><span class="mx"><span class="mxl">혼합</span>밤새 눈이 와서 마당이 온통 <u>blanco</u>해졌다.<button class="say" data-mx="밤새 눈이 와서 마당이 온통 [[blanco]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r38"><span class="jp">negro, negra</span><span class="rd">형용사</span></label><button class="say" data-say="negro, negra" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">검은색의</span></div><div class="nu"><span class="nul">뉘앙스</span>색 형용사로 명사 뒤에 두어요. 사람을 가리켜 쓸 때는 맥락에 따라 민감할 수 있어요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r38" aria-label="뜻 보기"><div class="ex"><span class="ja">Tengo un gato <u>negro</u>.</span><button class="say" data-say="Tengo un gato negro." aria-label="예문 듣기">🔊</button><span class="ko">저는 검은 고양이를 키워요.</span><span class="mx"><span class="mxl">혼합</span>연기 때문에 벽이 <u>negro</u>하게 그을렸다.<button class="say" data-mx="연기 때문에 벽이 [[negro]]하게 그을렸다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r39"><span class="jp">rojo, roja</span><span class="rd">형용사</span></label><button class="say" data-say="rojo, roja" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">빨간색의</span></div><div class="nu"><span class="nul">뉘앙스</span>ponerse rojo는 '얼굴이 빨개지다'라는 뜻이에요. 적포도주는 vino rojo가 아니라 vino tinto예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>colorado</b> 붉은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r39" aria-label="뜻 보기"><div class="ex"><span class="ja">Quiero el vestido <u>rojo</u>.</span><button class="say" data-say="Quiero el vestido rojo." aria-label="예문 듣기">🔊</button><span class="ko">빨간 원피스를 원해요.</span><span class="mx"><span class="mxl">혼합</span>매운 음식을 먹은 그의 얼굴이 <u>rojo</u>해졌다.<button class="say" data-mx="매운 음식을 먹은 그의 얼굴이 [[rojo]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r40"><span class="jp">azul</span><span class="rd">형용사</span></label><button class="say" data-say="azul" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">파란색의</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같고 복수형은 azules예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r40" aria-label="뜻 보기"><div class="ex"><span class="ja">Hoy el cielo está <u>azul</u>.</span><button class="say" data-say="Hoy el cielo está azul." aria-label="예문 듣기">🔊</button><span class="ko">오늘은 하늘이 파래요.</span><span class="mx"><span class="mxl">혼합</span>비가 그치자 하늘이 다시 <u>azul</u>해졌다.<button class="say" data-mx="비가 그치자 하늘이 다시 [[azul]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r41"><span class="jp">verde</span><span class="rd">형용사</span></label><button class="say" data-say="verde" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">초록색의</span></div><div class="nu"><span class="nul">뉘앙스</span>과일에 estar verde라고 하면 '덜 익었다'는 뜻이에요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r41" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi padre tiene los ojos <u>verdes</u>.</span><button class="say" data-say="Mi padre tiene los ojos verdes." aria-label="예문 듣기">🔊</button><span class="ko">우리 아버지는 눈이 초록색이에요.</span><span class="mx"><span class="mxl">혼합</span>봄이 되자 산이 온통 <u>verde</u>해졌다.<button class="say" data-mx="봄이 되자 산이 온통 [[verde]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r42"><span class="jp">amarillo, amarilla</span><span class="rd">형용사</span></label><button class="say" data-say="amarillo, amarilla" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">노란색의</span></div><div class="nu"><span class="nul">뉘앙스</span>명사의 성·수에 맞춰 amarillos, amarillas로 바꿔요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r42" aria-label="뜻 보기"><div class="ex"><span class="ja">El taxi es <u>amarillo</u>.</span><button class="say" data-say="El taxi es amarillo." aria-label="예문 듣기">🔊</button><span class="ko">그 택시는 노란색이에요.</span><span class="mx"><span class="mxl">혼합</span>가을이 되니 은행잎이 <u>amarillo</u>하게 물들었다.<button class="say" data-mx="가을이 되니 은행잎이 [[amarillo]]하게 물들었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r43"><span class="jp">gris</span><span class="rd">형용사</span></label><button class="say" data-say="gris" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">회색의</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같고 복수형은 grises예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r43" aria-label="뜻 보기"><div class="ex"><span class="ja">Hoy llevo un abrigo <u>gris</u>.</span><button class="say" data-say="Hoy llevo un abrigo gris." aria-label="예문 듣기">🔊</button><span class="ko">오늘은 회색 외투를 입었어요.</span><span class="mx"><span class="mxl">혼합</span>매연이 심한 날은 하늘이 <u>gris</u>해서 기분까지 가라앉는다.<button class="say" data-mx="매연이 심한 날은 하늘이 [[gris]]해서 기분까지 가라앉는다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r44"><span class="jp">marrón</span><span class="rd">형용사</span></label><button class="say" data-say="marrón" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">갈색의</span></div><div class="nu"><span class="nul">뉘앙스</span>복수형은 marrones로 강세 부호가 없어져요. 중남미에서는 café를 쓰는 곳도 많아요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r44" aria-label="뜻 보기"><div class="ex"><span class="ja">Busco unos zapatos <u>marrones</u>.</span><button class="say" data-say="Busco unos zapatos marrones." aria-label="예문 듣기">🔊</button><span class="ko">저는 갈색 구두를 찾고 있어요.</span><span class="mx"><span class="mxl">혼합</span>흰 운동화가 진흙탕을 지나며 <u>marrón</u>색이 되었다.<button class="say" data-mx="흰 운동화가 진흙탕을 지나며 [[marrón]]색이 되었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r45"><span class="jp">rosa</span><span class="rd">형용사</span></label><button class="say" data-say="rosa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">분홍색의</span></div><div class="nu"><span class="nul">뉘앙스</span>명사에서 온 색 이름이라 성에 따라 변하지 않고, 복수 명사 뒤에서도 rosa 그대로 쓰는 일이 많아요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>rosado</b> 분홍빛의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r45" aria-label="뜻 보기"><div class="ex"><span class="ja">La niña tiene una mochila <u>rosa</u>.</span><button class="say" data-say="La niña tiene una mochila rosa." aria-label="예문 듣기">🔊</button><span class="ko">그 여자아이는 분홍색 책가방이 있어요.</span><span class="mx"><span class="mxl">혼합</span>벚꽃이 피어 거리가 <u>rosa</u>색으로 물들었다.<button class="say" data-mx="벚꽃이 피어 거리가 [[rosa]]색으로 물들었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r46"><span class="jp">naranja</span><span class="rd">형용사</span></label><button class="say" data-say="naranja" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">주황색의</span></div><div class="nu"><span class="nul">뉘앙스</span>명사 naranja(오렌지)에서 온 색 이름이라 남녀 형태가 같아요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>anaranjado</b> 주황빛의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r46" aria-label="뜻 보기"><div class="ex"><span class="ja">Me gusta tu bolso <u>naranja</u>.</span><button class="say" data-say="Me gusta tu bolso naranja." aria-label="예문 듣기">🔊</button><span class="ko">당신의 주황색 가방이 마음에 들어요.</span><span class="mx"><span class="mxl">혼합</span>해 질 무렵 바다가 <u>naranja</u>색으로 빛났다.<button class="say" data-mx="해 질 무렵 바다가 [[naranja]]색으로 빛났다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r47"><span class="jp">morado, morada</span><span class="rd">형용사</span></label><button class="say" data-say="morado, morada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">보라색의</span></div><div class="nu"><span class="nul">뉘앙스</span>'보라색'을 violeta라고도 해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>violeta</b> 보라색의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r47" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi madre lleva una falda <u>morada</u>.</span><button class="say" data-say="Mi madre lleva una falda morada." aria-label="예문 듣기">🔊</button><span class="ko">우리 어머니는 보라색 치마를 입고 계세요.</span><span class="mx"><span class="mxl">혼합</span>추운 데 오래 있었더니 입술이 <u>morado</u>해졌다.<button class="say" data-mx="추운 데 오래 있었더니 입술이 [[morado]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r48"><span class="jp">claro, clara</span><span class="rd">형용사</span></label><button class="say" data-say="claro, clara" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">밝은·연한</span></div><div class="nu"><span class="nul">뉘앙스</span>색 이름 뒤에 붙여 azul claro(연파랑)처럼 써요. 대답으로 ¡Claro!는 '물론이죠'예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r48" aria-label="뜻 보기"><div class="ex"><span class="ja">Prefiero los colores <u>claros</u>.</span><button class="say" data-say="Prefiero los colores claros." aria-label="예문 듣기">🔊</button><span class="ko">저는 밝은 색을 더 좋아해요.</span><span class="mx"><span class="mxl">혼합</span>벽을 <u>claro</u>한 색으로 칠하니 방이 넓어 보인다.<button class="say" data-mx="벽을 [[claro]]한 색으로 칠하니 방이 넓어 보인다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r49"><span class="jp">oscuro, oscura</span><span class="rd">형용사</span></label><button class="say" data-say="oscuro, oscura" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">어두운·짙은</span></div><div class="nu"><span class="nul">뉘앙스</span>색 이름 뒤에 붙여 verde oscuro(짙은 초록)처럼 써요. 반대말은 claro예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r49" aria-label="뜻 보기"><div class="ex"><span class="ja">La cocina es un poco <u>oscura</u>.</span><button class="say" data-say="La cocina es un poco oscura." aria-label="예문 듣기">🔊</button><span class="ko">부엌이 조금 어두워요.</span><span class="mx"><span class="mxl">혼합</span>전등이 나가서 복도가 <u>oscuro</u>해졌다.<button class="say" data-mx="전등이 나가서 복도가 [[oscuro]]해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r50"><span class="jp">rubio, rubia</span><span class="rd">형용사</span></label><button class="say" data-say="rubio, rubia" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">금발의</span></div><div class="nu"><span class="nul">뉘앙스</span>머리색이나 사람에게 써요. 멕시코에서는 güero라는 말도 흔히 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r50" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi prima es <u>rubia</u>.</span><button class="say" data-say="Mi prima es rubia." aria-label="예문 듣기">🔊</button><span class="ko">제 사촌은 금발이에요.</span><span class="mx"><span class="mxl">혼합</span>그 아기는 머리카락이 햇빛처럼 <u>rubio</u>하다.<button class="say" data-mx="그 아기는 머리카락이 햇빛처럼 [[rubio]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r51"><span class="jp">moreno, morena</span><span class="rd">형용사</span></label><button class="say" data-say="moreno, morena" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">갈색 머리의·피부가 가무잡잡한</span></div><div class="nu"><span class="nul">뉘앙스</span>estar moreno는 '햇볕에 탔다', ser moreno는 '원래 머리색이나 피부가 짙다'는 뜻이에요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r51" aria-label="뜻 보기"><div class="ex"><span class="ja">Carlos es <u>moreno</u> y alto.</span><button class="say" data-say="Carlos es moreno y alto." aria-label="예문 듣기">🔊</button><span class="ko">카를로스는 피부가 가무잡잡하고 키가 커요.</span><span class="mx"><span class="mxl">혼합</span>여름 내내 바다에서 지냈더니 <u>moreno</u>해져서 돌아왔다.<button class="say" data-mx="여름 내내 바다에서 지냈더니 [[moreno]]해져서 돌아왔다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r52"><span class="jp">guapo, guapa</span><span class="rd">형용사</span></label><button class="say" data-say="guapo, guapa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">잘생긴·예쁜</span></div><div class="nu"><span class="nul">뉘앙스</span>주로 사람에게 써요. 스페인에서는 ¡Hola, guapa!처럼 친근하게 부르기도 해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>atractivo</b> 매력적인</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r52" aria-label="뜻 보기"><div class="ex"><span class="ja">Tu novio es muy <u>guapo</u>.</span><button class="say" data-say="Tu novio es muy guapo." aria-label="예문 듣기">🔊</button><span class="ko">당신 남자 친구는 아주 잘생겼어요.</span><span class="mx"><span class="mxl">혼합</span>정장을 차려입으니 오늘따라 <u>guapo</u>해 보인다.<button class="say" data-mx="정장을 차려입으니 오늘따라 [[guapo]]해 보인다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adj-feeling">
+  <h2>4. 감정·성격</h2>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r53"><span class="jp">contento, contenta</span><span class="rd">형용사</span></label><button class="say" data-say="contento, contenta" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">만족한·기쁜</span></div><div class="nu"><span class="nul">뉘앙스</span>ser가 아니라 estar와 함께 써요. '~에 만족하다'는 contento con을 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>satisfecho</b> 만족한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r53" aria-label="뜻 보기"><div class="ex"><span class="ja">Estoy muy <u>contento</u> con mi trabajo.</span><button class="say" data-say="Estoy muy contento con mi trabajo." aria-label="예문 듣기">🔊</button><span class="ko">저는 제 일에 아주 만족해요.</span><span class="mx"><span class="mxl">혼합</span>선물을 받은 아이가 <u>contento</u>해서 펄쩍펄쩍 뛰었다.<button class="say" data-mx="선물을 받은 아이가 [[contento]]해서 펄쩍펄쩍 뛰었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r54"><span class="jp">feliz</span><span class="rd">형용사</span></label><button class="say" data-say="feliz" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">행복한</span></div><div class="nu"><span class="nul">뉘앙스</span>복수형은 felices로 z가 c로 바뀌어요. ¡Feliz cumpleaños!는 '생일 축하해'예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>dichoso</b> 행복한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r54" aria-label="뜻 보기"><div class="ex"><span class="ja">Los niños están <u>felices</u>.</span><button class="say" data-say="Los niños están felices." aria-label="예문 듣기">🔊</button><span class="ko">아이들이 행복해해요.</span><span class="mx"><span class="mxl">혼합</span>가족이 모두 모인 저녁이라 할머니는 <u>feliz</u>해 보였다.<button class="say" data-mx="가족이 모두 모인 저녁이라 할머니는 [[feliz]]해 보였다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r55"><span class="jp">triste</span><span class="rd">형용사</span></label><button class="say" data-say="triste" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">슬픈</span></div><div class="nu"><span class="nul">뉘앙스</span>지금의 기분은 estar triste, 성격이나 내용이 슬픈 것은 ser triste를 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>apenado</b> 슬퍼하는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r55" aria-label="뜻 보기"><div class="ex"><span class="ja">¿Por qué estás <u>triste</u>?</span><button class="say" data-say="¿Por qué estás triste?" aria-label="예문 듣기">🔊</button><span class="ko">왜 슬퍼하세요?</span><span class="mx"><span class="mxl">혼합</span>친한 친구가 이사를 가서 며칠 동안 <u>triste</u>했다.<button class="say" data-mx="친한 친구가 이사를 가서 며칠 동안 [[triste]]했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r56"><span class="jp">cansado, cansada</span><span class="rd">형용사</span></label><button class="say" data-say="cansado, cansada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">피곤한</span></div><div class="nu"><span class="nul">뉘앙스</span>estar cansado는 '피곤하다'이고, ser cansado는 어떤 일이 '피곤하게 만든다'는 뜻이에요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>agotado</b> 녹초가 된</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r56" aria-label="뜻 보기"><div class="ex"><span class="ja">Hoy estoy muy <u>cansada</u>.</span><button class="say" data-say="Hoy estoy muy cansada." aria-label="예문 듣기">🔊</button><span class="ko">오늘은 아주 피곤해요.</span><span class="mx"><span class="mxl">혼합</span>밤새 일했더니 너무 <u>cansado</u>해서 서 있기도 힘들다.<button class="say" data-mx="밤새 일했더니 너무 [[cansado]]해서 서 있기도 힘들다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r57"><span class="jp">enfadado, enfadada</span><span class="rd">형용사</span></label><button class="say" data-say="enfadado, enfadada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">화난</span></div><div class="nu"><span class="nul">뉘앙스</span>주로 스페인에서 쓰고, 중남미에서는 enojado가 더 흔해요. '~에게 화나다'는 enfadado con이에요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>enojado</b> 화난</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r57" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi madre está <u>enfadada</u>.</span><button class="say" data-say="Mi madre está enfadada." aria-label="예문 듣기">🔊</button><span class="ko">어머니가 화가 나셨어요.</span><span class="mx"><span class="mxl">혼합</span>약속에 한 시간이나 늦었더니 친구가 <u>enfadado</u>해서 말도 안 한다.<button class="say" data-mx="약속에 한 시간이나 늦었더니 친구가 [[enfadado]]해서 말도 안 한다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r58"><span class="jp">nervioso, nerviosa</span><span class="rd">형용사</span></label><button class="say" data-say="nervioso, nerviosa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">긴장한·초조한</span></div><div class="nu"><span class="nul">뉘앙스</span>ponerse nervioso는 '긴장하게 되다'라는 뜻으로 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>inquieto</b> 불안한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r58" aria-label="뜻 보기"><div class="ex"><span class="ja">Antes del examen estoy <u>nervioso</u>.</span><button class="say" data-say="Antes del examen estoy nervioso." aria-label="예문 듣기">🔊</button><span class="ko">시험 전에는 긴장돼요.</span><span class="mx"><span class="mxl">혼합</span>발표 차례가 다가오자 <u>nervioso</u>해서 손에 땀이 났다.<button class="say" data-mx="발표 차례가 다가오자 [[nervioso]]해서 손에 땀이 났다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r59"><span class="jp">tranquilo, tranquila</span><span class="rd">형용사</span></label><button class="say" data-say="tranquilo, tranquila" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">차분한·조용한</span></div><div class="nu"><span class="nul">뉘앙스</span>¡Tranquilo!는 '진정해, 걱정 마'라는 뜻으로 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>sereno</b> 침착한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r59" aria-label="뜻 보기"><div class="ex"><span class="ja">Vivo en un barrio <u>tranquilo</u>.</span><button class="say" data-say="Vivo en un barrio tranquilo." aria-label="예문 듣기">🔊</button><span class="ko">저는 조용한 동네에 살아요.</span><span class="mx"><span class="mxl">혼합</span>시골의 밤은 풀벌레 소리만 들릴 만큼 <u>tranquilo</u>하다.<button class="say" data-mx="시골의 밤은 풀벌레 소리만 들릴 만큼 [[tranquilo]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r60"><span class="jp">preocupado, preocupada</span><span class="rd">형용사</span></label><button class="say" data-say="preocupado, preocupada" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">걱정하는</span></div><div class="nu"><span class="nul">뉘앙스</span>'~ 때문에 걱정하다'는 preocupado por를 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>inquieto</b> 불안한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r60" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi padre está <u>preocupado</u>.</span><button class="say" data-say="Mi padre está preocupado." aria-label="예문 듣기">🔊</button><span class="ko">아버지가 걱정하고 계세요.</span><span class="mx"><span class="mxl">혼합</span>아이가 밤늦도록 안 들어와서 부모님은 <u>preocupado</u>하셨다.<button class="say" data-mx="아이가 밤늦도록 안 들어와서 부모님은 [[preocupado]]하셨다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r61"><span class="jp">aburrido, aburrida</span><span class="rd">형용사</span></label><button class="say" data-say="aburrido, aburrida" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">지루한·심심한</span></div><div class="nu"><span class="nul">뉘앙스</span>estar aburrido는 '심심하다·지겹다', ser aburrido는 '재미없는 사람·것'이라는 뜻이에요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r61" aria-label="뜻 보기"><div class="ex"><span class="ja">La película es <u>aburrida</u>.</span><button class="say" data-say="La película es aburrida." aria-label="예문 듣기">🔊</button><span class="ko">그 영화는 지루해요.</span><span class="mx"><span class="mxl">혼합</span>회의가 너무 <u>aburrido</u>해서 자꾸 하품이 나왔다.<button class="say" data-mx="회의가 너무 [[aburrido]]해서 자꾸 하품이 나왔다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r62"><span class="jp">divertido, divertida</span><span class="rd">형용사</span></label><button class="say" data-say="divertido, divertida" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">재미있는</span></div><div class="nu"><span class="nul">뉘앙스</span>funny와 fun의 뜻을 모두 담아요. 반대말은 aburrido예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>entretenido</b> 재미있는·심심찮은</span><span class="syi"><b>gracioso</b> 웃기는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r62" aria-label="뜻 보기"><div class="ex"><span class="ja">El juego es muy <u>divertido</u>.</span><button class="say" data-say="El juego es muy divertido." aria-label="예문 듣기">🔊</button><span class="ko">그 게임은 아주 재미있어요.</span><span class="mx"><span class="mxl">혼합</span>삼촌 이야기는 늘 <u>divertido</u>해서 다들 배꼽을 잡는다.<button class="say" data-mx="삼촌 이야기는 늘 [[divertido]]해서 다들 배꼽을 잡는다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r63"><span class="jp">simpático, simpática</span><span class="rd">형용사</span></label><button class="say" data-say="simpático, simpática" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">상냥한·호감 가는</span></div><div class="nu"><span class="nul">뉘앙스</span>영어 sympathetic(동정적인)과 달리 '성격이 좋고 호감 가는'이라는 뜻이에요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>agradable</b> 상냥한·기분 좋은</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r63" aria-label="뜻 보기"><div class="ex"><span class="ja">Tu hermana es muy <u>simpática</u>.</span><button class="say" data-say="Tu hermana es muy simpática." aria-label="예문 듣기">🔊</button><span class="ko">당신 여동생은 아주 상냥해요.</span><span class="mx"><span class="mxl">혼합</span>처음 만난 옆집 사람이 <u>simpático</u>해서 금방 친해졌다.<button class="say" data-mx="처음 만난 옆집 사람이 [[simpático]]해서 금방 친해졌다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r64"><span class="jp">antipático, antipática</span><span class="rd">형용사</span></label><button class="say" data-say="antipático, antipática" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">불친절한·비호감인</span></div><div class="nu"><span class="nul">뉘앙스</span>사람의 태도가 정이 안 가고 불친절할 때 써요. 반대말은 simpático예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>desagradable</b> 불쾌한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r64" aria-label="뜻 보기"><div class="ex"><span class="ja">El camarero es un poco <u>antipático</u>.</span><button class="say" data-say="El camarero es un poco antipático." aria-label="예문 듣기">🔊</button><span class="ko">그 종업원은 조금 불친절해요.</span><span class="mx"><span class="mxl">혼합</span>인사를 해도 본 척도 안 하니 참 <u>antipático</u>하다.<button class="say" data-mx="인사를 해도 본 척도 안 하니 참 [[antipático]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r65"><span class="jp">amable</span><span class="rd">형용사</span></label><button class="say" data-say="amable" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">친절한</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같아요. Muy amable은 감사 인사로 자주 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>atento</b> 친절하고 배려하는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r65" aria-label="뜻 보기"><div class="ex"><span class="ja">Gracias, es usted muy <u>amable</u>.</span><button class="say" data-say="Gracias, es usted muy amable." aria-label="예문 듣기">🔊</button><span class="ko">감사합니다, 정말 친절하시네요.</span><span class="mx"><span class="mxl">혼합</span>길을 직접 데려다준 행인이 정말 <u>amable</u>했다.<button class="say" data-mx="길을 직접 데려다준 행인이 정말 [[amable]]했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r66"><span class="jp">inteligente</span><span class="rd">형용사</span></label><button class="say" data-say="inteligente" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">똑똑한</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같아요. listo도 '똑똑한'이지만 estar listo는 '준비됐다'는 뜻이에요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>listo</b> 똑똑한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r66" aria-label="뜻 보기"><div class="ex"><span class="ja">Los delfines son muy <u>inteligentes</u>.</span><button class="say" data-say="Los delfines son muy inteligentes." aria-label="예문 듣기">🔊</button><span class="ko">돌고래는 아주 똑똑해요.</span><span class="mx"><span class="mxl">혼합</span>그 개는 문을 혼자 열 만큼 <u>inteligente</u>하다.<button class="say" data-mx="그 개는 문을 혼자 열 만큼 [[inteligente]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r67"><span class="jp">trabajador, trabajadora</span><span class="rd">형용사</span></label><button class="say" data-say="trabajador, trabajadora" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">부지런한·성실한</span></div><div class="nu"><span class="nul">뉘앙스</span>명사로는 '노동자'라는 뜻도 있어요. 여성형은 a를 덧붙인 trabajadora예요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>diligente</b> 부지런한</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r67" aria-label="뜻 보기"><div class="ex"><span class="ja">Laura es muy <u>trabajadora</u>.</span><button class="say" data-say="Laura es muy trabajadora." aria-label="예문 듣기">🔊</button><span class="ko">라우라는 아주 성실해요.</span><span class="mx"><span class="mxl">혼합</span>주말에도 가게 문을 여는 그분은 정말 <u>trabajador</u>하다.<button class="say" data-mx="주말에도 가게 문을 여는 그분은 정말 [[trabajador]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r68"><span class="jp">vago, vaga</span><span class="rd">형용사</span></label><button class="say" data-say="vago, vaga" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">게으른</span></div><div class="nu"><span class="nul">뉘앙스</span>스페인에서 흔한 구어 표현이에요. '모호한'이라는 뜻도 있고, 중립적인 말로는 perezoso가 있어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>perezoso</b> 게으른</span><span class="syi"><b>holgazán</b> 빈둥거리는·게으른</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r68" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi hermano es un poco <u>vago</u>.</span><button class="say" data-say="Mi hermano es un poco vago." aria-label="예문 듣기">🔊</button><span class="ko">우리 형은 조금 게을러요.</span><span class="mx"><span class="mxl">혼합</span>리모컨을 가지러 일어나기도 싫어할 만큼 <u>vago</u>하다.<button class="say" data-mx="리모컨을 가지러 일어나기도 싫어할 만큼 [[vago]]하다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r69"><span class="jp">tímido, tímida</span><span class="rd">형용사</span></label><button class="say" data-say="tímido, tímida" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">수줍은·내성적인</span></div><div class="nu"><span class="nul">뉘앙스</span>성격을 말할 때는 ser tímido를 써요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>vergonzoso</b> 부끄럼을 타는</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r69" aria-label="뜻 보기"><div class="ex"><span class="ja">El niño es muy <u>tímido</u>.</span><button class="say" data-say="El niño es muy tímido." aria-label="예문 듣기">🔊</button><span class="ko">그 아이는 아주 수줍음이 많아요.</span><span class="mx"><span class="mxl">혼합</span>그 학생은 <u>tímido</u>해서 손을 들고 질문하지 못한다.<button class="say" data-mx="그 학생은 [[tímido]]해서 손을 들고 질문하지 못한다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r70"><span class="jp">enfermo, enferma</span><span class="rd">형용사</span></label><button class="say" data-say="enfermo, enferma" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아픈</span></div><div class="nu"><span class="nul">뉘앙스</span>상태는 estar enfermo로 말해요. ser un enfermo는 '환자이다' 또는 비난의 뜻이 될 수 있어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>malo</b> 아픈</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r70" aria-label="뜻 보기"><div class="ex"><span class="ja">Pablo está <u>enfermo</u> hoy.</span><button class="say" data-say="Pablo está enfermo hoy." aria-label="예문 듣기">🔊</button><span class="ko">파블로는 오늘 아파요.</span><span class="mx"><span class="mxl">혼합</span>동생이 <u>enfermo</u>해서 오늘은 학교에 가지 못했다.<button class="say" data-mx="동생이 [[enfermo]]해서 오늘은 학교에 가지 못했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<section id="adj-nationality">
+  <h2>5. 국적</h2>
+  <ul class="vocab">
+      <li class="w"><div class="wh"><label class="rv" for="r71"><span class="jp">coreano, coreana</span><span class="rd">형용사</span></label><button class="say" data-say="coreano, coreana" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">한국의·한국인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 써요. 남성형 coreano는 '한국어'를 뜻하기도 해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>surcoreano</b> 대한민국의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r71" aria-label="뜻 보기"><div class="ex"><span class="ja">Soy <u>coreano</u> y vivo en Madrid.</span><button class="say" data-say="Soy coreano y vivo en Madrid." aria-label="예문 듣기">🔊</button><span class="ko">저는 한국인이고 마드리드에 살아요.</span><span class="mx"><span class="mxl">혼합</span>김치를 담그는 <u>coreano</u>식 방법을 외국인 친구에게 알려 주었다.<button class="say" data-mx="김치를 담그는 [[coreano]]식 방법을 외국인 친구에게 알려 주었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r72"><span class="jp">español, española</span><span class="rd">형용사</span></label><button class="say" data-say="español, española" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">스페인의·스페인인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 쓰고, 여성형은 española예요. el español은 '스페인어'예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r72" aria-label="뜻 보기"><div class="ex"><span class="ja">Me encanta la comida <u>española</u>.</span><button class="say" data-say="Me encanta la comida española." aria-label="예문 듣기">🔊</button><span class="ko">저는 스페인 음식을 아주 좋아해요.</span><span class="mx"><span class="mxl">혼합</span>우리는 주말에 <u>español</u>식 오믈렛을 만들어 먹었다.<button class="say" data-mx="우리는 주말에 [[español]]식 오믈렛을 만들어 먹었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r73"><span class="jp">japonés, japonesa</span><span class="rd">형용사</span></label><button class="say" data-say="japonés, japonesa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">일본의·일본인의</span></div><div class="nu"><span class="nul">뉘앙스</span>여성형 japonesa와 복수형 japoneses에는 강세 부호가 없어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>nipón</b> 일본의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r73" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi amiga Yuki es <u>japonesa</u>.</span><button class="say" data-say="Mi amiga Yuki es japonesa." aria-label="예문 듣기">🔊</button><span class="ko">제 친구 유키는 일본인이에요.</span><span class="mx"><span class="mxl">혼합</span>회사 근처에 새로 생긴 <u>japonés</u> 식당은 초밥이 맛있다.<button class="say" data-mx="회사 근처에 새로 생긴 [[japonés]] 식당은 초밥이 맛있다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r74"><span class="jp">chino, china</span><span class="rd">형용사</span></label><button class="say" data-say="chino, china" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">중국의·중국인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 써요. 아시아인을 뭉뚱그려 chino라고 부르는 것은 실례가 될 수 있어요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r74" aria-label="뜻 보기"><div class="ex"><span class="ja">Hay un restaurante <u>chino</u> cerca.</span><button class="say" data-say="Hay un restaurante chino cerca." aria-label="예문 듣기">🔊</button><span class="ko">근처에 중국 음식점이 있어요.</span><span class="mx"><span class="mxl">혼합</span>설날에 <u>chino</u>식 만두를 빚어 먹었다.<button class="say" data-mx="설날에 [[chino]]식 만두를 빚어 먹었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r75"><span class="jp">inglés, inglesa</span><span class="rd">형용사</span></label><button class="say" data-say="inglés, inglesa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">영국의·영국인의</span></div><div class="nu"><span class="nul">뉘앙스</span>엄밀히는 '잉글랜드의'이며 영국 전체는 británico예요. 여성형 inglesa에는 강세 부호가 없어요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r75" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi profesor es <u>inglés</u>.</span><button class="say" data-say="Mi profesor es inglés." aria-label="예문 듣기">🔊</button><span class="ko">우리 선생님은 영국인이에요.</span><span class="mx"><span class="mxl">혼합</span>그는 오후마다 <u>inglés</u>식으로 홍차를 마신다.<button class="say" data-mx="그는 오후마다 [[inglés]]식으로 홍차를 마신다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r76"><span class="jp">estadounidense</span><span class="rd">형용사</span></label><button class="say" data-say="estadounidense" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">미국의·미국인의</span></div><div class="nu"><span class="nul">뉘앙스</span>남녀 형태가 같아요. americano는 아메리카 대륙 전체를 뜻할 수 있어 이 말이 더 정확해요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>norteamericano</b> 북미의·미국의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r76" aria-label="뜻 보기"><div class="ex"><span class="ja">John es <u>estadounidense</u>.</span><button class="say" data-say="John es estadounidense." aria-label="예문 듣기">🔊</button><span class="ko">존은 미국인이에요.</span><span class="mx"><span class="mxl">혼합</span>그 영화는 <u>estadounidense</u> 감독이 만든 작품이다.<button class="say" data-mx="그 영화는 [[estadounidense]] 감독이 만든 작품이다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r77"><span class="jp">francés, francesa</span><span class="rd">형용사</span></label><button class="say" data-say="francés, francesa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">프랑스의·프랑스인의</span></div><div class="nu"><span class="nul">뉘앙스</span>여성형 francesa와 복수형 franceses에는 강세 부호가 없어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>galo</b> 프랑스의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r77" aria-label="뜻 보기"><div class="ex"><span class="ja">Marie es <u>francesa</u>, de París.</span><button class="say" data-say="Marie es francesa, de París." aria-label="예문 듣기">🔊</button><span class="ko">마리는 파리에서 온 프랑스인이에요.</span><span class="mx"><span class="mxl">혼합</span>빵집에서 <u>francés</u>식 바게트를 갓 구워 팔고 있었다.<button class="say" data-mx="빵집에서 [[francés]]식 바게트를 갓 구워 팔고 있었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r78"><span class="jp">alemán, alemana</span><span class="rd">형용사</span></label><button class="say" data-say="alemán, alemana" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">독일의·독일인의</span></div><div class="nu"><span class="nul">뉘앙스</span>여성형 alemana와 복수형 alemanes에는 강세 부호가 없어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>germano</b> 독일의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r78" aria-label="뜻 보기"><div class="ex"><span class="ja">Tengo un coche <u>alemán</u>.</span><button class="say" data-say="Tengo un coche alemán." aria-label="예문 듣기">🔊</button><span class="ko">저는 독일 차가 있어요.</span><span class="mx"><span class="mxl">혼합</span>아버지는 <u>alemán</u>제 공구가 튼튼하다며 아끼신다.<button class="say" data-mx="아버지는 [[alemán]]제 공구가 튼튼하다며 아끼신다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r79"><span class="jp">italiano, italiana</span><span class="rd">형용사</span></label><button class="say" data-say="italiano, italiana" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">이탈리아의·이탈리아인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 써요. el italiano는 '이탈리아어'예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r79" aria-label="뜻 보기"><div class="ex"><span class="ja">Nos gusta el café <u>italiano</u>.</span><button class="say" data-say="Nos gusta el café italiano." aria-label="예문 듣기">🔊</button><span class="ko">우리는 이탈리아 커피를 좋아해요.</span><span class="mx"><span class="mxl">혼합</span>생일에는 <u>italiano</u>식 식당에서 파스타를 먹기로 했다.<button class="say" data-mx="생일에는 [[italiano]]식 식당에서 파스타를 먹기로 했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r80"><span class="jp">portugués, portuguesa</span><span class="rd">형용사</span></label><button class="say" data-say="portugués, portuguesa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">포르투갈의·포르투갈인의</span></div><div class="nu"><span class="nul">뉘앙스</span>여성형 portuguesa와 복수형 portugueses에는 강세 부호가 없어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>luso</b> 포르투갈의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r80" aria-label="뜻 보기"><div class="ex"><span class="ja">Mi vecina es <u>portuguesa</u>.</span><button class="say" data-say="Mi vecina es portuguesa." aria-label="예문 듣기">🔊</button><span class="ko">제 이웃은 포르투갈인이에요.</span><span class="mx"><span class="mxl">혼합</span>리스본에서 <u>portugués</u>식 에그타르트를 맛보았다.<button class="say" data-mx="리스본에서 [[portugués]]식 에그타르트를 맛보았다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r81"><span class="jp">mexicano, mexicana</span><span class="rd">형용사</span></label><button class="say" data-say="mexicano, mexicana" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">멕시코의·멕시코인의</span></div><div class="nu"><span class="nul">뉘앙스</span>스페인어에서는 x를 쓰지만 발음은 '메히카노'처럼 h에 가까워요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r81" aria-label="뜻 보기"><div class="ex"><span class="ja">Diego es <u>mexicano</u>.</span><button class="say" data-say="Diego es mexicano." aria-label="예문 듣기">🔊</button><span class="ko">디에고는 멕시코인이에요.</span><span class="mx"><span class="mxl">혼합</span>친구가 타코를 곁들인 <u>mexicano</u>식 저녁을 차려 주었다.<button class="say" data-mx="친구가 타코를 곁들인 [[mexicano]]식 저녁을 차려 주었다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r82"><span class="jp">argentino, argentina</span><span class="rd">형용사</span></label><button class="say" data-say="argentino, argentina" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">아르헨티나의·아르헨티나인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 쓰고 나라 이름 Argentina만 대문자로 써요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r82" aria-label="뜻 보기"><div class="ex"><span class="ja">Escucho música <u>argentina</u>.</span><button class="say" data-say="Escucho música argentina." aria-label="예문 듣기">🔊</button><span class="ko">저는 아르헨티나 음악을 들어요.</span><span class="mx"><span class="mxl">혼합</span>그 춤은 <u>argentino</u>식 탱고라고 했다.<button class="say" data-mx="그 춤은 [[argentino]]식 탱고라고 했다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r83"><span class="jp">brasileño, brasileña</span><span class="rd">형용사</span></label><button class="say" data-say="brasileño, brasileña" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">브라질의·브라질인의</span></div><div class="nu"><span class="nul">뉘앙스</span>중남미에서는 brasilero라고 하는 곳도 있어요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>brasilero</b> 브라질의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r83" aria-label="뜻 보기"><div class="ex"><span class="ja">Paulo es un estudiante <u>brasileño</u>.</span><button class="say" data-say="Paulo es un estudiante brasileño." aria-label="예문 듣기">🔊</button><span class="ko">파울루는 브라질 학생이에요.</span><span class="mx"><span class="mxl">혼합</span>축제에서 <u>brasileño</u>식 삼바 공연을 보았다.<button class="say" data-mx="축제에서 [[brasileño]]식 삼바 공연을 보았다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r84"><span class="jp">ruso, rusa</span><span class="rd">형용사</span></label><button class="say" data-say="ruso, rusa" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">러시아의·러시아인의</span></div><div class="nu"><span class="nul">뉘앙스</span>국적 형용사는 소문자로 써요. el ruso는 '러시아어'예요.</div><div class="exr"><input type="checkbox" class="rvcb" id="r84" aria-label="뜻 보기"><div class="ex"><span class="ja">Olga es <u>rusa</u>.</span><button class="say" data-say="Olga es rusa." aria-label="예문 듣기">🔊</button><span class="ko">올가는 러시아인이에요.</span><span class="mx"><span class="mxl">혼합</span>서재에는 <u>ruso</u> 작가들의 두꺼운 소설이 꽂혀 있다.<button class="say" data-mx="서재에는 [[ruso]] 작가들의 두꺼운 소설이 꽂혀 있다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+      <li class="w"><div class="wh"><label class="rv" for="r85"><span class="jp">extranjero, extranjera</span><span class="rd">형용사</span></label><button class="say" data-say="extranjero, extranjera" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">외국의·외국인의</span></div><div class="nu"><span class="nul">뉘앙스</span>en el extranjero는 '외국에서'라는 뜻이에요.</div><div class="syn"><span class="syl">유의어</span><span class="syi"><b>foráneo</b> 외부의·외국의</span></div><div class="exr"><input type="checkbox" class="rvcb" id="r85" aria-label="뜻 보기"><div class="ex"><span class="ja">Estudio una lengua <u>extranjera</u>.</span><button class="say" data-say="Estudio una lengua extranjera." aria-label="예문 듣기">🔊</button><span class="ko">저는 외국어를 공부해요.</span><span class="mx"><span class="mxl">혼합</span>명동에는 길을 묻는 <u>extranjero</u> 관광객이 많다.<button class="say" data-mx="명동에는 길을 묻는 [[extranjero]] 관광객이 많다." aria-label="혼합 예문 듣기">🔊</button></span></div><label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>
+  </ul>
+</section>
+
+<p class="credit">'A1 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·혼합 예문은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 예문은 스페인(유럽) 스페인어 기준이며 중남미에서는 단어나 쓰임이 다를 수 있습니다.</p>
+<p class="credit">뉘앙스 설명은 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 실제 쓰임은 사전과 예문으로 함께 확인하세요.</p>
+<p class="credit">유의어는 AI 가 작성한 참고용이며 사전·원어민 검수를 거치지 않았습니다. 뜻과 쓰임이 완전히 같지는 않을 수 있습니다.</p>
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+<script>window.VSYNC_CONFIG={"apiKey": "AIzaSyCD996za8hTprOUaM5JaR8X_w8QwXPVMvw", "authDomain": "silent-autonomy-171206.firebaseapp.com", "projectId": "silent-autonomy-171206", "appId": "1:635100463955:web:dbe9f701721da3b872d7a6"};</script>
+<script>
+/* ===== 단어장 스크립트 ===== */
+(function(){
+  /* 뜻 보기(.rvcb)는 세션 내 임시 상태, 외움(.memcb)은 localStorage 에 저장 */
+  var KEY='vocab-mem:'+location.pathname;
+  var words=[].slice.call(document.querySelectorAll('.vocab .w'));
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  /* 외움을 바꾼 시각(기기 간 병합용): {인덱스: 시각} — 양수는 외움, 음수는 해제 */
+  var MTK='vocab-mem-t:'+location.pathname,mt={};try{mt=JSON.parse(localStorage.getItem(MTK)||'{}')}catch(e){}
+  /* 예전 통합 페이지의 외움 옮기기(품사 분할): window.VMIG={from:예전 파일 이름, idx:[이 페이지 n번째 단어의 예전 번호]}.
+     같은 단어에 양쪽 기록이 있으면 더 나중에 바꾼 쪽을 따른다. 예전 기록은 지우지 않는다. */
+  var MIG=window.VMIG||null;
+  function migStamps(mem,t){var o={};if(!MIG)return o;var has={};(mem||[]).forEach(function(i){has[i]=1});
+    MIG.idx.forEach(function(j,i){var v=(t||{})[j]||(has[j]?1:0);if(v)o[i]=v});return o}
+  if(MIG){try{var flag='vocab-mig:'+location.pathname;
+    if(!localStorage.getItem(flag)){
+      var op=location.pathname.replace(/[^\/]*$/,MIG.from+(/\.html$/.test(location.pathname)?'.html':''));
+      var om=JSON.parse(localStorage.getItem('vocab-mem:'+op)||'{}'),ot=JSON.parse(localStorage.getItem('vocab-mem-t:'+op)||'{}');
+      var got=migStamps(Object.keys(om),ot);
+      Object.keys(got).forEach(function(i){var v=got[i];if(mt[i]!==undefined&&Math.abs(mt[i])>=Math.abs(v))return;mt[i]=v;if(v>0)saved[i]=1;else delete saved[i]});
+      localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt));localStorage.setItem(flag,'1')}}catch(e){}}
+  var memN=0;
+  words.forEach(function(li,i){
+    if(saved[i]){li.querySelector('.memcb').checked=true;li.classList.add('mem');memN++}
+  });
+  /* 이벤트 위임: 카드마다 리스너를 달지 않고 문서에서 한 번만 받는다 */
+  document.addEventListener('change',function(e){
+    var t=e.target,li=t.closest&&t.closest('.vocab .w');if(!li)return;
+    if(t.classList.contains('rvcb'))li.classList.toggle('on',t.checked);
+    else if(t.classList.contains('memcb')){
+      var i=words.indexOf(li);li.classList.toggle('mem',t.checked);
+      if(t.checked){saved[i]=1;memN++}else{delete saved[i];memN--}
+      mt[i]=t.checked?Date.now():-Date.now();save();count();
+    }
+  });
+  /* 누르고 있는 동안만 잠깐 보기: 가려진 회색 막대를 누르면(뜻 / 한글→외국어 모드에서는 단어) 카드가 임시로 펼쳐지고, 떼면 원래대로 돌아간다.
+     체크박스(.rvcb)는 건드리지 않고 .on 클래스만 잠시 붙였다 뗀다. 한글→외국어 모드의 단어 탭은 기존 토글이므로 0.25초 이상 눌렀을 때만 엿보기로 보고, 그때는 뒤따르는 클릭을 무시한다. */
+  var peekLi=null,peekT=0,peekHeld=false;
+  function peekOn(li){peekLi=li;li.classList.add('on')}
+  function peekOff(){clearTimeout(peekT);if(peekLi){var cb=peekLi.querySelector('.rvcb');peekLi.classList.toggle('on',cb.checked);peekLi=null}}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0||peekLi)return;
+    var li=e.target.closest&&e.target.closest('.vocab .w');if(!li||li.classList.contains('on'))return;
+    var vrev=document.body.classList.contains('vrev');
+    if(!vrev&&e.target.closest('.mean')){peekHeld=true;peekOn(li)}
+    else if(vrev&&e.target.closest('.jp,.rd')){peekT=setTimeout(function(){peekHeld=true;peekOn(li)},250)}
+  });
+  ['pointerup','pointercancel','blur'].forEach(function(n){(n==='blur'?window:document).addEventListener(n,function(){peekOff()},true)});
+  document.addEventListener('click',function(e){if(peekHeld){peekHeld=false;if(e.target.closest&&e.target.closest('.rv')){e.preventDefault();e.stopPropagation()}}},true);
+  document.addEventListener('contextmenu',function(e){if(peekLi||(e.target.closest&&e.target.closest('.vocab .w:not(.on) .mean, .vrev .vocab .w:not(.on) .rv')))e.preventDefault()});
+  function reveal(li,on){li.querySelector('.rvcb').checked=on;li.classList.toggle('on',on)}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}touch()}
+  function count(){[].forEach.call(document.querySelectorAll('.vcount'),function(e){e.textContent='외움 '+memN+' / '+words.length})}
+  /* 급수/섹션 접기: 제목을 눌러 섹션을, 툴바 버튼으로 급수 전체를 접고 편다 */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  secs.forEach(function(s){var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-expanded','true')}});
+  var PM=false,cur=0,PK='vocab-page:'+location.pathname,VK='vocab-view:'+location.pathname;
+  var FK='vocab-fold:'+location.pathname;
+  function saveFold(){var o=secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id});try{if(o.length)localStorage.setItem(FK,JSON.stringify(o));else localStorage.removeItem(FK)}catch(e){}touch()}
+  function fold(s,f){s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f);saveFold()}
+  try{var fs=JSON.parse(localStorage.getItem(FK)||'[]');secs.forEach(function(s){if(fs.indexOf(s.id)>=0){s.classList.add('fold');var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded','false')}})}catch(e){}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('main section>h2');if(h){if(PM)return;fold(h.parentNode,!h.parentNode.classList.contains('fold'));return}
+    var a=e.target.closest('nav a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(PM&&t){e.preventDefault();goPage(secs.indexOf(t));closeDrawer();return}if(t&&t.classList.contains('fold'))fold(t,false)}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('main section>h2')){e.preventDefault();e.target.click()}
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-vact]');if(!b)return;var a=b.dataset.vact;
+    if(a==='sync'){syncClick();return}
+    if(a==='syncnow'){sync(true);return}
+    if(a==='syncload'){loadServer();return}
+    if(a==='view'){setView(!PM);return}
+    if(a==='prev'){goPage(cur-1);return}
+    if(a==='next'){goPage(cur+1);return}
+    if(a==='show')scope().forEach(function(l){reveal(l,true)});
+    if(a==='hide')scope().forEach(function(l){reveal(l,false)});
+    if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
+    if(a==='rev'){var r=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',r);document.body.classList.toggle('vrev',r);if(r){setEx(false);setMxOnly(false)}}
+    if(a==='exonly'){setEx(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='hidemem'||a==='hideun'){var o=a==='hidemem'?'hideun':'hidemem';var h=b.getAttribute('aria-pressed')!=='true';document.body.classList.toggle(a,h);document.body.classList.remove(o);[].forEach.call(document.querySelectorAll('[data-vact=hidemem],[data-vact=hideun]'),function(x){x.setAttribute('aria-pressed',document.body.classList.contains(x.dataset.vact))})}
+    if(a==='emo'){setEmo(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='tone'){setTone(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='syn'){setSyn(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='mxonly'){setMxOnly(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='mx'){setMx(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='nu'){setNu(b.getAttribute('aria-pressed')!=='true')}
+    if(a==='shuffle'){[].forEach.call(PM?secs[cur].querySelectorAll('.vocab'):document.querySelectorAll('.vocab'),function(u){var l=[].slice.call(u.children);for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=l[i];l[i]=l[j];l[j]=t}l.forEach(function(x){u.appendChild(x)})})}
+  });
+  /* 이모지 숨기기: 설정은 페이지별로 기억 */
+  var EK='vocab-noemo:'+location.pathname;
+  function setEmo(off){document.body.classList.toggle('noemo',off);[].forEach.call(document.querySelectorAll('[data-vact=emo]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(EK,'1');else localStorage.removeItem(EK)}catch(e){}}
+  try{if(localStorage.getItem(EK)==='1')setEmo(true)}catch(e){}
+  /* 뉘앙스 숨기기: 페이지별로 기억 */
+  var TNK='vocab-notone:'+location.pathname;
+  function setTone(off){document.body.classList.toggle('notone',off);[].forEach.call(document.querySelectorAll('[data-vact=tone]'),function(b){b.setAttribute('aria-pressed',off);b.textContent=off?'성조 기호 보이기':'성조 기호 가리기'});try{if(off)localStorage.setItem(TNK,'1');else localStorage.removeItem(TNK)}catch(e){}}
+  try{if(localStorage.getItem(TNK)==='1')setTone(true)}catch(e){}
+  var SK='vocab-nosyn:'+location.pathname;
+  function setSyn(off){document.body.classList.toggle('nosyn',off);[].forEach.call(document.querySelectorAll('[data-vact=syn]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(SK,'1');else localStorage.removeItem(SK)}catch(e){}}
+  try{if(localStorage.getItem(SK)==='1')setSyn(true)}catch(e){}
+  var MK='vocab-nomx:'+location.pathname;
+  function setMx(off){document.body.classList.toggle('nomx',off);[].forEach.call(document.querySelectorAll('[data-vact=mx]'),function(b){b.setAttribute('aria-pressed',off);b.textContent=off?'혼합 예문 보이기':'혼합 예문 숨기기'});try{if(off)localStorage.setItem(MK,'1');else localStorage.removeItem(MK)}catch(e){}if(off)setMxOnly(false)}
+  try{if(localStorage.getItem(MK)==='1')setMx(true)}catch(e){}
+  var NK='vocab-nonu:'+location.pathname;
+  function setNu(off){document.body.classList.toggle('nonu',off);[].forEach.call(document.querySelectorAll('[data-vact=nu]'),function(b){b.setAttribute('aria-pressed',off)});try{if(off)localStorage.setItem(NK,'1');else localStorage.removeItem(NK)}catch(e){}}
+  try{if(localStorage.getItem(NK)==='1')setNu(true)}catch(e){}
+  /* 예문만 보기: 카드를 펼치기 전에는 단어·읽기·뜻을 가리고 예문만 둔다 (한글→외국어 모드와 배타) */
+  function setEx(on){document.body.classList.toggle('exonly',on);[].forEach.call(document.querySelectorAll('[data-vact=exonly]'),function(b){b.setAttribute('aria-pressed',on)});
+    if(on){setMxOnly(false);document.body.classList.remove('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','false')})}}
+  /* 혼합 예문만 보기: 카드를 펼치기 전에는 혼합 예문 줄만 둔다 (예문만 보기·한글→외국어 모드와 배타, 저장하지 않음) */
+  function setMxOnly(on){if(on){setEx(false);setMx(false);document.body.classList.remove('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','false')})}
+    document.body.classList.toggle('mxonly',on);[].forEach.call(document.querySelectorAll('[data-vact=mxonly]'),function(b){b.setAttribute('aria-pressed',on)})}
+  /* 보기 방식: 스크롤(전체) ⇄ 페이지(섹션 1개씩) */
+  function scope(){return PM?[].slice.call(secs[cur].querySelectorAll('.vocab .w')):words}
+  function closeDrawer(){var b=document.getElementById('navBtn');if(window.matchMedia&&matchMedia('(max-width:900px)').matches&&!document.documentElement.classList.contains('nav-hidden')&&b)b.click()}
+  var sel=document.querySelector('.vpsel'),pg=document.querySelector('.vpg');
+  if(sel)sel.innerHTML=secs.map(function(s,i){return '<option value="'+i+'">'+(i+1)+'. '+s.querySelector('h2').textContent.replace(/^\d+\.\s*/,'')+'</option>'}).join('');
+  secs.forEach(function(s,i){var d=document.createElement('div');d.className='pgnav';d.innerHTML='<button data-vact="prev">‹ 이전</button><span>'+(i+1)+' / '+secs.length+'</span><button data-vact="next">다음 ›</button>';s.appendChild(d)});
+  /* 페이지 모드에서는 스크롤 위치 대신 현재 섹션으로 사이드바 강조 (템플릿의 스크롤 스파이를 덮어씀) */
+  function fixNav(){if(!PM)return;var ls=[].slice.call(document.querySelectorAll('nav a'));ls.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+secs[cur].id)})}
+  window.addEventListener('scroll',fixNav,{passive:true});
+  function showPage(){secs.forEach(function(s,i){s.classList.toggle('cur',i===cur)});
+    if(sel)sel.value=cur;if(pg)pg.textContent=(cur+1)+' / '+secs.length;
+    [].forEach.call(document.querySelectorAll('.pgnav button'),function(b){var p=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1;b.disabled=p});
+    [].forEach.call(document.querySelectorAll('.vpager [data-vact]'),function(b){b.disabled=b.dataset.vact==='prev'?cur<=0:cur>=secs.length-1});fixNav()}
+  function goPage(i){if(i<0||i>=secs.length)return;cur=i;try{localStorage.setItem(PK,i)}catch(e){}touch();showPage();secs[cur].scrollIntoView()}
+  function setView(p){PM=p;document.body.classList.toggle('vpage',p);
+    [].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed',p)});
+    try{localStorage.setItem(VK,p?'page':'scroll')}catch(e){}touch();
+    if(p){showPage();secs[cur].scrollIntoView()}}
+  document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))goPage(+e.target.value)});
+  document.addEventListener('keydown',function(e){
+    if(!PM||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target,tn=t&&t.tagName;if(tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;
+    if(e.key==='ArrowLeft'){e.preventDefault();goPage(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();goPage(cur+1)}});
+  try{var sp=parseInt(localStorage.getItem(PK),10);if(sp>=0&&sp<secs.length)cur=sp;
+    var hs=location.hash&&document.getElementById(location.hash.slice(1));if(hs&&secs.indexOf(hs)>=0)cur=secs.indexOf(hs);
+    if(localStorage.getItem(VK)==='page'){PM=true;document.body.classList.add('vpage');[].forEach.call(document.querySelectorAll('[data-vact=view]'),function(b){b.setAttribute('aria-pressed','true')});showPage()}}catch(e){}
+  /* 좁은 화면: ⚙ 버튼으로 옵션 패널 열기/닫기 (바깥 클릭·Esc·사이드바 링크로 닫힘) */
+  var vmb=document.getElementById('vmenuBtn');
+  function vmenu(o){document.body.classList.toggle('vmenu',o);if(vmb)vmb.setAttribute('aria-expanded',o)}
+  if(vmb)vmb.addEventListener('click',function(){vmenu(!document.body.classList.contains('vmenu'))});
+  document.addEventListener('click',function(e){if(!document.body.classList.contains('vmenu'))return;if(e.target.closest('.vtool,#vmenuBtn'))return;vmenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')vmenu(false)});
+  /* 상단 툴바가 여러 줄이 되면 그 높이만큼 헤더·섹션 여백을 늘려 가려지지 않게 한다 (⚙ 드롭다운 모드에서는 해제) */
+  var vt=document.querySelector('.vtool');
+  function fitBar(){var r=document.documentElement.style;if(vmb&&getComputedStyle(vmb).display!=='none')r.removeProperty('--vth');else{vmenu(false);r.setProperty('--vth',vt.offsetHeight+'px')}}
+  if(vt){fitBar();window.addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe(vt)}
+  /* 음성 듣기 (Web Speech API) — 기기에 일본어 음성이 있어야 소리가 난다 */
+  var msgEl=document.querySelector('.vsay-msg'),tool=document.querySelector('.vtool'),lang=(tool&&tool.dataset.lang)||'ja-JP',msgT;
+  function msg(t){if(!msgEl)return;msgEl.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){msgEl.textContent=''},6000)}
+  /* parts: [[읽을 글, 언어], …] 를 차례로 읽는다. 혼합 예문은 한국어와 외국어 음성을 번갈아 쓴다 */
+  var queue=[],sayN=0;
+  function say(parts,btn,fallback){
+    if(!('speechSynthesis' in window)){msg('이 브라우저는 음성 재생을 지원하지 않습니다.');return}
+    var ss=window.speechSynthesis,id=++sayN,vs=ss.getVoices(),none=[];ss.cancel();
+    [].forEach.call(document.querySelectorAll('.say.playing'),function(b){b.classList.remove('playing')});
+    function done(){if(id===sayN)btn.classList.remove('playing')}
+    /* queue 에 잡아 두지 않으면 Chrome 이 재생 전에 utterance 를 버려 end 가 오지 않을 수 있다 */
+    queue=parts.map(function(p,i){
+      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=0.9;
+      var pre=p[1].slice(0,2).toLowerCase(),v=p[2]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
+      if(v)u.voice=v;else if(vs.length&&none.indexOf(p[1])<0)none.push(p[1]);
+      u.onstart=function(){if(id===sayN)btn.classList.add('playing')};
+      u.onerror=function(e){if(id!==sayN)return;if(fallback&&e.error!=='canceled'&&e.error!=='interrupted')say(fallback,btn);else done()};
+      if(i===parts.length-1)u.onend=done;
+      return u});
+    if(none.length)msg('이 기기에는 '+none.join(', ')+' 음성이 없어 소리가 안 나거나 어색할 수 있어요. 운영체제의 언어 설정에서 해당 언어 음성을 설치해 보세요.');
+    queue.forEach(function(u){ss.speak(u)});
+  }
+  /* "우리 [[爸爸]]는" → 한국어/외국어 조각. [[食べた|たべた]] 는 읽기를 읽고, 문장부호뿐인 조각은 건너뛴다 */
+  function mxParts(s){
+    return s.split(/\[\[(.*?)\]\]/).map(function(x,i){
+      if(i%2){var a=x.split('|');return[a[1]||a[0],lang]}
+      return[x.trim(),'ko-KR']
+    }).filter(function(p,i){return i%2||/[0-9A-Za-z가-힣]/.test(p[0])});
+  }
+  /* 여러 언어를 읽는 Multilingual 음성(Edge 등)이 있으면 문장 전체를 한 번에 읽는다. 조각으로 나눠 읽을 때의 끊김이 없다 */
+  function multiVoice(){
+    var l=('speechSynthesis' in window?window.speechSynthesis.getVoices():[]).filter(function(v){return /multilingual/i.test(v.name)});
+    function named(n){return l.filter(function(v){return v.name.indexOf(n)>=0})[0]}
+    return named('William')||named('Hyunsu')||l[0];
+  }
+  function sayMx(s,btn){
+    var v=multiVoice(),parts=mxParts(s);
+    if(!v){say(parts,btn);return}
+    var text=s.replace(/\[\[(.*?)\]\]/g,function(_,x){var a=x.split('|');return a[1]||a[0]});
+    say([[text,v.lang,v]],btn,parts);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.say');if(!b)return;e.preventDefault();if(b.dataset.mx)sayMx(b.dataset.mx,b);else say([[b.dataset.say,lang]],b);
+  });
+  if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+
+  /* ☁ Firebase 동기화 (페이지에 window.VSYNC_CONFIG 가 있을 때만). Google 로그인 후 외움·접힘·보기 모드·현재 페이지를
+     users/{uid}/vocab/{페이지} 문서 하나에 저장한다. 외움은 단어별 변경 시각(mt)으로 양쪽을 병합하고,
+     접힘·보기 모드·페이지는 "마지막으로 바꾼 쪽 우선"(clientMs 비교). 저장은 항상 트랜잭션으로 읽고 병합한 뒤 쓴다. */
+  var SYNC=window.VSYNC_CONFIG||null,ready=false,applying=false,sdk=null,fbUser=null,auth=null,db=null,pushT=null;
+  var sbtn=document.getElementById('vsyncBtn'),snow=document.getElementById('vsyncNow'),sload=document.getElementById('vsyncLoad');
+  var PAGEKEY=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'').replace(/[^A-Za-z0-9_-]/g,'_');
+  var TK='vocab-sync-ts:'+location.pathname;
+  function touch(){if(!ready||applying)return;try{localStorage.setItem(TK,Date.now())}catch(e){}if(fbUser){clearTimeout(pushT);pushT=setTimeout(sync,1500)}}
+  function localState(){return{mem:Object.keys(saved).map(Number).sort(function(a,b){return a-b}),fold:secs.filter(function(s){return s.classList.contains('fold')}).map(function(s){return s.id}),view:PM?'page':'scroll',page:cur,n:words.length}}
+  function syncUi(){if(!sbtn)return;sbtn.textContent=fbUser?('☁ '+(fbUser.displayName||'동기화 중')+' · 로그아웃'):'☁ 동기화 로그인';if(snow)snow.hidden=!fbUser;if(sload)sload.hidden=!fbUser}
+  function loadSdk(){if(window.__vsdk)return Promise.resolve(window.__vsdk);var B='https://www.gstatic.com/firebasejs/13.5.0/';
+    return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){var a=m[0],u=m[1],f=m[2];
+      return{initializeApp:a.initializeApp,getAuth:u.getAuth,GoogleAuthProvider:u.GoogleAuthProvider,signInWithPopup:u.signInWithPopup,signOut:u.signOut,onAuthStateChanged:u.onAuthStateChanged,getFirestore:f.getFirestore,doc:f.doc,getDoc:f.getDoc,runTransaction:f.runTransaction,serverTimestamp:f.serverTimestamp}})}
+  function initSdk(){if(!SYNC)return Promise.resolve();if(sdk)return Promise.resolve();
+    return loadSdk().then(function(s){sdk=s;var app=sdk.initializeApp(SYNC);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
+      sdk.onAuthStateChanged(auth,function(u){fbUser=u;syncUi();if(u)sync()})}).catch(function(e){msg('☁ 동기화 모듈을 불러오지 못했습니다(오프라인이거나 차단됨)')})}
+  function ref(){return sdk.doc(db,'users',fbUser.uid,'vocab',PAGEKEY)}
+  /* 외움 병합: 단어마다 더 나중에 바꾼 쪽을 따른다. 시각 기록이 없는 예전 외움은 시각 1(합집합) */
+  function stamps(mem,t){var o={};(mem||[]).forEach(function(i){o[i]=1});Object.keys(t||{}).forEach(function(i){o[i]=t[i]});return o}
+  function merge(x,y){var o={};[x,y].forEach(function(m){Object.keys(m).forEach(function(i){var v=m[i],w=o[i];if(w===undefined||Math.abs(v)>Math.abs(w)||(Math.abs(v)===Math.abs(w)&&v>w))o[i]=v})});return o}
+  function localStamps(){return stamps(Object.keys(saved),mt)}
+  function checked(t){return Object.keys(t).filter(function(i){return t[i]>0}).map(Number).sort(function(a,b){return a-b})}
+  function setMem(t){mt=t;saved={};checked(t).forEach(function(i){saved[i]=1});memN=0;
+    words.forEach(function(li,i){var on=!!saved[i];li.classList.toggle('mem',on);li.querySelector('.memcb').checked=on;if(on)memN++});
+    try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(MTK,JSON.stringify(mt))}catch(e){}count()}
+  function applyView(r){applying=true;try{
+    secs.forEach(function(s){var f=(r.fold||[]).indexOf(s.id)>=0;s.classList.toggle('fold',f);var h=s.querySelector('h2');if(h)h.setAttribute('aria-expanded',!f)});
+    saveFold();
+    if(r.page>=0&&r.page<secs.length){cur=r.page;try{localStorage.setItem(PK,cur)}catch(e){}}
+    setView(r.view==='page');
+    try{localStorage.setItem(TK,r.clientMs||Date.now())}catch(e){}
+  }finally{applying=false}}
+  /* 서버 단어 수가 더 많으면 이 화면이 예전 단어장이므로 건드리지 않는다 (단어를 뒤에 추가한 경우는 병합) */
+  function stale(r){if(r.n>words.length){msg('☁ 서버 기록의 단어 수가 더 많습니다. 새로고침한 뒤 다시 동기화해 주세요.');return true}return false}
+  function fail(t){return function(e){msg('☁ '+t+' 실패: '+(e.code||e.message))}}
+  /* 서버와 병합해 양쪽에 반영. 트랜잭션은 다시 실행될 수 있어 화면 반영은 끝난 뒤에 한다 */
+  function migServer(){if(!MIG)return Promise.resolve();var flag='vocab-mig-s:'+fbUser.uid+':'+location.pathname;
+    try{if(localStorage.getItem(flag))return Promise.resolve()}catch(e){}
+    return sdk.getDoc(sdk.doc(db,'users',fbUser.uid,'vocab',MIG.from)).then(function(snap){
+      if(snap.exists()){var r=snap.data();setMem(merge(localStamps(),migStamps(r.mem,r.mt)))}
+      try{localStorage.setItem(flag,'1')}catch(e){}})}
+  function sync(manual){if(!fbUser||!sdk)return;
+    return migServer().then(function(){return syncDoc(manual)}).catch(fail('동기화'))}
+  function syncDoc(manual){
+    var lt=+localStorage.getItem(TK)||0,doc=ref();
+    return sdk.runTransaction(db,function(tx){return tx.get(doc).then(function(snap){
+      var r=snap.exists()?snap.data():null;if(r&&r.n>words.length)return{r:r};
+      var t=merge(localStamps(),r?stamps(r.mem,r.mt):{}),newer=!!r&&(r.clientMs||0)>lt,st=localState();
+      if(newer){st.fold=r.fold||[];st.view=r.view;st.page=r.page}
+      st.mem=checked(t);st.mt=t;st.clientMs=newer?r.clientMs:(lt||Date.now());st.updatedAt=sdk.serverTimestamp();
+      tx.set(doc,st);return{r:r,t:t,newer:newer}})}).then(function(x){
+      if(x.r&&stale(x.r))return;
+      setMem(merge(localStamps(),x.t));
+      if(x.newer&&(+localStorage.getItem(TK)||0)===lt)applyView(x.r);
+      msg(manual?'☁ 동기화했습니다':'☁ 저장됨')}).catch(fail('동기화'))}
+  /* 서버에서 불러오기: 병합하지 않고 이 기기의 기록을 서버 기록으로 바꾼다 */
+  function loadServer(){if(!fbUser||!sdk)return;
+    if(!confirm('이 기기의 외움·접힘·보기 모드를 서버 기록으로 바꿀까요? 서버에 없는 이 기기의 기록은 사라집니다.'))return;
+    clearTimeout(pushT);
+    return sdk.getDoc(ref()).then(function(snap){
+      if(!snap.exists()){msg('☁ 서버에 저장된 기록이 없습니다');return}
+      var r=snap.data();if(stale(r))return;
+      setMem(stamps(r.mem,r.mt));applyView(r);msg('☁ 서버 기록을 불러왔습니다')}).catch(fail('불러오기'))}
+  function syncClick(){
+    if(!sdk){msg('☁ 동기화 모듈을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');initSdk();return}
+    if(fbUser){if(confirm('로그아웃하고 이 기기의 동기화를 끌까요? (기기에 저장된 기록은 그대로 남습니다)'))sdk.signOut(auth);return}
+    sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()).catch(function(e){msg('☁ 로그인 실패: '+(e.code||e.message))})}
+  if(SYNC){syncUi();if(sbtn)sbtn.hidden=false;(window.requestIdleCallback||function(f){setTimeout(f,300)})(initSdk)}
+  /* 쿼리 스트링 옵션: ?view=page&sec=h1-3&ex=1&mx=0&nu=0&emo=0&read=0&rev=1&open=1&hide=mem
+     저장된 설정(localStorage)을 바꾸지 않고 이번 열기에만 적용한다 (적용 후 저장값 복원).
+     view=page|scroll, sec=섹션id 또는 page=번호(1부터), ex=1 예문만 보기, mxo=1 혼합 예문만 보기, rev=1 한글→외국어,
+     mx/nu/syn/emo/read/tone=0 숨기기·1 보이기, open=1 모두 보이기·0 모두 가리기, hide=mem|un 외운/안 외운 단어 숨기기 */
+  try{
+    var qs=new URLSearchParams(location.search);
+    if(location.search.length>1){
+      var KS=[EK,MK,NK,SK,TNK,VK,PK],snap={};KS.forEach(function(k){snap[k]=localStorage.getItem(k)});
+      var qv=qs.get('view');if(qv==='page'||qv==='scroll')setView(qv==='page');
+      var qsec=qs.get('sec'),qpg=parseInt(qs.get('page'),10),qi=-1;
+      if(qsec&&document.getElementById(qsec))qi=secs.indexOf(document.getElementById(qsec));else if(qpg>=1&&qpg<=secs.length)qi=qpg-1;
+      if(qi>=0){if(PM)goPage(qi);else{cur=qi;secs[qi].classList.remove('fold');secs[qi].scrollIntoView()}}
+      if(qs.get('tone')==='0'||qs.get('tone')==='1')setTone(qs.get('tone')==='0');
+      if(qs.get('mx')==='0'||qs.get('mx')==='1')setMx(qs.get('mx')==='0');
+      if(qs.get('syn')==='0'||qs.get('syn')==='1')setSyn(qs.get('syn')==='0');
+      if(qs.get('nu')==='0'||qs.get('nu')==='1')setNu(qs.get('nu')==='0');
+      if(qs.get('emo')==='0'||qs.get('emo')==='1')setEmo(qs.get('emo')==='0');
+      if(qs.get('read')==='0'||qs.get('read')==='1'){var qr=qs.get('read')==='0';[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',qr)});[].forEach.call(document.querySelectorAll('[data-vact=read]'),function(b){b.setAttribute('aria-pressed',qr)})}
+      if(qs.get('rev')==='1'){document.body.classList.add('vrev');[].forEach.call(document.querySelectorAll('[data-vact=rev]'),function(b){b.setAttribute('aria-pressed','true')});setEx(false)}
+      if(qs.get('ex')==='1'&&qs.get('rev')!=='1')setEx(true);
+      if(qs.get('mxo')==='1'&&qs.get('rev')!=='1'&&document.querySelector('[data-vact=mxonly]'))setMxOnly(true);
+      if(qs.get('open')==='1'||qs.get('open')==='0')words.forEach(function(l){reveal(l,qs.get('open')==='1')});
+      var qh=qs.get('hide');if(qh==='mem'||qh==='un'){var hb=document.querySelector('[data-vact=hide'+qh+']');if(hb)hb.click()}
+      KS.forEach(function(k){if(snap[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,snap[k])});
+    }
+  }catch(e){}
+  /* 버튼을 누를 때마다 현재 옵션을 쿼리 스트링에 반영(history.replaceState). 기본값(보임·스크롤·일반 모드)은 생략하고,
+     view=page, page=번호(페이지 모드일 때), ex=1, mxo=1, rev=1, mx|nu|emo|read=0 만 남긴다. sec·open·hide 는 일회성이라 지운다. */
+  var URLK=['view','page','sec','ex','mxo','rev','tone','mx','nu','syn','emo','read','open','hide'],urlT=0;
+  function syncUrl(){try{
+    var q=new URLSearchParams(location.search),b=document.body;URLK.forEach(function(k){q.delete(k)});
+    if(PM){q.set('view','page');q.set('page',cur+1)}
+    if(b.classList.contains('exonly'))q.set('ex','1');
+    if(b.classList.contains('mxonly'))q.set('mxo','1');
+    if(b.classList.contains('vrev'))q.set('rev','1');
+    if(b.classList.contains('notone'))q.set('tone','0');
+    if(b.classList.contains('nomx'))q.set('mx','0');
+    if(b.classList.contains('nonu'))q.set('nu','0');
+    if(b.classList.contains('nosyn'))q.set('syn','0');
+    if(b.classList.contains('noemo'))q.set('emo','0');
+    if(document.querySelector('.vocab.noread'))q.set('read','0');
+    var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}}
+  function schedUrl(){clearTimeout(urlT);urlT=setTimeout(syncUrl,0)}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-vact],nav a[href^="#"]'))schedUrl()});
+  document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('vpsel'))schedUrl()});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight')schedUrl()});
+  ready=true;
+  count();
+})();
+</script>
+</body>
+</html>

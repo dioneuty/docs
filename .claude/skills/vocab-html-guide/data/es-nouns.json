@@ -1,0 +1,3739 @@
+{
+ "title": "스페인어 명사 (A1)",
+ "emoji": "🇪🇸",
+ "lang": "es-ES",
+ "sub": "관사(el·la)로 성별까지 함께 외우는 단어장 — 249개",
+ "color": {
+  "main": "#c2410c",
+  "main_d": "#9a3412",
+  "grad": "#fdba74",
+  "hover": "#fff7ed",
+  "active": "#ffedd5"
+ },
+ "credit": "'A1 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·혼합 예문은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 예문은 스페인(유럽) 스페인어 기준이며 중남미에서는 단어나 쓰임이 다를 수 있습니다.",
+ "sections": [
+  {
+   "id": "na-family",
+   "title": "사람·가족",
+   "words": [
+    {
+     "w": "la familia",
+     "r": "여성 명사",
+     "m": "가족",
+     "ex": [
+      "Mi familia es muy grande.",
+      "저희 가족은 아주 많아요."
+     ],
+     "u": "familia",
+     "mx": "주말에는 온 [[familia]]가 한 식탁에 모여 저녁을 먹어요.",
+     "nu": "단수형이지만 가족 전체를 가리키며, 동사도 보통 단수로 써요. '가족끼리'는 en familia라고 해요."
+    },
+    {
+     "w": "el padre",
+     "r": "남성 명사",
+     "m": "아버지",
+     "ex": [
+      "Mi padre trabaja en un banco.",
+      "저희 아버지는 은행에서 일하세요."
+     ],
+     "u": "padre",
+     "mx": "제가 어렸을 때 [[padre]]가 목말을 태워 주던 기억이 나요.",
+     "nu": "일상에서 부를 때는 papá를 많이 써요. padre는 조금 더 중립적이거나 격식 있는 말이에요.",
+     "syn": [
+      [
+       "papá",
+       "아빠"
+      ]
+     ]
+    },
+    {
+     "w": "la madre",
+     "r": "여성 명사",
+     "m": "어머니",
+     "ex": [
+      "Mi madre cocina muy bien.",
+      "저희 어머니는 요리를 아주 잘하세요."
+     ],
+     "u": "madre",
+     "mx": "아기가 울자 [[madre]]가 얼른 달려와 품에 안았어요.",
+     "nu": "직접 부를 때는 mamá가 자연스러워요. madre는 설명하거나 서류에 쓸 때 잘 어울려요.",
+     "syn": [
+      [
+       "mamá",
+       "엄마"
+      ]
+     ]
+    },
+    {
+     "w": "los padres",
+     "r": "남성 명사(복수)",
+     "m": "부모님",
+     "ex": [
+      "Mis padres viven en Sevilla.",
+      "저희 부모님은 세비야에 사세요."
+     ],
+     "u": "padres",
+     "mx": "학교에서 상담이 있으니 [[padres]]를 모시고 오라고 했어요.",
+     "nu": "남성 복수형이지만 '부모님(아버지와 어머니)'을 뜻해요. 문맥에 따라 '아버지들'이 되기도 해요."
+    },
+    {
+     "w": "el hijo, la hija",
+     "r": "남·여성 명사",
+     "m": "아들 · 딸",
+     "ex": [
+      "Tienen una hija de cinco años.",
+      "그들에게는 다섯 살 된 딸이 있어요."
+     ],
+     "u": "hija",
+     "mx": "그 부부는 첫 [[hija]]가 태어난 날 딸바보가 되었대요.",
+     "nu": "los hijos는 '아들들'뿐 아니라 아들딸을 아우른 '자녀들'이라는 뜻으로도 써요."
+    },
+    {
+     "w": "el hermano, la hermana",
+     "r": "남·여성 명사",
+     "m": "형제 · 자매",
+     "ex": [
+      "Tengo un hermano mayor.",
+      "저는 손위 남자 형제가 한 명 있어요."
+     ],
+     "u": "hermano",
+     "mx": "같은 부모님에게서 태어난 제 [[hermano]]는 저와 얼굴이 꼭 닮았어요.",
+     "nu": "손위·손아래는 mayor, menor를 붙여 구별해요. 복수 hermanos는 '형제자매' 전체를 뜻하기도 해요."
+    },
+    {
+     "w": "el abuelo, la abuela",
+     "r": "남·여성 명사",
+     "m": "할아버지 · 할머니",
+     "ex": [
+      "Mi abuela tiene ochenta años.",
+      "저희 할머니는 여든 살이세요."
+     ],
+     "u": "abuela",
+     "mx": "백발의 [[abuela]]가 손주들에게 옛날이야기를 들려주셨어요.",
+     "nu": "los abuelos는 '조부모님'이에요. 애정을 담아 abuelito, abuelita라고도 불러요."
+    },
+    {
+     "w": "el tío, la tía",
+     "r": "남·여성 명사",
+     "m": "삼촌·이모 같은 친척 어른",
+     "ex": [
+      "Mi tío vive en Valencia.",
+      "저희 삼촌은 발렌시아에 사세요."
+     ],
+     "u": "tío",
+     "mx": "아버지의 여동생인 [[tía]]가 명절마다 용돈을 주세요.",
+     "nu": "스페인 구어에서 tío, tía는 '걔, 얘, 그 사람'처럼 또래를 가리키거나 부를 때도 써요."
+    },
+    {
+     "w": "el primo, la prima",
+     "r": "남·여성 명사",
+     "m": "사촌",
+     "ex": [
+      "Mi prima estudia medicina.",
+      "제 사촌은 의학을 공부해요."
+     ],
+     "u": "prima",
+     "mx": "삼촌의 아들인 [[primo]]와는 어릴 때부터 친구처럼 지냈어요.",
+     "nu": "여성 사촌은 prima예요. 경제에서 prima는 '보험료'나 '수당'이라는 다른 뜻도 있어요."
+    },
+    {
+     "w": "el marido",
+     "r": "남성 명사",
+     "m": "남편",
+     "ex": [
+      "Su marido es médico.",
+      "그분의 남편은 의사예요."
+     ],
+     "u": "marido",
+     "mx": "결혼식 이후로 그 남자는 제 친구의 [[marido]]가 되었어요.",
+     "nu": "esposo와 뜻이 같아요. 스페인에서는 일상적으로 marido를, 중남미에서는 esposo도 아주 흔히 써요.",
+     "syn": [
+      [
+       "el esposo",
+       "남편"
+      ]
+     ]
+    },
+    {
+     "w": "la mujer",
+     "r": "여성 명사",
+     "m": "여자 · 아내",
+     "ex": [
+      "Esa mujer es mi profesora.",
+      "저 여자분은 제 선생님이에요."
+     ],
+     "u": "mujer",
+     "mx": "버스에서 한 [[mujer]]가 할머니께 자리를 양보했어요.",
+     "nu": "mi mujer처럼 소유사를 붙이면 '내 아내'라는 뜻이 돼요. 복수는 mujeres예요.",
+     "syn": [
+      [
+       "la señora",
+       "부인, 여자분"
+      ],
+      [
+       "la esposa",
+       "아내"
+      ]
+     ]
+    },
+    {
+     "w": "el hombre",
+     "r": "남성 명사",
+     "m": "남자 · 사람",
+     "ex": [
+      "El hombre lee el periódico.",
+      "남자가 신문을 읽고 있어요."
+     ],
+     "u": "hombre",
+     "mx": "문 앞에서 키 큰 [[hombre]]가 누군가를 기다리고 있었어요.",
+     "nu": "'사람, 인류'라는 뜻으로도 써요. 스페인 구어의 ¡Hombre!는 '아니 이게 누구야' 같은 감탄사예요.",
+     "syn": [
+      [
+       "el señor",
+       "신사, 남자분"
+      ]
+     ]
+    },
+    {
+     "w": "el niño, la niña",
+     "r": "남·여성 명사",
+     "m": "어린이 · 아이",
+     "ex": [
+      "La niña come una manzana.",
+      "여자아이가 사과를 먹어요."
+     ],
+     "u": "niña",
+     "mx": "놀이터에서 풍선을 든 [[niño]]가 깔깔 웃고 있었어요.",
+     "nu": "los niños는 남녀 아이를 아우른 '아이들'이에요. de niño는 '어렸을 때'라는 뜻이에요.",
+     "syn": [
+      [
+       "el chaval",
+       "꼬마, 젊은이"
+      ]
+     ]
+    },
+    {
+     "w": "el chico, la chica",
+     "r": "남·여성 명사",
+     "m": "소년 · 소녀, 젊은이",
+     "ex": [
+      "Ese chico es muy simpático.",
+      "그 남자아이는 아주 상냥해요."
+     ],
+     "u": "chico",
+     "mx": "교복을 입은 [[chica]]가 친구들과 떠들며 지나갔어요.",
+     "nu": "niño보다 조금 큰 청소년이나 젊은 사람에게 써요. 형용사 chico는 중남미에서 '작은'이라는 뜻으로 자주 써요.",
+     "syn": [
+      [
+       "el muchacho",
+       "청년, 소년"
+      ]
+     ]
+    },
+    {
+     "w": "el bebé",
+     "r": "남성 명사",
+     "m": "아기",
+     "ex": [
+      "El bebé duerme en la cuna.",
+      "아기가 아기 침대에서 자요."
+     ],
+     "u": "bebé",
+     "mx": "[[bebé]]가 배가 고픈지 새벽마다 울어서 분유를 타요.",
+     "nu": "끝에 강세가 있는 bebé는 '아기'이고, 강세 없는 bebe는 보통 동사 beber의 활용형이에요."
+    },
+    {
+     "w": "el amigo, la amiga",
+     "r": "남·여성 명사",
+     "m": "친구",
+     "ex": [
+      "Voy al cine con un amigo.",
+      "저는 친구와 영화관에 가요."
+     ],
+     "u": "amigo",
+     "mx": "힘들 때 밤새 제 이야기를 들어 준 [[amigo]]가 정말 고마웠어요.",
+     "nu": "단순히 아는 사이는 conocido라고 해요. '친구가 되다'는 hacerse amigos예요.",
+     "syn": [
+      [
+       "el compañero",
+       "동료, 짝"
+      ]
+     ]
+    },
+    {
+     "w": "el novio, la novia",
+     "r": "남·여성 명사",
+     "m": "남자 친구 · 여자 친구",
+     "ex": [
+      "Mi novia se llama Lucía.",
+      "제 여자 친구 이름은 루시아예요."
+     ],
+     "u": "novia",
+     "mx": "사귄 지 백 일이 된 [[novia]]에게 꽃다발을 선물했어요.",
+     "nu": "'연인' 외에 결혼식의 '신랑·신부'도 뜻해요. 친구 사이의 여자 친구는 amiga라고 해야 해요.",
+     "syn": [
+      [
+       "la pareja",
+       "연인, 파트너"
+      ]
+     ]
+    },
+    {
+     "w": "el vecino, la vecina",
+     "r": "남·여성 명사",
+     "m": "이웃",
+     "ex": [
+      "Mi vecino tiene un perro.",
+      "제 이웃은 개를 한 마리 길러요."
+     ],
+     "u": "vecino",
+     "mx": "옆집 [[vecina]]가 갓 구운 케이크를 나눠 주셨어요.",
+     "nu": "옆집뿐 아니라 같은 건물이나 동네의 주민도 가리켜요."
+    },
+    {
+     "w": "la gente",
+     "r": "여성 명사",
+     "m": "사람들",
+     "ex": [
+      "Hay mucha gente en la calle.",
+      "거리에 사람이 많아요."
+     ],
+     "u": "gente",
+     "mx": "축제 날이라 광장에 [[gente]]가 발 디딜 틈 없이 많았어요.",
+     "nu": "뜻은 복수지만 문법상 단수라서 la gente es처럼 단수 동사를 써요.",
+     "syn": [
+      [
+       "las personas",
+       "사람들"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "na-body",
+   "title": "몸·건강",
+   "words": [
+    {
+     "w": "el cuerpo",
+     "r": "남성 명사",
+     "m": "몸",
+     "ex": [
+      "El deporte es bueno para el cuerpo.",
+      "운동은 몸에 좋아요."
+     ],
+     "u": "cuerpo",
+     "mx": "준비 운동을 하니 굳었던 [[cuerpo]]가 풀리는 느낌이에요.",
+     "nu": "신체 외에 '단체, 조직'이라는 뜻도 있어요. 몸의 부위에는 보통 소유사 대신 관사를 써요."
+    },
+    {
+     "w": "la cabeza",
+     "r": "여성 명사",
+     "m": "머리",
+     "ex": [
+      "Me duele la cabeza.",
+      "저는 머리가 아파요."
+     ],
+     "u": "cabeza",
+     "mx": "낮은 문틀에 [[cabeza]]를 쿵 부딪혀서 혹이 났어요.",
+     "nu": "아플 때는 Me duele la cabeza처럼 말하며 mi 대신 관사 la를 써요."
+    },
+    {
+     "w": "el pelo",
+     "r": "남성 명사",
+     "m": "머리카락",
+     "ex": [
+      "Ana tiene el pelo largo.",
+      "아나는 머리가 길어요."
+     ],
+     "u": "pelo",
+     "mx": "미용실에 가서 길게 자란 [[pelo]]를 짧게 잘랐어요.",
+     "nu": "cabello는 좀 더 격식 있는 말로 샴푸 광고 등에서 자주 보여요. pelo는 동물의 털도 뜻해요.",
+     "syn": [
+      [
+       "el cabello",
+       "머리카락"
+      ]
+     ]
+    },
+    {
+     "w": "el ojo",
+     "r": "남성 명사",
+     "m": "눈",
+     "ex": [
+      "Tengo algo en el ojo.",
+      "눈에 뭐가 들어갔어요."
+     ],
+     "u": "ojo",
+     "mx": "윙크는 한쪽 [[ojo]]를 살짝 감는 거예요.",
+     "nu": "¡Ojo!는 '조심해!'라는 뜻의 감탄 표현이에요."
+    },
+    {
+     "w": "la nariz",
+     "r": "여성 명사",
+     "m": "코",
+     "ex": [
+      "El payaso tiene la nariz roja.",
+      "광대는 코가 빨개요."
+     ],
+     "u": "nariz",
+     "mx": "감기에 걸려 [[nariz]]가 꽉 막혀 냄새를 못 맡겠어요.",
+     "nu": "여성 명사이고 복수는 z가 c로 바뀐 narices예요."
+    },
+    {
+     "w": "la boca",
+     "r": "여성 명사",
+     "m": "입",
+     "ex": [
+      "Abre la boca, por favor.",
+      "입을 벌려 주세요."
+     ],
+     "u": "boca",
+     "mx": "치과 선생님이 [[boca]]를 크게 벌려 보라고 하셨어요.",
+     "nu": "'지하철역 입구'도 boca de metro라고 해요."
+    },
+    {
+     "w": "el diente",
+     "r": "남성 명사",
+     "m": "이 · 치아",
+     "ex": [
+      "Al niño se le mueve un diente.",
+      "아이의 이 하나가 흔들려요."
+     ],
+     "u": "diente",
+     "mx": "자기 전에 [[diente]]를 하나하나 꼼꼼히 닦아야 충치가 안 생겨요.",
+     "nu": "어금니는 보통 muela라고 따로 말해요. '이를 닦다'는 lavarse los dientes예요.",
+     "syn": [
+      [
+       "la muela",
+       "어금니"
+      ]
+     ]
+    },
+    {
+     "w": "la mano",
+     "r": "여성 명사",
+     "m": "손",
+     "ex": [
+      "Levanta la mano para preguntar.",
+      "질문하려면 손을 드세요."
+     ],
+     "u": "mano",
+     "mx": "밥 먹기 전에 비누로 [[mano]]를 깨끗이 씻으세요.",
+     "nu": "o로 끝나지만 여성 명사라서 la mano, las manos라고 해요."
+    },
+    {
+     "w": "el brazo",
+     "r": "남성 명사",
+     "m": "팔",
+     "ex": [
+      "Me duele el brazo derecho.",
+      "오른팔이 아파요."
+     ],
+     "u": "brazo",
+     "mx": "무거운 상자를 하루 종일 들었더니 [[brazo]]가 후들거려요.",
+     "nu": "어깨에서 손목까지의 '팔'이에요. '팔짱을 끼고'는 con los brazos cruzados라고 해요."
+    },
+    {
+     "w": "la pierna",
+     "r": "여성 명사",
+     "m": "다리",
+     "ex": [
+      "Pedro tiene una pierna rota.",
+      "페드로는 다리 하나가 부러졌어요."
+     ],
+     "u": "pierna",
+     "mx": "계단을 많이 올랐더니 허벅지와 종아리까지 [[pierna]] 전체가 당겨요.",
+     "nu": "사람의 다리를 말해요. 동물이나 가구의 다리는 보통 pata라고 해요."
+    },
+    {
+     "w": "el pie",
+     "r": "남성 명사",
+     "m": "발",
+     "ex": [
+      "Voy a la escuela a pie.",
+      "저는 걸어서 학교에 가요."
+     ],
+     "u": "pie",
+     "mx": "새 구두를 신었더니 [[pie]]에 물집이 잡혔어요.",
+     "nu": "a pie는 '걸어서', de pie는 '서 있는'이라는 뜻이에요."
+    },
+    {
+     "w": "la espalda",
+     "r": "여성 명사",
+     "m": "등",
+     "ex": [
+      "Me duele mucho la espalda.",
+      "등이 많이 아파요."
+     ],
+     "u": "espalda",
+     "mx": "의자에 구부정하게 앉았더니 [[espalda]]가 뻐근해요.",
+     "nu": "몸의 뒤쪽, '등'이에요. '등을 돌리고'는 de espaldas라고 하고, 허리 쪽 부위는 zona lumbar라고 해요."
+    },
+    {
+     "w": "el estómago",
+     "r": "남성 명사",
+     "m": "위 · 배",
+     "ex": [
+      "Hoy me duele el estómago.",
+      "오늘은 배가 아파요."
+     ],
+     "u": "estómago",
+     "mx": "점심을 급하게 먹었더니 [[estómago]]가 쓰리고 더부룩해요.",
+     "nu": "장기로서의 '위'예요. 일상에서 '배'는 tripa나 barriga도 많이 써요.",
+     "syn": [
+      [
+       "la tripa",
+       "배"
+      ],
+      [
+       "la barriga",
+       "배"
+      ]
+     ]
+    },
+    {
+     "w": "la fiebre",
+     "r": "여성 명사",
+     "m": "열",
+     "ex": [
+      "El niño tiene fiebre.",
+      "아이가 열이 있어요."
+     ],
+     "u": "fiebre",
+     "mx": "이마가 뜨거워 재 보니 [[fiebre]]가 삼십구 도였어요.",
+     "nu": "'열이 있다'는 tener fiebre이며 관사를 보통 붙이지 않아요."
+    },
+    {
+     "w": "el dolor",
+     "r": "남성 명사",
+     "m": "통증",
+     "ex": [
+      "Tengo dolor de garganta.",
+      "저는 목이 아파요."
+     ],
+     "u": "dolor",
+     "mx": "진통제를 먹었더니 욱신거리던 [[dolor]]가 가라앉았어요.",
+     "nu": "'~통'은 dolor de 뒤에 부위를 붙여요. 예를 들어 dolor de cabeza는 두통이에요."
+    },
+    {
+     "w": "el médico, la médica",
+     "r": "남·여성 명사",
+     "m": "의사",
+     "ex": [
+      "Tengo cita con el médico.",
+      "저는 병원 진료 예약이 있어요."
+     ],
+     "u": "médico",
+     "mx": "청진기를 목에 건 [[médico]]가 증상이 언제부터였는지 물었어요.",
+     "nu": "직업명이 médico이고, doctor는 박사 학위자나 의사를 부르는 호칭으로도 써요.",
+     "syn": [
+      [
+       "el doctor",
+       "의사 선생님"
+      ]
+     ]
+    },
+    {
+     "w": "el hospital",
+     "r": "남성 명사",
+     "m": "병원",
+     "ex": [
+      "Mi tía trabaja en un hospital.",
+      "저희 이모는 병원에서 일하세요."
+     ],
+     "u": "hospital",
+     "mx": "다리가 부러져 구급차를 타고 [[hospital]]로 실려 갔어요.",
+     "nu": "h는 소리 나지 않아 '오스피탈'처럼 발음해요. 작은 의원은 clínica라고도 해요.",
+     "syn": [
+      [
+       "la clínica",
+       "병원, 의원"
+      ]
+     ]
+    },
+    {
+     "w": "la farmacia",
+     "r": "여성 명사",
+     "m": "약국",
+     "ex": [
+      "La farmacia está al lado del banco.",
+      "약국은 은행 옆에 있어요."
+     ],
+     "u": "farmacia",
+     "mx": "처방전을 들고 [[farmacia]]에 가서 약을 받았어요.",
+     "nu": "스페인의 약국은 초록색 십자 간판으로 알아볼 수 있어요."
+    },
+    {
+     "w": "la medicina",
+     "r": "여성 명사",
+     "m": "약 · 의학",
+     "ex": [
+      "Tomo la medicina después de comer.",
+      "저는 식사 후에 약을 먹어요."
+     ],
+     "u": "medicina",
+     "mx": "식후 삼십 분에 이 [[medicina]]를 꼭 챙겨 드세요.",
+     "nu": "'약'과 '의학' 두 뜻이 있어요. '약을 먹다'는 tomar를 써요.",
+     "syn": [
+      [
+       "el medicamento",
+       "의약품"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "na-clothes",
+   "title": "옷·착용품",
+   "words": [
+    {
+     "w": "la ropa",
+     "r": "여성 명사",
+     "m": "옷",
+     "ex": [
+      "Necesito ropa nueva.",
+      "새 옷이 필요해요."
+     ],
+     "u": "ropa",
+     "mx": "세탁기에서 꺼낸 [[ropa]]를 햇볕에 널었어요.",
+     "nu": "옷 전체를 묶어 말하는 단수 명사예요. '옷 한 벌'은 una prenda라고 할 수 있어요."
+    },
+    {
+     "w": "la camisa",
+     "r": "여성 명사",
+     "m": "셔츠",
+     "ex": [
+      "Juan lleva una camisa blanca.",
+      "후안은 흰 셔츠를 입고 있어요."
+     ],
+     "u": "camisa",
+     "mx": "면접이라 단추 달린 하얀 [[camisa]]를 다려 입었어요.",
+     "nu": "단추와 깃이 있는 셔츠를 말해요. 티셔츠는 camiseta예요."
+    },
+    {
+     "w": "la camiseta",
+     "r": "여성 명사",
+     "m": "티셔츠",
+     "ex": [
+      "Me gusta tu camiseta azul.",
+      "당신의 파란 티셔츠가 마음에 들어요."
+     ],
+     "u": "camiseta",
+     "mx": "더운 날에는 반팔 [[camiseta]] 한 장이면 충분해요.",
+     "nu": "멕시코에서는 playera, 아르헨티나에서는 remera라고 많이 해요."
+    },
+    {
+     "w": "el pantalón",
+     "r": "남성 명사",
+     "m": "바지",
+     "ex": [
+      "Este pantalón es muy cómodo.",
+      "이 바지는 아주 편해요."
+     ],
+     "u": "pantalón",
+     "mx": "무릎이 찢어진 [[pantalón]]을 수선집에 맡겼어요.",
+     "nu": "한 벌을 복수형 los pantalones로 말하기도 해요."
+    },
+    {
+     "w": "la falda",
+     "r": "여성 명사",
+     "m": "치마",
+     "ex": [
+      "La falda roja es muy bonita.",
+      "그 빨간 치마는 아주 예뻐요."
+     ],
+     "u": "falda",
+     "mx": "바람이 불어 [[falda]]가 펄럭였어요.",
+     "nu": "아르헨티나 등에서는 pollera라고 해요. 산기슭을 뜻하기도 해요."
+    },
+    {
+     "w": "el vestido",
+     "r": "남성 명사",
+     "m": "원피스 · 드레스",
+     "ex": [
+      "Quiero un vestido para la fiesta.",
+      "파티에 입을 원피스를 원해요."
+     ],
+     "u": "vestido",
+     "mx": "결혼식에서 신부는 눈부시게 하얀 [[vestido]]를 입었어요.",
+     "nu": "위아래가 이어진 옷이에요. 동사 vestirse는 '옷을 입다'예요."
+    },
+    {
+     "w": "el jersey",
+     "r": "남성 명사",
+     "m": "스웨터",
+     "ex": [
+      "Hace frío, ponte el jersey.",
+      "추우니까 스웨터를 입어요."
+     ],
+     "u": "jersey",
+     "mx": "할머니가 털실로 따뜻한 [[jersey]]를 떠 주셨어요.",
+     "nu": "주로 스페인에서 쓰며 중남미에서는 suéter 등으로 많이 말해요. 복수는 jerséis예요.",
+     "syn": [
+      [
+       "el suéter",
+       "스웨터"
+      ]
+     ]
+    },
+    {
+     "w": "la chaqueta",
+     "r": "여성 명사",
+     "m": "재킷",
+     "ex": [
+      "Mi chaqueta está en la silla.",
+      "제 재킷은 의자에 있어요."
+     ],
+     "u": "chaqueta",
+     "mx": "저녁에는 쌀쌀하니 얇은 [[chaqueta]]를 하나 걸치세요.",
+     "nu": "멕시코에서는 chaqueta가 비속어로도 쓰여 보통 chamarra라고 해요.",
+     "syn": [
+      [
+       "la cazadora",
+       "점퍼"
+      ]
+     ]
+    },
+    {
+     "w": "el abrigo",
+     "r": "남성 명사",
+     "m": "외투",
+     "ex": [
+      "En invierno llevo abrigo.",
+      "겨울에는 외투를 입어요."
+     ],
+     "u": "abrigo",
+     "mx": "눈이 오는 날이라 두꺼운 [[abrigo]]를 꺼내 입었어요.",
+     "nu": "추위를 막는 긴 겉옷이에요. '피난처, 보호'라는 뜻도 있어요."
+    },
+    {
+     "w": "el zapato",
+     "r": "남성 명사",
+     "m": "구두 · 신발",
+     "ex": [
+      "No encuentro mi otro zapato.",
+      "신발 한 짝을 못 찾겠어요."
+     ],
+     "u": "zapato",
+     "mx": "신데렐라는 계단에 [[zapato]] 한 짝을 두고 갔어요.",
+     "nu": "한 켤레는 un par de zapatos라고 해요. 신발 치수는 número로 물어요.",
+     "syn": [
+      [
+       "el calzado",
+       "신발류"
+      ]
+     ]
+    },
+    {
+     "w": "las zapatillas",
+     "r": "여성 명사(복수)",
+     "m": "운동화 · 실내화",
+     "ex": [
+      "Uso zapatillas para correr.",
+      "저는 달릴 때 운동화를 신어요."
+     ],
+     "u": "zapatillas",
+     "mx": "아침 달리기를 하려고 푹신한 [[zapatillas]]를 샀어요.",
+     "nu": "스페인에서는 운동화와 실내화 모두 가리켜요. 멕시코에서 운동화는 보통 tenis예요."
+    },
+    {
+     "w": "el calcetín",
+     "r": "남성 명사",
+     "m": "양말",
+     "ex": [
+      "Este calcetín tiene un agujero.",
+      "이 양말에는 구멍이 났어요."
+     ],
+     "u": "calcetín",
+     "mx": "세탁만 하면 [[calcetín]] 한 짝이 꼭 사라져요.",
+     "nu": "복수는 강세 부호가 빠진 calcetines예요. 스타킹류는 medias라고 해요."
+    },
+    {
+     "w": "el sombrero",
+     "r": "남성 명사",
+     "m": "챙 있는 모자",
+     "ex": [
+      "El señor lleva un sombrero negro.",
+      "그 신사분은 검은 모자를 쓰고 있어요."
+     ],
+     "u": "sombrero",
+     "mx": "햇볕이 강해서 챙 넓은 [[sombrero]]를 썼어요.",
+     "nu": "챙이 사방에 있는 모자예요. 야구 모자는 gorra라고 해요."
+    },
+    {
+     "w": "el guante",
+     "r": "남성 명사",
+     "m": "장갑",
+     "ex": [
+      "He perdido un guante en el metro.",
+      "지하철에서 장갑 한 짝을 잃어버렸어요."
+     ],
+     "u": "guante",
+     "mx": "눈사람을 만들 때는 [[guante]]를 껴야 손이 안 시려요.",
+     "nu": "한 켤레는 unos guantes라고 해요. gu는 '구아'처럼 u가 소리 나요."
+    },
+    {
+     "w": "las gafas",
+     "r": "여성 명사(복수)",
+     "m": "안경",
+     "ex": [
+      "Sin gafas no veo bien.",
+      "안경이 없으면 잘 안 보여요."
+     ],
+     "u": "gafas",
+     "mx": "칠판 글씨가 흐릿해서 [[gafas]]를 맞췄어요.",
+     "nu": "항상 복수로 써요. 중남미에서는 lentes나 anteojos를 많이 써요.",
+     "syn": [
+      [
+       "los lentes",
+       "안경"
+      ],
+      [
+       "los anteojos",
+       "안경"
+      ]
+     ]
+    },
+    {
+     "w": "el reloj",
+     "r": "남성 명사",
+     "m": "시계",
+     "ex": [
+      "Mi reloj es nuevo.",
+      "제 시계는 새 거예요."
+     ],
+     "u": "reloj",
+     "mx": "손목의 [[reloj]]를 보니 벌써 열두 시였어요.",
+     "nu": "끝의 j는 거의 들리지 않게 발음하는 경우가 많아요. 복수는 relojes예요."
+    },
+    {
+     "w": "el bolso",
+     "r": "남성 명사",
+     "m": "핸드백",
+     "ex": [
+      "Las llaves están en mi bolso.",
+      "열쇠는 제 핸드백에 있어요."
+     ],
+     "u": "bolso",
+     "mx": "지갑과 화장품을 [[bolso]]에 넣고 어깨에 멨어요.",
+     "nu": "bolsa는 주로 '봉지'를 말하지만 멕시코 등에서는 핸드백도 bolsa라고 해요.",
+     "syn": [
+      [
+       "la cartera",
+       "지갑, 가방"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "na-food",
+   "title": "음식·음료",
+   "words": [
+    {
+     "w": "la comida",
+     "r": "여성 명사",
+     "m": "음식 · 점심 식사",
+     "ex": [
+      "La comida está muy rica.",
+      "음식이 아주 맛있어요."
+     ],
+     "u": "comida",
+     "mx": "잔칫날이라 상 위에 [[comida]]가 가득 차려졌어요.",
+     "nu": "스페인에서 comida는 하루 중 가장 든든한 점심 식사를 뜻하기도 해요.",
+     "syn": [
+      [
+       "el alimento",
+       "식품"
+      ]
+     ]
+    },
+    {
+     "w": "el pan",
+     "r": "남성 명사",
+     "m": "빵",
+     "ex": [
+      "Compro pan todos los días.",
+      "저는 매일 빵을 사요."
+     ],
+     "u": "pan",
+     "mx": "갓 구운 [[pan]]을 버터에 발라 아침으로 먹었어요.",
+     "nu": "셀 때는 una barra de pan(바게트 모양 빵 한 개)처럼 말해요."
+    },
+    {
+     "w": "el arroz",
+     "r": "남성 명사",
+     "m": "쌀 · 밥",
+     "ex": [
+      "El domingo comemos arroz con pollo.",
+      "일요일에는 닭고기를 넣은 밥을 먹어요."
+     ],
+     "u": "arroz",
+     "mx": "밥솥에 [[arroz]]를 씻어 넣고 물을 맞췄어요.",
+     "nu": "생쌀과 지은 밥을 모두 arroz라고 해요. 파에야의 주재료예요."
+    },
+    {
+     "w": "la carne",
+     "r": "여성 명사",
+     "m": "고기",
+     "ex": [
+      "No como carne.",
+      "저는 고기를 안 먹어요."
+     ],
+     "u": "carne",
+     "mx": "정육점에서 구워 먹을 [[carne]]를 한 근 샀어요.",
+     "nu": "소고기는 carne de vaca 또는 ternera, 돼지고기는 carne de cerdo라고 해요."
+    },
+    {
+     "w": "el pollo",
+     "r": "남성 명사",
+     "m": "닭고기",
+     "ex": [
+      "Quiero pollo con patatas.",
+      "감자를 곁들인 닭고기를 원해요."
+     ],
+     "u": "pollo",
+     "mx": "바삭하게 튀긴 [[pollo]]에는 역시 치킨 무가 최고예요.",
+     "nu": "요리 재료인 닭고기예요. 살아 있는 암탉은 gallina, 수탉은 gallo라고 해요."
+    },
+    {
+     "w": "el pescado",
+     "r": "남성 명사",
+     "m": "생선",
+     "ex": [
+      "El pescado es muy sano.",
+      "생선은 건강에 아주 좋아요."
+     ],
+     "u": "pescado",
+     "mx": "시장에서 싱싱한 [[pescado]]를 사서 구워 먹었어요.",
+     "nu": "잡아서 식재료가 된 생선이에요. 물속에 살아 있는 것은 pez예요."
+    },
+    {
+     "w": "el jamón",
+     "r": "남성 명사",
+     "m": "햄 · 하몬",
+     "ex": [
+      "Quiero un bocadillo de jamón.",
+      "햄 샌드위치 하나 주세요."
+     ],
+     "u": "jamón",
+     "mx": "얇게 썬 [[jamón]]을 멜론에 얹어 먹으면 짭짤하고 달콤해요.",
+     "nu": "하몬 세라노나 이베리코는 생햄이에요. 익힌 햄은 jamón cocido나 jamón york라고 해요."
+    },
+    {
+     "w": "el huevo",
+     "r": "남성 명사",
+     "m": "달걀",
+     "ex": [
+      "Desayuno un huevo frito.",
+      "저는 아침으로 달걀 프라이를 먹어요."
+     ],
+     "u": "huevo",
+     "mx": "닭장에서 따끈한 [[huevo]]를 꺼내 프라이를 했어요.",
+     "nu": "hue는 '우에'로 발음해요. 삶은 달걀은 huevo cocido예요."
+    },
+    {
+     "w": "el queso",
+     "r": "남성 명사",
+     "m": "치즈",
+     "ex": [
+      "Este queso es de Francia.",
+      "이 치즈는 프랑스산이에요."
+     ],
+     "u": "queso",
+     "mx": "피자 위의 [[queso]]가 쭉 늘어났어요.",
+     "nu": "스페인의 대표 치즈로 만체고(queso manchego)가 있어요."
+    },
+    {
+     "w": "la leche",
+     "r": "여성 명사",
+     "m": "우유",
+     "ex": [
+      "Tomo café con leche.",
+      "저는 밀크커피를 마셔요."
+     ],
+     "u": "leche",
+     "mx": "시리얼에 차가운 [[leche]]를 부었어요.",
+     "nu": "여성 명사라서 la leche fría라고 해요. 스페인 구어에서는 속된 감탄 표현에도 쓰이니 주의하세요."
+    },
+    {
+     "w": "la fruta",
+     "r": "여성 명사",
+     "m": "과일",
+     "ex": [
+      "Como fruta después de cenar.",
+      "저는 저녁 식사 후에 과일을 먹어요."
+     ],
+     "u": "fruta",
+     "mx": "딸기, 포도, 배처럼 새콤달콤한 [[fruta]]를 좋아해요.",
+     "nu": "과일 전체를 묶어 단수로 많이 써요. 나무의 열매나 '성과'는 fruto예요."
+    },
+    {
+     "w": "la manzana",
+     "r": "여성 명사",
+     "m": "사과",
+     "ex": [
+      "La manzana está verde.",
+      "그 사과는 덜 익었어요."
+     ],
+     "u": "manzana",
+     "mx": "백설 공주는 빨간 [[manzana]]를 한 입 베어 물었어요.",
+     "nu": "스페인 등에서는 도로로 둘러싼 '한 블록'도 manzana라고 해요."
+    },
+    {
+     "w": "el tomate",
+     "r": "남성 명사",
+     "m": "토마토",
+     "ex": [
+      "La ensalada lleva tomate.",
+      "샐러드에 토마토가 들어가요."
+     ],
+     "u": "tomate",
+     "mx": "빨갛게 익은 [[tomate]]를 갈아 파스타 소스를 만들었어요.",
+     "nu": "멕시코에서 빨간 토마토는 jitomate라고도 해요."
+    },
+    {
+     "w": "la patata",
+     "r": "여성 명사",
+     "m": "감자",
+     "ex": [
+      "Pelo una patata para la sopa.",
+      "수프에 넣을 감자를 깎아요."
+     ],
+     "u": "patata",
+     "mx": "햄버거 옆에는 바삭한 [[patata]] 튀김이 빠질 수 없죠.",
+     "nu": "중남미에서는 papa라고 해요. 감자튀김은 patatas fritas예요.",
+     "syn": [
+      [
+       "la papa",
+       "감자"
+      ]
+     ]
+    },
+    {
+     "w": "la verdura",
+     "r": "여성 명사",
+     "m": "채소",
+     "ex": [
+      "Hay que comer verdura.",
+      "채소를 먹어야 해요."
+     ],
+     "u": "verdura",
+     "mx": "편식하는 아이가 [[verdura]]만 골라 접시 한쪽에 남겼어요.",
+     "nu": "주로 잎채소 등 먹는 채소를 말하며 복수 verduras도 흔해요.",
+     "syn": [
+      [
+       "la hortaliza",
+       "채소"
+      ]
+     ]
+    },
+    {
+     "w": "la ensalada",
+     "r": "여성 명사",
+     "m": "샐러드",
+     "ex": [
+      "De primero, quiero una ensalada.",
+      "첫 번째 요리로 샐러드를 주세요."
+     ],
+     "u": "ensalada",
+     "mx": "상추와 오이에 올리브유를 뿌려 [[ensalada]]를 만들었어요.",
+     "nu": "ensaladilla(rusa)는 감자와 마요네즈를 버무린 다른 음식이에요."
+    },
+    {
+     "w": "la sopa",
+     "r": "여성 명사",
+     "m": "수프",
+     "ex": [
+      "La sopa está caliente.",
+      "수프가 뜨거워요."
+     ],
+     "u": "sopa",
+     "mx": "감기 기운이 있어 뜨끈한 [[sopa]]를 후후 불어 먹었어요.",
+     "nu": "스페인어에서는 수프를 '마시다'보다 tomar나 comer로 말해요.",
+     "syn": [
+      [
+       "el caldo",
+       "국물, 육수"
+      ]
+     ]
+    },
+    {
+     "w": "el azúcar",
+     "r": "남성 명사",
+     "m": "설탕",
+     "ex": [
+      "No quiero azúcar en el té.",
+      "차에 설탕은 넣지 말아 주세요."
+     ],
+     "u": "azúcar",
+     "mx": "커피가 너무 써서 [[azúcar]]를 한 숟갈 넣었어요.",
+     "nu": "남성·여성 모두로 쓰여요. el azúcar moreno(흑설탕)처럼 남성형이 흔하지만 el azúcar morena처럼 여성형 형용사를 붙이기도 해요."
+    },
+    {
+     "w": "el agua",
+     "r": "여성 명사",
+     "m": "물",
+     "ex": [
+      "Bebo mucha agua en verano.",
+      "저는 여름에 물을 많이 마셔요."
+     ],
+     "u": "agua",
+     "et": "여성 명사지만 강세가 있는 a 로 시작해 단수에는 el 을 씁니다(복수 las aguas).",
+     "mx": "목이 타서 시원한 [[agua]]를 벌컥벌컥 마셨어요.",
+     "nu": "여성 명사지만 강세 있는 a로 시작해 단수에 el을 써요. 형용사는 el agua fría처럼 여성형이에요."
+    },
+    {
+     "w": "el café",
+     "r": "남성 명사",
+     "m": "커피",
+     "ex": [
+      "¿Quieres un café?",
+      "커피 한 잔 하시겠어요?"
+     ],
+     "u": "café",
+     "mx": "졸음을 쫓으려고 진한 [[café]]를 한 잔 내렸어요.",
+     "nu": "café solo는 블랙, café cortado는 우유를 조금 넣은 커피예요. '카페'라는 장소도 뜻해요."
+    },
+    {
+     "w": "el zumo",
+     "r": "남성 명사",
+     "m": "주스",
+     "ex": [
+      "Por la mañana tomo un zumo.",
+      "아침에는 주스를 마셔요."
+     ],
+     "u": "zumo",
+     "mx": "오렌지를 꾹 짜서 신선한 [[zumo]]를 만들었어요.",
+     "nu": "스페인에서 쓰는 말이에요. 중남미에서는 jugo라고 해요.",
+     "syn": [
+      [
+       "el jugo",
+       "즙, 주스"
+      ]
+     ]
+    },
+    {
+     "w": "la cerveza",
+     "r": "여성 명사",
+     "m": "맥주",
+     "ex": [
+      "Una cerveza, por favor.",
+      "맥주 한 잔 주세요."
+     ],
+     "u": "cerveza",
+     "mx": "퇴근 후 거품 가득한 [[cerveza]] 한 잔이 하루의 피로를 풀어 줘요.",
+     "nu": "스페인에서 작은 생맥주 한 잔은 una caña라고 주문해요.",
+     "syn": [
+      [
+       "la caña",
+       "작은 잔의 생맥주"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "na-shop",
+   "title": "식당·장보기",
+   "words": [
+    {
+     "w": "el restaurante",
+     "r": "남성 명사",
+     "m": "식당",
+     "ex": [
+      "Cenamos en un restaurante italiano.",
+      "우리는 이탈리아 식당에서 저녁을 먹어요."
+     ],
+     "u": "restaurante",
+     "mx": "기념일이라 분위기 좋은 [[restaurante]]를 예약했어요.",
+     "nu": "영어와 달리 끝에 e가 있어요. '식당에서'는 en el restaurante예요."
+    },
+    {
+     "w": "el bar",
+     "r": "남성 명사",
+     "m": "바 · 간이식당",
+     "ex": [
+      "Desayuno en el bar de la esquina.",
+      "저는 모퉁이에 있는 바에서 아침을 먹어요."
+     ],
+     "u": "bar",
+     "mx": "출근길에 동네 [[bar]]에 들러 커피와 토스트를 먹어요.",
+     "nu": "스페인의 bar는 술집만이 아니라 아침 식사와 간단한 음식도 파는 곳이에요.",
+     "syn": [
+      [
+       "la cafetería",
+       "카페"
+      ]
+     ]
+    },
+    {
+     "w": "el camarero, la camarera",
+     "r": "남·여성 명사",
+     "m": "웨이터 · 웨이트리스",
+     "ex": [
+      "El camarero trae la carta.",
+      "웨이터가 메뉴판을 가져와요."
+     ],
+     "u": "camarero",
+     "mx": "손을 들자 [[camarero]]가 주문을 받으러 왔어요.",
+     "nu": "중남미에서는 mesero를 많이 써요. 아르헨티나 등에서는 mozo라고도 해요.",
+     "syn": [
+      [
+       "el mesero",
+       "웨이터"
+      ]
+     ]
+    },
+    {
+     "w": "la carta",
+     "r": "여성 명사",
+     "m": "메뉴판 · 편지",
+     "ex": [
+      "¿Me trae la carta, por favor?",
+      "메뉴판 좀 가져다주시겠어요?"
+     ],
+     "u": "carta",
+     "mx": "자리에 앉아 [[carta]]를 펼치고 무얼 먹을지 골랐어요.",
+     "nu": "menú는 스페인에서 흔히 정해진 구성의 세트 메뉴(menú del día)를 말해요.",
+     "syn": [
+      [
+       "el menú",
+       "메뉴, 세트 메뉴"
+      ]
+     ]
+    },
+    {
+     "w": "la cuenta",
+     "r": "여성 명사",
+     "m": "계산서",
+     "ex": [
+      "La cuenta, por favor.",
+      "계산서 부탁드려요."
+     ],
+     "u": "cuenta",
+     "mx": "다 먹은 뒤 [[cuenta]]를 보고 생각보다 비싸서 놀랐어요.",
+     "nu": "'계좌'라는 뜻도 있어요. darse cuenta는 '알아차리다'예요.",
+     "syn": [
+      [
+       "la factura",
+       "청구서"
+      ]
+     ]
+    },
+    {
+     "w": "el plato",
+     "r": "남성 명사",
+     "m": "접시 · 요리",
+     "ex": [
+      "La tortilla es mi plato favorito.",
+      "토르티야는 제가 가장 좋아하는 요리예요."
+     ],
+     "u": "plato",
+     "mx": "설거지를 하다가 [[plato]]를 떨어뜨려 깨뜨렸어요.",
+     "nu": "그릇뿐 아니라 '요리 한 가지'도 뜻해요. 코스는 primer plato, segundo plato로 나눠요."
+    },
+    {
+     "w": "el vaso",
+     "r": "남성 명사",
+     "m": "유리잔 · 컵",
+     "ex": [
+      "Quiero un vaso de agua.",
+      "물 한 잔 주세요."
+     ],
+     "u": "vaso",
+     "mx": "손잡이 없는 투명한 [[vaso]]에 얼음과 물을 담았어요.",
+     "nu": "vaso는 보통 물컵, copa는 다리 있는 잔, taza는 손잡이 있는 잔이에요."
+    },
+    {
+     "w": "la taza",
+     "r": "여성 명사",
+     "m": "찻잔",
+     "ex": [
+      "Tomo una taza de té.",
+      "저는 차를 한 잔 마셔요."
+     ],
+     "u": "taza",
+     "mx": "손잡이가 달린 [[taza]]에 따뜻한 코코아를 담아 두 손으로 감쌌어요.",
+     "nu": "'커피 한 잔'은 una taza de café라고 해요. 변기의 몸체도 taza라고 해요."
+    },
+    {
+     "w": "la botella",
+     "r": "여성 명사",
+     "m": "병",
+     "ex": [
+      "Hay una botella de vino en la mesa.",
+      "식탁에 포도주 한 병이 있어요."
+     ],
+     "u": "botella",
+     "mx": "[[botella]] 뚜껑이 안 열려서 수건으로 감싸 돌렸어요.",
+     "nu": "'~ 한 병'은 una botella de 뒤에 음료 이름을 붙여요."
+    },
+    {
+     "w": "el tenedor",
+     "r": "남성 명사",
+     "m": "포크",
+     "ex": [
+      "Necesito un tenedor limpio.",
+      "깨끗한 포크가 필요해요."
+     ],
+     "u": "tenedor",
+     "mx": "스파게티를 [[tenedor]]에 돌돌 말아 먹었어요.",
+     "nu": "칼은 cuchillo, 식기 세트는 cubiertos라고 해요."
+    },
+    {
+     "w": "la cuchara",
+     "r": "여성 명사",
+     "m": "숟가락",
+     "ex": [
+      "Como la sopa con cuchara.",
+      "저는 숟가락으로 수프를 먹어요."
+     ],
+     "u": "cuchara",
+     "mx": "국물은 젓가락 말고 [[cuchara]]로 떠 드세요.",
+     "nu": "작은 찻숟가락은 cucharilla라고 해요."
+    },
+    {
+     "w": "el mercado",
+     "r": "남성 명사",
+     "m": "시장",
+     "ex": [
+      "Compro la fruta en el mercado.",
+      "저는 시장에서 과일을 사요."
+     ],
+     "u": "mercado",
+     "mx": "새벽 [[mercado]]에는 상인들의 흥정 소리가 가득해요.",
+     "nu": "노천 장터는 mercadillo라고도 해요. 경제의 '시장'도 mercado예요."
+    },
+    {
+     "w": "el supermercado",
+     "r": "남성 명사",
+     "m": "슈퍼마켓",
+     "ex": [
+      "El supermercado cierra a las nueve.",
+      "슈퍼마켓은 9시에 문을 닫아요."
+     ],
+     "u": "supermercado",
+     "mx": "카트를 밀며 [[supermercado]]에서 일주일 치 장을 봤어요.",
+     "nu": "일상에서는 줄여서 el súper라고도 많이 해요.",
+     "syn": [
+      [
+       "el súper",
+       "슈퍼"
+      ]
+     ]
+    },
+    {
+     "w": "la tienda",
+     "r": "여성 명사",
+     "m": "가게",
+     "ex": [
+      "La tienda está cerrada hoy.",
+      "그 가게는 오늘 닫았어요."
+     ],
+     "u": "tienda",
+     "mx": "골목에 새로 생긴 [[tienda]]에서 예쁜 문구를 팔아요.",
+     "nu": "'텐트'라는 뜻도 있어요(tienda de campaña).",
+     "syn": [
+      [
+       "el comercio",
+       "상점"
+      ]
+     ]
+    },
+    {
+     "w": "el dinero",
+     "r": "남성 명사",
+     "m": "돈",
+     "ex": [
+      "No tengo dinero suelto.",
+      "저는 잔돈이 없어요."
+     ],
+     "u": "dinero",
+     "mx": "저금통을 깨서 모아 둔 [[dinero]]를 세어 봤어요.",
+     "nu": "셀 수 없는 명사로 단수로 써요. 중남미 구어에서는 plata라고도 해요.",
+     "syn": [
+      [
+       "la plata",
+       "돈(중남미)"
+      ]
+     ]
+    },
+    {
+     "w": "el precio",
+     "r": "남성 명사",
+     "m": "가격",
+     "ex": [
+      "El precio es muy bueno.",
+      "가격이 아주 좋아요."
+     ],
+     "u": "precio",
+     "mx": "마음에 드는 가방인데 [[precio]]가 너무 비싸요.",
+     "nu": "가격을 물을 때는 ¿Cuánto cuesta?나 ¿Qué precio tiene?라고 해요.",
+     "syn": [
+      [
+       "el coste",
+       "비용"
+      ]
+     ]
+    },
+    {
+     "w": "la tarjeta",
+     "r": "여성 명사",
+     "m": "카드",
+     "ex": [
+      "¿Puedo pagar con tarjeta?",
+      "카드로 계산해도 되나요?"
+     ],
+     "u": "tarjeta",
+     "mx": "현금이 없어서 [[tarjeta]]를 단말기에 갖다 댔어요.",
+     "nu": "tarjeta de crédito는 신용 카드, tarjeta de débito는 직불 카드예요. 명함이나 엽서류에도 써요."
+    }
+   ]
+  },
+  {
+   "id": "na-home",
+   "title": "집·가구·물건",
+   "words": [
+    {
+     "w": "la casa",
+     "r": "여성 명사",
+     "m": "집",
+     "ex": [
+      "Mi casa está en el centro.",
+      "저희 집은 시내에 있어요."
+     ],
+     "u": "casa",
+     "mx": "하루 종일 돌아다녔더니 얼른 [[casa]]에 가서 쉬고 싶어요.",
+     "nu": "en casa(집에), a casa(집으로)는 '우리 집'일 때 보통 관사 없이 써요.",
+     "syn": [
+      [
+       "el hogar",
+       "가정, 보금자리"
+      ]
+     ]
+    },
+    {
+     "w": "el piso",
+     "r": "남성 명사",
+     "m": "아파트 · 층",
+     "ex": [
+      "Vivo en un piso pequeño.",
+      "저는 작은 아파트에 살아요."
+     ],
+     "u": "piso",
+     "mx": "우리 [[piso]]는 건물 삼 층이라 엘리베이터 없이도 괜찮아요.",
+     "nu": "스페인에서 '아파트'를 뜻하고, 중남미에서는 departamento나 apartamento를 많이 써요.",
+     "syn": [
+      [
+       "el apartamento",
+       "아파트"
+      ],
+      [
+       "la planta",
+       "층"
+      ]
+     ]
+    },
+    {
+     "w": "la habitación",
+     "r": "여성 명사",
+     "m": "방",
+     "ex": [
+      "Mi habitación tiene mucha luz.",
+      "제 방은 햇빛이 잘 들어요."
+     ],
+     "u": "habitación",
+     "mx": "동생과 같이 쓰던 [[habitación]]이 이제 제 혼자만의 공간이 됐어요.",
+     "nu": "cuarto도 자주 쓰고 멕시코에서는 침실을 recámara라고도 해요. 호텔 객실도 habitación이에요.",
+     "syn": [
+      [
+       "el cuarto",
+       "방"
+      ]
+     ]
+    },
+    {
+     "w": "la cocina",
+     "r": "여성 명사",
+     "m": "부엌 · 요리",
+     "ex": [
+      "Desayunamos en la cocina.",
+      "우리는 부엌에서 아침을 먹어요."
+     ],
+     "u": "cocina",
+     "mx": "찌개 냄새가 [[cocina]]에서 솔솔 풍겨 와요.",
+     "nu": "장소인 '부엌' 외에 '요리법'도 뜻해요. cocina coreana는 한국 요리예요."
+    },
+    {
+     "w": "el salón",
+     "r": "남성 명사",
+     "m": "거실",
+     "ex": [
+      "Vemos la tele en el salón.",
+      "우리는 거실에서 텔레비전을 봐요."
+     ],
+     "u": "salón",
+     "mx": "손님이 오셔서 [[salón]] 소파에 앉으시라고 했어요.",
+     "nu": "중남미에서는 거실을 sala라고 많이 해요. salón de clase는 교실이에요.",
+     "syn": [
+      [
+       "la sala de estar",
+       "거실"
+      ]
+     ]
+    },
+    {
+     "w": "el baño",
+     "r": "남성 명사",
+     "m": "욕실 · 화장실",
+     "ex": [
+      "¿Dónde está el baño?",
+      "화장실이 어디에 있나요?"
+     ],
+     "u": "baño",
+     "mx": "샤워를 하려고 [[baño]]에 수건을 챙겨 들어갔어요.",
+     "nu": "식당 등의 화장실은 servicio나 aseo라고도 해요. '목욕'이라는 뜻도 있어요.",
+     "syn": [
+      [
+       "el aseo",
+       "화장실"
+      ],
+      [
+       "el servicio",
+       "화장실"
+      ]
+     ]
+    },
+    {
+     "w": "el jardín",
+     "r": "남성 명사",
+     "m": "정원",
+     "ex": [
+      "Los niños juegan en el jardín.",
+      "아이들이 정원에서 놀아요."
+     ],
+     "u": "jardín",
+     "mx": "봄이 되자 [[jardín]]에 심은 장미가 활짝 피었어요.",
+     "nu": "jardín de infancia는 유치원이에요. 채소를 기르는 텃밭은 huerto라고 해요."
+    },
+    {
+     "w": "la puerta",
+     "r": "여성 명사",
+     "m": "문",
+     "ex": [
+      "Cierra la puerta, por favor.",
+      "문 좀 닫아 주세요."
+     ],
+     "u": "puerta",
+     "mx": "열쇠를 돌려 현관 [[puerta]]를 열었어요.",
+     "nu": "공항의 탑승구도 puerta라고 해요."
+    },
+    {
+     "w": "la ventana",
+     "r": "여성 명사",
+     "m": "창문",
+     "ex": [
+      "Abro la ventana por la mañana.",
+      "저는 아침에 창문을 열어요."
+     ],
+     "u": "ventana",
+     "mx": "환기를 하려고 [[ventana]]를 활짝 열었어요.",
+     "nu": "자동차나 창구의 작은 창은 ventanilla라고 해요."
+    },
+    {
+     "w": "la mesa",
+     "r": "여성 명사",
+     "m": "탁자 · 식탁",
+     "ex": [
+      "El libro está sobre la mesa.",
+      "책은 탁자 위에 있어요."
+     ],
+     "u": "mesa",
+     "mx": "[[mesa]]에 수저를 놓고 저녁 차릴 준비를 했어요.",
+     "nu": "poner la mesa는 '상을 차리다'라는 뜻이에요. 사무용 책상은 escritorio라고도 해요."
+    },
+    {
+     "w": "la silla",
+     "r": "여성 명사",
+     "m": "의자",
+     "ex": [
+      "Esta silla es muy cómoda.",
+      "이 의자는 아주 편해요."
+     ],
+     "u": "silla",
+     "mx": "다리가 아파서 빈 [[silla]]를 끌어다 앉았어요.",
+     "nu": "팔걸이가 있는 안락의자는 sillón이에요. silla de ruedas는 휠체어예요.",
+     "syn": [
+      [
+       "el asiento",
+       "좌석"
+      ]
+     ]
+    },
+    {
+     "w": "la cama",
+     "r": "여성 명사",
+     "m": "침대",
+     "ex": [
+      "El gato duerme en mi cama.",
+      "고양이가 제 침대에서 자요."
+     ],
+     "u": "cama",
+     "mx": "졸려서 [[cama]]에 눕자마자 곯아떨어졌어요.",
+     "nu": "'잠자리에 들다'는 irse a la cama, '침대를 정리하다'는 hacer la cama예요."
+    },
+    {
+     "w": "el armario",
+     "r": "남성 명사",
+     "m": "옷장 · 장",
+     "ex": [
+      "La ropa está en el armario.",
+      "옷은 옷장에 있어요."
+     ],
+     "u": "armario",
+     "mx": "계절이 바뀌어 겨울옷을 [[armario]] 깊숙이 넣었어요.",
+     "nu": "멕시코 등에서는 붙박이 옷장을 clóset이라고 해요.",
+     "syn": [
+      [
+       "el ropero",
+       "옷장"
+      ]
+     ]
+    },
+    {
+     "w": "la nevera",
+     "r": "여성 명사",
+     "m": "냉장고",
+     "ex": [
+      "La leche está en la nevera.",
+      "우유는 냉장고에 있어요."
+     ],
+     "u": "nevera",
+     "mx": "먹다 남은 반찬은 상하지 않게 [[nevera]]에 넣어 두세요.",
+     "nu": "frigorífico라고도 하며 중남미에서는 refrigerador나 heladera를 써요.",
+     "syn": [
+      [
+       "el frigorífico",
+       "냉장고"
+      ]
+     ]
+    },
+    {
+     "w": "la televisión",
+     "r": "여성 명사",
+     "m": "텔레비전",
+     "ex": [
+      "No veo mucho la televisión.",
+      "저는 텔레비전을 많이 보지 않아요."
+     ],
+     "u": "televisión",
+     "mx": "리모컨으로 [[televisión]]을 켜고 뉴스를 봤어요.",
+     "nu": "일상에서는 줄여서 la tele라고 해요. 기기 자체는 el televisor라고도 해요.",
+     "syn": [
+      [
+       "el televisor",
+       "텔레비전 수상기"
+      ]
+     ]
+    },
+    {
+     "w": "el ordenador",
+     "r": "남성 명사",
+     "m": "컴퓨터",
+     "ex": [
+      "Trabajo con el ordenador.",
+      "저는 컴퓨터로 일해요."
+     ],
+     "u": "ordenador",
+     "mx": "보고서를 쓰려고 [[ordenador]]를 켜고 자판을 두드렸어요.",
+     "nu": "스페인에서 쓰는 말이고 중남미에서는 computadora나 computador라고 해요.",
+     "syn": [
+      [
+       "la computadora",
+       "컴퓨터"
+      ]
+     ]
+    },
+    {
+     "w": "el teléfono",
+     "r": "남성 명사",
+     "m": "전화",
+     "ex": [
+      "El teléfono está sonando.",
+      "전화가 울리고 있어요."
+     ],
+     "u": "teléfono",
+     "mx": "회의 중에 [[teléfono]]가 울려서 급히 소리를 껐어요.",
+     "nu": "휴대전화는 스페인에서 móvil, 중남미에서 celular라고 해요."
+    },
+    {
+     "w": "la llave",
+     "r": "여성 명사",
+     "m": "열쇠",
+     "ex": [
+      "No encuentro la llave de casa.",
+      "집 열쇠를 못 찾겠어요."
+     ],
+     "u": "llave",
+     "mx": "문 앞에 와서야 [[llave]]를 두고 나온 걸 알았어요.",
+     "nu": "수도꼭지를 가리키는 지역도 있어요. cerrar con llave는 '열쇠로 잠그다'예요."
+    },
+    {
+     "w": "el libro",
+     "r": "남성 명사",
+     "m": "책",
+     "ex": [
+      "Este libro es muy interesante.",
+      "이 책은 아주 재미있어요."
+     ],
+     "u": "libro",
+     "mx": "도서관에서 빌린 [[libro]]를 밤새 읽었어요.",
+     "nu": "libra(파운드, 천칭자리)와 헷갈리지 마세요. 서점은 librería이고 도서관은 biblioteca예요."
+    }
+   ]
+  },
+  {
+   "id": "na-animals",
+   "title": "동물",
+   "words": [
+    {
+     "w": "el animal",
+     "r": "남성 명사",
+     "m": "동물",
+     "ex": [
+      "Mi animal favorito es el delfín.",
+      "제가 가장 좋아하는 동물은 돌고래예요."
+     ],
+     "u": "animal",
+     "mx": "아이는 [[animal]] 중에서 기린을 가장 좋아해요.",
+     "nu": "반려동물은 mascota라고 해요."
+    },
+    {
+     "w": "el perro",
+     "r": "남성 명사",
+     "m": "개",
+     "ex": [
+      "El perro corre por el parque.",
+      "개가 공원을 뛰어다녀요."
+     ],
+     "u": "perro",
+     "mx": "산책을 가자는 말에 [[perro]]가 꼬리를 마구 흔들었어요.",
+     "nu": "암캐는 perra지만 속어 욕으로도 쓰이니 주의하세요. 강아지는 cachorro라고 해요."
+    },
+    {
+     "w": "el gato",
+     "r": "남성 명사",
+     "m": "고양이",
+     "ex": [
+      "Tengo un gato negro.",
+      "저는 검은 고양이를 길러요."
+     ],
+     "u": "gato",
+     "mx": "[[gato]]가 햇볕 드는 창가에서 야옹 하고 기지개를 켰어요.",
+     "nu": "암고양이는 gata예요. 자동차를 들어 올리는 잭도 gato라고 해요."
+    },
+    {
+     "w": "el pájaro",
+     "r": "남성 명사",
+     "m": "새",
+     "ex": [
+      "Un pájaro canta en el árbol.",
+      "새 한 마리가 나무에서 노래해요."
+     ],
+     "u": "pájaro",
+     "mx": "아침마다 창밖에서 [[pájaro]]가 짹짹거려요.",
+     "nu": "주로 작은 새를 말해요. 조류를 통틀어 말할 때는 ave를 써요.",
+     "syn": [
+      [
+       "el ave",
+       "조류, 새"
+      ]
+     ]
+    },
+    {
+     "w": "el pez",
+     "r": "남성 명사",
+     "m": "물고기",
+     "ex": [
+      "Mi pez es de color naranja.",
+      "제 물고기는 주황색이에요."
+     ],
+     "u": "pez",
+     "mx": "어항 속 [[pez]]가 지느러미를 살랑거리며 헤엄쳐요.",
+     "nu": "살아 있는 물고기예요. 식재료인 생선은 pescado이며, 복수는 peces예요."
+    },
+    {
+     "w": "el caballo",
+     "r": "남성 명사",
+     "m": "말",
+     "ex": [
+      "El caballo corre muy rápido.",
+      "말은 아주 빨리 달려요."
+     ],
+     "u": "caballo",
+     "mx": "기수가 [[caballo]]에 올라타 초원을 달렸어요.",
+     "nu": "montar a caballo는 '말을 타다'예요. 암말은 yegua라고 해요."
+    },
+    {
+     "w": "la vaca",
+     "r": "여성 명사",
+     "m": "암소 · 소",
+     "ex": [
+      "La vaca come hierba.",
+      "소가 풀을 먹어요."
+     ],
+     "u": "vaca",
+     "mx": "목장의 [[vaca]]에게서 아침마다 우유를 짜요.",
+     "nu": "수소는 toro예요. 소고기는 carne de vaca나 ternera라고 해요."
+    },
+    {
+     "w": "el cerdo",
+     "r": "남성 명사",
+     "m": "돼지",
+     "ex": [
+      "El cerdo está en la granja.",
+      "돼지는 농장에 있어요."
+     ],
+     "u": "cerdo",
+     "mx": "분홍빛 [[cerdo]]가 진흙탕에서 뒹굴며 꿀꿀거려요.",
+     "nu": "중남미에서는 puerco, chancho 등으로도 불러요. 사람에게 쓰면 '지저분한 사람'이라는 욕이 돼요.",
+     "syn": [
+      [
+       "el puerco",
+       "돼지"
+      ]
+     ]
+    },
+    {
+     "w": "la oveja",
+     "r": "여성 명사",
+     "m": "양",
+     "ex": [
+      "La oveja es blanca.",
+      "그 양은 흰색이에요."
+     ],
+     "u": "oveja",
+     "mx": "양치기가 털이 복슬복슬한 [[oveja]] 떼를 몰고 갔어요.",
+     "nu": "숫양은 carnero, 새끼 양은 cordero예요. oveja negra는 집안의 말썽꾼을 뜻해요."
+    },
+    {
+     "w": "el conejo",
+     "r": "남성 명사",
+     "m": "토끼",
+     "ex": [
+      "El conejo come una zanahoria.",
+      "토끼가 당근을 먹어요."
+     ],
+     "u": "conejo",
+     "mx": "귀가 긴 [[conejo]]가 깡충깡충 뛰어갔어요.",
+     "nu": "산토끼는 liebre라고 구별해요."
+    },
+    {
+     "w": "el ratón",
+     "r": "남성 명사",
+     "m": "쥐",
+     "ex": [
+      "Hay un ratón en el garaje.",
+      "차고에 쥐가 한 마리 있어요."
+     ],
+     "u": "ratón",
+     "mx": "고양이를 보자 [[ratón]]이 구멍 속으로 쏙 숨었어요.",
+     "nu": "컴퓨터 마우스도 ratón이라고 해요(중남미에서는 mouse가 흔해요). 큰 쥐는 rata예요."
+    },
+    {
+     "w": "el león",
+     "r": "남성 명사",
+     "m": "사자",
+     "ex": [
+      "El león duerme mucho.",
+      "사자는 잠을 많이 자요."
+     ],
+     "u": "león",
+     "mx": "갈기를 휘날리는 [[león]]이 초원에서 크게 포효했어요.",
+     "nu": "암사자는 leona예요. 복수는 강세 부호가 빠진 leones예요."
+    },
+    {
+     "w": "el elefante",
+     "r": "남성 명사",
+     "m": "코끼리",
+     "ex": [
+      "El elefante es muy grande.",
+      "코끼리는 아주 커요."
+     ],
+     "u": "elefante",
+     "mx": "긴 코로 물을 뿌리는 [[elefante]]를 동물원에서 봤어요.",
+     "nu": "코끼리의 긴 코는 trompa라고 해요. 암컷은 elefanta예요."
+    },
+    {
+     "w": "el oso",
+     "r": "남성 명사",
+     "m": "곰",
+     "ex": [
+      "En el zoo hay un oso.",
+      "동물원에 곰이 한 마리 있어요."
+     ],
+     "u": "oso",
+     "mx": "겨울잠에서 깬 [[oso]]가 동굴 밖으로 어슬렁 나왔어요.",
+     "nu": "판다는 oso panda, 곰 인형은 oso de peluche라고 해요."
+    }
+   ]
+  },
+  {
+   "id": "nb-city",
+   "title": "도시와 장소",
+   "words": [
+    {
+     "w": "la ciudad",
+     "r": "여성 명사",
+     "m": "도시",
+     "ex": [
+      "Madrid es una ciudad muy grande.",
+      "마드리드는 아주 큰 도시예요."
+     ],
+     "u": "ciudad",
+     "mx": "주말마다 사람들로 붐비는 이 [[ciudad]]에는 지하철 노선이 여러 개 있어.",
+     "nu": "여성 명사예요. -dad로 끝나는 명사는 대부분 여성이고, 복수형은 ciudades예요."
+    },
+    {
+     "w": "el pueblo",
+     "r": "남성 명사",
+     "m": "마을",
+     "ex": [
+      "Mis abuelos viven en un pueblo.",
+      "제 조부모님은 마을에 사세요."
+     ],
+     "u": "pueblo",
+     "mx": "버스가 하루에 두 번밖에 안 다니는 작은 [[pueblo]]에서 여름을 보냈어.",
+     "nu": "'마을' 외에 '국민·민족'이라는 뜻으로도 써요.",
+     "syn": [
+      [
+       "la aldea",
+       "작은 마을"
+      ]
+     ]
+    },
+    {
+     "w": "la calle",
+     "r": "여성 명사",
+     "m": "거리·길",
+     "ex": [
+      "Vivo en esta calle.",
+      "저는 이 거리에 살아요."
+     ],
+     "u": "calle",
+     "mx": "이 [[calle]]는 밤에도 가게 불빛 때문에 환해.",
+     "nu": "'en la calle'는 '거리에서, 밖에서'라는 뜻으로 자주 써요."
+    },
+    {
+     "w": "la plaza",
+     "r": "여성 명사",
+     "m": "광장",
+     "ex": [
+      "Quedamos en la plaza a las seis.",
+      "여섯 시에 광장에서 만나요."
+     ],
+     "u": "plaza",
+     "mx": "분수대가 있는 [[plaza]]에 사람들이 모여 앉아 있었어.",
+     "nu": "'광장' 말고도 좌석이나 일자리의 '자리'라는 뜻이 있어요."
+    },
+    {
+     "w": "el parque",
+     "r": "남성 명사",
+     "m": "공원",
+     "ex": [
+      "Los niños juegan en el parque.",
+      "아이들이 공원에서 놀아요."
+     ],
+     "u": "parque",
+     "mx": "점심 먹고 나무 그늘이 있는 [[parque]]를 한 바퀴 걸었어.",
+     "nu": "놀이공원은 'parque de atracciones'라고 해요."
+    },
+    {
+     "w": "el banco",
+     "r": "남성 명사",
+     "m": "은행",
+     "ex": [
+      "El banco cierra a las dos.",
+      "은행은 두 시에 문을 닫아요."
+     ],
+     "u": "banco",
+     "mx": "월급 통장을 만들려고 [[banco]]에 가서 번호표를 뽑았어.",
+     "nu": "같은 단어가 '벤치'라는 뜻도 되므로 문맥으로 구별해요."
+    },
+    {
+     "w": "el museo",
+     "r": "남성 명사",
+     "m": "박물관·미술관",
+     "ex": [
+      "El museo es gratis los domingos.",
+      "그 박물관은 일요일에 무료예요."
+     ],
+     "u": "museo",
+     "mx": "유명한 그림을 직접 보려고 [[museo]] 앞에서 한 시간이나 줄을 섰어.",
+     "nu": "박물관과 미술관을 모두 가리키며, '-eo'로 끝나는 남성 명사예요."
+    },
+    {
+     "w": "la iglesia",
+     "r": "여성 명사",
+     "m": "교회·성당",
+     "ex": [
+      "La iglesia es muy antigua.",
+      "그 성당은 아주 오래됐어요."
+     ],
+     "u": "iglesia",
+     "mx": "일요일 아침이면 저 [[iglesia]]에서 종소리가 들려.",
+     "nu": "건물뿐 아니라 조직으로서의 '교회'도 뜻하며, 주교좌 대성당은 'la catedral'이라고 해요.",
+     "syn": [
+      [
+       "el templo",
+       "사원·성전"
+      ]
+     ]
+    },
+    {
+     "w": "el cine",
+     "r": "남성 명사",
+     "m": "영화관",
+     "ex": [
+      "Esta noche vamos al cine.",
+      "오늘 밤에 우리는 영화관에 가요."
+     ],
+     "u": "cine",
+     "mx": "팝콘을 사 들고 [[cine]]에 앉으니 곧 불이 꺼졌어.",
+     "nu": "'영화관' 외에 '영화(예술 장르)'라는 뜻도 있어요. 작품 한 편은 'la película'예요."
+    },
+    {
+     "w": "el ayuntamiento",
+     "r": "남성 명사",
+     "m": "시청",
+     "ex": [
+      "El ayuntamiento está en el centro.",
+      "시청은 시내 중심에 있어요."
+     ],
+     "u": "ayuntamiento",
+     "mx": "결혼 신고 서류를 내러 [[ayuntamiento]]에 다녀왔어.",
+     "nu": "스페인에서 시청·시 당국을 말해요. 중남미에서는 'la municipalidad' 같은 말도 써요.",
+     "syn": [
+      [
+       "la municipalidad",
+       "시청"
+      ]
+     ]
+    },
+    {
+     "w": "el centro",
+     "r": "남성 명사",
+     "m": "중심가·중심",
+     "ex": [
+      "Trabajo en el centro.",
+      "저는 시내 중심에서 일해요."
+     ],
+     "u": "centro",
+     "mx": "외곽에 살아서 쇼핑하려면 버스를 타고 [[centro]]까지 나가야 해.",
+     "nu": "'ir al centro'는 '시내에 가다'라는 뜻이에요."
+    },
+    {
+     "w": "el barrio",
+     "r": "남성 명사",
+     "m": "동네",
+     "ex": [
+      "Mi barrio es muy tranquilo.",
+      "우리 동네는 아주 조용해요."
+     ],
+     "u": "barrio",
+     "mx": "우리 [[barrio]]에는 빵집 아저씨가 모르는 사람이 없어.",
+     "nu": "도시 안의 구역을 말해요. 마을 전체를 뜻하는 'pueblo'와는 달라요.",
+     "syn": [
+      [
+       "el vecindario",
+       "동네, 이웃 주민"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nb-travel",
+   "title": "교통과 여행",
+   "words": [
+    {
+     "w": "el coche",
+     "r": "남성 명사",
+     "m": "자동차",
+     "ex": [
+      "Voy al trabajo en coche.",
+      "저는 차로 출근해요."
+     ],
+     "u": "coche",
+     "mx": "짐이 너무 많으니까 이번에는 [[coche]]를 몰고 가자.",
+     "nu": "스페인에서는 'coche', 중남미 여러 나라에서는 'carro'나 'auto'를 많이 써요.",
+     "syn": [
+      [
+       "el carro",
+       "자동차"
+      ],
+      [
+       "el automóvil",
+       "자동차"
+      ]
+     ]
+    },
+    {
+     "w": "el autobús",
+     "r": "남성 명사",
+     "m": "버스",
+     "ex": [
+      "El autobús llega tarde.",
+      "버스가 늦게 와요."
+     ],
+     "u": "autobús",
+     "mx": "길이 막혀서 [[autobús]]가 정류장에 한참 뒤에야 왔어.",
+     "nu": "복수형 autobuses에는 강세 부호가 없어요. 멕시코에서는 'el camión'이라고도 해요."
+    },
+    {
+     "w": "el tren",
+     "r": "남성 명사",
+     "m": "기차",
+     "ex": [
+      "El tren sale a las ocho.",
+      "기차는 여덟 시에 출발해요."
+     ],
+     "u": "tren",
+     "mx": "창밖 풍경을 보고 싶어서 비행기 대신 [[tren]]을 골랐어.",
+     "nu": "교통수단을 말할 때는 'en tren'처럼 관사 없이 'en'을 써요."
+    },
+    {
+     "w": "el metro",
+     "r": "남성 명사",
+     "m": "지하철",
+     "ex": [
+      "En Madrid uso el metro.",
+      "마드리드에서는 지하철을 이용해요."
+     ],
+     "u": "metro",
+     "mx": "출근 시간의 [[metro]]는 발 디딜 틈도 없어.",
+     "nu": "'지하철'과 길이 단위 '미터'가 같은 단어예요."
+    },
+    {
+     "w": "el avión",
+     "r": "남성 명사",
+     "m": "비행기",
+     "ex": [
+      "El avión aterriza a mediodía.",
+      "비행기는 정오에 착륙해요."
+     ],
+     "u": "avión",
+     "mx": "[[avión]]이 구름 위로 올라가자 안전벨트 표시등이 꺼졌어.",
+     "nu": "복수형은 aviones로 강세 부호가 사라져요. '비행기로'는 'en avión'이에요."
+    },
+    {
+     "w": "el taxi",
+     "r": "남성 명사",
+     "m": "택시",
+     "ex": [
+      "Tomamos un taxi al hotel.",
+      "우리는 호텔까지 택시를 타요."
+     ],
+     "u": "taxi",
+     "mx": "비도 오고 짐도 무거워서 [[taxi]]를 잡았어.",
+     "nu": "'타다'는 'tomar un taxi'나 스페인에서 'coger un taxi'라고 해요. 일부 중남미에서 'coger'는 비속어예요."
+    },
+    {
+     "w": "la bicicleta",
+     "r": "여성 명사",
+     "m": "자전거",
+     "ex": [
+      "Mi hijo tiene una bicicleta nueva.",
+      "제 아들은 새 자전거가 있어요."
+     ],
+     "u": "bicicleta",
+     "mx": "날씨가 좋아서 강변을 따라 [[bicicleta]]를 탔어.",
+     "nu": "일상 대화에서는 줄여서 'la bici'라고 많이 해요. '타고'는 'en bicicleta'예요."
+    },
+    {
+     "w": "la estación",
+     "r": "여성 명사",
+     "m": "역",
+     "ex": [
+      "La estación está al final de la calle.",
+      "역은 길 끝에 있어요."
+     ],
+     "u": "estación",
+     "mx": "기차가 곧 출발해서 [[estación]]까지 뛰어갔어.",
+     "nu": "'역' 외에 '계절'이라는 뜻도 있어요."
+    },
+    {
+     "w": "el aeropuerto",
+     "r": "남성 명사",
+     "m": "공항",
+     "ex": [
+      "Llegamos al aeropuerto a las siete.",
+      "우리는 일곱 시에 공항에 도착해요."
+     ],
+     "u": "aeropuerto",
+     "mx": "비행기 타기 두 시간 전에는 [[aeropuerto]]에 도착해야 마음이 편해.",
+     "nu": "'공항에'는 'a el'이 아니라 'al aeropuerto'로 줄여 써요."
+    },
+    {
+     "w": "la parada",
+     "r": "여성 명사",
+     "m": "정류장",
+     "ex": [
+      "La parada está enfrente del colegio.",
+      "정류장은 학교 맞은편에 있어요."
+     ],
+     "u": "parada",
+     "mx": "다음 [[parada]]에서 내려야 하니까 벨을 눌러 줘.",
+     "nu": "버스·지하철 정류장에 쓰고, 기차역은 보통 'estación'이라고 해요."
+    },
+    {
+     "w": "el billete",
+     "r": "남성 명사",
+     "m": "표·승차권",
+     "ex": [
+      "Necesito un billete para Sevilla.",
+      "세비야행 표 한 장이 필요해요."
+     ],
+     "u": "billete",
+     "mx": "매표소에서 왕복 [[billete]]를 한 장 끊었어.",
+     "nu": "스페인에서는 'billete', 중남미에서는 'boleto'를 많이 써요. '지폐'라는 뜻도 있어요.",
+     "syn": [
+      [
+       "el boleto",
+       "표"
+      ],
+      [
+       "el pasaje",
+       "승차권"
+      ]
+     ]
+    },
+    {
+     "w": "la maleta",
+     "r": "여성 명사",
+     "m": "여행 가방",
+     "ex": [
+      "Mi maleta es muy pesada.",
+      "제 여행 가방은 아주 무거워요."
+     ],
+     "u": "maleta",
+     "mx": "공항에서 내 [[maleta]]만 안 나와서 한참 기다렸어.",
+     "nu": "'짐을 싸다'는 'hacer la maleta'라고 해요.",
+     "syn": [
+      [
+       "la valija",
+       "여행 가방"
+      ]
+     ]
+    },
+    {
+     "w": "el pasaporte",
+     "r": "남성 명사",
+     "m": "여권",
+     "ex": [
+      "¿Tienes el pasaporte?",
+      "여권 가지고 있나요?"
+     ],
+     "u": "pasaporte",
+     "mx": "해외여행 전날에 [[pasaporte]]가 만료된 걸 알고 깜짝 놀랐어.",
+     "nu": "소유자가 분명할 때 'mi'보다 'el'을 쓰는 경우가 많아요. 예: 'Enseña el pasaporte.'"
+    },
+    {
+     "w": "el hotel",
+     "r": "남성 명사",
+     "m": "호텔",
+     "ex": [
+      "El hotel tiene piscina.",
+      "그 호텔에는 수영장이 있어요."
+     ],
+     "u": "hotel",
+     "mx": "밤늦게 도착할 거라서 역 근처 [[hotel]]을 예약했어.",
+     "nu": "h는 발음하지 않고 강세는 뒤 음절에 있어요. 복수형은 hoteles예요."
+    },
+    {
+     "w": "el viaje",
+     "r": "남성 명사",
+     "m": "여행",
+     "ex": [
+      "El viaje dura tres horas.",
+      "여행은 세 시간 걸려요."
+     ],
+     "u": "viaje",
+     "mx": "졸업 기념으로 떠난 [[viaje]]는 평생 기억에 남을 것 같아.",
+     "nu": "'¡Buen viaje!'는 '여행 잘 다녀와!'라는 인사예요. 동사 '여행하다'는 viajar예요."
+    },
+    {
+     "w": "el mapa",
+     "r": "남성 명사",
+     "m": "지도",
+     "ex": [
+      "Miro el mapa en el móvil.",
+      "저는 휴대전화로 지도를 봐요."
+     ],
+     "u": "mapa",
+     "mx": "길을 잃지 않으려고 [[mapa]]를 펼쳐 놓고 확인했어.",
+     "nu": "-a로 끝나지만 남성 명사라서 'el mapa'예요.",
+     "syn": [
+      [
+       "el plano",
+       "약도·시내 지도"
+      ]
+     ]
+    },
+    {
+     "w": "las vacaciones",
+     "r": "여성 명사(복수)",
+     "m": "휴가·방학",
+     "ex": [
+      "En agosto tenemos vacaciones.",
+      "팔월에 우리는 휴가가 있어요."
+     ],
+     "u": "vacaciones",
+     "mx": "시험만 끝나면 드디어 [[vacaciones]]라서 다들 들떠 있어.",
+     "nu": "보통 복수로 써요. '휴가 중'은 'de vacaciones'예요."
+    }
+   ]
+  },
+  {
+   "id": "nb-school",
+   "title": "학교와 공부",
+   "words": [
+    {
+     "w": "el colegio",
+     "r": "남성 명사",
+     "m": "초등학교·학교",
+     "ex": [
+      "Mi hija va al colegio en autobús.",
+      "제 딸은 버스로 학교에 가요."
+     ],
+     "u": "colegio",
+     "mx": "아이들이 가방을 메고 [[colegio]] 정문으로 들어갔어.",
+     "nu": "스페인에서는 주로 초등 과정의 학교를 말해요. 영어의 college(대학)와 달라요.",
+     "syn": [
+      [
+       "la escuela",
+       "학교"
+      ]
+     ]
+    },
+    {
+     "w": "la escuela",
+     "r": "여성 명사",
+     "m": "학교",
+     "ex": [
+      "Estudio español en una escuela.",
+      "저는 어느 학교에서 스페인어를 공부해요."
+     ],
+     "u": "escuela",
+     "mx": "방과 후에 [[escuela]] 운동장에서 친구들이랑 놀았어.",
+     "nu": "일반적인 '학교'이며, 'escuela de idiomas'처럼 전문 교육 기관에도 써요.",
+     "syn": [
+      [
+       "el colegio",
+       "학교"
+      ]
+     ]
+    },
+    {
+     "w": "la universidad",
+     "r": "여성 명사",
+     "m": "대학교",
+     "ex": [
+      "Mi hermano estudia en la universidad.",
+      "제 형제는 대학교에서 공부해요."
+     ],
+     "u": "universidad",
+     "mx": "고등학교를 졸업하고 [[universidad]]에 들어가면 혼자 살 생각이야.",
+     "nu": "구어에서는 줄여서 'la uni'라고 해요.",
+     "syn": [
+      [
+       "la facultad",
+       "단과 대학"
+      ]
+     ]
+    },
+    {
+     "w": "la clase",
+     "r": "여성 명사",
+     "m": "수업·교실",
+     "ex": [
+      "La clase empieza a las nueve.",
+      "수업은 아홉 시에 시작해요."
+     ],
+     "u": "clase",
+     "mx": "오늘 [[clase]]는 선생님이 아파서 취소됐어.",
+     "nu": "'수업, 교실, 학급' 외에 '종류'라는 뜻도 있어요. 교실만 말할 때는 'el aula'도 써요.",
+     "syn": [
+      [
+       "la lección",
+       "수업·과"
+      ]
+     ]
+    },
+    {
+     "w": "el profesor, la profesora",
+     "r": "남·여성 명사",
+     "m": "선생님·교수",
+     "ex": [
+      "El profesor habla despacio.",
+      "선생님은 천천히 말해요."
+     ],
+     "u": "profesor",
+     "mx": "질문이 생겨서 수업 끝나고 [[profesor]]를 찾아갔어.",
+     "nu": "초등학교 선생님은 'el maestro, la maestra'라고도 많이 불러요.",
+     "syn": [
+      [
+       "el maestro",
+       "선생님"
+      ]
+     ]
+    },
+    {
+     "w": "el estudiante, la estudiante",
+     "r": "남·여성 명사",
+     "m": "학생",
+     "ex": [
+      "Soy estudiante de medicina.",
+      "저는 의대생이에요."
+     ],
+     "u": "estudiante",
+     "mx": "시험 기간이라 카페마다 [[estudiante]]가 가득해.",
+     "nu": "남녀 형태가 같고 관사로 성을 구별해요.",
+     "syn": [
+      [
+       "el alumno",
+       "학생·제자"
+      ]
+     ]
+    },
+    {
+     "w": "el cuaderno",
+     "r": "남성 명사",
+     "m": "공책",
+     "ex": [
+      "Escribo las palabras en el cuaderno.",
+      "저는 단어들을 공책에 써요."
+     ],
+     "u": "cuaderno",
+     "mx": "필기한 [[cuaderno]]를 빌려주면 복사하고 돌려줄게.",
+     "nu": "필기용 공책을 말해요. 읽는 책은 'el libro'예요.",
+     "syn": [
+      [
+       "la libreta",
+       "수첩"
+      ]
+     ]
+    },
+    {
+     "w": "el bolígrafo",
+     "r": "남성 명사",
+     "m": "볼펜",
+     "ex": [
+      "¿Me dejas un bolígrafo?",
+      "볼펜 하나 빌려줄래요?"
+     ],
+     "u": "bolígrafo",
+     "mx": "서명해야 하는데 [[bolígrafo]]가 안 나와.",
+     "nu": "스페인 구어에서는 줄여서 'el boli'라고 해요. 멕시코에서는 'la pluma'를 많이 써요.",
+     "syn": [
+      [
+       "la pluma",
+       "펜"
+      ]
+     ]
+    },
+    {
+     "w": "el lápiz",
+     "r": "남성 명사",
+     "m": "연필",
+     "ex": [
+      "Dibujo con un lápiz.",
+      "저는 연필로 그림을 그려요."
+     ],
+     "u": "lápiz",
+     "mx": "틀리면 지울 수 있게 [[lápiz]]로 써.",
+     "nu": "복수형은 z가 c로 바뀌어 lápices예요."
+    },
+    {
+     "w": "la mochila",
+     "r": "여성 명사",
+     "m": "배낭·책가방",
+     "ex": [
+      "Llevo los libros en la mochila.",
+      "저는 책을 배낭에 넣고 다녀요."
+     ],
+     "u": "mochila",
+     "mx": "도시락이랑 물병까지 넣었더니 [[mochila]]가 빵빵해.",
+     "nu": "어깨에 메는 배낭을 말해요. 손에 드는 가방은 'el bolso'나 'la bolsa'예요."
+    },
+    {
+     "w": "el examen",
+     "r": "남성 명사",
+     "m": "시험",
+     "ex": [
+      "Mañana tengo un examen.",
+      "내일 저는 시험이 있어요."
+     ],
+     "u": "examen",
+     "mx": "어젯밤을 새웠는데도 [[examen]]이 너무 어려웠어.",
+     "nu": "복수형 exámenes에는 강세 부호가 붙어요. '시험에 합격하다'는 'aprobar un examen'이에요.",
+     "syn": [
+      [
+       "la prueba",
+       "시험·테스트"
+      ]
+     ]
+    },
+    {
+     "w": "los deberes",
+     "r": "남성 명사(복수)",
+     "m": "숙제",
+     "ex": [
+      "Hago los deberes por la tarde.",
+      "저는 오후에 숙제를 해요."
+     ],
+     "u": "deberes",
+     "mx": "놀러 나가기 전에 [[deberes]]부터 끝내라고 엄마가 말했어.",
+     "nu": "'숙제' 뜻일 때는 보통 복수로 써요. 중남미에서는 'la tarea'를 많이 써요.",
+     "syn": [
+      [
+       "la tarea",
+       "숙제·과제"
+      ]
+     ]
+    },
+    {
+     "w": "la pregunta",
+     "r": "여성 명사",
+     "m": "질문",
+     "ex": [
+      "Tengo una pregunta.",
+      "질문이 하나 있어요."
+     ],
+     "u": "pregunta",
+     "mx": "발표가 끝나자 뒤에서 누가 손을 들고 [[pregunta]]를 했어.",
+     "nu": "'질문하다'는 'hacer una pregunta'라고 해요."
+    },
+    {
+     "w": "la respuesta",
+     "r": "여성 명사",
+     "m": "대답·답",
+     "ex": [
+      "La respuesta es correcta.",
+      "그 답은 맞아요."
+     ],
+     "u": "respuesta",
+     "mx": "면접에서 뭐라고 할지 몰라 [[respuesta]]를 한참 고민했어.",
+     "nu": "'~에 대한 대답'은 'la respuesta a'처럼 전치사 a를 써요.",
+     "syn": [
+      [
+       "la contestación",
+       "답변"
+      ]
+     ]
+    },
+    {
+     "w": "la palabra",
+     "r": "여성 명사",
+     "m": "단어·말",
+     "ex": [
+      "No entiendo esta palabra.",
+      "이 단어를 이해하지 못해요."
+     ],
+     "u": "palabra",
+     "mx": "사전을 찾아도 이 [[palabra]]의 뜻이 잘 안 와닿아.",
+     "nu": "'약속'이라는 뜻으로도 써요. 예: 'Te doy mi palabra.'",
+     "syn": [
+      [
+       "el vocablo",
+       "낱말"
+      ]
+     ]
+    },
+    {
+     "w": "el idioma",
+     "r": "남성 명사",
+     "m": "언어",
+     "ex": [
+      "Quiero aprender otro idioma.",
+      "저는 다른 언어를 배우고 싶어요."
+     ],
+     "u": "idioma",
+     "mx": "여행 전에 그 나라 [[idioma]]로 인사하는 법을 배웠어.",
+     "nu": "-a로 끝나지만 남성 명사예요.",
+     "syn": [
+      [
+       "la lengua",
+       "언어"
+      ]
+     ]
+    },
+    {
+     "w": "la biblioteca",
+     "r": "여성 명사",
+     "m": "도서관",
+     "ex": [
+      "Estudiamos en la biblioteca.",
+      "우리는 도서관에서 공부해요."
+     ],
+     "u": "biblioteca",
+     "mx": "조용히 공부하고 싶어서 [[biblioteca]]에 자리를 잡았어.",
+     "nu": "'서점'은 'la librería'이니 헷갈리지 않게 주의해요."
+    }
+   ]
+  },
+  {
+   "id": "nb-work",
+   "title": "직업과 일",
+   "words": [
+    {
+     "w": "el trabajo",
+     "r": "남성 명사",
+     "m": "일·직장",
+     "ex": [
+      "Me gusta mi trabajo.",
+      "저는 제 일이 좋아요."
+     ],
+     "u": "trabajo",
+     "mx": "새로 구한 [[trabajo]]가 집에서 가까워서 좋아.",
+     "nu": "일 자체와 직장을 모두 말해요. 구어로 스페인에서는 'el curro'라고도 해요.",
+     "syn": [
+      [
+       "el empleo",
+       "일자리"
+      ]
+     ]
+    },
+    {
+     "w": "la oficina",
+     "r": "여성 명사",
+     "m": "사무실",
+     "ex": [
+      "La oficina está en la segunda planta.",
+      "사무실은 3층에 있어요."
+     ],
+     "u": "oficina",
+     "mx": "재택근무를 하다가 오랜만에 [[oficina]]에 나갔어.",
+     "nu": "'oficina de turismo'는 관광 안내소예요.",
+     "syn": [
+      [
+       "el despacho",
+       "집무실"
+      ]
+     ]
+    },
+    {
+     "w": "la empresa",
+     "r": "여성 명사",
+     "m": "회사",
+     "ex": [
+      "Trabajo para una empresa pequeña.",
+      "저는 작은 회사에서 일해요."
+     ],
+     "u": "empresa",
+     "mx": "대학 친구 셋이 모여 작은 [[empresa]]를 차렸어.",
+     "nu": "사업체 일반은 'empresa', '회사'는 'la compañía'라고도 해요.",
+     "syn": [
+      [
+       "la compañía",
+       "회사"
+      ]
+     ]
+    },
+    {
+     "w": "el jefe, la jefa",
+     "r": "남·여성 명사",
+     "m": "상사",
+     "ex": [
+      "Mi jefe es muy simpático.",
+      "제 상사는 아주 친절해요."
+     ],
+     "u": "jefe",
+     "mx": "휴가를 쓰려면 먼저 [[jefe]]에게 말해야 해.",
+     "nu": "여성형은 'la jefa'예요. 일상적인 말이고, 더 격식 있게는 'el superior'라고 해요.",
+     "syn": [
+      [
+       "el superior",
+       "상급자"
+      ]
+     ]
+    },
+    {
+     "w": "el compañero, la compañera",
+     "r": "남·여성 명사",
+     "m": "동료·급우",
+     "ex": [
+      "Como con un compañero.",
+      "저는 동료와 점심을 먹어요."
+     ],
+     "u": "compañero",
+     "mx": "바쁠 때 옆자리 [[compañero]]가 일을 도와줬어.",
+     "nu": "직장 동료는 'compañero de trabajo', 반 친구는 'compañero de clase'라고 해요.",
+     "syn": [
+      [
+       "el colega",
+       "동료"
+      ]
+     ]
+    },
+    {
+     "w": "la reunión",
+     "r": "여성 명사",
+     "m": "회의",
+     "ex": [
+      "Hay una reunión a las once.",
+      "열한 시에 회의가 있어요."
+     ],
+     "u": "reunión",
+     "mx": "[[reunión]]이 길어져서 점심을 못 먹었어.",
+     "nu": "복수형 reuniones에는 강세 부호가 없어요. '회의하다'는 'tener una reunión'이에요.",
+     "syn": [
+      [
+       "la junta",
+       "회의"
+      ]
+     ]
+    },
+    {
+     "w": "el enfermero, la enfermera",
+     "r": "남·여성 명사",
+     "m": "간호사",
+     "ex": [
+      "La enfermera trabaja de noche.",
+      "간호사는 밤에 일해요."
+     ],
+     "u": "enfermera",
+     "mx": "병실에서 [[enfermera]]가 체온을 재 줬어.",
+     "nu": "직업을 말할 때는 'Soy enfermera.'처럼 관사를 붙이지 않아요."
+    },
+    {
+     "w": "el abogado, la abogada",
+     "r": "남·여성 명사",
+     "m": "변호사",
+     "ex": [
+      "Mi madre es abogada.",
+      "제 어머니는 변호사예요."
+     ],
+     "u": "abogada",
+     "mx": "계약서가 복잡해서 [[abogado]]에게 검토를 맡겼어.",
+     "nu": "직업을 말할 때 'ser' 뒤에는 보통 관사를 쓰지 않아요.",
+     "syn": [
+      [
+       "el letrado",
+       "변호사(격식)"
+      ]
+     ]
+    },
+    {
+     "w": "el ingeniero, la ingeniera",
+     "r": "남·여성 명사",
+     "m": "엔지니어",
+     "ex": [
+      "Pablo es ingeniero.",
+      "파블로는 엔지니어예요."
+     ],
+     "u": "ingeniero",
+     "mx": "다리를 설계한 [[ingeniero]]가 현장에 나왔어.",
+     "nu": "g는 e, i 앞에서 'ㅎ'에 가깝게 발음해요."
+    },
+    {
+     "w": "el cocinero, la cocinera",
+     "r": "남·여성 명사",
+     "m": "요리사",
+     "ex": [
+      "El cocinero prepara la cena.",
+      "요리사가 저녁을 준비해요."
+     ],
+     "u": "cocinero",
+     "mx": "식당 주방에서 [[cocinero]]가 바쁘게 냄비를 젓고 있었어.",
+     "nu": "전문 주방장은 'el chef'나 'el jefe de cocina'라고 해요.",
+     "syn": [
+      [
+       "el chef",
+       "주방장"
+      ]
+     ]
+    },
+    {
+     "w": "el dependiente, la dependienta",
+     "r": "남·여성 명사",
+     "m": "점원",
+     "ex": [
+      "La dependienta es muy amable.",
+      "점원은 아주 친절해요."
+     ],
+     "u": "dependienta",
+     "mx": "다른 사이즈가 있는지 [[dependienta]]에게 물어봤어.",
+     "nu": "가게에서 손님을 응대하는 직원을 말해요. 여성형은 'dependienta'예요.",
+     "syn": [
+      [
+       "el vendedor",
+       "판매원"
+      ]
+     ]
+    },
+    {
+     "w": "el policía, la policía",
+     "r": "남·여성 명사",
+     "m": "경찰관",
+     "ex": [
+      "Preguntamos a un policía.",
+      "우리는 경찰관에게 물어봐요."
+     ],
+     "u": "policía",
+     "mx": "지갑을 잃어버려서 길에 있던 [[policía]]에게 도움을 청했어.",
+     "nu": "'la policía'는 여성 경찰관뿐 아니라 '경찰(조직)'도 뜻해요.",
+     "syn": [
+      [
+       "el agente",
+       "경관"
+      ]
+     ]
+    },
+    {
+     "w": "el sueldo",
+     "r": "남성 명사",
+     "m": "월급·급여",
+     "ex": [
+      "El sueldo no es muy alto.",
+      "월급이 아주 높지는 않아요."
+     ],
+     "u": "sueldo",
+     "mx": "[[sueldo]]가 들어오자마자 월세가 빠져나갔어.",
+     "nu": "'salario'보다 일상적으로 자주 쓰는 말이에요.",
+     "syn": [
+      [
+       "el salario",
+       "임금"
+      ]
+     ]
+    },
+    {
+     "w": "el horario",
+     "r": "남성 명사",
+     "m": "시간표·근무 시간",
+     "ex": [
+      "Tengo un horario flexible.",
+      "제 근무 시간은 유연해요."
+     ],
+     "u": "horario",
+     "mx": "이번 학기 [[horario]]를 보니 금요일에는 수업이 없어.",
+     "nu": "h는 발음하지 않아요. 가게의 영업시간도 'horario'라고 해요."
+    }
+   ]
+  },
+  {
+   "id": "nb-time",
+   "title": "시간과 달력",
+   "words": [
+    {
+     "w": "el tiempo",
+     "r": "남성 명사",
+     "m": "시간·날씨",
+     "ex": [
+      "No tengo tiempo.",
+      "저는 시간이 없어요."
+     ],
+     "u": "tiempo",
+     "mx": "주말에 [[tiempo]]가 좋으면 소풍 가자.",
+     "nu": "'시간'과 '날씨' 두 뜻이 있어요. 날씨는 'Hace buen tiempo.'처럼 말해요."
+    },
+    {
+     "w": "la hora",
+     "r": "여성 명사",
+     "m": "시각·시간",
+     "ex": [
+      "¿Qué hora es?",
+      "지금 몇 시예요?"
+     ],
+     "u": "hora",
+     "mx": "약속한 [[hora]]가 지났는데 아직 아무도 안 왔어.",
+     "nu": "시각을 말할 때는 'Es la una', 'Son las dos'처럼 써요."
+    },
+    {
+     "w": "el minuto",
+     "r": "남성 명사",
+     "m": "분",
+     "ex": [
+      "Espera un minuto, por favor.",
+      "잠깐 일 분만 기다려 주세요."
+     ],
+     "u": "minuto",
+     "mx": "라면은 삼 [[minuto]]만 기다리면 돼.",
+     "nu": "숫자가 둘 이상이면 'minutos'예요. 구어의 'un minutito'는 '잠깐만'이라는 느낌이에요."
+    },
+    {
+     "w": "el día",
+     "r": "남성 명사",
+     "m": "날·하루",
+     "ex": [
+      "Hoy es un día especial.",
+      "오늘은 특별한 날이에요."
+     ],
+     "u": "día",
+     "mx": "비가 오락가락해서 정말 긴 [[día]]였어.",
+     "nu": "-a로 끝나지만 남성 명사라서 'buenos días'라고 해요.",
+     "syn": [
+      [
+       "la jornada",
+       "하루 일과"
+      ]
+     ]
+    },
+    {
+     "w": "la semana",
+     "r": "여성 명사",
+     "m": "주",
+     "ex": [
+      "Voy al gimnasio dos veces por semana.",
+      "저는 일주일에 두 번 헬스장에 가요."
+     ],
+     "u": "semana",
+     "mx": "시험까지 딱 한 [[semana]]밖에 안 남았어.",
+     "nu": "'다음 주'는 'la semana que viene'라고 해요."
+    },
+    {
+     "w": "el mes",
+     "r": "남성 명사",
+     "m": "달·월",
+     "ex": [
+      "El alquiler se paga cada mes.",
+      "월세는 매달 내요."
+     ],
+     "u": "mes",
+     "mx": "다음 [[mes]]에는 이사를 갈 거야.",
+     "nu": "복수형은 meses예요. 달 이름은 소문자로 써요."
+    },
+    {
+     "w": "el año",
+     "r": "남성 명사",
+     "m": "해·년",
+     "ex": [
+      "Este año quiero viajar más.",
+      "올해는 여행을 더 하고 싶어요."
+     ],
+     "u": "año",
+     "mx": "올 [[año]]에는 꼭 운전면허를 따고 싶어.",
+     "nu": "ñ을 n으로 쓰면 'ano(항문)'가 되므로 꼭 ñ을 써야 해요."
+    },
+    {
+     "w": "la mañana",
+     "r": "여성 명사",
+     "m": "아침·오전",
+     "ex": [
+      "Por la mañana bebo café.",
+      "아침에 저는 커피를 마셔요."
+     ],
+     "u": "mañana",
+     "mx": "한가한 [[mañana]]에 창문을 열고 커피를 마셨어.",
+     "nu": "관사 없는 부사 'mañana'는 '내일'이라는 뜻이에요."
+    },
+    {
+     "w": "la tarde",
+     "r": "여성 명사",
+     "m": "오후",
+     "ex": [
+      "Por la tarde paseo.",
+      "오후에 저는 산책해요."
+     ],
+     "u": "tarde",
+     "mx": "일요일 [[tarde]]에는 낮잠을 자는 게 최고야.",
+     "nu": "해가 지기 전후까지 넓게 써요. 부사 'tarde'는 '늦게'라는 뜻이에요."
+    },
+    {
+     "w": "la noche",
+     "r": "여성 명사",
+     "m": "밤",
+     "ex": [
+      "Por la noche leo un poco.",
+      "밤에 저는 책을 조금 읽어요."
+     ],
+     "u": "noche",
+     "mx": "별이 잘 보이는 [[noche]]였어.",
+     "nu": "'Buenas noches'는 밤 인사와 잘 자라는 인사에 모두 써요."
+    },
+    {
+     "w": "el fin de semana",
+     "r": "남성 명사",
+     "m": "주말",
+     "ex": [
+      "El fin de semana descanso.",
+      "주말에 저는 쉬어요."
+     ],
+     "u": "fin de semana",
+     "mx": "이번 [[fin de semana]]에 뭐 할지 아직 못 정했어.",
+     "nu": "복수형은 'los fines de semana'로 fin만 바뀌어요."
+    },
+    {
+     "w": "el lunes",
+     "r": "남성 명사",
+     "m": "월요일",
+     "ex": [
+      "El lunes empiezo el curso.",
+      "월요일에 저는 강좌를 시작해요."
+     ],
+     "u": "lunes",
+     "mx": "주말이 끝나고 돌아온 [[lunes]]는 유난히 피곤해.",
+     "nu": "요일은 소문자로 쓰고, '월요일에'는 전치사 없이 'el lunes'라고 해요. 단수와 복수가 같아요."
+    },
+    {
+     "w": "el domingo",
+     "r": "남성 명사",
+     "m": "일요일",
+     "ex": [
+      "El domingo comemos juntos.",
+      "일요일에 우리는 함께 점심을 먹어요."
+     ],
+     "u": "domingo",
+     "mx": "가게들이 문을 닫는 [[domingo]]에는 집에서 푹 쉬어.",
+     "nu": "'매주 일요일마다'는 'los domingos'예요."
+    },
+    {
+     "w": "el cumpleaños",
+     "r": "남성 명사",
+     "m": "생일",
+     "ex": [
+      "Mi cumpleaños es en mayo.",
+      "제 생일은 오월이에요."
+     ],
+     "u": "cumpleaños",
+     "mx": "친구 [[cumpleaños]]라서 케이크를 주문했어.",
+     "nu": "단수와 복수가 같은 형태예요. 축하 인사는 '¡Feliz cumpleaños!'예요."
+    },
+    {
+     "w": "la fecha",
+     "r": "여성 명사",
+     "m": "날짜",
+     "ex": [
+      "¿Cuál es la fecha de hoy?",
+      "오늘 날짜가 어떻게 되나요?"
+     ],
+     "u": "fecha",
+     "mx": "서류 맨 위에 오늘 [[fecha]]를 적어 주세요.",
+     "nu": "달력상의 날짜를 말해요. 'cita'는 만나기로 한 약속이에요."
+    },
+    {
+     "w": "la fiesta",
+     "r": "여성 명사",
+     "m": "파티·축제",
+     "ex": [
+      "Hay una fiesta el viernes.",
+      "금요일에 파티가 있어요."
+     ],
+     "u": "fiesta",
+     "mx": "시험이 끝난 기념으로 친구 집에서 [[fiesta]]를 열었어.",
+     "nu": "'공휴일, 명절'이라는 뜻으로도 써요.",
+     "syn": [
+      [
+       "la celebración",
+       "축하 행사"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nb-nature",
+   "title": "날씨와 자연",
+   "words": [
+    {
+     "w": "el sol",
+     "r": "남성 명사",
+     "m": "해·태양",
+     "ex": [
+      "Hoy hace mucho sol.",
+      "오늘은 햇볕이 아주 좋아요."
+     ],
+     "u": "sol",
+     "mx": "커튼을 걷자 [[sol]]이 방 안 가득 들어왔어.",
+     "nu": "'햇볕을 쬐다'는 'tomar el sol'이라고 해요."
+    },
+    {
+     "w": "la lluvia",
+     "r": "여성 명사",
+     "m": "비",
+     "ex": [
+      "No me gusta la lluvia.",
+      "저는 비를 좋아하지 않아요."
+     ],
+     "u": "lluvia",
+     "mx": "갑자기 쏟아진 [[lluvia]] 때문에 빨래가 다 젖었어.",
+     "nu": "'비가 오다'는 동사 llover로 'Llueve'라고 해요."
+    },
+    {
+     "w": "la nieve",
+     "r": "여성 명사",
+     "m": "눈",
+     "ex": [
+      "La montaña está cubierta de nieve.",
+      "산이 눈으로 덮여 있어요."
+     ],
+     "u": "nieve",
+     "mx": "밤새 내린 [[nieve]]로 지붕이 하얗게 덮였어.",
+     "nu": "-e로 끝나는 여성 명사예요. '눈이 오다'는 'nevar(Nieva)'예요."
+    },
+    {
+     "w": "el viento",
+     "r": "남성 명사",
+     "m": "바람",
+     "ex": [
+      "Hace mucho viento.",
+      "바람이 많이 불어요."
+     ],
+     "u": "viento",
+     "mx": "[[viento]]가 세게 불어서 우산이 뒤집혔어.",
+     "nu": "'바람이 불다(세다)'는 'Hace viento'처럼 hacer를 써요.",
+     "syn": [
+      [
+       "el aire",
+       "바람·공기"
+      ]
+     ]
+    },
+    {
+     "w": "la nube",
+     "r": "여성 명사",
+     "m": "구름",
+     "ex": [
+      "No hay ni una nube.",
+      "구름 한 점 없어요."
+     ],
+     "u": "nube",
+     "mx": "[[nube]] 사이로 잠깐 햇살이 비쳤어.",
+     "nu": "'흐린'은 'nublado'라고 해요."
+    },
+    {
+     "w": "el cielo",
+     "r": "남성 명사",
+     "m": "하늘",
+     "ex": [
+      "El cielo está azul.",
+      "하늘이 파래요."
+     ],
+     "u": "cielo",
+     "mx": "비가 그치고 [[cielo]]에 무지개가 떴어.",
+     "nu": "'하늘' 외에 '천국'이라는 뜻도 있고, 애칭으로도 써요."
+    },
+    {
+     "w": "el calor",
+     "r": "남성 명사",
+     "m": "더위",
+     "ex": [
+      "En julio hace calor.",
+      "칠월에는 더워요."
+     ],
+     "u": "calor",
+     "mx": "이런 [[calor]]에는 아이스크림이 최고야.",
+     "nu": "날씨는 'Hace calor', 사람이 덥다고 할 때는 'Tengo calor'예요."
+    },
+    {
+     "w": "el frío",
+     "r": "남성 명사",
+     "m": "추위",
+     "ex": [
+      "Hoy hace frío.",
+      "오늘은 추워요."
+     ],
+     "u": "frío",
+     "mx": "[[frío]] 때문에 손끝이 얼얼해.",
+     "nu": "날씨는 'Hace frío', 내가 추울 때는 'Tengo frío'라고 해요."
+    },
+    {
+     "w": "la primavera",
+     "r": "여성 명사",
+     "m": "봄",
+     "ex": [
+      "En primavera hay muchas flores.",
+      "봄에는 꽃이 많아요."
+     ],
+     "u": "primavera",
+     "mx": "벚꽃이 피는 걸 보니 벌써 [[primavera]]가 왔구나.",
+     "nu": "계절 이름은 소문자로 써요."
+    },
+    {
+     "w": "el verano",
+     "r": "남성 명사",
+     "m": "여름",
+     "ex": [
+      "En verano vamos a la costa.",
+      "여름에 우리는 해안에 가요."
+     ],
+     "u": "verano",
+     "mx": "[[verano]]만 되면 선풍기 없이는 잠을 못 자.",
+     "nu": "'여름에'는 'en verano'처럼 보통 관사 없이 써요.",
+     "syn": [
+      [
+       "el estío",
+       "여름(문어)"
+      ]
+     ]
+    },
+    {
+     "w": "el otoño",
+     "r": "남성 명사",
+     "m": "가을",
+     "ex": [
+      "En otoño caen las hojas.",
+      "가을에는 잎이 떨어져요."
+     ],
+     "u": "otoño",
+     "mx": "낙엽이 쌓인 길을 걸으니 [[otoño]]가 실감 나.",
+     "nu": "ñ 발음은 '뇨'에 가까워요. 계절 이름은 소문자로 써요."
+    },
+    {
+     "w": "el invierno",
+     "r": "남성 명사",
+     "m": "겨울",
+     "ex": [
+      "El invierno aquí es suave.",
+      "이곳의 겨울은 온화해요."
+     ],
+     "u": "invierno",
+     "mx": "[[invierno]]에는 해가 일찍 져서 하루가 짧게 느껴져.",
+     "nu": "남반구 중남미 국가에서는 겨울이 6~8월 무렵이에요."
+    },
+    {
+     "w": "el mar",
+     "r": "남성 명사",
+     "m": "바다",
+     "ex": [
+      "Me encanta nadar en el mar.",
+      "저는 바다에서 수영하는 것을 아주 좋아해요."
+     ],
+     "u": "mar",
+     "mx": "파도 소리를 들으려고 [[mar]] 가까이에 숙소를 잡았어.",
+     "nu": "보통 남성 'el mar'이지만 시나 뱃사람의 말에서는 'la mar'도 써요.",
+     "syn": [
+      [
+       "el océano",
+       "대양"
+      ]
+     ]
+    },
+    {
+     "w": "la playa",
+     "r": "여성 명사",
+     "m": "해변",
+     "ex": [
+      "Pasamos el día en la playa.",
+      "우리는 해변에서 하루를 보내요."
+     ],
+     "u": "playa",
+     "mx": "모래 위에 수건을 깔고 [[playa]]에서 하루 종일 놀았어.",
+     "nu": "'해변에 가다'는 'ir a la playa'라고 해요.",
+     "syn": [
+      [
+       "la costa",
+       "해안"
+      ]
+     ]
+    },
+    {
+     "w": "la montaña",
+     "r": "여성 명사",
+     "m": "산",
+     "ex": [
+      "Caminamos por la montaña.",
+      "우리는 산을 걸어요."
+     ],
+     "u": "montaña",
+     "mx": "정상에 오르니 힘들었지만 [[montaña]] 공기가 상쾌했어.",
+     "nu": "'산간 지역'을 말할 때도 'la montaña'라고 해요. 산 이름 앞에는 'el monte'도 자주 써요.",
+     "syn": [
+      [
+       "el monte",
+       "산"
+      ]
+     ]
+    },
+    {
+     "w": "el río",
+     "r": "남성 명사",
+     "m": "강",
+     "ex": [
+      "El río pasa por la ciudad.",
+      "강이 도시를 지나가요."
+     ],
+     "u": "río",
+     "mx": "여름이면 마을 아이들이 [[río]]에서 물장구를 쳐.",
+     "nu": "í에 강세 부호가 있어요. 'me río'(나는 웃는다)와 철자가 같아요."
+    },
+    {
+     "w": "el árbol",
+     "r": "남성 명사",
+     "m": "나무",
+     "ex": [
+      "Hay un árbol delante de la escuela.",
+      "학교 앞에 나무 한 그루가 있어요."
+     ],
+     "u": "árbol",
+     "mx": "더워서 큰 [[árbol]] 그늘 아래 앉았어.",
+     "nu": "강세 부호가 있고, 복수형은 árboles예요."
+    },
+    {
+     "w": "la flor",
+     "r": "여성 명사",
+     "m": "꽃",
+     "ex": [
+      "Esta flor huele muy bien.",
+      "이 꽃은 향기가 아주 좋아요."
+     ],
+     "u": "flor",
+     "mx": "화병에 [[flor]] 한 송이를 꽂았더니 방이 화사해졌어.",
+     "nu": "-or로 끝나지만 여성 명사예요. 복수형은 flores예요."
+    }
+   ]
+  },
+  {
+   "id": "nb-leisure",
+   "title": "취미와 여가",
+   "words": [
+    {
+     "w": "el deporte",
+     "r": "남성 명사",
+     "m": "운동·스포츠",
+     "ex": [
+      "Hago deporte tres días por semana.",
+      "저는 일주일에 사흘 운동해요."
+     ],
+     "u": "deporte",
+     "mx": "건강 검진 후에 [[deporte]]를 시작하기로 했어.",
+     "nu": "'운동하다'는 'hacer deporte'라고 해요.",
+     "syn": [
+      [
+       "el ejercicio",
+       "운동"
+      ]
+     ]
+    },
+    {
+     "w": "el fútbol",
+     "r": "남성 명사",
+     "m": "축구",
+     "ex": [
+      "Jugamos al fútbol los sábados.",
+      "우리는 토요일마다 축구를 해요."
+     ],
+     "u": "fútbol",
+     "mx": "월드컵 때는 [[fútbol]]을 안 보던 사람도 밤을 새워.",
+     "nu": "'jugar al fútbol'처럼 a와 관사를 써요. 중남미 일부에서는 'futbol'로 뒤에 강세를 둬요.",
+     "syn": [
+      [
+       "el balompié",
+       "축구"
+      ]
+     ]
+    },
+    {
+     "w": "el equipo",
+     "r": "남성 명사",
+     "m": "팀",
+     "ex": [
+      "Mi equipo gana hoy.",
+      "오늘은 우리 팀이 이겨요."
+     ],
+     "u": "equipo",
+     "mx": "새로 들어간 [[equipo]]의 선수들이 나를 반겨 줬어.",
+     "nu": "'팀' 외에 '장비'라는 뜻도 있어요."
+    },
+    {
+     "w": "el partido",
+     "r": "남성 명사",
+     "m": "경기",
+     "ex": [
+      "El partido empieza a las nueve.",
+      "경기는 아홉 시에 시작해요."
+     ],
+     "u": "partido",
+     "mx": "결승 [[partido]]가 연장전까지 갔어.",
+     "nu": "'경기' 외에 '정당'이라는 뜻도 있어요.",
+     "syn": [
+      [
+       "el encuentro",
+       "경기"
+      ]
+     ]
+    },
+    {
+     "w": "la pelota",
+     "r": "여성 명사",
+     "m": "공",
+     "ex": [
+      "El niño tiene una pelota roja.",
+      "아이는 빨간 공을 가지고 있어요."
+     ],
+     "u": "pelota",
+     "mx": "강아지가 [[pelota]]를 물고 달려왔어.",
+     "nu": "축구·농구처럼 큰 공은 'el balón'이라고도 해요.",
+     "syn": [
+      [
+       "el balón",
+       "공"
+      ]
+     ]
+    },
+    {
+     "w": "la piscina",
+     "r": "여성 명사",
+     "m": "수영장",
+     "ex": [
+      "En verano voy a la piscina.",
+      "여름에 저는 수영장에 가요."
+     ],
+     "u": "piscina",
+     "mx": "수영을 배우려고 동네 [[piscina]]에 등록했어.",
+     "nu": "멕시코에서는 'la alberca', 아르헨티나에서는 'la pileta'라고 해요.",
+     "syn": [
+      [
+       "la alberca",
+       "수영장"
+      ]
+     ]
+    },
+    {
+     "w": "el gimnasio",
+     "r": "남성 명사",
+     "m": "헬스장·체육관",
+     "ex": [
+      "El gimnasio está abierto todo el día.",
+      "헬스장은 하루 종일 열려 있어요."
+     ],
+     "u": "gimnasio",
+     "mx": "새해 결심으로 [[gimnasio]] 회원권을 끊었어.",
+     "nu": "i 앞의 g는 'ㅎ'에 가깝게 발음해서 '힘나시오'처럼 들려요."
+    },
+    {
+     "w": "la música",
+     "r": "여성 명사",
+     "m": "음악",
+     "ex": [
+      "Escucho música en el tren.",
+      "저는 기차에서 음악을 들어요."
+     ],
+     "u": "música",
+     "mx": "공부할 때 잔잔한 [[música]]를 틀어 놓으면 집중이 잘돼.",
+     "nu": "강세 부호가 있어요. 음악가는 'el músico, la música'라고 해요."
+    },
+    {
+     "w": "la canción",
+     "r": "여성 명사",
+     "m": "노래",
+     "ex": [
+      "Me gusta esta canción.",
+      "저는 이 노래가 좋아요."
+     ],
+     "u": "canción",
+     "mx": "어릴 때 듣던 [[canción]]이 흘러나와서 따라 불렀어.",
+     "nu": "복수형 canciones에는 강세 부호가 없어요."
+    },
+    {
+     "w": "la guitarra",
+     "r": "여성 명사",
+     "m": "기타",
+     "ex": [
+      "Ana toca la guitarra.",
+      "아나는 기타를 쳐요."
+     ],
+     "u": "guitarra",
+     "mx": "동생이 [[guitarra]]를 치면 다 같이 노래를 불러.",
+     "nu": "악기를 연주할 때는 'jugar'가 아니라 'tocar'를 써요."
+    },
+    {
+     "w": "la película",
+     "r": "여성 명사",
+     "m": "영화",
+     "ex": [
+      "La película es muy divertida.",
+      "그 영화는 아주 재미있어요."
+     ],
+     "u": "película",
+     "mx": "어제 본 [[película]]의 결말이 아직도 생각나.",
+     "nu": "구어에서는 줄여서 'la peli'라고 해요.",
+     "syn": [
+      [
+       "el filme",
+       "영화"
+      ]
+     ]
+    },
+    {
+     "w": "la foto",
+     "r": "여성 명사",
+     "m": "사진",
+     "ex": [
+      "Hago una foto de la plaza.",
+      "저는 광장 사진을 찍어요."
+     ],
+     "u": "foto",
+     "mx": "여행 가서 찍은 [[foto]]를 액자에 넣었어.",
+     "nu": "'fotografía'의 준말이라 -o로 끝나도 여성 명사예요. '사진을 찍다'는 'hacer' 또는 'sacar una foto'예요.",
+     "syn": [
+      [
+       "la fotografía",
+       "사진"
+      ]
+     ]
+    },
+    {
+     "w": "el juego",
+     "r": "남성 명사",
+     "m": "놀이·게임",
+     "ex": [
+      "Este juego es muy fácil.",
+      "이 게임은 아주 쉬워요."
+     ],
+     "u": "juego",
+     "mx": "비 오는 날에는 카드 [[juego]]를 하며 놀아.",
+     "nu": "규칙이 있는 놀이·게임을 말하고, 장난감은 'el juguete'예요."
+    },
+    {
+     "w": "el concierto",
+     "r": "남성 명사",
+     "m": "콘서트·음악회",
+     "ex": [
+      "Tengo entradas para el concierto.",
+      "저는 콘서트 표가 있어요."
+     ],
+     "u": "concierto",
+     "mx": "좋아하는 가수의 [[concierto]] 표가 오 분 만에 매진됐어.",
+     "nu": "'연주회'와 '협주곡'을 모두 뜻해요.",
+     "syn": [
+      [
+       "el recital",
+       "독주회·발표회"
+      ]
+     ]
+    },
+    {
+     "w": "la entrada",
+     "r": "여성 명사",
+     "m": "입장권·입구",
+     "ex": [
+      "La entrada cuesta diez euros.",
+      "입장권은 십 유로예요."
+     ],
+     "u": "entrada",
+     "mx": "현장에서는 [[entrada]]를 안 팔아서 미리 예매했어.",
+     "nu": "'입구'의 반대말인 '출구'는 'la salida'예요."
+    },
+    {
+     "w": "el paseo",
+     "r": "남성 명사",
+     "m": "산책",
+     "ex": [
+      "Damos un paseo por el centro.",
+      "우리는 시내 중심을 산책해요."
+     ],
+     "u": "paseo",
+     "mx": "저녁을 먹고 소화도 시킬 겸 [[paseo]]를 나갔어.",
+     "nu": "'산책하다'는 'dar un paseo'라고 하며 'hacer'를 쓰지 않는 게 보통이에요.",
+     "syn": [
+      [
+       "la caminata",
+       "걷기"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nb-tech",
+   "title": "통신과 기술",
+   "words": [
+    {
+     "w": "el móvil",
+     "r": "남성 명사",
+     "m": "휴대전화",
+     "ex": [
+      "No encuentro mi móvil.",
+      "제 휴대전화를 못 찾겠어요."
+     ],
+     "u": "móvil",
+     "mx": "[[móvil]] 배터리가 다 돼서 연락을 못 했어.",
+     "nu": "스페인에서는 'móvil', 중남미에서는 'celular'를 써요.",
+     "syn": [
+      [
+       "el celular",
+       "휴대전화"
+      ],
+      [
+       "el teléfono móvil",
+       "휴대전화"
+      ]
+     ]
+    },
+    {
+     "w": "la pantalla",
+     "r": "여성 명사",
+     "m": "화면",
+     "ex": [
+      "La pantalla es muy grande.",
+      "화면이 아주 커요."
+     ],
+     "u": "pantalla",
+     "mx": "[[pantalla]]에 금이 가서 수리를 맡겼어.",
+     "nu": "휴대전화·컴퓨터 화면과 영화관 스크린에 모두 써요."
+    },
+    {
+     "w": "el teclado",
+     "r": "남성 명사",
+     "m": "키보드",
+     "ex": [
+      "El teclado no funciona.",
+      "키보드가 작동하지 않아요."
+     ],
+     "u": "teclado",
+     "mx": "[[teclado]]에 커피를 쏟는 바람에 글자가 안 쳐져.",
+     "nu": "글쇠 하나는 'la tecla'라고 해요."
+    },
+    {
+     "w": "el internet",
+     "r": "남·여성 명사",
+     "m": "인터넷",
+     "ex": [
+      "En el hotel hay internet gratis.",
+      "호텔에는 무료 인터넷이 있어요."
+     ],
+     "u": "internet",
+     "mx": "[[internet]]이 끊겨서 화상 회의에 못 들어갔어.",
+     "nu": "남성·여성 둘 다 쓰이며, 관사 없이 'en internet'이라고 하는 경우가 많아요.",
+     "syn": [
+      [
+       "la red",
+       "인터넷망"
+      ]
+     ]
+    },
+    {
+     "w": "la contraseña",
+     "r": "여성 명사",
+     "m": "비밀번호",
+     "ex": [
+      "¿Cuál es la contraseña del wifi?",
+      "와이파이 비밀번호가 뭐예요?"
+     ],
+     "u": "contraseña",
+     "mx": "[[contraseña]]를 세 번 틀려서 계정이 잠겼어.",
+     "nu": "일상에서는 'la clave'라고도 해요.",
+     "syn": [
+      [
+       "la clave",
+       "암호"
+      ]
+     ]
+    },
+    {
+     "w": "el correo",
+     "r": "남성 명사",
+     "m": "우편·메일",
+     "ex": [
+      "Leo el correo por la mañana.",
+      "저는 아침에 메일을 읽어요."
+     ],
+     "u": "correo",
+     "mx": "회사 [[correo]]가 밤사이에 잔뜩 쌓였어.",
+     "nu": "전자 우편은 'correo electrónico'라고 해요.",
+     "syn": [
+      [
+       "el email",
+       "이메일"
+      ]
+     ]
+    },
+    {
+     "w": "el mensaje",
+     "r": "남성 명사",
+     "m": "메시지",
+     "ex": [
+      "Te mando un mensaje luego.",
+      "나중에 메시지 보낼게요."
+     ],
+     "u": "mensaje",
+     "mx": "바빠서 전화 대신 [[mensaje]]를 남겼어.",
+     "nu": "-aje로 끝나는 명사는 보통 남성이에요. '메시지를 보내다'는 'enviar'나 'mandar'를 써요.",
+     "syn": [
+      [
+       "el recado",
+       "전갈"
+      ]
+     ]
+    },
+    {
+     "w": "la llamada",
+     "r": "여성 명사",
+     "m": "통화·전화",
+     "ex": [
+      "Tengo una llamada de mi jefa.",
+      "상사에게서 전화가 왔어요."
+     ],
+     "u": "llamada",
+     "mx": "회의 중에 모르는 번호로 [[llamada]]가 왔어.",
+     "nu": "'전화를 걸다'는 'hacer una llamada'예요. 중남미에서는 'el llamado'도 쓰는 곳이 있어요."
+    },
+    {
+     "w": "el número",
+     "r": "남성 명사",
+     "m": "번호·숫자",
+     "ex": [
+      "¿Me das tu número?",
+      "번호 좀 알려 줄래요?"
+     ],
+     "u": "número",
+     "mx": "택배 기사님이 [[número]]를 잘못 눌러서 다른 집에 갔대.",
+     "nu": "강세 부호가 있어요. 'numero'는 'numerar' 동사의 활용형이에요.",
+     "syn": [
+      [
+       "la cifra",
+       "숫자"
+      ]
+     ]
+    },
+    {
+     "w": "la radio",
+     "r": "여성 명사",
+     "m": "라디오",
+     "ex": [
+      "Mi abuelo escucha la radio.",
+      "제 할아버지는 라디오를 들으세요."
+     ],
+     "u": "radio",
+     "mx": "운전할 때는 [[radio]]에서 나오는 교통 정보를 들어.",
+     "nu": "스페인에서 방송 매체는 'la radio'이고, 멕시코 등에서는 'el radio'가 수신기를 말하기도 해요."
+    },
+    {
+     "w": "la cámara",
+     "r": "여성 명사",
+     "m": "카메라",
+     "ex": [
+      "Esta cámara es muy cara.",
+      "이 카메라는 아주 비싸요."
+     ],
+     "u": "cámara",
+     "mx": "여행 사진을 제대로 남기려고 [[cámara]]를 챙겼어.",
+     "nu": "강세 부호가 있어요. '느린 화면'은 'cámara lenta'라고 해요."
+    },
+    {
+     "w": "la página web",
+     "r": "여성 명사",
+     "m": "웹페이지",
+     "ex": [
+      "La información está en la página web.",
+      "정보는 웹페이지에 있어요."
+     ],
+     "u": "página web",
+     "mx": "행사 일정은 [[página web]]에서 확인할 수 있어.",
+     "nu": "복수형은 'las páginas web'으로 보통 web은 바뀌지 않아요. 사이트 전체는 'el sitio web'이에요.",
+     "syn": [
+      [
+       "el sitio web",
+       "웹사이트"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,698 @@
+{
+ "title": "스페인어 부사 (A1)",
+ "emoji": "🇪🇸",
+ "lang": "es-ES",
+ "sub": "자주 쓰는 부사를 예문으로 익히는 단어장 — 43개",
+ "color": {
+  "main": "#0369a1",
+  "main_d": "#075985",
+  "grad": "#7dd3fc",
+  "hover": "#f0f9ff",
+  "active": "#e0f2fe"
+ },
+ "credit": "'A1 수준' 표시는 난이도를 가늠하기 위한 AI 의 분류이며 공식 지정이 아닙니다. 단어·뜻·예문·번역·혼합 예문은 AI 가 작성했고 사전·원어민 검수를 거치지 않았습니다. 예문은 스페인(유럽) 스페인어 기준이며 중남미에서는 단어나 쓰임이 다를 수 있습니다.",
+ "sections": [
+  {
+   "id": "adv-time",
+   "title": "시간·빈도",
+   "words": [
+    {
+     "w": "hoy",
+     "r": "부사",
+     "m": "오늘",
+     "ex": [
+      "Hoy no trabajo.",
+      "오늘은 일하지 않아요."
+     ],
+     "u": "Hoy",
+     "mx": "어제는 바빴지만 [[hoy]]는 하루 종일 쉴 수 있다.",
+     "nu": "hoy en día는 '요즘, 오늘날'이라는 뜻이에요."
+    },
+    {
+     "w": "mañana",
+     "r": "부사",
+     "m": "내일",
+     "ex": [
+      "Mañana voy al médico.",
+      "내일 병원에 가요."
+     ],
+     "u": "Mañana",
+     "mx": "숙제는 아직 못 했지만 [[mañana]]까지는 꼭 낼게.",
+     "nu": "관사를 붙인 la mañana는 '아침'이에요. '내일 아침'은 mañana por la mañana라고 해요."
+    },
+    {
+     "w": "ayer",
+     "r": "부사",
+     "m": "어제",
+     "ex": [
+      "Ayer llovió mucho.",
+      "어제는 비가 많이 왔어요."
+     ],
+     "u": "Ayer",
+     "mx": "[[ayer]] 산 우유인데 벌써 다 마셨다.",
+     "nu": "보통 단순과거와 함께 써요. '그저께'는 anteayer예요."
+    },
+    {
+     "w": "ahora",
+     "r": "부사",
+     "m": "지금",
+     "ex": [
+      "Ahora estoy en casa.",
+      "지금 집에 있어요."
+     ],
+     "u": "Ahora",
+     "mx": "아까는 비가 쏟아졌는데 [[ahora]]는 해가 쨍쨍하다.",
+     "nu": "ahora mismo는 '지금 바로'예요. 중남미 일부의 ahorita는 '곧' 또는 '지금'으로 뜻의 폭이 넓어요.",
+     "syn": [
+      [
+       "actualmente",
+       "현재"
+      ]
+     ]
+    },
+    {
+     "w": "luego",
+     "r": "부사",
+     "m": "나중에·이따가",
+     "ex": [
+      "Te llamo luego.",
+      "이따가 전화할게요."
+     ],
+     "u": "luego",
+     "mx": "지금은 회의 중이니 [[luego]] 다시 얘기하자.",
+     "nu": "¡Hasta luego!는 가장 흔한 작별 인사 중 하나예요.",
+     "syn": [
+      [
+       "más tarde",
+       "나중에"
+      ],
+      [
+       "después",
+       "그 후에"
+      ]
+     ]
+    },
+    {
+     "w": "después",
+     "r": "부사",
+     "m": "그 후에·나중에",
+     "ex": [
+      "Primero como y después estudio.",
+      "먼저 밥을 먹고 그 후에 공부해요."
+     ],
+     "u": "después",
+     "mx": "영화를 보고 [[después]] 저녁을 먹으러 갔다.",
+     "nu": "'~한 후에'는 después de를 써요.",
+     "syn": [
+      [
+       "luego",
+       "나중에"
+      ],
+      [
+       "más tarde",
+       "나중에"
+      ]
+     ]
+    },
+    {
+     "w": "antes",
+     "r": "부사",
+     "m": "전에·먼저",
+     "ex": [
+      "Quiero ducharme antes.",
+      "먼저 샤워하고 싶어요."
+     ],
+     "u": "antes",
+     "mx": "약속이 일곱 시지만 나는 [[antes]] 도착해 자리를 잡았다.",
+     "nu": "'~하기 전에'는 antes de를 써요. cuanto antes는 '가능한 한 빨리'예요."
+    },
+    {
+     "w": "pronto",
+     "r": "부사",
+     "m": "곧·일찍",
+     "ex": [
+      "¡Hasta pronto!",
+      "곧 또 만나요!"
+     ],
+     "u": "pronto",
+     "mx": "감기가 심했지만 [[pronto]] 나을 거라고 의사가 말했다.",
+     "nu": "tan pronto como는 '~하자마자'라는 뜻이에요. 스페인에서는 '일찍'의 뜻으로도 써요.",
+     "syn": [
+      [
+       "enseguida",
+       "곧바로"
+      ]
+     ]
+    },
+    {
+     "w": "temprano",
+     "r": "부사",
+     "m": "일찍",
+     "ex": [
+      "Me levanto temprano.",
+      "저는 일찍 일어나요."
+     ],
+     "u": "temprano",
+     "mx": "첫차를 타려면 [[temprano]] 일어나야 한다.",
+     "nu": "중남미에서는 '일찍'에 temprano를 주로 쓰고, 스페인에서는 pronto도 많이 써요.",
+     "syn": [
+      [
+       "pronto",
+       "일찍"
+      ]
+     ]
+    },
+    {
+     "w": "tarde",
+     "r": "부사",
+     "m": "늦게",
+     "ex": [
+      "Los españoles cenan tarde.",
+      "스페인 사람들은 저녁을 늦게 먹어요."
+     ],
+     "u": "tarde",
+     "mx": "어젯밤에 [[tarde]] 자서 아침에 겨우 일어났다.",
+     "nu": "관사를 붙인 la tarde는 '오후'예요. llegar tarde는 '지각하다'예요."
+    },
+    {
+     "w": "todavía",
+     "r": "부사",
+     "m": "아직",
+     "ex": [
+      "Todavía no tengo hambre.",
+      "아직 배고프지 않아요."
+     ],
+     "u": "Todavía",
+     "mx": "열두 시가 넘었는데 동생은 [[todavía]] 자고 있다.",
+     "nu": "부정문에서는 '아직 ~않다'예요. aún도 같은 뜻으로 써요.",
+     "syn": [
+      [
+       "aún",
+       "아직"
+      ]
+     ]
+    },
+    {
+     "w": "ya",
+     "r": "부사",
+     "m": "이미·이제",
+     "ex": [
+      "Ya son las diez.",
+      "벌써 열 시예요."
+     ],
+     "u": "Ya",
+     "mx": "부르러 가 보니 친구는 [[ya]] 떠나고 없었다.",
+     "nu": "ya no는 '더 이상 ~않다'라는 뜻이에요. ¡Ya voy!는 '지금 가!'예요."
+    },
+    {
+     "w": "siempre",
+     "r": "부사",
+     "m": "항상",
+     "ex": [
+      "Siempre desayuno café con leche.",
+      "저는 아침으로 항상 밀크 커피를 마셔요."
+     ],
+     "u": "Siempre",
+     "mx": "그 가게는 [[siempre]] 손님이 많아서 줄을 서야 한다.",
+     "nu": "como siempre는 '늘 그렇듯'이라는 뜻이에요."
+    },
+    {
+     "w": "nunca",
+     "r": "부사",
+     "m": "결코·한 번도",
+     "ex": [
+      "Nunca fumo.",
+      "저는 담배를 전혀 피우지 않아요."
+     ],
+     "u": "Nunca",
+     "mx": "고수는 입에 안 맞아서 [[nunca]] 먹지 않는다.",
+     "nu": "동사 뒤에 올 때는 No fumo nunca처럼 앞에 no가 필요해요.",
+     "syn": [
+      [
+       "jamás",
+       "결코"
+      ]
+     ]
+    },
+    {
+     "w": "a veces",
+     "r": "부사",
+     "m": "가끔·때때로",
+     "ex": [
+      "A veces como en un bar.",
+      "가끔 바에서 식사해요."
+     ],
+     "u": "A veces",
+     "mx": "평소엔 걸어가지만 [[a veces]] 자전거를 타고 간다.",
+     "nu": "vez의 복수형이 veces예요. de vez en cuando도 비슷한 뜻이에요.",
+     "syn": [
+      [
+       "de vez en cuando",
+       "이따금"
+      ]
+     ]
+    },
+    {
+     "w": "a menudo",
+     "r": "부사",
+     "m": "자주",
+     "ex": [
+      "Vamos al cine a menudo.",
+      "우리는 자주 영화관에 가요."
+     ],
+     "u": "a menudo",
+     "mx": "할머니가 보고 싶어서 [[a menudo]] 전화를 드린다.",
+     "nu": "일상 대화에서는 muchas veces도 자주 써요.",
+     "syn": [
+      [
+       "con frecuencia",
+       "자주"
+      ],
+      [
+       "muchas veces",
+       "여러 번·자주"
+      ]
+     ]
+    },
+    {
+     "w": "normalmente",
+     "r": "부사",
+     "m": "보통",
+     "ex": [
+      "Normalmente voy en metro.",
+      "보통 지하철로 가요."
+     ],
+     "u": "Normalmente",
+     "mx": "[[normalmente]] 일곱 시에 일어나지만 일요일은 예외다.",
+     "nu": "동사 soler를 써서 Suelo ~(보통 ~하곤 한다)라고도 말해요.",
+     "syn": [
+      [
+       "generalmente",
+       "일반적으로"
+      ]
+     ]
+    },
+    {
+     "w": "todos los días",
+     "r": "부사",
+     "m": "매일",
+     "ex": [
+      "Camino una hora todos los días.",
+      "저는 매일 한 시간씩 걸어요."
+     ],
+     "u": "todos los días",
+     "mx": "건강을 위해 [[todos los días]] 물을 여덟 잔 마신다.",
+     "nu": "정관사 los가 꼭 들어가요. cada día도 같은 뜻이에요.",
+     "syn": [
+      [
+       "cada día",
+       "날마다"
+      ],
+      [
+       "a diario",
+       "매일"
+      ]
+     ]
+    },
+    {
+     "w": "otra vez",
+     "r": "부사",
+     "m": "다시·또",
+     "ex": [
+      "¿Puede repetir otra vez?",
+      "다시 한번 말씀해 주시겠어요?"
+     ],
+     "u": "otra vez",
+     "mx": "비밀번호를 틀려서 [[otra vez]] 입력했다.",
+     "nu": "volver a 뒤에 동사원형을 붙여도 '다시 ~하다'가 돼요.",
+     "syn": [
+      [
+       "de nuevo",
+       "다시"
+      ]
+     ]
+    },
+    {
+     "w": "anoche",
+     "r": "부사",
+     "m": "어젯밤",
+     "ex": [
+      "Anoche dormí muy poco.",
+      "어젯밤에 잠을 아주 조금 잤어요."
+     ],
+     "u": "Anoche",
+     "mx": "[[anoche]] 천둥소리 때문에 몇 번이나 깼다.",
+     "nu": "ayer por la noche와 같은 뜻이며 한 단어로 써요.",
+     "syn": [
+      [
+       "ayer por la noche",
+       "어젯밤에"
+      ]
+     ]
+    },
+    {
+     "w": "enseguida",
+     "r": "부사",
+     "m": "곧바로·즉시",
+     "ex": [
+      "El camarero viene enseguida.",
+      "종업원이 곧 올 거예요."
+     ],
+     "u": "enseguida",
+     "mx": "전화를 받은 기사님은 [[enseguida]] 달려왔다.",
+     "nu": "en seguida로 띄어 쓰기도 하지만 붙여 쓰는 형태가 더 흔해요.",
+     "syn": [
+      [
+       "inmediatamente",
+       "즉시"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adv-manner",
+   "title": "장소·방법·정도",
+   "words": [
+    {
+     "w": "aquí",
+     "r": "부사",
+     "m": "여기",
+     "ex": [
+      "Aquí hay una farmacia.",
+      "여기에 약국이 있어요."
+     ],
+     "u": "Aquí",
+     "mx": "멀리 갈 것 없이 [[aquí]] 앉아서 기다리자.",
+     "nu": "중남미 일부에서는 acá를 더 자주 써요.",
+     "syn": [
+      [
+       "acá",
+       "여기"
+      ]
+     ]
+    },
+    {
+     "w": "allí",
+     "r": "부사",
+     "m": "저기·거기",
+     "ex": [
+      "El museo está allí.",
+      "박물관은 저기에 있어요."
+     ],
+     "u": "allí",
+     "mx": "창가는 춥지만 [[allí]] 난로 옆자리는 따뜻하다.",
+     "nu": "ahí는 듣는 사람 가까운 '거기', allí는 둘 다에게서 먼 '저기'에 가까워요.",
+     "syn": [
+      [
+       "allá",
+       "저쪽에"
+      ]
+     ]
+    },
+    {
+     "w": "cerca",
+     "r": "부사",
+     "m": "가까이",
+     "ex": [
+      "Mi oficina está muy cerca.",
+      "제 사무실은 아주 가까워요."
+     ],
+     "u": "cerca",
+     "mx": "편의점이 [[cerca]]에 있어서 밤에도 편하다.",
+     "nu": "'~에서 가까이'는 cerca de를 써요."
+    },
+    {
+     "w": "lejos",
+     "r": "부사",
+     "m": "멀리",
+     "ex": [
+      "¿Está lejos la estación?",
+      "역이 먼가요?"
+     ],
+     "u": "lejos",
+     "mx": "학교가 [[lejos]]에 있어서 한 시간이나 걸린다.",
+     "nu": "'~에서 멀리'는 lejos de를 써요."
+    },
+    {
+     "w": "dentro",
+     "r": "부사",
+     "m": "안에",
+     "ex": [
+      "Los niños están dentro.",
+      "아이들은 안에 있어요."
+     ],
+     "u": "dentro",
+     "mx": "비가 오니 밖에 있지 말고 [[dentro]]로 들어와.",
+     "nu": "'~안에'는 dentro de이며, dentro de una hora는 '한 시간 후에'예요. 중남미에서는 adentro도 흔해요.",
+     "syn": [
+      [
+       "adentro",
+       "안쪽에"
+      ]
+     ]
+    },
+    {
+     "w": "fuera",
+     "r": "부사",
+     "m": "밖에",
+     "ex": [
+      "Hoy comemos fuera.",
+      "오늘은 밖에서 먹어요."
+     ],
+     "u": "fuera",
+     "mx": "방이 답답해서 [[fuera]]로 나가 바람을 쐬었다.",
+     "nu": "'~밖에'는 fuera de를 써요. 중남미에서는 afuera를 더 많이 써요.",
+     "syn": [
+      [
+       "afuera",
+       "바깥에"
+      ]
+     ]
+    },
+    {
+     "w": "arriba",
+     "r": "부사",
+     "m": "위에·위층에",
+     "ex": [
+      "El baño está arriba.",
+      "화장실은 위층에 있어요."
+     ],
+     "u": "arriba",
+     "mx": "겨울 이불은 [[arriba]]에 올려 두었다.",
+     "nu": "'~위에'처럼 바로 명사를 이을 때는 보통 encima de를 써요. boca arriba는 '바로 누운'이에요."
+    },
+    {
+     "w": "abajo",
+     "r": "부사",
+     "m": "아래에·아래층에",
+     "ex": [
+      "Te espero abajo.",
+      "아래에서 기다릴게요."
+     ],
+     "u": "abajo",
+     "mx": "[[abajo]]에 사는 분이 쿵쿵거리는 소리가 난다고 올라오셨다.",
+     "nu": "'~아래에'처럼 명사를 이을 때는 보통 debajo de를 써요."
+    },
+    {
+     "w": "a la derecha",
+     "r": "부사",
+     "m": "오른쪽에",
+     "ex": [
+      "El banco está a la derecha.",
+      "은행은 오른쪽에 있어요."
+     ],
+     "u": "a la derecha",
+     "mx": "계산대를 지나면 화장실은 [[a la derecha]]에 있다.",
+     "nu": "'~의 오른쪽에'는 a la derecha de를 써요. derecho는 '곧장'이라는 뜻으로도 쓰여 헷갈리기 쉬워요."
+    },
+    {
+     "w": "a la izquierda",
+     "r": "부사",
+     "m": "왼쪽에",
+     "ex": [
+      "Gire a la izquierda, por favor.",
+      "왼쪽으로 도세요."
+     ],
+     "u": "a la izquierda",
+     "mx": "사진에서 [[a la izquierda]]에 서 있는 사람이 우리 아버지다.",
+     "nu": "'~의 왼쪽에'는 a la izquierda de를 써요."
+    },
+    {
+     "w": "todo recto",
+     "r": "부사",
+     "m": "곧장·직진으로",
+     "ex": [
+      "Siga todo recto.",
+      "곧장 가세요."
+     ],
+     "u": "todo recto",
+     "mx": "골목으로 꺾지 말고 [[todo recto]] 가면 시청이 보인다.",
+     "nu": "주로 스페인에서 쓰고, 중남미에서는 derecho나 todo derecho를 많이 써요.",
+     "syn": [
+      [
+       "todo derecho",
+       "곧장"
+      ]
+     ]
+    },
+    {
+     "w": "bien",
+     "r": "부사",
+     "m": "잘",
+     "ex": [
+      "Mi abuela cocina muy bien.",
+      "우리 할머니는 요리를 아주 잘하세요."
+     ],
+     "u": "bien",
+     "mx": "푹 자고 났더니 머리가 [[bien]] 돌아간다.",
+     "nu": "형용사 bueno와 달리 동사를 꾸미는 부사예요. 몸 상태는 estar bien으로 말해요."
+    },
+    {
+     "w": "mal",
+     "r": "부사",
+     "m": "나쁘게·잘 못",
+     "ex": [
+      "Hoy me siento mal.",
+      "오늘은 몸이 안 좋아요."
+     ],
+     "u": "mal",
+     "mx": "긴장을 너무 했는지 오늘 발표는 [[mal]] 했다.",
+     "nu": "형용사 malo와 구별하세요. '몸이 안 좋다'는 estar mal 또는 sentirse mal이에요."
+    },
+    {
+     "w": "despacio",
+     "r": "부사",
+     "m": "천천히",
+     "ex": [
+      "Hable más despacio, por favor.",
+      "더 천천히 말씀해 주세요."
+     ],
+     "u": "despacio",
+     "mx": "국이 뜨거우니 [[despacio]] 드세요.",
+     "nu": "중남미에서는 despacio를 '조용히, 작은 소리로'의 뜻으로 쓰는 곳도 있어요.",
+     "syn": [
+      [
+       "lentamente",
+       "느리게"
+      ]
+     ]
+    },
+    {
+     "w": "deprisa",
+     "r": "부사",
+     "m": "빨리·급히",
+     "ex": [
+      "No comas tan deprisa.",
+      "그렇게 급히 먹지 마세요."
+     ],
+     "u": "deprisa",
+     "mx": "버스가 오는 걸 보고 [[deprisa]] 뛰어갔다.",
+     "nu": "de prisa로 띄어 쓰기도 해요. 중남미에서는 rápido나 '서두르다'라는 뜻의 apurarse도 흔히 써요.",
+     "syn": [
+      [
+       "rápido",
+       "빨리"
+      ]
+     ]
+    },
+    {
+     "w": "muy",
+     "r": "부사",
+     "m": "아주·매우",
+     "ex": [
+      "Este libro es muy interesante.",
+      "이 책은 아주 흥미로워요."
+     ],
+     "u": "muy",
+     "mx": "시험을 앞두고 [[muy]] 긴장했다.",
+     "nu": "형용사·부사 앞에 써요. 명사나 동사에는 mucho를 써요."
+    },
+    {
+     "w": "mucho",
+     "r": "부사",
+     "m": "많이",
+     "ex": [
+      "Mi hijo lee mucho.",
+      "제 아들은 책을 많이 읽어요."
+     ],
+     "u": "mucho",
+     "mx": "어제 [[mucho]] 걸었더니 다리가 쑤신다.",
+     "nu": "동사를 꾸밀 때는 변하지 않지만 명사 앞에서는 mucha, muchos, muchas로 바뀌어요."
+    },
+    {
+     "w": "poco",
+     "r": "부사",
+     "m": "조금·거의 안",
+     "ex": [
+      "Mi abuelo come poco.",
+      "할아버지는 적게 드세요."
+     ],
+     "u": "poco",
+     "mx": "요즘 바빠서 잠을 [[poco]] 잔다.",
+     "nu": "poco는 '거의 안'이라는 부정적 느낌이고, un poco는 '조금은 한다'는 느낌이에요."
+    },
+    {
+     "w": "bastante",
+     "r": "부사",
+     "m": "꽤·충분히",
+     "ex": [
+      "Hoy hace bastante calor.",
+      "오늘은 꽤 더워요."
+     ],
+     "u": "bastante",
+     "mx": "이번 여행은 돈이 [[bastante]] 많이 들었다.",
+     "nu": "명사 앞에서는 수에 따라 bastantes가 되지만 부사로는 변하지 않아요.",
+     "syn": [
+      [
+       "suficientemente",
+       "충분히"
+      ]
+     ]
+    },
+    {
+     "w": "demasiado",
+     "r": "부사",
+     "m": "너무·지나치게",
+     "ex": [
+      "Trabajas demasiado.",
+      "일을 너무 많이 하시네요."
+     ],
+     "u": "demasiado",
+     "mx": "점심을 [[demasiado]] 먹어서 움직이기가 힘들다.",
+     "nu": "부사일 때는 변하지 않고, 명사 앞에서는 demasiada, demasiados처럼 성·수를 맞춰요.",
+     "syn": [
+      [
+       "en exceso",
+       "지나치게"
+      ]
+     ]
+    },
+    {
+     "w": "también",
+     "r": "부사",
+     "m": "역시·또한",
+     "ex": [
+      "Yo también soy estudiante.",
+      "저도 학생이에요."
+     ],
+     "u": "también",
+     "mx": "형이 간다면 나 [[también]] 갈게.",
+     "nu": "긍정문에 동의할 때 써요. 부정문에 '나도'라고 할 때는 tampoco를 써요."
+    },
+    {
+     "w": "tampoco",
+     "r": "부사",
+     "m": "역시 아니다·마찬가지로 아니다",
+     "ex": [
+      "Yo tampoco tengo coche.",
+      "저도 차가 없어요."
+     ],
+     "u": "tampoco",
+     "mx": "동생이 매운 걸 못 먹는데 나 [[tampoco]] 못 먹는다.",
+     "nu": "동사 앞에 오면 no 없이 쓰고, 뒤에 오면 No voy tampoco처럼 no가 필요해요."
+    }
+   ]
+  }
+ ]
+}
