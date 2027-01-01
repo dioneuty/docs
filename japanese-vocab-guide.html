@@ -128,6 +128,8 @@ svg .dash{stroke-dasharray:6 5}
 [data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
 [data-theme=dark] .ai li b{color:#c4b5fd}
 [data-theme=dark] .ai li.copied{background:#16341f}
+#verbs u,#adj u{text-decoration-color:var(--main);text-decoration-thickness:2px;text-underline-offset:4px}
+#verbs u.e,#adj u.e{text-decoration-color:#22c55e}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
@@ -509,19 +511,89 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   </svg>
   <figcaption>동사는 먼저 "몇 그룹인가"를 알아야 활용이 가능합니다. 3그룹은 두 개뿐이에요.</figcaption>
   </figure>
+  <div class="tip">💡 <u>빨간 밑줄</u>은 사전형에서 <b>모음이 바뀐 글자</b>, <u class="e">녹색 밑줄</u>은 뒤에 붙는 <b>활용어미</b>입니다(書く → 書<u>き</u><u class="e">ます</u>). って·んで의 っ·ん 은 빨간 밑줄을 치지 않았습니다.</div>
   <table>
     <tr><th>사전형</th><th>ます형</th><th>ない형</th><th>て형</th><th>た형</th></tr>
-<tr><td>書く (かく) 쓰다</td><td>書きます</td><td>書かない</td><td>書いて</td><td>書いた</td></tr>
-<tr><td>飲む (のむ) 마시다</td><td>飲みます</td><td>飲まない</td><td>飲んで</td><td>飲んだ</td></tr>
-<tr><td>話す (はなす) 이야기하다</td><td>話します</td><td>話さない</td><td>話して</td><td>話した</td></tr>
-<tr><td>買う (かう) 사다</td><td>買います</td><td>買わない</td><td>買って</td><td>買った</td></tr>
-<tr><td>食べる (たべる) 먹다</td><td>食べます</td><td>食べない</td><td>食べて</td><td>食べた</td></tr>
-<tr><td>見る (みる) 보다</td><td>見ます</td><td>見ない</td><td>見て</td><td>見た</td></tr>
-<tr><td>する 하다</td><td>します</td><td>しない</td><td>して</td><td>した</td></tr>
-<tr><td>来る (くる) 오다</td><td>来ます (きます)</td><td>来ない (こない)</td><td>来て (きて)</td><td>来た (きた)</td></tr>
+<tr><td>書く (かく) 쓰다</td><td>書<u>き</u><u class="e">ます</u></td><td>書<u>か</u><u class="e">ない</u></td><td>書<u>い</u><u class="e">て</u></td><td>書<u>い</u><u class="e">た</u></td></tr>
+<tr><td>飲む (のむ) 마시다</td><td>飲<u>み</u><u class="e">ます</u></td><td>飲<u>ま</u><u class="e">ない</u></td><td>飲ん<u class="e">で</u></td><td>飲ん<u class="e">だ</u></td></tr>
+<tr><td>話す (はなす) 이야기하다</td><td>話<u>し</u><u class="e">ます</u></td><td>話<u>さ</u><u class="e">ない</u></td><td>話<u>し</u><u class="e">て</u></td><td>話<u>し</u><u class="e">た</u></td></tr>
+<tr><td>買う (かう) 사다</td><td>買<u>い</u><u class="e">ます</u></td><td>買<u>わ</u><u class="e">ない</u></td><td>買っ<u class="e">て</u></td><td>買っ<u class="e">た</u></td></tr>
+<tr><td>食べる (たべる) 먹다</td><td>食べ<u class="e">ます</u></td><td>食べ<u class="e">ない</u></td><td>食べ<u class="e">て</u></td><td>食べ<u class="e">た</u></td></tr>
+<tr><td>見る (みる) 보다</td><td>見<u class="e">ます</u></td><td>見<u class="e">ない</u></td><td>見<u class="e">て</u></td><td>見<u class="e">た</u></td></tr>
+<tr><td>する 하다</td><td><u>し</u><u class="e">ます</u></td><td><u>し</u><u class="e">ない</u></td><td><u>し</u><u class="e">て</u></td><td><u>し</u><u class="e">た</u></td></tr>
+<tr><td>来る (くる) 오다</td><td>来<u class="e">ます</u> (<u>き</u><u class="e">ます</u>)</td><td>来<u class="e">ない</u> (<u>こ</u><u class="e">ない</u>)</td><td>来<u class="e">て</u> (<u>き</u><u class="e">て</u>)</td><td>来<u class="e">た</u> (<u>き</u><u class="e">た</u>)</td></tr>
   </table>
   <div class="warn">⚠ <b>예외</b>: 行く(いく)의 て형은 <b>行って</b>(×行いて), た형은 行った 입니다. 또 <b>帰る · 入る · 走る · 切る · 知る</b> 는 る로 끝나지만 1그룹이에요.</div>
   <div class="tip">💡 다음 4가지 형태만 알아도 대부분의 문장을 만들 수 있어요: <b>ます형(공손)</b>, <b>ない형(부정)</b>, <b>て형(연결·요청)</b>, <b>た형(과거)</b>.</div>
+
+  <h3>활용표 ① 공손한 말 (ます 계열)</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>1그룹 書く(かく)</th><th>2그룹 食べる</th><th>3그룹 する</th><th>3그룹 来る</th></tr>
+    <tr><td><b>ます</b><br>합니다</td><td>書<u>き</u><u class="e">ます</u></td><td>食べ<u class="e">ます</u></td><td><u>し</u><u class="e">ます</u></td><td>来<u class="e">ます</u>(<u>き</u><u class="e">ます</u>)</td></tr>
+    <tr><td><b>ました</b><br>했습니다</td><td>書<u>き</u><u class="e">ました</u></td><td>食べ<u class="e">ました</u></td><td><u>し</u><u class="e">ました</u></td><td>来<u class="e">ました</u>(<u>き</u><u class="e">ました</u>)</td></tr>
+    <tr><td><b>ません</b><br>하지 않습니다</td><td>書<u>き</u><u class="e">ません</u></td><td>食べ<u class="e">ません</u></td><td><u>し</u><u class="e">ません</u></td><td>来<u class="e">ません</u>(<u>き</u><u class="e">ません</u>)</td></tr>
+    <tr><td><b>ませんでした</b><br>하지 않았습니다</td><td>書<u>き</u><u class="e">ませんでした</u></td><td>食べ<u class="e">ませんでした</u></td><td><u>し</u><u class="e">ませんでした</u></td><td>来<u class="e">ませんでした</u>(<u>き</u><u class="e">ませんでした</u>)</td></tr>
+    <tr><td><b>ましょう</b><br>합시다</td><td>書<u>き</u><u class="e">ましょう</u></td><td>食べ<u class="e">ましょう</u></td><td><u>し</u><u class="e">ましょう</u></td><td>来<u class="e">ましょう</u>(<u>き</u><u class="e">ましょう</u>)</td></tr>
+  </table>
+  <h3>활용표 ② 보통체 (반말·글말)</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>1그룹 書く(かく)</th><th>2그룹 食べる</th><th>3그룹 する</th><th>3그룹 来る</th></tr>
+    <tr><td><b>사전형</b><br>한다</td><td>書く</td><td>食べる</td><td>する</td><td>来る(くる)</td></tr>
+    <tr><td><b>ない형</b><br>안 한다</td><td>書<u>か</u><u class="e">ない</u></td><td>食べ<u class="e">ない</u></td><td><u>し</u><u class="e">ない</u></td><td>来<u class="e">ない</u>(<u>こ</u><u class="e">ない</u>)</td></tr>
+    <tr><td><b>た형</b><br>했다</td><td>書<u>い</u><u class="e">た</u></td><td>食べ<u class="e">た</u></td><td><u>し</u><u class="e">た</u></td><td>来<u class="e">た</u>(<u>き</u><u class="e">た</u>)</td></tr>
+    <tr><td><b>なかった</b><br>안 했다</td><td>書<u>か</u><u class="e">なかった</u></td><td>食べ<u class="e">なかった</u></td><td><u>し</u><u class="e">なかった</u></td><td>来<u class="e">なかった</u>(<u>こ</u><u class="e">なかった</u>)</td></tr>
+  </table>
+  <h3>활용표 ③ 연결·요청·희망·가정</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>1그룹 書く(かく)</th><th>2그룹 食べる</th><th>3그룹 する</th><th>3그룹 来る</th></tr>
+    <tr><td><b>て형</b><br>하고, 해서</td><td>書<u>い</u><u class="e">て</u></td><td>食べ<u class="e">て</u></td><td><u>し</u><u class="e">て</u></td><td>来<u class="e">て</u>(<u>き</u><u class="e">て</u>)</td></tr>
+    <tr><td><b>ている</b><br>하고 있다</td><td>書<u>い</u><u class="e">ている</u></td><td>食べ<u class="e">ている</u></td><td><u>し</u><u class="e">ている</u></td><td>来<u class="e">ている</u>(<u>き</u><u class="e">ている</u>)</td></tr>
+    <tr><td><b>てください</b><br>해 주세요</td><td>書<u>い</u><u class="e">てください</u></td><td>食べ<u class="e">てください</u></td><td><u>し</u><u class="e">てください</u></td><td>来<u class="e">てください</u>(<u>き</u><u class="e">てください</u>)</td></tr>
+    <tr><td><b>ないでください</b><br>하지 마세요</td><td>書<u>か</u><u class="e">ないでください</u></td><td>食べ<u class="e">ないでください</u></td><td><u>し</u><u class="e">ないでください</u></td><td>来<u class="e">ないでください</u>(<u>こ</u><u class="e">ないでください</u>)</td></tr>
+    <tr><td><b>たい</b><br>하고 싶다</td><td>書<u>き</u><u class="e">たい</u></td><td>食べ<u class="e">たい</u></td><td><u>し</u><u class="e">たい</u></td><td>来<u class="e">たい</u>(<u>き</u><u class="e">たい</u>)</td></tr>
+    <tr><td><b>ば형</b><br>하면 (가정)</td><td>書<u>け</u><u class="e">ば</u></td><td>食べ<u class="e">れば</u></td><td>す<u class="e">れば</u></td><td>来<u class="e">れば</u>(く<u class="e">れば</u>)</td></tr>
+    <tr><td><b>たら</b><br>하면, 했더니</td><td>書<u>い</u><u class="e">たら</u></td><td>食べ<u class="e">たら</u></td><td><u>し</u><u class="e">たら</u></td><td>来<u class="e">たら</u>(<u>き</u><u class="e">たら</u>)</td></tr>
+  </table>
+  <h3>활용표 ④ 의지·명령·금지</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>1그룹 書く(かく)</th><th>2그룹 食べる</th><th>3그룹 する</th><th>3그룹 来る</th></tr>
+    <tr><td><b>의지형</b><br>하자, 해야지</td><td>書<u>こ</u><u class="e">う</u></td><td>食べ<u class="e">よう</u></td><td><u>し</u><u class="e">よう</u></td><td>来<u class="e">よう</u>(<u>こ</u><u class="e">よう</u>)</td></tr>
+    <tr><td><b>명령형</b><br>해!</td><td>書<u>け</u></td><td>食べ<u class="e">ろ</u></td><td><u>し</u><u class="e">ろ</u></td><td>来<u class="e">い</u>(<u>こ</u><u class="e">い</u>)</td></tr>
+    <tr><td><b>금지형</b><br>하지 마!</td><td>書く<u class="e">な</u></td><td>食べる<u class="e">な</u></td><td>する<u class="e">な</u></td><td>来る<u class="e">な</u>(くる<u class="e">な</u>)</td></tr>
+  </table>
+  <div class="warn">⚠ 명령형과 금지형은 매우 강한 말투입니다. 평소에는 <b>〜てください</b>, <b>〜ないでください</b>를 쓰세요.</div>
+  <h3>활용표 ⑤ 가능·수동·사역</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>1그룹 書く(かく)</th><th>2그룹 食べる</th><th>3그룹 する</th><th>3그룹 来る</th></tr>
+    <tr><td><b>가능형</b><br>할 수 있다</td><td>書<u>け</u><u class="e">る</u></td><td>食べ<u class="e">られる</u></td><td>できる</td><td>来<u class="e">られる</u>(<u>こ</u><u class="e">られる</u>)</td></tr>
+    <tr><td><b>수동형</b><br>(당)하다, 되다</td><td>書<u>か</u><u class="e">れる</u></td><td>食べ<u class="e">られる</u></td><td><u>さ</u><u class="e">れる</u></td><td>来<u class="e">られる</u>(<u>こ</u><u class="e">られる</u>)</td></tr>
+    <tr><td><b>사역형</b><br>하게 하다, 시키다</td><td>書<u>か</u><u class="e">せる</u></td><td>食べ<u class="e">させる</u></td><td><u>さ</u><u class="e">せる</u></td><td>来<u class="e">させる</u>(<u>こ</u><u class="e">させる</u>)</td></tr>
+    <tr><td><b>사역수동형</b><br>억지로 하게 되다</td><td>書<u>か</u><u class="e">せられる</u></td><td>食べ<u class="e">させられる</u></td><td><u>さ</u><u class="e">せられる</u></td><td>来<u class="e">させられる</u>(<u>こ</u><u class="e">させられる</u>)</td></tr>
+  </table>
+  <div class="tip">💡 가능·수동·사역형(〜る로 끝남)은 다시 <b>2그룹처럼</b> 활용합니다: 書ける → 書けます · 書けない · 書けて. 2그룹의 가능형은 회화에서 ら를 뺀 <b>食べれる</b>(ら抜き言葉)도 들리지만, 시험과 글에서는 <b>食べられる</b>를 씁니다. 1그룹 사역수동은 <b>書かされる</b>처럼 줄여 쓰기도 합니다(す로 끝나는 동사는 제외).</div>
+  <h3>활용표 ⑥ 1그룹은 끝 글자에 따라 이렇게 바뀝니다</h3>
+  <table>
+    <tr><th>끝</th><th>사전형</th><th>ます형</th><th>ない형</th><th>て형</th><th>た형</th><th>ば형</th><th>의지형</th><th>가능형</th></tr>
+    <tr><td><b>う</b></td><td>買う</td><td>買<u>い</u><u class="e">ます</u></td><td>買<u>わ</u><u class="e">ない</u></td><td>買っ<u class="e">て</u></td><td>買っ<u class="e">た</u></td><td>買<u>え</u><u class="e">ば</u></td><td>買<u>お</u><u class="e">う</u></td><td>買<u>え</u><u class="e">る</u></td></tr>
+    <tr><td><b>く</b></td><td>書く</td><td>書<u>き</u><u class="e">ます</u></td><td>書<u>か</u><u class="e">ない</u></td><td>書<u>い</u><u class="e">て</u></td><td>書<u>い</u><u class="e">た</u></td><td>書<u>け</u><u class="e">ば</u></td><td>書<u>こ</u><u class="e">う</u></td><td>書<u>け</u><u class="e">る</u></td></tr>
+    <tr><td><b>ぐ</b></td><td>泳ぐ</td><td>泳<u>ぎ</u><u class="e">ます</u></td><td>泳<u>が</u><u class="e">ない</u></td><td>泳<u>い</u><u class="e">で</u></td><td>泳<u>い</u><u class="e">だ</u></td><td>泳<u>げ</u><u class="e">ば</u></td><td>泳<u>ご</u><u class="e">う</u></td><td>泳<u>げ</u><u class="e">る</u></td></tr>
+    <tr><td><b>す</b></td><td>話す</td><td>話<u>し</u><u class="e">ます</u></td><td>話<u>さ</u><u class="e">ない</u></td><td>話<u>し</u><u class="e">て</u></td><td>話<u>し</u><u class="e">た</u></td><td>話<u>せ</u><u class="e">ば</u></td><td>話<u>そ</u><u class="e">う</u></td><td>話<u>せ</u><u class="e">る</u></td></tr>
+    <tr><td><b>つ</b></td><td>待つ</td><td>待<u>ち</u><u class="e">ます</u></td><td>待<u>た</u><u class="e">ない</u></td><td>待っ<u class="e">て</u></td><td>待っ<u class="e">た</u></td><td>待<u>て</u><u class="e">ば</u></td><td>待<u>と</u><u class="e">う</u></td><td>待<u>て</u><u class="e">る</u></td></tr>
+    <tr><td><b>ぬ</b></td><td>死ぬ</td><td>死<u>に</u><u class="e">ます</u></td><td>死<u>な</u><u class="e">ない</u></td><td>死ん<u class="e">で</u></td><td>死ん<u class="e">だ</u></td><td>死<u>ね</u><u class="e">ば</u></td><td>死<u>の</u><u class="e">う</u></td><td>死<u>ね</u><u class="e">る</u></td></tr>
+    <tr><td><b>ぶ</b></td><td>遊ぶ</td><td>遊<u>び</u><u class="e">ます</u></td><td>遊<u>ば</u><u class="e">ない</u></td><td>遊ん<u class="e">で</u></td><td>遊ん<u class="e">だ</u></td><td>遊<u>べ</u><u class="e">ば</u></td><td>遊<u>ぼ</u><u class="e">う</u></td><td>遊<u>べ</u><u class="e">る</u></td></tr>
+    <tr><td><b>む</b></td><td>飲む</td><td>飲<u>み</u><u class="e">ます</u></td><td>飲<u>ま</u><u class="e">ない</u></td><td>飲ん<u class="e">で</u></td><td>飲ん<u class="e">だ</u></td><td>飲<u>め</u><u class="e">ば</u></td><td>飲<u>も</u><u class="e">う</u></td><td>飲<u>め</u><u class="e">る</u></td></tr>
+    <tr><td><b>る</b></td><td>帰る</td><td>帰<u>り</u><u class="e">ます</u></td><td>帰<u>ら</u><u class="e">ない</u></td><td>帰っ<u class="e">て</u></td><td>帰っ<u class="e">た</u></td><td>帰<u>れ</u><u class="e">ば</u></td><td>帰<u>ろ</u><u class="e">う</u></td><td>帰<u>れ</u><u class="e">る</u></td></tr>
+  </table>
+  <div class="tip">💡 <b>ます·ば·의지·가능</b>형은 끝 글자를 같은 행의 い·え·お단으로 바꾸면 됩니다(書<b>き</b>ます · 書<b>け</b>ば · 書<b>こ</b>う · 書<b>け</b>る). <b>ない</b>형은 あ단이며, う로 끝나면 あ가 아니라 <b>わ</b>입니다(買<b>わ</b>ない). <b>て·た</b>형만 소리가 바뀝니다: う·つ·る→って, ぬ·ぶ·む→んで, く→いて, ぐ→いで, す→して.</div>
+  <h3>따로 외워야 하는 동사</h3>
+  <table>
+    <tr><th>동사</th><th>주의할 활용</th><th>설명</th></tr>
+    <tr><td>行く(いく) 가다</td><td><b>行っ<u class="e">て</u> · 行っ<u class="e">た</u></b></td><td>く로 끝나지만 いて가 아님</td></tr>
+    <tr><td>ある 있다(사물)</td><td>부정형 <b>ない</b></td><td>あらない 라고 하지 않음</td></tr>
+    <tr><td>いらっしゃる · おっしゃる · くださる · なさる</td><td>ます형 <b>いらっしゃ<u>い</u><u class="e">ます</u></b> 등</td><td>る가 り가 아니라 い로 바뀜</td></tr>
+    <tr><td>する</td><td>가능형 <b>できる</b></td><td>勉強する → 勉強できる</td></tr>
+    <tr><td>問う(とう) 묻다</td><td><b>問う<u class="e">て</u> · 問う<u class="e">た</u></b></td><td>って가 아님</td></tr>
+  </table>
 
   <div class="ai">
     <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
@@ -572,6 +644,44 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
   <div class="warn">⚠ <b>きれい</b>는 い로 끝나지만 <b>な형용사</b>입니다 (きれいな花). <b>いい(좋다)</b>는 활용할 때 <b>よい</b> 로 바뀌어요: いい → <b>よく</b>ない / <b>よ</b>かった.</div>
   <div class="tip">💡 단어장에 형용사를 적을 때 반드시 <b>い / な 표시</b>를 같이 적으세요. 활용이 완전히 달라집니다.</div>
 
+  <h3>い형용사 활용표</h3>
+  <div class="tip">💡 <u>빨간 밑줄</u>은 끝의 い가 바뀐 글자, <u class="e">녹색 밑줄</u>은 뒤에 붙는 <b>활용어미</b>입니다(高い → 高<u>く</u><u class="e">ない</u>).</div>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>高い(たかい) 비싸다</th><th>おいしい 맛있다</th><th>いい 좋다 (불규칙)</th></tr>
+    <tr><td><b>사전형</b><br>~(하)다</td><td>高い</td><td>おいしい</td><td>いい</td></tr>
+    <tr><td><b>です</b><br>~(ㅂ)니다</td><td>高い<u class="e">です</u></td><td>おいしい<u class="e">です</u></td><td>いい<u class="e">です</u></td></tr>
+    <tr><td><b>부정</b><br>~지 않다</td><td>高<u>く</u><u class="e">ない</u></td><td>おいし<u>く</u><u class="e">ない</u></td><td><u>よ</u><u>く</u><u class="e">ない</u></td></tr>
+    <tr><td><b>부정 (공손)</b><br>~지 않습니다</td><td>高<u>く</u><u class="e">ないです</u></td><td>おいし<u>く</u><u class="e">ないです</u></td><td><u>よ</u><u>く</u><u class="e">ないです</u></td></tr>
+    <tr><td><b>과거</b><br>~았다</td><td>高<u>か</u><u class="e">った</u></td><td>おいし<u>か</u><u class="e">った</u></td><td><u>よ</u><u>か</u><u class="e">った</u></td></tr>
+    <tr><td><b>과거 (공손)</b><br>~았습니다</td><td>高<u>か</u><u class="e">ったです</u></td><td>おいし<u>か</u><u class="e">ったです</u></td><td><u>よ</u><u>か</u><u class="e">ったです</u></td></tr>
+    <tr><td><b>과거 부정</b><br>~지 않았다</td><td>高<u>く</u><u class="e">なかった</u></td><td>おいし<u>く</u><u class="e">なかった</u></td><td><u>よ</u><u>く</u><u class="e">なかった</u></td></tr>
+    <tr><td><b>て형</b><br>~고, ~아서</td><td>高<u>く</u><u class="e">て</u></td><td>おいし<u>く</u><u class="e">て</u></td><td><u>よ</u><u>く</u><u class="e">て</u></td></tr>
+    <tr><td><b>ば형</b><br>~(으)면</td><td>高<u>け</u><u class="e">れば</u></td><td>おいし<u>け</u><u class="e">れば</u></td><td><u>よ</u><u>け</u><u class="e">れば</u></td></tr>
+    <tr><td><b>たら</b><br>~(으)면, ~았더니</td><td>高<u>か</u><u class="e">ったら</u></td><td>おいし<u>か</u><u class="e">ったら</u></td><td><u>よ</u><u>か</u><u class="e">ったら</u></td></tr>
+    <tr><td><b>부사형</b><br>~게</td><td>高<u>く</u></td><td>おいし<u>く</u></td><td><u>よ</u><u>く</u></td></tr>
+    <tr><td><b>なる</b><br>~아지다</td><td>高<u>く</u><u class="e">なる</u></td><td>おいし<u>く</u><u class="e">なる</u></td><td><u>よ</u><u>く</u><u class="e">なる</u></td></tr>
+    <tr><td><b>추측</b><br>~(으)ㄹ 것 같다</td><td>高<u class="e">そう</u></td><td>おいし<u class="e">そう</u></td><td>よさ<u class="e">そう</u></td></tr>
+  </table>
+  <div class="warn">⚠ い형용사의 공손한 과거는 <b>高かったです</b>이며 <b>高いでした</b>는 틀립니다. <b>いい</b>는 です를 붙일 때만 그대로이고, 나머지는 <b>よ</b>く·<b>よ</b>かった처럼 よい로 활용합니다.</div>
+  <h3>な형용사 활용표</h3>
+  <table>
+    <tr><th>활용형 (뜻)</th><th>静か(しずか) 조용하다</th><th>元気(げんき) 건강하다</th><th>きれい 예쁘다</th></tr>
+    <tr><td><b>사전형 (보통체)</b><br>~(하)다</td><td>静か<u class="e">だ</u></td><td>元気<u class="e">だ</u></td><td>きれい<u class="e">だ</u></td></tr>
+    <tr><td><b>です</b><br>~(ㅂ)니다</td><td>静か<u class="e">です</u></td><td>元気<u class="e">です</u></td><td>きれい<u class="e">です</u></td></tr>
+    <tr><td><b>부정</b><br>~지 않다</td><td>静か<u class="e">じゃない</u></td><td>元気<u class="e">じゃない</u></td><td>きれい<u class="e">じゃない</u></td></tr>
+    <tr><td><b>부정 (공손)</b><br>~지 않습니다</td><td>静か<u class="e">じゃありません</u></td><td>元気<u class="e">じゃありません</u></td><td>きれい<u class="e">じゃありません</u></td></tr>
+    <tr><td><b>과거</b><br>~았다</td><td>静か<u class="e">だった</u></td><td>元気<u class="e">だった</u></td><td>きれい<u class="e">だった</u></td></tr>
+    <tr><td><b>과거 (공손)</b><br>~았습니다</td><td>静か<u class="e">でした</u></td><td>元気<u class="e">でした</u></td><td>きれい<u class="e">でした</u></td></tr>
+    <tr><td><b>과거 부정</b><br>~지 않았다</td><td>静か<u class="e">じゃなかった</u></td><td>元気<u class="e">じゃなかった</u></td><td>きれい<u class="e">じゃなかった</u></td></tr>
+    <tr><td><b>て형</b><br>~고, ~아서</td><td>静か<u class="e">で</u></td><td>元気<u class="e">で</u></td><td>きれい<u class="e">で</u></td></tr>
+    <tr><td><b>なら</b><br>~(이)라면</td><td>静か<u class="e">なら</u></td><td>元気<u class="e">なら</u></td><td>きれい<u class="e">なら</u></td></tr>
+    <tr><td><b>たら</b><br>~(으)면, ~았더니</td><td>静か<u class="e">だったら</u></td><td>元気<u class="e">だったら</u></td><td>きれい<u class="e">だったら</u></td></tr>
+    <tr><td><b>명사 꾸밈</b><br>~ㄴ (명사)</td><td>静か<u class="e">な</u></td><td>元気<u class="e">な</u></td><td>きれい<u class="e">な</u></td></tr>
+    <tr><td><b>부사형</b><br>~게</td><td>静か<u class="e">に</u></td><td>元気<u class="e">に</u></td><td>きれい<u class="e">に</u></td></tr>
+    <tr><td><b>なる</b><br>~아지다</td><td>静か<u class="e">になる</u></td><td>元気<u class="e">になる</u></td><td>きれい<u class="e">になる</u></td></tr>
+    <tr><td><b>추측</b><br>~(으)ㄹ 것 같다</td><td>静か<u class="e">そう</u></td><td>元気<u class="e">そう</u></td><td>きれい<u class="e">そう</u></td></tr>
+  </table>
+  <div class="tip">💡 な형용사는 어간이 바뀌지 않아 빨간 밑줄이 없고, 뒤의 말만 바꿉니다. 회화의 <b>じゃ</b>는 글에서 <b>では</b>로도 씁니다(静かではありません).</div>
   <div class="ai">
     <div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div>
     <ul>
