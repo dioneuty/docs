@@ -109,6 +109,7 @@ def build(d,out,mig=None):
     if lang.startswith('ja'):
         # 일본어 글자는 Meiryo·Noto Sans JP·Yu Gothic 순으로 우선(한글·영문은 일본어 글꼴 앞뒤의 글꼴이 그대로 맡는다)
         t=t.replace('"Segoe UI","Malgun Gothic"','"Segoe UI",Meiryo,"Noto Sans JP","Yu Gothic","Malgun Gothic"')
+        t=t.replace('"Noto Sans KR",','Meiryo,"Noto Sans JP","Yu Gothic","Noto Sans KR",')  # dg-theme 글꼴
     cfgp=os.path.join(H,'firebase-config.json')
     fb=json.load(open(cfgp,encoding='utf-8')) if os.path.exists(cfgp) and not d.get('nosync') else None
     tool=f'''  <div class="vtool" data-lang="{lang}">

@@ -73,3 +73,6 @@ description: 초보자용 "그림으로 배우는 ○○" 스타일의 단일 HT
 
 ## 최근 본 페이지 기록
 `template.html` 끝의 스크립트가 `localStorage('docs-recent')` 에 `{f,t,at}` 최근 8개를 남기고 `index.html` 의 '최근 본 페이지' 섹션이 보여 준다. 새 문서에서 이 스크립트를 지우지 않는다. 방문 기록 화면은 index 에만 둔다(사용자 결정).
+
+## 디자인 테마
+- 색·모서리·글꼴 등 겉모양은 `theme.css` 가 덮어쓴다. 새 문서를 만든 뒤 `python -X utf8 .claude/skills/visual-html-guide/apply_theme.py <파일>` 을 실행한다. 액센트 색을 주제별로 바꿔도 테마의 코발트가 우선한다.

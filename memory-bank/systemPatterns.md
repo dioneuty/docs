@@ -24,3 +24,8 @@ JSON 필드: w(표기) r(읽기) m(뜻) ex([원문, 번역]) u(예문 속 활용
 
 ## 최근 본 페이지
 - 각 문서(template.html 스크립트)가 `docs-recent` 에 기록, `index.html` 에서만 표시. 세부 페이지에는 방문 기록 UI 를 두지 않는다.
+
+## 디자인 테마 (DevGuide Editorial, Stitch 시안)
+- 원본은 `.claude/skills/visual-html-guide/theme.css`·`theme.js`(메인 전용 `index.css`). HTML 의 `dg-theme` 블록은 직접 고치지 않고 `python -X utf8 .claude/skills/visual-html-guide/apply_theme.py` 로 교체한다.
+- template.html 에도 들어 있어 단어장 재생성에도 유지된다. 새 가이드를 만든 뒤에도 apply_theme.py 실행.
+- 페이지별 액센트 색 대신 코발트 하나를 쓴다. 외부 글꼴·CDN 은 쓰지 않는다(Mona Sans·Noto Sans KR·Red Hat Mono 는 설치된 경우만).
