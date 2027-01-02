@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림으로 배우는 SQL</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --mute:#6b7280; --line:#e3e6ee;
+  --main:#4f46e5;
+  --main-d:#3730a3;
+  --green:#16a34a; --orange:#ea580c; --purple:#7c3aed; --red:#dc2626; --yellow:#d97706; --teal:#0891b2;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-left:250px;transition:padding-left .2s;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{background:linear-gradient(135deg,#1e293b,var(--main) 65%,#60a5fa);color:#fff;padding:56px 24px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}
+header p{margin:0;opacity:.9}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:#fff;border-right:1px solid var(--line);z-index:10;overflow-y:auto;padding:64px 12px 20px;transition:transform .2s}
+nav::before{content:"🗄️ SQL 가이드";display:block;font-weight:700;font-size:1.1rem;padding:4px 12px 16px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--main-d)}
+nav .grp{font-size:.72rem;font-weight:700;color:var(--mute);letter-spacing:.04em;padding:12px 12px 2px}
+nav a{display:block;padding:8px 12px;margin:1px 0;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px;border-left:3px solid transparent}
+nav a:hover{background:#eef3fd;color:var(--main-d)}
+nav a.active{background:#e1ebfc;color:var(--main-d);font-weight:700;border-left-color:var(--main)}
+#navBtn{position:fixed;top:14px;left:14px;z-index:50;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#navBtn:hover{filter:brightness(.95)}
+#homeBtn{position:fixed;top:14px;left:62px;z-index:50;height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#homeBtn:hover{filter:brightness(.95)}
+.nav-hidden body{padding-left:0}
+.nav-hidden nav{transform:translateX(-100%)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:16px}
+h2{margin-top:0;font-size:1.6rem;border-left:6px solid var(--main);padding-left:12px}
+h3{margin-top:32px;font-size:1.2rem}
+p{margin:.6em 0}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Consolas,"D2Coding",monospace}
+code{font-family:Consolas,"D2Coding",monospace;background:#e8eefb;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+pre .c{color:#94a3b8}
+kbd{background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace}
+.fig{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:.88rem;color:var(--mute);margin-top:6px}
+.tip,.warn,.danger,.story{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.tip{background:#eff6ff;border-left:5px solid var(--main)}
+.warn{background:#fffbeb;border-left:5px solid #f59e0b}
+.danger{background:#fef2f2;border-left:5px solid var(--red)}
+.story{background:#f0fdf4;border-left:5px solid var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+#navMask{display:none}
+@media(max-width:900px){
+  body{padding-left:0}
+  nav{box-shadow:4px 0 16px rgba(0,0,0,.25)}
+  html:not(.nav-hidden) #navMask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+  main,section{min-width:0}
+  .grid2>*,.refs>*{min-width:0}
+  table{display:block;overflow-x:auto;max-width:100%}
+  pre{max-width:100%}
+  header{padding:56px 16px 40px}
+  header h1{font-size:1.7rem}
+}
+
+/* ---- SVG 공통 클래스 ---- */
+svg text{font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:13px;fill:#1f2937}
+svg .s{font-size:11px}
+svg .w{fill:#fff;font-weight:700}
+svg .b{font-weight:700}
+svg .m{font-family:Consolas,monospace}
+svg .ln{stroke:#94a3b8;stroke-width:2.5;fill:none}
+svg .arr{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .arr2{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah);marker-start:url(#ah)}
+svg .arr-g{stroke:#16a34a;stroke-width:2;fill:none;marker-end:url(#ahg)}
+svg .arr-r{stroke:#dc2626;stroke-width:2;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:6 5}
+
+/* ---- 다크모드 / 테마 토글 / 참고자료 ---- */
+#themeBtn{position:fixed;top:14px;right:16px;z-index:50;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#themeBtn:hover{filter:brightness(.95)}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(127,127,127,.05)}
+.ref .t{font-weight:700;display:block;margin-bottom:2px}
+.ref .d{font-size:.9rem;color:var(--mute);display:block}
+.ref a{color:#2563eb;word-break:break-all;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;margin-right:6px;vertical-align:1px}
+.badge.free{background:#dcfce7;color:#166534}.badge.book{background:#fef3c7;color:#92400e}.badge.kr{background:#fee2e2;color:#991b1b}
+[data-theme=dark]{--bg:#14161b;--card:#1d2027;--ink:#e6e8ec;--mute:#9aa3b2;--line:#323845;color-scheme:dark}
+[data-theme=dark] nav{background:#181b21}
+[data-theme=dark] nav a:hover{background:#262b35}
+[data-theme=dark] nav a.active{background:#2a3347}
+[data-theme=dark] code{background:#2b303b;color:#e6e8ec}
+[data-theme=dark] pre code{background:none;color:inherit}
+[data-theme=dark] pre{background:#0b0d11;border:1px solid #2a2f3a}
+[data-theme=dark] th{background:#262b35}
+[data-theme=dark] kbd{background:#2b303b;border-color:#444b5a;color:#e6e8ec}
+[data-theme=dark] .tip{background:#1b2740}
+[data-theme=dark] .warn{background:#382d12}
+[data-theme=dark] .danger{background:#3b1c1f}
+[data-theme=dark] .story{background:#182a38}
+[data-theme=dark] .ref a{color:#8ab4ff}
+[data-theme=dark] .badge{background:#2a3150;color:#c7d2fe}
+[data-theme=dark] .badge.free{background:#16341f;color:#86efac}
+[data-theme=dark] .badge.book{background:#3b2f10;color:#fcd34d}
+[data-theme=dark] .badge.kr{background:#3d1d20;color:#fca5a5}
+/* 그림은 밝은 판 위에 그대로 표시해 가독성 유지 */
+[data-theme=dark] .fig figcaption{color:#6b7280}
+[data-theme=dark] .fig{border-color:#3a4150}
+
+/* ===== AI 프롬프트 박스 (각 섹션 끝에 1개, 수정 금지) ===== */
+.ai{border:1px solid #c4b5fd;border-left:5px solid #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px 16px;margin:24px 0 4px;font-size:.95rem}
+.ai-t{font-weight:700;color:#5b21b6;margin-bottom:6px}
+.ai-t small{font-weight:400;color:var(--mute)}
+.ai ul{list-style:none;margin:0;padding:0}
+.ai li{margin:8px 0;padding:8px 12px;background:rgba(255,255,255,.75);border:1px dashed #c4b5fd;border-radius:8px;cursor:copy}
+.ai li:hover{border-style:solid}
+.ai li b{display:block;font-size:.85rem;color:#6d28d9;margin-bottom:2px}
+.ai li span{display:block;line-height:1.6}
+.ai li.copied{border-color:#16a34a;background:#f0fdf4}
+.ai li.copied b::after{content:" ✔ 복사됨";color:#16a34a}
+[data-theme=dark] .ai{background:#241d3a;border-color:#4c3b82;border-left-color:#8b5cf6}
+[data-theme=dark] .ai-t{color:#c4b5fd}
+[data-theme=dark] .ai li{background:rgba(255,255,255,.05);border-color:#4c3b82}
+[data-theme=dark] .ai li b{color:#c4b5fd}
+[data-theme=dark] .ai li.copied{background:#16341f}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var m=window.matchMedia&&matchMedia('(max-width:900px)').matches,h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}
+if(m||h)document.documentElement.classList.add('nav-hidden');})();
+</script>
+</head>
+<body>
+<button id="navBtn" type="button" aria-label="사이드바 접기/펴기" aria-expanded="true">☰</button>
+<a id="homeBtn" href="index.html" aria-label="메인 페이지로">🏠 메인</a>
+<button id="themeBtn" type="button" aria-label="다크모드 전환">🌙 다크모드</button>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),r=document.documentElement;
+  function label(){b.textContent=r.getAttribute('data-theme')==='dark'?'☀️ 라이트모드':'🌙 다크모드'}
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();
+  });label();
+  var nb=document.getElementById('navBtn'),mq=window.matchMedia('(max-width:900px)');
+  function mob(){return mq.matches}
+  function sync(){nb.setAttribute('aria-expanded',r.classList.contains('nav-hidden')?'false':'true')}
+  nb.addEventListener('click',function(){
+    var h=r.classList.toggle('nav-hidden');if(!mob())try{localStorage.setItem('navHidden',h?'1':'0')}catch(e){}sync();
+  });sync();
+  function close(){if(mob()){r.classList.add('nav-hidden');sync()}}
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('navMask').addEventListener('click',close);
+    document.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function onq(){var h=false;try{h=localStorage.getItem('navHidden')==='1'}catch(e){}r.classList.toggle('nav-hidden',mob()||h);sync()}
+  mq.addEventListener?mq.addEventListener('change',onq):mq.addListener(onq);
+})();
+</script>
+
+<!-- 공통 SVG 화살표 마커 (id: ah=회색, ahg=초록, ahr=빨강) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+</svg>
+
+<div id="navMask"></div>
+<nav>
+  <div class="grp">입문</div>
+  <a href="#why">1. SQL 은 왜 필요할까?</a>
+  <a href="#concept">2. 핵심 개념: 표·행·열·키</a>
+  <a href="#install">3. 설치하고 연습 데이터 만들기</a>
+  <a href="#select">4. SELECT 와 WHERE: 골라 보기</a>
+  <a href="#sort">5. 정렬·개수 제한·중복 제거</a>
+  <a href="#null">6. NULL: '모름'이라는 값</a>
+  <a href="#agg">7. 집계와 GROUP BY</a>
+  <div class="grp">핵심 쿼리</div>
+  <a href="#join">8. JOIN: 표 이어 붙이기</a>
+  <a href="#sub">9. 서브쿼리와 CTE(WITH)</a>
+  <a href="#window">10. 윈도우 함수: 행을 남긴 채 계산</a>
+  <div class="grp">데이터 바꾸기</div>
+  <a href="#dml">11. INSERT · UPDATE · DELETE 안전하게</a>
+  <a href="#tx">12. 트랜잭션과 동시성</a>
+  <div class="grp">설계·성능·보안</div>
+  <a href="#design">13. 테이블 설계와 정규화</a>
+  <a href="#index">14. 인덱스와 실행 계획</a>
+  <a href="#security">15. 보안: SQL 인젝션과 권한</a>
+  <div class="grp">정리</div>
+  <a href="#cheat">16. 치트시트 · 문제 해결</a>
+  <a href="#refs">17. 참고 자료</a>
+</nav>
+
+<div>
+<header>
+  <h1>🗄️ 그림으로 배우는 SQL</h1>
+  <p>표에 질문하는 법부터 설계·인덱스·보안까지 (PostgreSQL 기준, MySQL 차이 표시)</p>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>1. SQL 은 왜 필요할까?</h2>
+<div class="story">📖 <b>이런 경험 있으신가요?</b><br>주문 엑셀 파일이 여러 개로 늘었어요. “지난달 서울 회원이 산 금액”을 알려면 파일을 열고, 복사하고, 필터를 걸어야 합니다. 누가 먼저 고쳤는지에 따라 숫자도 달라져요.</div><figure class="fig"><svg viewBox="0 0 860 220" width="860"><rect x="20" y="40" width="180" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="110" y="69" text-anchor="middle" class="b">주문_11월.xlsx</text><rect x="20" y="100" width="180" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="110" y="129" text-anchor="middle" class="b">주문_최종.xlsx</text><rect x="20" y="160" width="180" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="110" y="189" text-anchor="middle" class="b">주문_진짜최종.xlsx</text><text x="110" y="25" text-anchor="middle" class="b">😵 파일을 손으로 합치기</text><line x1="270" y1="20" x2="270" y2="210" stroke="#cbd5e1" stroke-dasharray="5 5"/><text x="575" y="25" text-anchor="middle" class="b">😄 DB 에 질문하기</text><rect x="310" y="90" width="180" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="400" y="120" text-anchor="middle" class="b">나 / 앱</text><text x="400" y="138" text-anchor="middle" class="s">SQL 한 문장</text><rect x="660" y="90" width="180" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="750" y="120" text-anchor="middle" class="b">데이터베이스</text><text x="750" y="138" text-anchor="middle" class="s">한 곳에 저장</text><path class="arr" d="M492 110 H658"/><path class="arr-g" d="M658 145 H492"/><text x="575" y="100" text-anchor="middle" class="s">질문(쿼리)</text><text x="575" y="165" text-anchor="middle" class="s">결과 표</text></svg><figcaption>왼쪽은 사람이 파일을 뒤지고, 오른쪽은 한 곳에 모은 데이터에 질문만 합니다.</figcaption></figure><p><b>SQL</b>은 데이터베이스에 말을 거는 언어입니다. <i>어떻게</i> 찾을지가 아니라 <i>무엇을</i> 원하는지를 적으면, 방법은 DB 가 고릅니다.</p><div class="tip">💡 한 줄 요약: <b>SQL = 표 모양 데이터에게 하는 질문과 지시</b></div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>내 업무를 표로</b><span>나는 [업무 설명]을 엑셀로 관리하고 있어. DB 로 옮긴다면 어떤 테이블과 컬럼이 필요한지 표로 제안해 줘. 아직 코드는 만들지 말고, 애매한 점은 먼저 질문해.</span></li><li data-copy><b>DB 가 필요한지 판단</b><span>내 상황은 [데이터 양, 사용자 수, 갱신 빈도]야. 엑셀, SQLite, PostgreSQL 중 무엇이 적당한지 이유와 함께 비교해 줘. 모르는 수치는 추측하지 말고 물어봐.</span></li><li data-copy><b>문장 읽기 연습</b><span>SQL 문장 5개를 쉬운 것부터 보여 주고, 각각을 내가 우리말로 해석해 볼게. 정답은 내가 답한 뒤에 알려 줘.</span></li></ul></div>
+</section>
+
+<section id="concept">
+  <h2>2. 핵심 개념: 표·행·열·키</h2>
+<figure class="fig"><svg viewBox="0 0 860 230" width="860"><text x="150" y="22" text-anchor="middle" class="b">members (회원)</text><text x="660" y="22" text-anchor="middle" class="b">orders (주문)</text><rect x="20" y="35" width="90" height="36" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="65" y="57" text-anchor="middle" class="b">id (PK)</text><rect x="112" y="35" width="90" height="36" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="157" y="57" text-anchor="middle" class="b">name</text><rect x="204" y="35" width="90" height="36" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="249" y="57" text-anchor="middle" class="b">city</text><rect x="20" y="75" width="90" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="65" y="97" text-anchor="middle" class="b">1</text><rect x="112" y="75" width="90" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="157" y="97" text-anchor="middle" class="b">김하늘</text><rect x="204" y="75" width="90" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="249" y="97" text-anchor="middle" class="b">서울</text><rect x="520" y="35" width="90" height="36" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="565" y="57" text-anchor="middle" class="b">id (PK)</text><rect x="612" y="35" width="110" height="36" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="667" y="57" text-anchor="middle" class="b">member_id</text><rect x="724" y="35" width="116" height="36" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="782" y="57" text-anchor="middle" class="b">status</text><rect x="520" y="75" width="90" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="565" y="97" text-anchor="middle" class="b">101</text><rect x="612" y="75" width="110" height="36" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="667" y="97" text-anchor="middle" class="b">1</text><rect x="724" y="75" width="116" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="782" y="97" text-anchor="middle" class="b">paid</text><rect x="520" y="115" width="90" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="565" y="137" text-anchor="middle" class="b">102</text><rect x="612" y="115" width="110" height="36" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="667" y="137" text-anchor="middle" class="b">1</text><rect x="724" y="115" width="116" height="36" rx="10" fill="#fff" stroke="#475569"/><text x="782" y="137" text-anchor="middle" class="b">paid</text><path class="arr-g" d="M665 153 C665 220 65 220 65 115"/><text x="390" y="190" text-anchor="middle" class="s">FK: member_id 가 members.id 를 가리킴</text></svg><figcaption>주문은 회원 이름을 베껴 적지 않고 회원 번호만 들고 있다가, 필요할 때 따라가서 읽습니다.</figcaption></figure><table><tr><th>용어</th><th>비유</th><th>뜻</th></tr><tr><td><b>테이블</b></td><td>엑셀 시트</td><td>같은 종류의 데이터를 모은 표</td></tr><tr><td><b>행(row)</b></td><td>시트의 한 줄</td><td>데이터 한 건</td></tr><tr><td><b>열(column)</b></td><td>시트의 제목 칸</td><td>항목 하나. 타입(숫자·글자·날짜)이 정해져 있음</td></tr><tr><td><b>기본 키(PK)</b></td><td>주민번호 같은 식별 번호</td><td>행을 하나만 콕 집는 값. 중복·빈 값 불가</td></tr><tr><td><b>외래 키(FK)</b></td><td>다른 표를 가리키는 화살표</td><td>다른 테이블의 키를 참조. 없는 대상을 못 가리키게 막음</td></tr></table><p>SQL 문장은 하는 일에 따라 묶어 부릅니다.</p><table><tr><th>묶음</th><th>하는 일</th><th>대표 명령</th></tr><tr><td>DDL</td><td>구조 만들기</td><td><code>CREATE</code> <code>ALTER</code> <code>DROP</code></td></tr><tr><td>DML</td><td>데이터 읽고 바꾸기</td><td><code>SELECT</code> <code>INSERT</code> <code>UPDATE</code> <code>DELETE</code></td></tr><tr><td>DCL</td><td>권한</td><td><code>GRANT</code> <code>REVOKE</code></td></tr><tr><td>TCL</td><td>트랜잭션</td><td><code>BEGIN</code> <code>COMMIT</code> <code>ROLLBACK</code></td></tr></table><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>키 후보 찾기</b><span>이 컬럼 목록 [붙여넣기]에서 기본 키와 외래 키 후보를 골라 줘. 이메일·전화번호처럼 바뀔 수 있는 값을 키로 쓸 때의 문제도 설명해.</span></li><li data-copy><b>기존 스키마 읽기</b><span>이 저장소에서 테이블 정의 파일을 찾아 테이블 관계를 mermaid ER 다이어그램으로 그려 줘. 파일은 수정하지 말고, 코드에 없는 관계는 '추정'이라고 표시해.</span></li><li data-copy><b>용어 퀴즈</b><span>테이블, 행, 열, PK, FK 를 도서관 비유로 설명하고 퀴즈 3문제를 내 줘. 정답은 내가 답한 뒤에 알려 줘.</span></li></ul></div>
+</section>
+
+<section id="install">
+  <h2>3. 설치하고 연습 데이터 만들기</h2>
+<figure class="fig"><svg viewBox="0 0 860 110" width="860"><rect x="10" y="20" width="189" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="104.5" y="50" text-anchor="middle" class="b">① 설치</text><text x="104.5" y="68" text-anchor="middle" class="s">Docker 또는 설치 파일</text><path class="arr" d="M201 55 H225"/><rect x="227" y="20" width="189" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="321.5" y="50" text-anchor="middle" class="b">② 접속</text><text x="321.5" y="68" text-anchor="middle" class="s">psql</text><path class="arr" d="M418 55 H442"/><rect x="444" y="20" width="189" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="538.5" y="50" text-anchor="middle" class="b">③ 테이블 생성</text><text x="538.5" y="68" text-anchor="middle" class="s">CREATE TABLE</text><path class="arr" d="M635 55 H659"/><rect x="661" y="20" width="189" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755.5" y="50" text-anchor="middle" class="b">④ 데이터 입력</text><text x="755.5" y="68" text-anchor="middle" class="s">INSERT</text></svg><figcaption>이 순서대로 한 번만 해 두면 이후 예제를 그대로 따라 할 수 있습니다.</figcaption></figure><pre><code><span class="c"># Docker 가 있다면 (secret 은 연습용 비밀번호)</span>
+docker run --name pg -e POSTGRES_PASSWORD=secret -p 127.0.0.1:5432:5432 -d postgres:18
+docker exec -it pg psql -U postgres</code></pre><p>Docker 가 없으면 <code>postgresql.org/download</code> 에서 설치 파일을 받으세요. 접속하면 아래를 통째로 붙여 넣습니다. 이 가이드의 모든 예제가 이 네 테이블을 씁니다.</p><pre data-run><code>CREATE TABLE members (
+  id        int  PRIMARY KEY,
+  name      text NOT NULL,
+  city      text,
+  joined_at date NOT NULL
+);
+CREATE TABLE products (
+  id       int  PRIMARY KEY,
+  name     text NOT NULL,
+  price    int  NOT NULL CHECK (price &gt;= 0),
+  category text NOT NULL,
+  stock    int  NOT NULL DEFAULT 0 CHECK (stock &gt;= 0)
+);
+CREATE TABLE orders (
+  id         int  PRIMARY KEY,
+  member_id  int  NOT NULL REFERENCES members (id),
+  ordered_at date NOT NULL,
+  status     text NOT NULL
+);
+CREATE TABLE order_items (
+  order_id   int NOT NULL REFERENCES orders (id),
+  product_id int NOT NULL REFERENCES products (id),
+  qty        int NOT NULL CHECK (qty &gt; 0),
+  unit_price int NOT NULL,   <span class="c">-- 주문 당시 가격</span>
+  PRIMARY KEY (order_id, product_id)
+);</code></pre><pre data-run><code>INSERT INTO members VALUES
+  (1, '김하늘', '서울', '2026-01-15'),
+  (2, '이바다', '부산', '2026-03-02'),
+  (3, '박구름', '서울', '2026-07-20'),
+  (4, '최나무', NULL,  '2026-11-30');
+INSERT INTO products VALUES
+  (1, '키보드', 45000,  '주변기기',   10),
+  (2, '마우스', 25000,  '주변기기',   20),
+  (3, '모니터', 230000, '디스플레이',  5),
+  (4, '노트',   3000,   '문구',      100);
+INSERT INTO orders VALUES
+  (101, 1, '2026-11-03', 'paid'),
+  (102, 1, '2026-12-10', 'paid'),
+  (103, 2, '2026-12-15', 'cancelled'),
+  (104, 3, '2026-12-20', 'paid');
+INSERT INTO order_items VALUES
+  (101, 1, 1, 45000), (101, 2, 2, 25000),
+  (102, 3, 1, 230000),
+  (103, 4, 5, 3000),
+  (104, 2, 1, 25000), (104, 4, 10, 3000);</code></pre><table><tr><th>psql 명령</th><th>하는 일</th></tr><tr><td><code>\dt</code></td><td>테이블 목록</td></tr><tr><td><code>\d members</code></td><td>테이블 구조</td></tr><tr><td><code>\q</code></td><td>종료</td></tr></table><div class="warn">⚠ 문장 끝의 <code>;</code> 를 빼먹으면 psql 은 계속 입력을 기다립니다. 프롬프트가 <code>=#</code> 에서 <code>-#</code> 로 바뀌었다면 <code>;</code> 를 입력하세요.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · 접속 명령은 <code>mysql -u root -p</code>, 테이블 목록은 <code>SHOW TABLES;</code>, 구조는 <code>DESCRIBE members;</code> 입니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>설치 도와주기</b><span>내 OS 는 [Windows/macOS/Linux]야. PostgreSQL 연습 환경을 Docker 로 만들고 싶어. 설치 여부부터 확인하고, 실행할 명령을 하나씩 보여 줘. 내가 OK 하기 전에는 설치하거나 실행하지 마.</span></li><li data-copy><b>연습 데이터 늘리기</b><span>members, products, orders, order_items 구조에 맞는 가짜 데이터를 각 20건 만드는 INSERT 문을 써 줘. 실제 사람 정보는 쓰지 말고, 외래 키가 어긋나지 않게 해.</span></li><li data-copy><b>접속 오류 해결</b><span>psql 접속 오류 메시지 [붙여넣기]의 원인을 가능성 높은 순서로 설명하고, 확인 명령을 알려 줘. 데이터나 볼륨을 지우는 방법은 제안하기 전에 경고해.</span></li></ul></div>
+</section>
+
+<section id="select">
+  <h2>4. SELECT 와 WHERE: 골라 보기</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10" y="30" width="189" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="104.5" y="60" text-anchor="middle" class="b">FROM</text><text x="104.5" y="78" text-anchor="middle" class="s">어느 표에서</text><path class="arr" d="M201 65 H225"/><rect x="227" y="30" width="189" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="321.5" y="60" text-anchor="middle" class="b">WHERE</text><text x="321.5" y="78" text-anchor="middle" class="s">어떤 행만</text><path class="arr" d="M418 65 H442"/><rect x="444" y="30" width="189" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="538.5" y="60" text-anchor="middle" class="b">SELECT</text><text x="538.5" y="78" text-anchor="middle" class="s">어떤 열만</text><path class="arr" d="M635 65 H659"/><rect x="661" y="30" width="189" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755.5" y="60" text-anchor="middle" class="b">결과</text><text x="755.5" y="78" text-anchor="middle" class="s">새 표</text></svg><figcaption>쓰는 순서는 SELECT 가 먼저지만, DB 는 개념상 FROM → WHERE → SELECT 순서로 처리합니다.</figcaption></figure><pre data-run><code>SELECT name, city FROM members;             <span class="c">-- 필요한 열만</span>
+
+SELECT name, price
+FROM products
+WHERE price &gt;= 20000 AND category = '주변기기';  <span class="c">-- 키보드, 마우스</span>
+
+SELECT name FROM products
+WHERE category IN ('문구', '디스플레이');          <span class="c">-- 모니터, 노트</span>
+
+SELECT name FROM members
+WHERE name LIKE '김%';                          <span class="c">-- '김'으로 시작</span>
+
+SELECT id, ordered_at FROM orders
+WHERE ordered_at &gt;= '2026-12-01'
+  AND ordered_at &lt;  '2027-01-01';              <span class="c">-- 12월 주문</span></code></pre><div class="tip">💡 기간은 <code>&gt;= 시작</code> 과 <code>&lt; 다음 시작</code> 으로 쓰면 시각이 붙은 값에서도 마지막 날이 빠지지 않습니다.</div><div class="warn">⚠ 글자 값은 <b>작은따옴표</b> <code>'서울'</code> 입니다. 큰따옴표 <code>"서울"</code> 는 PostgreSQL 에서 컬럼 이름으로 해석됩니다.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · 대소문자 무시 검색용 <code>ILIKE</code> 는 PostgreSQL 전용입니다. MySQL 은 기본 정렬 규칙(collation)에서 <code>LIKE</code> 가 대개 대소문자를 구분하지 않습니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>말로 쿼리 만들기</b><span>members, products, orders, order_items 테이블이 있어. '12월에 취소되지 않은 주문'을 찾는 SELECT 를 쓰고, 조건 한 줄씩 의미를 설명해 줘.</span></li><li data-copy><b>연습 문제</b><span>WHERE 연습 문제 5개를 난이도 순으로 내 줘. 내 답을 채점할 때는 틀린 이유를 결과 행 예시로 보여 줘.</span></li><li data-copy><b>쿼리 리뷰</b><span>이 SELECT 문 [붙여넣기]에 SELECT * , 날짜 경계 실수, 따옴표 실수가 있는지 검토해 줘. 고친 쿼리를 보여 주되 DB 에 실행하지는 마.</span></li></ul></div>
+</section>
+
+<section id="sort">
+  <h2>5. 정렬·개수 제한·중복 제거</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10" y="30" width="189" height="70" rx="10" fill="#fff" stroke="#475569"/><text x="104.5" y="60" text-anchor="middle" class="b">원본 행</text><text x="104.5" y="78" text-anchor="middle" class="s">순서 보장 없음</text><path class="arr" d="M201 65 H225"/><rect x="227" y="30" width="189" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="321.5" y="60" text-anchor="middle" class="b">ORDER BY</text><text x="321.5" y="78" text-anchor="middle" class="s">줄 세우기</text><path class="arr" d="M418 65 H442"/><rect x="444" y="30" width="189" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="538.5" y="60" text-anchor="middle" class="b">LIMIT / OFFSET</text><text x="538.5" y="78" text-anchor="middle" class="s">앞에서 자르기</text><path class="arr" d="M635 65 H659"/><rect x="661" y="30" width="189" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755.5" y="60" text-anchor="middle" class="b">화면 1쪽</text><text x="755.5" y="78" text-anchor="middle" class="s"></text></svg><figcaption>ORDER BY 없이 LIMIT 만 쓰면 어떤 행이 나올지 정해지지 않습니다.</figcaption></figure><pre data-run><code>SELECT name, price FROM products
+ORDER BY price DESC, id
+LIMIT 2;                          <span class="c">-- 모니터, 키보드</span>
+
+SELECT name, price FROM products
+ORDER BY price DESC, id
+LIMIT 2 OFFSET 2;                 <span class="c">-- 다음 쪽: 마우스, 노트</span>
+
+SELECT DISTINCT category FROM products;
+
+SELECT name, city FROM members
+ORDER BY city NULLS LAST, id;     <span class="c">-- 도시 없는 회원은 맨 뒤</span>
+
+SELECT name AS 상품, price * 11 / 10 AS 부가세포함
+FROM products;                    <span class="c">-- AS 로 결과 열 이름 붙이기</span></code></pre><div class="tip">💡 페이지가 아주 깊으면 <code>OFFSET</code> 은 건너뛸 행도 읽어야 해서 느려집니다. <code>WHERE id &gt; 마지막_id ORDER BY id LIMIT 20</code> (키셋 방식)을 검토하세요.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · <code>NULLS LAST</code> 가 없습니다. <code>ORDER BY city IS NULL, city</code> 로 씁니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>게시판 페이지네이션</b><span>게시글 목록에 페이지네이션이 필요해. OFFSET 방식과 키셋 방식의 SQL 을 각각 보여 주고, 내 화면 요구사항 [설명]에 어느 쪽이 맞는지 알려 줘.</span></li><li data-copy><b>정렬 버그 찾기</b><span>목록을 새로고침하면 순서가 바뀌거나 같은 항목이 두 쪽에 나와. 이 쿼리 [붙여넣기]의 원인을 설명하고 고쳐 줘.</span></li><li data-copy><b>TOP N 뽑기</b><span>products 에서 카테고리별이 아닌 전체 가격 상위 3개를 뽑는 SQL 을 쓰고, 가격이 같을 때 어떻게 되는지 설명해 줘.</span></li></ul></div>
+</section>
+
+<section id="null">
+  <h2>6. NULL: '모름'이라는 값</h2>
+<figure class="fig"><svg viewBox="0 0 860 200" width="860"><rect x="320" y="15" width="220" height="46" rx="10" fill="#fff" stroke="#475569"/><text x="430" y="42" text-anchor="middle" class="b">city = NULL ?</text><path class="arr-g" d="M380 63 L170 108"/><path class="arr-r" d="M430 63 V108"/><path class="arr" d="M480 63 L690 108"/><rect x="60" y="110" width="220" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="170" y="140" text-anchor="middle" class="b">TRUE</text><text x="170" y="158" text-anchor="middle" class="s">행이 남음</text><rect x="320" y="110" width="220" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="430" y="140" text-anchor="middle" class="b">FALSE</text><text x="430" y="158" text-anchor="middle" class="s">행이 빠짐</text><rect x="580" y="110" width="220" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="690" y="140" text-anchor="middle" class="b">UNKNOWN</text><text x="690" y="158" text-anchor="middle" class="s">역시 행이 빠짐</text></svg><figcaption>NULL 과의 = 비교는 참도 거짓도 아닌 UNKNOWN 이고, WHERE 는 TRUE 인 행만 남깁니다.</figcaption></figure><pre data-run><code>SELECT name FROM members WHERE city = NULL;    <span class="c">-- 0건! 에러도 안 남</span>
+SELECT name FROM members WHERE city IS NULL;   <span class="c">-- 최나무</span>
+
+SELECT name FROM members WHERE city &lt;&gt; '서울';  <span class="c">-- 이바다만. NULL 은 빠짐</span>
+SELECT name FROM members
+WHERE city &lt;&gt; '서울' OR city IS NULL;           <span class="c">-- 이바다, 최나무</span>
+
+SELECT name, COALESCE(city, '미입력') AS city
+FROM members;                                  <span class="c">-- NULL 을 대신할 값</span></code></pre><div class="danger">🚫 <code>NOT IN (서브쿼리)</code> 의 결과에 NULL 이 하나라도 섞이면 <b>아무 행도 나오지 않습니다</b>. 이럴 때는 <code>NOT EXISTS</code> 를 쓰세요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>NULL 함정 검사</b><span>이 저장소의 SQL 중 '= NULL', '&lt;&gt; NULL', NOT IN (서브쿼리)를 찾아 위험한 순서로 알려 줘. 파일은 수정하지 마.</span></li><li data-copy><b>NULL 허용 결정</b><span>이 테이블 컬럼 목록 [붙여넣기]에서 NOT NULL 로 해야 할 것과 NULL 을 허용할 것을 이유와 함께 나눠 줘. 업무 규칙을 모르면 질문해.</span></li><li data-copy><b>결과가 비는 이유</b><span>WHERE 조건을 넣었더니 결과가 0건이야. 쿼리 [붙여넣기]를 보고 NULL 때문인지 확인할 SELECT 를 알려 줘. 데이터는 바꾸지 마.</span></li></ul></div>
+</section>
+
+<section id="agg">
+  <h2>7. 집계와 GROUP BY</h2>
+<figure class="fig"><svg viewBox="0 0 860 210" width="860"><rect x="10" y="20" width="170" height="40" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="95" y="44" text-anchor="middle" class="b">주변기기 45000</text><rect x="10" y="65" width="170" height="40" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="95" y="89" text-anchor="middle" class="b">주변기기 25000</text><rect x="10" y="110" width="170" height="40" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="95" y="134" text-anchor="middle" class="b">디스플레이 230000</text><rect x="10" y="155" width="170" height="40" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="95" y="179" text-anchor="middle" class="b">문구 3000</text><path class="arr" d="M182 40 L328 55"/><path class="arr" d="M182 85 L328 70"/><path class="arr" d="M182 130 H328"/><path class="arr" d="M182 175 H328"/><rect x="330" y="35" width="190" height="55" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="425" y="66.5" text-anchor="middle" class="b">주변기기 묶음</text><rect x="330" y="110" width="190" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="425" y="134" text-anchor="middle" class="b">디스플레이 묶음</text><rect x="330" y="155" width="190" height="40" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="425" y="179" text-anchor="middle" class="b">문구 묶음</text><path class="arr" d="M522 62 H648"/><path class="arr" d="M522 130 H648"/><path class="arr" d="M522 175 H648"/><rect x="650" y="35" width="200" height="55" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="750" y="66.5" text-anchor="middle" class="b">2개, 평균 35000</text><rect x="650" y="110" width="200" height="40" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="750" y="134" text-anchor="middle" class="b">1개, 평균 230000</text><rect x="650" y="155" width="200" height="40" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="750" y="179" text-anchor="middle" class="b">1개, 평균 3000</text></svg><figcaption>GROUP BY 는 같은 값끼리 바구니에 담고, 바구니마다 한 줄씩 계산합니다.</figcaption></figure><pre data-run><code>SELECT category, COUNT(*) AS cnt, ROUND(AVG(price)) AS avg_price
+FROM products
+GROUP BY category
+ORDER BY cnt DESC, category;
+
+SELECT member_id, COUNT(*) AS order_cnt
+FROM orders
+WHERE status = 'paid'          <span class="c">-- 묶기 전에 행 거르기</span>
+GROUP BY member_id
+HAVING COUNT(*) &gt;= 2;          <span class="c">-- 묶은 뒤에 거르기: 회원 1</span>
+
+SELECT COUNT(*)    AS all_rows,    <span class="c">-- 4</span>
+       COUNT(city) AS with_city    <span class="c">-- 3 (NULL 제외)</span>
+FROM members;</code></pre><div class="warn">⚠ SELECT 에 적은 열은 <code>GROUP BY</code> 에 있거나 <code>COUNT·SUM·AVG·MIN·MAX</code> 같은 집계 함수 안에 있어야 합니다. (PostgreSQL 은 PK 로 묶은 경우 같은 테이블의 다른 열도 허용합니다.)</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · <code>sql_mode</code> 의 <code>ONLY_FULL_GROUP_BY</code>(기본 켜짐)를 끄면 규칙에 어긋난 쿼리도 실행돼 아무 값이나 나올 수 있습니다. 끄지 마세요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>월별 매출</b><span>orders 와 order_items 로 월별 결제 매출을 구하는 SQL 을 써 줘. status='paid' 만 포함하고, 결과를 손으로 검산하는 방법도 알려 줘.</span></li><li data-copy><b>WHERE vs HAVING</b><span>WHERE 와 HAVING 의 차이를 같은 데이터로 두 쿼리를 비교해 설명하고, 내가 헷갈리지 않을 판단 기준을 한 줄로 줘.</span></li><li data-copy><b>숫자가 이상할 때</b><span>합계가 실제보다 크게 나와. 쿼리 [붙여넣기]에서 JOIN 으로 행이 불어났는지 확인할 검사 쿼리를 알려 줘. SELECT 만 써.</span></li></ul></div>
+</section>
+
+<section id="join">
+  <h2>8. JOIN: 표 이어 붙이기</h2>
+<figure class="fig"><svg viewBox="0 0 860 220" width="860"><text x="150" y="25" text-anchor="middle" class="b">INNER JOIN</text><text x="580" y="25" text-anchor="middle" class="b">LEFT JOIN</text><circle cx="110" cy="115" r="70" fill="#dbeafe" stroke="#2563eb" fill-opacity=".6"/><circle cx="190" cy="115" r="70" fill="#dcfce7" stroke="#16a34a" fill-opacity=".6"/><text x="75" y="119" text-anchor="middle" class="s">회원</text><text x="225" y="119" text-anchor="middle" class="s">주문</text><text x="150" y="119" text-anchor="middle" class="b">짝</text><circle cx="540" cy="115" r="70" fill="#93c5fd" stroke="#2563eb" stroke-width="3"/><circle cx="620" cy="115" r="70" fill="#dcfce7" stroke="#16a34a" fill-opacity=".45"/><text x="505" y="119" text-anchor="middle" class="b">회원 전부</text><text x="655" y="119" text-anchor="middle" class="s">주문</text><text x="150" y="210" text-anchor="middle" class="s">짝이 있는 행만</text><text x="580" y="210" text-anchor="middle" class="s">왼쪽은 모두, 짝이 없으면 NULL</text></svg><figcaption>파란 쪽(왼쪽 표)을 다 남기고 싶으면 LEFT JOIN 입니다.</figcaption></figure><pre data-run><code>SELECT m.name, o.id AS order_id, o.status
+FROM members m
+JOIN orders o ON o.member_id = m.id
+ORDER BY o.id;                       <span class="c">-- 4행. 주문 없는 최나무는 없음</span>
+
+SELECT m.name, COUNT(o.id) AS order_cnt
+FROM members m
+LEFT JOIN orders o ON o.member_id = m.id
+GROUP BY m.id, m.name
+ORDER BY m.id;                       <span class="c">-- 최나무는 0</span>
+
+<span class="c">-- 여러 표 잇기: 회원별 결제 금액</span>
+SELECT m.name, SUM(i.qty * i.unit_price) AS total
+FROM members m
+JOIN orders o      ON o.member_id = m.id AND o.status = 'paid'
+JOIN order_items i ON i.order_id  = o.id
+GROUP BY m.id, m.name
+ORDER BY total DESC;                 <span class="c">-- 김하늘 325000, 박구름 55000</span></code></pre><div class="danger">🚫 <code>LEFT JOIN</code> 한 뒤 오른쪽 표 조건을 <code>WHERE</code> 에 쓰면 NULL 행이 걸러져 <b>INNER JOIN 처럼</b> 됩니다. 남겨야 하면 조건을 <code>ON</code> 에 넣으세요.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · <code>FULL OUTER JOIN</code> 이 없습니다. LEFT JOIN 두 방향의 결과를 <code>UNION</code> 하는 식으로 대신합니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>JOIN 설계</b><span>테이블 구조 [붙여넣기]를 보고 '[원하는 결과]'를 내는 JOIN 쿼리를 써 줘. 어느 표가 기준이고 행 수가 왜 그렇게 되는지 설명해.</span></li><li data-copy><b>행이 불어남</b><span>JOIN 했더니 행이 중복돼. 각 JOIN 단계의 행 수를 세는 SELECT 를 만들어 원인을 찾게 해 줘. DISTINCT 로 덮는 해결은 하지 마.</span></li><li data-copy><b>없는 것 찾기</b><span>주문이 한 번도 없는 회원을 찾는 방법을 LEFT JOIN + IS NULL 과 NOT EXISTS 두 가지로 보여 주고 비교해 줘.</span></li></ul></div>
+</section>
+
+<section id="sub">
+  <h2>9. 서브쿼리와 CTE(WITH)</h2>
+<figure class="fig"><svg viewBox="0 0 860 130" width="860"><rect x="10" y="30" width="189" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="104.5" y="60" text-anchor="middle" class="b">① 안쪽 질문</text><text x="104.5" y="78" text-anchor="middle" class="s">회원별 합계</text><path class="arr" d="M201 65 H225"/><rect x="227" y="30" width="189" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="321.5" y="60" text-anchor="middle" class="b">② 이름 붙이기</text><text x="321.5" y="78" text-anchor="middle" class="s">WITH totals</text><path class="arr" d="M418 65 H442"/><rect x="444" y="30" width="189" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="538.5" y="60" text-anchor="middle" class="b">③ 바깥 질문</text><text x="538.5" y="78" text-anchor="middle" class="s">평균보다 큰 회원</text><path class="arr" d="M635 65 H659"/><rect x="661" y="30" width="189" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755.5" y="60" text-anchor="middle" class="b">결과</text><text x="755.5" y="78" text-anchor="middle" class="s"></text></svg><figcaption>큰 질문을 작은 질문으로 나눠 위에서 아래로 읽게 만드는 것이 CTE 입니다.</figcaption></figure><pre data-run><code><span class="c">-- 평균 가격보다 비싼 상품</span>
+SELECT name, price FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);     <span class="c">-- 모니터</span>
+
+<span class="c">-- 주문이 있는 회원</span>
+SELECT name FROM members m
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.member_id = m.id);
+
+<span class="c">-- CTE 로 단계 나누기</span>
+WITH totals AS (
+  SELECT o.member_id, SUM(i.qty * i.unit_price) AS total
+  FROM orders o
+  JOIN order_items i ON i.order_id = o.id
+  WHERE o.status = 'paid'
+  GROUP BY o.member_id
+)
+SELECT m.name, t.total
+FROM totals t
+JOIN members m ON m.id = t.member_id
+WHERE t.total &gt; (SELECT AVG(total) FROM totals);     <span class="c">-- 김하늘</span></code></pre><div class="tip">💡 서브쿼리가 두 겹 이상 겹치거나 같은 것을 두 번 쓰면 CTE 로 빼 보세요. 안쪽부터 따로 실행해 확인하기도 쉽습니다.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · <code>WITH</code> 는 MySQL 8.0 부터 지원합니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>긴 쿼리 정리</b><span>이 중첩 서브쿼리 [붙여넣기]를 CTE 로 다시 써 줘. 결과가 같은지 비교할 쿼리(EXCEPT 양방향)도 만들어 줘. 로직은 바꾸지 마.</span></li><li data-copy><b>한 단계씩 디버깅</b><span>이 WITH 쿼리 [붙여넣기]의 각 CTE 를 따로 실행해 볼 수 있게 분리해 주고, 단계마다 기대 결과를 설명해.</span></li><li data-copy><b>EXISTS 이해</b><span>IN, EXISTS, JOIN 으로 같은 결과를 내는 예를 보여 주고 중복과 NULL 에서 어떻게 달라지는지 표로 정리해 줘.</span></li></ul></div>
+</section>
+
+<section id="window">
+  <h2>10. 윈도우 함수: 행을 남긴 채 계산</h2>
+<figure class="fig"><svg viewBox="0 0 860 200" width="860"><text x="210" y="25" text-anchor="middle" class="b">GROUP BY : 행이 합쳐짐</text><text x="650" y="25" text-anchor="middle" class="b">OVER : 행이 그대로</text><rect x="20" y="45" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="75" y="66" text-anchor="middle" class="b">행 A</text><rect x="20" y="85" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="75" y="106" text-anchor="middle" class="b">행 B</text><rect x="20" y="125" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="75" y="146" text-anchor="middle" class="b">행 C</text><path class="arr" d="M132 62 L268 100"/><path class="arr" d="M132 102 H268"/><path class="arr" d="M132 142 L268 104"/><rect x="270" y="80" width="140" height="44" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="340" y="106" text-anchor="middle" class="b">합계 1행</text><line x1="440" y1="20" x2="440" y2="185" stroke="#cbd5e1" stroke-dasharray="5 5"/><rect x="480" y="45" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="535" y="66" text-anchor="middle" class="b">행 A</text><rect x="480" y="85" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="535" y="106" text-anchor="middle" class="b">행 B</text><rect x="480" y="125" width="110" height="34" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="535" y="146" text-anchor="middle" class="b">행 C</text><path class="arr" d="M592 62 H668"/><path class="arr" d="M592 102 H668"/><path class="arr" d="M592 142 H668"/><rect x="670" y="45" width="170" height="34" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755" y="66" text-anchor="middle" class="b">행 A + 합계</text><rect x="670" y="85" width="170" height="34" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755" y="106" text-anchor="middle" class="b">행 B + 합계</text><rect x="670" y="125" width="170" height="34" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755" y="146" text-anchor="middle" class="b">행 C + 합계</text></svg><figcaption>순위, 누적 합, 그룹 안 비교처럼 '원래 행도 보고 싶을 때' 씁니다.</figcaption></figure><pre data-run><code><span class="c">-- 카테고리 안 가격 순위</span>
+SELECT category, name, price,
+       RANK() OVER (PARTITION BY category ORDER BY price DESC) AS rnk
+FROM products;
+
+<span class="c">-- 주문일 순 누적 매출</span>
+SELECT o.ordered_at,
+       SUM(i.qty * i.unit_price) AS day_total,
+       SUM(SUM(i.qty * i.unit_price)) OVER (ORDER BY o.ordered_at) AS running
+FROM orders o
+JOIN order_items i ON i.order_id = o.id
+WHERE o.status = 'paid'
+GROUP BY o.ordered_at
+ORDER BY o.ordered_at;           <span class="c">-- 95000 → 325000 → 380000</span>
+
+<span class="c">-- 회원마다 가장 최근 주문 1건</span>
+SELECT member_id, id AS order_id, ordered_at
+FROM (
+  SELECT o.*, ROW_NUMBER() OVER (
+           PARTITION BY member_id ORDER BY ordered_at DESC, id DESC) AS rn
+  FROM orders o
+) x
+WHERE rn = 1;</code></pre><table><tr><th>함수</th><th>동점일 때 (100, 100, 90)</th></tr><tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3</td></tr><tr><td><code>RANK()</code></td><td>1, 1, 3</td></tr><tr><td><code>DENSE_RANK()</code></td><td>1, 1, 2</td></tr></table><div class="tip">🐬 <b>MySQL 은 달라요</b> · 윈도우 함수는 MySQL 8.0 부터 지원합니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>그룹별 최신 1건</b><span>[테이블]에서 [그룹 컬럼]별 최신 1건을 뽑는 쿼리를 ROW_NUMBER 로 써 줘. 시간이 같을 때의 기준도 정해.</span></li><li data-copy><b>누적·이동 평균</b><span>일별 매출 테이블에서 누적 합과 7일 이동 평균을 구해 줘. 날짜가 비는 날이 있으면 결과가 어떻게 되는지도 설명해.</span></li><li data-copy><b>순위 함수 고르기</b><span>내 요구사항은 '[설명]'이야. ROW_NUMBER, RANK, DENSE_RANK 중 무엇이 맞는지 동점 예시 결과로 보여 줘.</span></li></ul></div>
+</section>
+
+<section id="dml">
+  <h2>11. INSERT · UPDATE · DELETE 안전하게</h2>
+<figure class="fig"><svg viewBox="0 0 860 110" width="860"><rect x="10" y="20" width="189" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="104.5" y="50" text-anchor="middle" class="b">① SELECT</text><text x="104.5" y="68" text-anchor="middle" class="s">대상 행 확인</text><path class="arr" d="M201 55 H225"/><rect x="227" y="20" width="189" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="321.5" y="50" text-anchor="middle" class="b">② BEGIN</text><text x="321.5" y="68" text-anchor="middle" class="s">되돌릴 수 있게</text><path class="arr" d="M418 55 H442"/><rect x="444" y="20" width="189" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="538.5" y="50" text-anchor="middle" class="b">③ UPDATE/DELETE</text><text x="538.5" y="68" text-anchor="middle" class="s">행 수 확인</text><path class="arr" d="M635 55 H659"/><rect x="661" y="20" width="189" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="755.5" y="50" text-anchor="middle" class="b">④ COMMIT</text><text x="755.5" y="68" text-anchor="middle" class="s">아니면 ROLLBACK</text></svg><figcaption>바꾸기 전에 같은 WHERE 로 먼저 조회하는 것이 가장 값싼 안전장치입니다.</figcaption></figure><pre data-run><code>INSERT INTO products (id, name, price, category)
+VALUES (5, '펜', 1500, '문구');
+
+SELECT * FROM products WHERE id = 5;       <span class="c">-- ① 대상 확인</span>
+
+BEGIN;                                     <span class="c">-- ②</span>
+UPDATE products SET price = 2000
+WHERE id = 5
+RETURNING id, name, price;                 <span class="c">-- ③ 바뀐 행 확인</span>
+COMMIT;                                    <span class="c">-- ④ 이상하면 ROLLBACK;</span>
+
+DELETE FROM products WHERE id = 5 RETURNING name;
+
+<span class="c">-- 있으면 갱신, 없으면 추가 (upsert)</span>
+INSERT INTO products (id, name, price, category, stock)
+VALUES (4, '노트', 3500, '문구', 100)
+ON CONFLICT (id) DO UPDATE SET price = EXCLUDED.price;</code></pre><div class="danger">🚫 <code>WHERE</code> 없는 <code>UPDATE</code>·<code>DELETE</code> 는 <b>모든 행</b>을 바꿉니다. <code>COMMIT</code> 뒤에는 <code>ROLLBACK</code> 할 수 없고 백업에서 복구해야 합니다. <code>DROP TABLE</code>·<code>TRUNCATE</code> 도 실행 전에 대상과 백업을 확인하세요.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · <code>RETURNING</code> 이 없습니다. upsert 는 <code>INSERT … ON DUPLICATE KEY UPDATE</code> 를 씁니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>데이터 수정 계획</b><span>[수정 내용]을 위한 SQL 을 만들어 줘. 순서는 대상 SELECT → BEGIN → UPDATE → 확인 → COMMIT/ROLLBACK 이야. 내가 OK 하기 전에는 실행하지 마.</span></li><li data-copy><b>위험 문장 점검</b><span>이 SQL 스크립트 [붙여넣기]에서 WHERE 없는 UPDATE/DELETE, DROP, TRUNCATE 를 찾아 영향 범위를 설명해 줘. 실행하지 마.</span></li><li data-copy><b>되돌리기 준비</b><span>운영 데이터를 고치기 전에 바뀔 행만 백업 테이블로 복사하는 SQL 과 복원 SQL 을 써 줘. 실행은 내가 직접 할게.</span></li></ul></div>
+</section>
+
+<section id="tx">
+  <h2>12. 트랜잭션과 동시성</h2>
+<figure class="fig"><svg viewBox="0 0 860 210" width="860"><text x="40" y="50" text-anchor="middle" class="b">A</text><text x="40" y="140" text-anchor="middle" class="b">B</text><rect x="80" y="25" width="170" height="45" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="165" y="42.5" text-anchor="middle" class="b">BEGIN</text><text x="165" y="60.5" text-anchor="middle" class="s">재고 행 잠금</text><rect x="270" y="25" width="170" height="45" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="355" y="51.5" text-anchor="middle" class="b">재고 -1, 주문 저장</text><rect x="460" y="25" width="120" height="45" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="520" y="51.5" text-anchor="middle" class="b">COMMIT</text><rect x="140" y="115" width="170" height="45" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="225" y="132.5" text-anchor="middle" class="b">같은 행 UPDATE</text><text x="225" y="150.5" text-anchor="middle" class="s">대기…</text><rect x="600" y="115" width="170" height="45" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="685" y="141.5" text-anchor="middle" class="b">이어서 실행</text><path class="arr" d="M252 47 H268"/><path class="arr" d="M442 47 H458"/><path class="arr dash" d="M312 137 H598"/><path class="arr-g" d="M540 72 L640 113"/></svg><figcaption>B 는 A 가 끝날 때까지 기다린 뒤, 최신 재고를 보고 처리합니다.</figcaption></figure><p><b>트랜잭션</b>은 “전부 성공하거나 전부 없던 일” 묶음입니다. 성질을 ACID(원자성·일관성·격리성·지속성)라고 부릅니다.</p><pre data-run><code>BEGIN;
+UPDATE products SET stock = stock - 1
+WHERE id = 1 AND stock &gt;= 1;        <span class="c">-- 0행이면 품절: ROLLBACK 할 것</span>
+INSERT INTO orders VALUES (105, 4, '2026-12-30', 'paid');
+INSERT INTO order_items VALUES (105, 1, 1, 45000);
+COMMIT;</code></pre><div class="tip">💡 재고를 읽어 앱에서 계산한 뒤 덮어쓰면 두 사람이 같은 값을 읽을 수 있습니다. <code>SET stock = stock - 1 … WHERE stock &gt;= 1</code> 처럼 <b>한 문장</b>으로 바꾸거나, 먼저 <code>SELECT … FOR UPDATE</code> 로 행을 잠그세요.</div><table><tr><th>격리 수준</th><th>의미(요약)</th></tr><tr><td><code>READ COMMITTED</code></td><td>PostgreSQL 기본. 문장마다 그때까지 커밋된 값을 봄</td></tr><tr><td><code>REPEATABLE READ</code></td><td>트랜잭션 안에서 같은 스냅샷을 봄</td></tr><tr><td><code>SERIALIZABLE</code></td><td>하나씩 실행한 것 같은 결과를 보장. 실패하면 재시도 필요</td></tr></table><div class="warn">⚠ 트랜잭션을 열어 둔 채 사용자 입력이나 외부 API 를 기다리면 잠금이 오래 남습니다. 짧게 끝내고, 여러 행은 늘 같은 순서로 바꿔 교착(deadlock)을 줄이세요.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · InnoDB 의 기본 격리 수준은 <code>REPEATABLE READ</code> 입니다. 또 <code>CREATE</code>·<code>ALTER</code>·<code>DROP TABLE</code> 같은 DDL 은 암묵적으로 커밋됩니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>동시 주문 점검</b><span>재고 차감 코드 [붙여넣기]에 두 요청이 동시에 오면 생기는 문제를 시간 순서표로 보여 주고, 고친 코드를 제안해 줘. 아직 파일은 수정하지 마.</span></li><li data-copy><b>교착 분석</b><span>deadlock 로그 [붙여넣기]를 보고 어떤 순서로 잠갔는지 설명하고, 순서를 통일하는 방법을 제안해. 비밀번호나 개인정보는 로그에서 지웠는지 먼저 알려 줘.</span></li><li data-copy><b>직접 재현</b><span>psql 창 두 개로 잠금 대기를 재현하는 실습 순서를 알려 줘. 연습 DB 에서만 하도록 확인 단계를 넣어.</span></li></ul></div>
+</section>
+
+<section id="design">
+  <h2>13. 테이블 설계와 정규화</h2>
+<figure class="fig"><svg viewBox="0 0 860 210" width="860"><text x="200" y="22" text-anchor="middle" class="b">한 표에 다 넣기</text><rect x="20" y="40" width="360" height="40" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="200" y="64" text-anchor="middle" class="b">주문101 | 김하늘 | 서울 | 키보드</text><rect x="20" y="85" width="360" height="40" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="200" y="109" text-anchor="middle" class="b">주문101 | 김하늘 | 서울 | 마우스</text><rect x="20" y="130" width="360" height="40" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="200" y="154" text-anchor="middle" class="b">주문102 | 김하늘 | 서울 | 모니터</text><path class="arr" d="M385 105 H460"/><text x="650" y="22" text-anchor="middle" class="b">나눠 담기</text><rect x="465" y="45" width="150" height="44" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="71" text-anchor="middle" class="b">members</text><rect x="690" y="45" width="150" height="44" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="765" y="71" text-anchor="middle" class="b">orders</text><rect x="690" y="135" width="150" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="765" y="161" text-anchor="middle" class="b">order_items</text><rect x="465" y="135" width="150" height="44" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="540" y="161" text-anchor="middle" class="b">products</text><path class="arr" d="M688 67 H617"/><path class="arr" d="M765 133 V91"/><path class="arr" d="M688 157 H617"/></svg><figcaption>같은 사실(김하늘은 서울)은 한 곳에만 적습니다. 화살표는 '참조한다'는 뜻입니다.</figcaption></figure><table><tr><th>단계</th><th>한 줄 규칙</th><th>어기면</th></tr><tr><td>1NF</td><td>한 칸에는 값 하나</td><td><code>'키보드,마우스'</code> 를 검색·집계하기 어려움</td></tr><tr><td>2NF</td><td>열은 복합 키 <b>전체</b>에 달려 있어야 함</td><td>상품명이 주문 항목마다 반복</td></tr><tr><td>3NF</td><td>키가 아닌 열끼리 서로 정하지 않기</td><td>도시를 바꿀 때 여러 행을 고쳐야 함</td></tr></table><div class="tip">💡 <code>order_items.unit_price</code> 는 중복처럼 보이지만 다른 사실입니다. <code>products.price</code> 는 <b>지금 가격</b>, <code>unit_price</code> 는 <b>주문 당시 가격</b>이에요.</div><h3>설계할 때 지키면 좋은 규칙</h3><ul><li>이름은 소문자 <code>snake_case</code>, 테이블 이름의 단수·복수는 하나로 통일</li><li>금액은 <code>numeric</code> 이나 정수(최소 단위). <code>float</code> 는 오차가 생김</li><li>시각은 <code>timestamptz</code>, 날짜만 필요하면 <code>date</code></li><li><code>NOT NULL</code>·<code>UNIQUE</code>·<code>CHECK</code>·FK 로 DB 가 틀린 값을 거절하게 하기</li></ul><p>새 테이블의 번호는 DB 가 매기게 할 수 있습니다.</p><pre data-run><code>CREATE TABLE reviews (
+  id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  member_id  int         NOT NULL REFERENCES members (id),
+  product_id int         NOT NULL REFERENCES products (id),
+  rating     int         NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (member_id, product_id)   <span class="c">-- 한 상품에 리뷰 하나</span>
+);</code></pre><div class="tip">🐬 <b>MySQL 은 달라요</b> · 자동 번호는 <code>id BIGINT AUTO_INCREMENT PRIMARY KEY</code> 입니다. 컬럼 옆에 쓴 <code>REFERENCES</code> 는 버전에 따라 무시될 수 있으니 <code>FOREIGN KEY (member_id) REFERENCES members(id)</code> 로 따로 적으세요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>설계 리뷰</b><span>이 CREATE TABLE 문 [붙여넣기]을 정규화, 타입, 제약조건 관점에서 검토해 줘. 문제마다 실제로 어떤 잘못된 데이터가 들어갈 수 있는지 예를 들어.</span></li><li data-copy><b>요구사항에서 설계</b><span>요구사항 [붙여넣기]로 테이블 설계안과 ER 다이어그램을 만들어 줘. 가정한 업무 규칙은 목록으로 분리하고, 내가 확인하기 전에는 마이그레이션 파일을 만들지 마.</span></li><li data-copy><b>안전한 컬럼 추가</b><span>운영 중인 테이블에 NOT NULL 컬럼을 추가하려고 해. 단계별 마이그레이션과 롤백 방법, 잠금 영향을 설명해 줘. 실행하지 마.</span></li></ul></div>
+</section>
+
+<section id="index">
+  <h2>14. 인덱스와 실행 계획</h2>
+<figure class="fig"><svg viewBox="0 0 860 220" width="860"><text x="210" y="22" text-anchor="middle" class="b">Seq Scan: 처음부터 끝까지</text><rect x="30" y="40" width="360" height="28" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="210" y="58" text-anchor="middle" class="b">행 1</text><rect x="30" y="74" width="360" height="28" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="210" y="92" text-anchor="middle" class="b">행 2</text><rect x="30" y="108" width="360" height="28" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="210" y="126" text-anchor="middle" class="b">행 3</text><rect x="30" y="142" width="360" height="28" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="210" y="160" text-anchor="middle" class="b">행 4</text><rect x="30" y="176" width="360" height="28" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="210" y="194" text-anchor="middle" class="b">행 5</text><path class="arr-r" d="M410 42 V200"/><text x="650" y="22" text-anchor="middle" class="b">Index Scan: 찾아가기</text><rect x="590" y="40" width="120" height="36" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="650" y="62" text-anchor="middle" class="b">루트</text><rect x="500" y="105" width="110" height="36" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="555" y="127" text-anchor="middle" class="b">1~500</text><rect x="690" y="105" width="110" height="36" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="745" y="127" text-anchor="middle" class="b">501~1000</text><path class="arr" d="M620 78 L560 103"/><path class="arr-g" d="M680 78 L740 103"/><rect x="690" y="170" width="110" height="36" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="745" y="192" text-anchor="middle" class="b">원하는 행</text><path class="arr-g" d="M745 143 V168"/></svg><figcaption>인덱스는 책 뒤의 '찾아보기'입니다. 대신 저장 공간이 들고 쓰기가 느려집니다.</figcaption></figure><pre data-run><code>CREATE TABLE logs AS
+SELECT g AS id, g % 1000 AS member_id, now() AS created_at
+FROM generate_series(1, 100000) AS g;
+ANALYZE logs;
+
+EXPLAIN SELECT * FROM logs WHERE member_id = 7;   <span class="c">-- Seq Scan</span>
+
+CREATE INDEX idx_logs_member ON logs (member_id);
+
+EXPLAIN SELECT * FROM logs WHERE member_id = 7;   <span class="c">-- 인덱스 사용</span></code></pre><p><code>EXPLAIN</code> 은 계획만 보여 주고, <code>EXPLAIN ANALYZE</code> 는 <b>실제로 실행해</b> 시간까지 보여 줍니다. 비용 숫자와 선택되는 계획은 데이터와 버전에 따라 다릅니다.</p><table><tr><th>인덱스를 못 타기 쉬운 모양</th><th>바꿔 보기</th></tr><tr><td><code>WHERE date_trunc('day', created_at) = '2026-12-01'</code></td><td><code>created_at &gt;= '2026-12-01' AND created_at &lt; '2026-12-02'</code></td></tr><tr><td><code>WHERE name LIKE '%드'</code></td><td>앞이 고정된 검색, 또는 전문 검색용 인덱스 검토</td></tr><tr><td><code>(a, b)</code> 인덱스에 <code>b</code> 만 조건</td><td>자주 쓰는 조건의 열을 앞에 두기</td></tr></table><div class="danger">🚫 <code>EXPLAIN ANALYZE UPDATE/DELETE</code> 는 <b>데이터가 진짜 바뀝니다</b>. <code>BEGIN; … ROLLBACK;</code> 안에서 하세요. 운영 DB 의 큰 테이블에 그냥 <code>CREATE INDEX</code> 하면 그동안 쓰기가 막히므로 <code>CREATE INDEX CONCURRENTLY</code>(트랜잭션 밖에서)를 검토하세요.</div><div class="tip">💡 PostgreSQL 은 PK·UNIQUE 에는 인덱스를 자동으로 만들지만, <b>FK 컬럼에는 만들지 않습니다</b>.</div><div class="tip">🐬 <b>MySQL 은 달라요</b> · InnoDB 는 FK 컬럼에 인덱스가 없으면 자동으로 만듭니다. <code>EXPLAIN ANALYZE</code> 는 8.0.18 부터입니다.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>느린 쿼리 분석</b><span>느린 쿼리와 EXPLAIN (ANALYZE, BUFFERS) 결과 [붙여넣기]를 줄게. 가장 시간이 드는 단계를 짚고 개선안을 효과 큰 순서로 제안해. 인덱스 생성은 실행하지 말고 SQL 만 보여 줘.</span></li><li data-copy><b>인덱스 후보</b><span>이 저장소의 쿼리를 읽고 WHERE, JOIN, ORDER BY 에 쓰는 컬럼을 표로 모아 인덱스 후보를 제안해 줘. 이미 있는 인덱스와 중복되는지 표시하고 파일은 수정하지 마.</span></li><li data-copy><b>전후 비교</b><span>연습 DB 에서 인덱스 추가 전후를 비교하는 실험 스크립트를 만들어 줘. 운영 DB 에 연결하지 않도록 접속 대상을 먼저 확인해.</span></li></ul></div>
+</section>
+
+<section id="security">
+  <h2>15. 보안: SQL 인젝션과 권한</h2>
+<figure class="fig"><svg viewBox="0 0 860 220" width="860"><rect x="20" y="30" width="200" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="120" y="55" text-anchor="middle" class="b">입력값</text><text x="120" y="73" text-anchor="middle" class="s">' OR '1'='1</text><path class="arr-r" d="M222 60 H318"/><rect x="320" y="30" width="230" height="60" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="435" y="55" text-anchor="middle" class="b">문자열 이어 붙이기</text><text x="435" y="73" text-anchor="middle" class="s">입력이 문법이 됨</text><path class="arr-r" d="M552 60 H638"/><rect x="640" y="30" width="200" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="740" y="64" text-anchor="middle" class="b">모든 행 노출</text><rect x="20" y="130" width="200" height="60" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="120" y="155" text-anchor="middle" class="b">같은 입력값</text><text x="120" y="173" text-anchor="middle" class="s">' OR '1'='1</text><path class="arr-g" d="M222 160 H318"/><rect x="320" y="130" width="230" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="435" y="155" text-anchor="middle" class="b">파라미터 바인딩</text><text x="435" y="173" text-anchor="middle" class="s">입력은 값일 뿐</text><path class="arr-g" d="M552 160 H638"/><rect x="640" y="130" width="200" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="740" y="164" text-anchor="middle" class="b">일치하는 행 없음</text></svg><figcaption>SQL 문장과 사용자 값을 따로 보내면 값이 명령으로 바뀌지 않습니다.</figcaption></figure><pre><code><span class="c"># Python (psycopg) 예시</span>
+<span class="c"># 위험: 입력을 문장에 끼워 넣음</span>
+cur.execute(f"SELECT * FROM members WHERE name = '{name}'")
+
+<span class="c"># 안전: 자리표시자 %s 와 값을 따로 전달</span>
+cur.execute("SELECT * FROM members WHERE name = %s", (name,))</code></pre><p>테이블·컬럼 이름이나 <code>ASC/DESC</code> 는 파라미터로 넘길 수 없습니다. <b>허용 목록</b>에 있는 값만 골라 쓰세요.</p><h3>앱 계정에는 필요한 권한만</h3><pre data-run><code>CREATE ROLE app_reader LOGIN PASSWORD 'secret';   <span class="c">-- 연습용 더미 값</span>
+GRANT USAGE ON SCHEMA public TO app_reader;
+GRANT SELECT ON products TO app_reader;</code></pre><div class="danger">🚫 DB 비밀번호와 접속 문자열을 코드나 Git 에 넣지 마세요. 환경 변수나 비밀 관리 도구를 쓰고, 한 번 커밋했다면 지우는 것만으로는 부족하니 <b>비밀번호를 교체</b>하세요.</div><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>인젝션 점검</b><span>이 저장소에서 문자열 연결이나 f-string 으로 SQL 을 만드는 곳을 찾아 줘. 파일과 줄 번호, 사용자 입력이 닿는 경로를 표로 정리하고 수정은 내가 OK 한 뒤에 해.</span></li><li data-copy><b>안전하게 고치기</b><span>이 함수 [붙여넣기]를 파라미터 바인딩으로 바꿔 줘. 정렬 컬럼은 허용 목록으로 처리하고, 따옴표가 든 이름으로 확인하는 테스트도 추가해.</span></li><li data-copy><b>권한 최소화</b><span>앱이 실행하는 쿼리 목록을 근거로 필요한 GRANT 문만 제안해 줘. 슈퍼유저는 쓰지 말고, 실행은 하지 마.</span></li></ul></div>
+</section>
+
+<section id="cheat">
+  <h2>16. 치트시트 · 문제 해결</h2>
+<h3>한눈에 보는 SQL 뼈대</h3><pre><code>SELECT   열, 집계()
+FROM     표 a
+JOIN     표 b ON b.a_id = a.id
+WHERE    행 조건
+GROUP BY 열
+HAVING   묶음 조건
+ORDER BY 열 DESC
+LIMIT    10;</code></pre><h3>PostgreSQL 과 MySQL</h3><table><tr><th>목적</th><th>PostgreSQL</th><th>MySQL</th></tr><tr><td>문자열 잇기</td><td><code>a || b</code></td><td><code>CONCAT(a, b)</code></td></tr><tr><td>자동 번호</td><td><code>GENERATED … AS IDENTITY</code></td><td><code>AUTO_INCREMENT</code></td></tr><tr><td>upsert</td><td><code>ON CONFLICT … DO UPDATE</code></td><td><code>ON DUPLICATE KEY UPDATE</code></td></tr><tr><td>조건부 집계</td><td><code>COUNT(*) FILTER (WHERE …)</code></td><td><code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code></td></tr><tr><td>바뀐 행 돌려받기</td><td><code>RETURNING</code></td><td>없음</td></tr></table><h3>자주 만나는 문제</h3><table><tr><th>증상</th><th>원인 &amp; 해결</th></tr><tr><td><code>column "서울" does not exist</code></td><td>글자를 큰따옴표로 씀 → 작은따옴표</td></tr><tr><td><code>… must appear in the GROUP BY clause …</code></td><td>SELECT 의 열을 GROUP BY 에 넣거나 집계 함수로 감싸기</td></tr><tr><td><code>current transaction is aborted</code></td><td>트랜잭션 중 에러 발생 → <code>ROLLBACK;</code> 후 다시</td></tr><tr><td><code>violates foreign key constraint</code></td><td>가리키는 대상이 없거나, 참조 중인 행을 지우려 함</td></tr><tr><td>합계가 부풀려짐</td><td>JOIN 으로 행이 늘어남 → 먼저 집계한 뒤 JOIN</td></tr></table><h3>코드 리뷰 체크리스트</h3><ol><li>사용자 값은 모두 파라미터로 넘기는가</li><li>UPDATE·DELETE 에 의도한 WHERE 가 있는가</li><li>여러 변경이 한 트랜잭션으로 묶였는가</li><li><code>SELECT *</code> 대신 필요한 열을 적었는가</li><li>LIMIT 에는 결과가 유일하게 정해지는 ORDER BY 가 있는가</li><li>큰 테이블 조회는 EXPLAIN 으로 확인했는가</li></ol><figure class="fig"><svg viewBox="0 0 860 110" width="860"><rect x="10" y="20" width="146" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="83" y="50" text-anchor="middle" class="b">SELECT·WHERE</text><text x="83" y="68" text-anchor="middle" class="s"></text><path class="arr" d="M158 55 H182"/><rect x="184" y="20" width="146" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="257" y="50" text-anchor="middle" class="b">JOIN·GROUP BY</text><text x="257" y="68" text-anchor="middle" class="s"></text><path class="arr" d="M331 55 H355"/><rect x="357" y="20" width="146" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="430" y="50" text-anchor="middle" class="b">CTE·윈도우</text><text x="430" y="68" text-anchor="middle" class="s"></text><path class="arr" d="M505 55 H529"/><rect x="531" y="20" width="146" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="604" y="50" text-anchor="middle" class="b">트랜잭션·설계</text><text x="604" y="68" text-anchor="middle" class="s"></text><path class="arr" d="M678 55 H702"/><rect x="704" y="20" width="146" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="777" y="50" text-anchor="middle" class="b">인덱스·보안</text><text x="777" y="68" text-anchor="middle" class="s"></text></svg><figcaption>추천 학습 순서</figcaption></figure><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>에러 해석</b><span>이 SQL 과 에러 메시지 [붙여넣기]를 보고 원인을 초보자 말로 설명한 뒤, 고친 문장을 보여 줘. 실행하지 마.</span></li><li data-copy><b>PR 리뷰</b><span>이번 변경의 SQL 을 위 체크리스트 6가지로 검토해 줘. 확인하지 못한 항목은 '미확인'으로 표시하고 코드는 수정하지 마.</span></li><li data-copy><b>DB 옮기기</b><span>이 MySQL 쿼리 [붙여넣기]를 PostgreSQL 용으로 바꿔 줘. 문법만 다른 곳과 결과가 달라질 수 있는 곳을 구분해 표시해.</span></li></ul></div>
+</section>
+
+<section id="refs">
+  <h2>17. 참고 자료</h2>
+<p>주소는 작성 시점 기준입니다. 열리지 않으면 제목으로 검색해 보세요.</p><div class="refs"><div class="ref"><span class="t"><span class="badge free">무료</span>PostgreSQL 공식 문서</span><span class="d">튜토리얼부터 명령 레퍼런스까지</span><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">www.postgresql.org</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>MySQL 공식 문서</span><span class="d">MySQL 차이를 확인할 때</span><a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener">dev.mysql.com</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>PostgreSQL Exercises</span><span class="d">브라우저에서 푸는 단계별 연습문제</span><a href="https://pgexercises.com/" target="_blank" rel="noopener">pgexercises.com</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>SQLBolt</span><span class="d">짧은 설명과 바로 푸는 입문 실습</span><a href="https://sqlbolt.com/" target="_blank" rel="noopener">sqlbolt.com</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>Use The Index, Luke</span><span class="d">개발자를 위한 인덱스 설명</span><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">use-the-index-luke.com</a></div><div class="ref"><span class="t"><span class="badge free">무료</span>OWASP SQL Injection Prevention</span><span class="d">인젝션 예방 지침</span><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">cheatsheetseries.owasp.org</a></div></div><figure class="fig"><svg viewBox="0 0 860 110" width="860"><rect x="10" y="20" width="261" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="140.5" y="50" text-anchor="middle" class="b">튜토리얼</text><text x="140.5" y="68" text-anchor="middle" class="s">개념</text><path class="arr" d="M273 55 H297"/><rect x="299" y="20" width="261" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="429.5" y="50" text-anchor="middle" class="b">연습 사이트</text><text x="429.5" y="68" text-anchor="middle" class="s">손에 익히기</text><path class="arr" d="M563 55 H587"/><rect x="589" y="20" width="261" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="719.5" y="50" text-anchor="middle" class="b">공식 문서</text><text x="719.5" y="68" text-anchor="middle" class="s">정확한 확인</text></svg><figcaption>자료는 이 순서로 쓰면 좋습니다.</figcaption></figure><div class="ai"><div class="ai-t">💬 AI 에게 이렇게 시켜 보세요 <small>(Claude Code 등 · 클릭하면 복사)</small></div><ul><li data-copy><b>학습 계획</b><span>나는 하루 30분, [기간] 동안 SQL 을 공부할 거야. 이 가이드의 목차 순서에 맞춘 계획과 날마다의 연습 문제를 만들어 줘.</span></li><li data-copy><b>문서 확인</b><span>방금 알려 준 SQL 문법이 PostgreSQL 공식 문서의 어느 페이지에 있는지 알려 줘. 확인하지 못했으면 못 했다고 말해.</span></li><li data-copy><b>내 실력 점검</b><span>JOIN, GROUP BY, 서브쿼리, 윈도우 함수 문제를 하나씩 내 줘. 채점 후 약한 부분을 알려 줘.</span></li></ul></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// 스크롤 위치에 맞춰 사이드바 항목 강조 (수정 금지)
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function update(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    var act=links[cur];
+    if(act&&window.innerWidth>900){var n=act.parentNode;if(act.offsetTop<n.scrollTop||act.offsetTop>n.scrollTop+n.clientHeight-60)n.scrollTop=act.offsetTop-80}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+<script>
+// AI 프롬프트 클릭 복사 (수정 금지)
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.ai li[data-copy]');if(!li)return;
+  var t=li.querySelector('span').textContent;
+  function ok(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied')},1500)}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+});
+</script>
+<script>
+// 최근 본 페이지 기록 (index.html 에 표시, 이 기기에만 저장)
+(function(){try{var f=location.pathname.split('/').pop();if(!f||f==='index.html')return;if(!/\.html$/.test(f))f+='.html';
+var l=JSON.parse(localStorage.getItem('docs-recent')||'[]').filter(function(x){return x.f!==f});
+l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recent',JSON.stringify(l.slice(0,8)))}catch(e){}})();
+</script>
+</body>
+</html>
