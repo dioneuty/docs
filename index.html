@@ -203,6 +203,13 @@ if(m||h)document.documentElement.classList.add('nav-hidden');})();
 
 <main>
 
+<section id="recent" hidden>
+  <h2>🕘 최근 본 페이지</h2>
+  <p id="recentLast"></p>
+  <ul id="recentList"></ul>
+  <p><button type="button" id="recentClear">기록 지우기</button></p>
+</section>
+
 <section id="start">
   <h2>이 가이드 모음, 이렇게 보세요</h2>
   <p>그림과 비유로 개념을 잡고, 각 장 끝의 <b>AI 프롬프트</b>로 실제 작업까지 맡겨 보는 <b>19개 가이드</b>(총 393개 섹션)입니다. 처음이라면 아래 순서를 추천합니다.</p>
@@ -403,6 +410,20 @@ document.addEventListener('click',function(e){
   function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(x){}document.body.removeChild(a)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 });
+</script>
+<script>
+// 최근 본 페이지: 각 문서가 남긴 localStorage 'docs-recent' 를 보여 준다
+(function(){
+  var sec=document.getElementById('recent'),ul=document.getElementById('recentList'),last=document.getElementById('recentLast');
+  function when(t){var d=new Date(t);function z(n){return(n<10?'0':'')+n}return(d.getMonth()+1)+'/'+d.getDate()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+  function link(x){var a=document.createElement('a');a.href=x.f;a.textContent=String(x.t||x.f).replace(/^그림으로 배우는 /,'');return a}
+  function show(){var l=[];try{l=JSON.parse(localStorage.getItem('docs-recent')||'[]').filter(function(x){return x&&/^[\w-]+\.html$/.test(x.f)})}catch(e){}
+    sec.hidden=!l.length;last.textContent='';ul.textContent='';if(!l.length)return;
+    last.append('가장 최근: ',link(l[0]),' · '+when(l[0].at));
+    l.slice(1).forEach(function(x){var li=document.createElement('li');li.append(link(x),' · '+when(x.at));ul.appendChild(li)})}
+  document.getElementById('recentClear').addEventListener('click',function(){try{localStorage.removeItem('docs-recent')}catch(e){}show()});
+  window.addEventListener('pageshow',show);show();
+})();
 </script>
 </body>
 </html>

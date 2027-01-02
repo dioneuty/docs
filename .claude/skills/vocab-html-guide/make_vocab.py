@@ -113,6 +113,7 @@ def build(d,out,mig=None):
     fb=json.load(open(cfgp,encoding='utf-8')) if os.path.exists(cfgp) and not d.get('nosync') else None
     tool=f'''  <div class="vtool" data-lang="{lang}">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
+    <span class="vfz"><button data-vact="fzdown" aria-label="글자 작게" title="글자 작게">가−</button><button data-vact="fzreset" title="기본 크기로">100%</button><button data-vact="fzup" aria-label="글자 크게" title="글자 크게">가＋</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>
@@ -143,7 +144,7 @@ def build(d,out,mig=None):
             rb=rubyw(w) if lang.startswith('zh') else None
             if rb is None and lang.startswith('zh'): MISS.append('ruby:'+w['w'])
             jp=rb or E(w["w"]);rdh=f'<span class="rd">{ipa}{pitch(w.get("r",""),w.get("a"))}</span>'
-            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en","id","es")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem"><input type="checkbox" class="memcb" aria-label="외움"> 외움</label></div></li>\n'
+            lis+=f'      <li class="w"><div class="wh"><label class="rv" for="r{n}">{emo}<span class="jp">{jp}</span>{rdh}</label><button class="say" data-say="{A(w["w"] if lang.startswith(("zh","en","id","es")) else (w.get("r") or w["w"]))}" aria-label="단어 듣기">🔊</button></div><div class="mr"><span class="mean">{E(w["m"])}</span></div>{et}<div class="exr">{cb}{ex}<label class="mem" title="외움"><input type="checkbox" class="memcb" aria-label="외움"></label></div></li>\n'
         body+=f'<section id="{s["id"]}">\n  <h2>{k+1}. {E(s["title"])}</h2>\n'+(f'  <p>{E(s["intro"])}</p>\n' if s.get('intro') else '')+f'  <ul class="vocab">\n{lis}  </ul>\n</section>\n\n'
     if d.get('credit'):
         body+='<p class="credit">'+E(d['credit'])+'</p>\n'

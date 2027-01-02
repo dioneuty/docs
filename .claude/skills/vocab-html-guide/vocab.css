@@ -19,8 +19,8 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vtool button:hover{border-color:var(--main)}
 .vtool button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
 .vtool .vcount{margin-left:auto;padding-left:8px;font-size:.9rem;color:var(--mute)}
-.vocab{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
-.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+.vocab{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.vocab .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px 16px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:5px 12px;line-height:1.5;background:var(--card)}
 .vocab .w.on{border-color:var(--main)}
 .vocab .w.on.mem{border-color:#16a34a}
 .vocab label{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}
@@ -30,9 +30,8 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .vocab .rd .ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","DejaVu Sans",sans-serif;color:var(--main-d);margin-right:4px}
 .vocab .mr{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .vocab .mean{font-weight:600}
-.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:3px 10px;background:var(--bg)}
+.vocab label.mem{flex:none;display:inline-flex;gap:6px;align-items:center;padding:0}
 .vocab .w.mem{border-left:4px solid #16a34a}
-.vocab .w.mem label.mem{color:#16a34a;border-color:#16a34a}
 .vocab input.memcb{accent-color:#16a34a}
 .hidemem .vocab .w.mem{display:none}
 .hideun .vocab .w:not(.mem){display:none}
@@ -49,7 +48,7 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 /* 역방향 모드: 가려진 단어의 예문 원문은 숨기고 한글 번역은 보여줌 */
 .vrev .vocab .w:not(.on) .ex .ja{display:none}
 .vrev .vocab .w:not(.on) .ex .ko{display:block;color:var(--ink)}
-@media(max-width:900px){.vocab .w{grid-template-columns:1fr}.vtool .vcount{margin-left:0;width:100%}}
+@media(max-width:900px){.vocab .w{grid-template-columns:minmax(0,1fr)}.vtool .vcount{margin-left:0;width:100%}}
 
 /* 음성 듣기 버튼 */
 .vocab .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -78,8 +77,12 @@ header{padding-top:max(56px,calc(var(--vth,0px) + 24px))}
 .credit{font-size:.78rem;color:var(--mute);margin:20px 4px}
 .vrev .vocab .w:not(.on) .rd .hi,.vrev .vocab .w:not(.on) .rd .lo{border-top-color:transparent}
 .vrev .vocab .w:not(.on) .rd .acc{display:none}
+/* 글자 크기 조절: 섹션 제목·소개·단어 카드만 확대(툴바·사이드바는 그대로) */
+main section>h2,main section>p,main section>.vocab{zoom:var(--fz,1)}
+.vfz{display:inline-flex;gap:4px;align-items:center}
+.vtool button:disabled{opacity:.4;cursor:default}
 /* 성능: 화면 밖 카드는 스타일·레이아웃·페인트를 건너뜀 (Ctrl+F 검색은 유지) */
-.vocab .w{content-visibility:auto;contain-intrinsic-size:auto 80px}
+.vocab .w{content-visibility:auto;contain-intrinsic-size:auto 68px}
 
 /* 급수·섹션 접기 */
 main section>h2[role=button]{cursor:pointer;user-select:none}
@@ -95,8 +98,9 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 /* 페이지 모드: 섹션 1개씩 */
 .vpage main section:not(.cur){display:none}
 .vpager,.pgnav{display:none}
-.vpage .vpager{display:inline-flex;gap:6px;align-items:center}
+.vpage .vpager{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
 .vpage .pgnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;color:var(--mute);font-size:.9rem}
+.vpage .pgnav.top{margin:0 0 12px}
 .pgnav button,.vtool .vpager button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer}
 .pgnav button:disabled,.vtool .vpager button:disabled{opacity:.4;cursor:default}
 .vtool .vpsel{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px/1 inherit;max-width:220px}
@@ -109,7 +113,7 @@ body:not(.vpage) main section.fold>*:not(h2):not(.vtool){display:none}
 .mxonly .vocab .w:not(.on) .wh,.mxonly .vocab .w:not(.on) .mr,.mxonly .vocab .w:not(.on) .ex .ja,.mxonly .vocab .w:not(.on) .ex>.say,.mxonly .vocab .w:not(.on) .ex .ko{display:none}
 
 /* 카드 구성: 윗줄(단어·뜻) / 아랫줄: 뜻 보기 체크박스 + 예문 + 오른쪽 끝 외움 */
-.vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+.vocab .exr{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin-top:1px}
 .vocab .exr .rvcb{margin-top:4px}
 .vocab .exr{flex-wrap:wrap}
 .vocab .exr .ex{flex:1 1 180px;min-width:0;margin-top:0}

@@ -21,3 +21,6 @@ JSON 필드: w(표기) r(읽기) m(뜻) ex([원문, 번역]) u(예문 속 활용
 - 영어 품사별 페이지는 en-cefr.json 의 `split` 설정으로 make_vocab.py 가 생성(출력은 폴더). 예전 외움은 `data/en-cefr-oldorder.json` 대응표로 이전.
 - 스페인어 품사별 페이지는 품사별 데이터 `data/es-<품사>.json` 에서 각각 `spanish-<품사>-words.html` 생성(통합 페이지 없음).
 - `lang` 이 ja 인 단어장은 make_vocab.py 가 글꼴 목록에 Meiryo·Noto Sans JP·Yu Gothic 을 Malgun Gothic 앞에 넣는다(japanese-vocab-guide.html 은 직접 수정).
+
+## 최근 본 페이지
+- 각 문서(template.html 스크립트)가 `docs-recent` 에 기록, `index.html` 에서만 표시. 세부 페이지에는 방문 기록 UI 를 두지 않는다.
