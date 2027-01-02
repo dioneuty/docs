@@ -186,7 +186,12 @@ html:not(.nav-hidden) #vmenuBtn{left:366px}
 .vtool{box-shadow:none}
 html:not(.nav-hidden) .vtool{left:376px}
 .vtool button[aria-pressed=true],#vmenuBtn[aria-expanded=true]{color:var(--on-main)}
-@media(max-width:1180px),(pointer:coarse) and (max-width:1366px){html:not(.nav-hidden) .vtool{left:272px}}
+/* 단어장 옵션: 데스크톱에서도 버튼으로 여는 드롭다운 */
+#vmenuBtn{display:inline-flex}
+.vtool,html:not(.nav-hidden) .vtool{display:none;top:68px;left:148px;right:auto;width:min(560px,calc(100vw - 16px));max-height:calc(100vh - 84px);white-space:normal;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+html:not(.nav-hidden) .vtool{left:366px;width:min(560px,calc(100vw - 374px))}
+body.vmenu .vtool{display:flex}
+.vtool .vpsel{max-width:100%}
 /* 본문 요소 */
 code{background:var(--low);font-family:var(--dg-mono);color:var(--main)}
 pre code{color:inherit}
@@ -218,7 +223,7 @@ html:not(.nav-hidden) .dg-crumb{left:376px}
   html:not(.nav-hidden) #navBtn{left:12px}
   html:not(.nav-hidden) #homeBtn{left:62px}
   html:not(.nav-hidden) #vmenuBtn{left:148px}
-  html:not(.nav-hidden) .vtool{left:8px}
+  .vtool,html:not(.nav-hidden) .vtool{left:8px;right:8px;width:auto}
   nav{z-index:45}
   html:not(.nav-hidden) #navMask{z-index:44}
   html:not(.nav-hidden) #navBtn{z-index:50}
