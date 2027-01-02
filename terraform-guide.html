@@ -964,5 +964,11 @@ document.addEventListener('click',function(e){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 });
 </script>
+<script>
+// 최근 본 페이지 기록 (index.html 에 표시, 이 기기에만 저장)
+(function(){try{var f=location.pathname.split('/').pop();if(!f||f==='index.html')return;if(!/\.html$/.test(f))f+='.html';
+var l=JSON.parse(localStorage.getItem('docs-recent')||'[]').filter(function(x){return x.f!==f});
+l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recent',JSON.stringify(l.slice(0,8)))}catch(e){}})();
+</script>
 </body>
 </html>
