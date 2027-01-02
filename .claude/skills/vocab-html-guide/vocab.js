@@ -76,6 +76,9 @@
     if(a==='fzdown'){saveFz(fz-10);return}
     if(a==='fzup'){saveFz(fz+10);return}
     if(a==='fzreset'){saveFz(100);return}
+    if(a==='ratedown'){saveRate(rate-1);return}
+    if(a==='rateup'){saveRate(rate+1);return}
+    if(a==='ratereset'){saveRate(9);return}
     if(a==='show')scope().forEach(function(l){reveal(l,true)});
     if(a==='hide')scope().forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
@@ -128,6 +131,13 @@
     var d=document.querySelector('[data-vact=fzdown]'),u=document.querySelector('[data-vact=fzup]');if(d)d.disabled=fz<=80;if(u)u.disabled=fz>=160}
   function saveFz(v){setFz(v);try{if(fz===100)localStorage.removeItem(ZK);else localStorage.setItem(ZK,fz)}catch(e){}}
   try{setFz(parseInt(localStorage.getItem(ZK),10)||100)}catch(e){}
+  /* 음성 속도: 0.1 단위를 정수로 다룬다(5~20 = 0.5x~2x). 모든 단어장에 공통으로 기억 */
+  var RK='vocab-rate',rate=9;
+  function setRate(v){rate=Math.min(20,Math.max(5,v));
+    var b=document.querySelector('[data-vact=ratereset]');if(b)b.textContent=rate/10+'x';
+    var d=document.querySelector('[data-vact=ratedown]'),u=document.querySelector('[data-vact=rateup]');if(d)d.disabled=rate<=5;if(u)u.disabled=rate>=20}
+  function saveRate(v){setRate(v);try{if(rate===9)localStorage.removeItem(RK);else localStorage.setItem(RK,rate)}catch(e){}}
+  try{setRate(parseInt(localStorage.getItem(RK),10)||9)}catch(e){}
   /* 페이지 모드에서는 스크롤 위치 대신 현재 섹션으로 사이드바 강조 (템플릿의 스크롤 스파이를 덮어씀) */
   function fixNav(){if(!PM)return;var ls=[].slice.call(document.querySelectorAll('nav a'));ls.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+secs[cur].id)})}
   window.addEventListener('scroll',fixNav,{passive:true});
@@ -169,7 +179,7 @@
     function done(){if(id===sayN)btn.classList.remove('playing')}
     /* queue 에 잡아 두지 않으면 Chrome 이 재생 전에 utterance 를 버려 end 가 오지 않을 수 있다 */
     queue=parts.map(function(p,i){
-      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=0.9;
+      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=rate/10;
       var pre=p[1].slice(0,2).toLowerCase(),v=p[2]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
       if(v)u.voice=v;else if(vs.length&&none.indexOf(p[1])<0)none.push(p[1]);
       u.onstart=function(){if(id===sayN)btn.classList.add('playing')};

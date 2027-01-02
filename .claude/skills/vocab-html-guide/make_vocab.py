@@ -115,6 +115,7 @@ def build(d,out,mig=None):
     tool=f'''  <div class="vtool" data-lang="{lang}">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <span class="vfz"><button data-vact="fzdown" aria-label="글자 작게" title="글자 작게">가−</button><button data-vact="fzreset" title="기본 크기로">100%</button><button data-vact="fzup" aria-label="글자 크게" title="글자 크게">가＋</button></span>
+    <span class="vfz"><button data-vact="ratedown" aria-label="음성 느리게" title="음성 느리게">🔊−</button><button data-vact="ratereset" title="기본 속도(0.9x)로">0.9x</button><button data-vact="rateup" aria-label="음성 빠르게" title="음성 빠르게">🔊＋</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
     <span class="vsay-msg" role="status"></span><span class="vcount"></span>

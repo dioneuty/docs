@@ -434,6 +434,7 @@ html:not(.nav-hidden) .dg-crumb{left:376px}
   <div class="vtool" data-lang="zh-CN">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <span class="vfz"><button data-vact="fzdown" aria-label="글자 작게" title="글자 작게">가−</button><button data-vact="fzreset" title="기본 크기로">100%</button><button data-vact="fzup" aria-label="글자 크게" title="글자 크게">가＋</button></span>
+    <span class="vfz"><button data-vact="ratedown" aria-label="음성 느리게" title="음성 느리게">🔊−</button><button data-vact="ratereset" title="기본 속도(0.9x)로">0.9x</button><button data-vact="rateup" aria-label="음성 빠르게" title="음성 빠르게">🔊＋</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="tone" aria-pressed="false" title="한자 위 성조 기호 가리기/보이기">성조 기호 가리기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="syn" aria-pressed="false" title="유의어 줄 숨기기/보이기">유의어 숨기기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>
@@ -722,6 +723,21 @@ document.addEventListener('click',function(e){
 var l=JSON.parse(localStorage.getItem('docs-recent')||'[]').filter(function(x){return x.f!==f});
 l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recent',JSON.stringify(l.slice(0,8)))}catch(e){}})();
 </script>
+<script id="dg-theme-js">
+// 추천 학습 순서에 있는 가이드: 경로·단계 배지·다음 단계 버튼
+(function(){
+  var road=[['linux-guide','Linux·터미널','기초 도구'],['git-guide','Git','기초 도구'],['docker-guide','Docker','컨테이너·배포 자동화'],['kubernetes-guide','Kubernetes','컨테이너·배포 자동화'],['github-actions-guide','GitHub Actions','컨테이너·배포 자동화'],['terraform-guide','Terraform','클라우드·인프라'],['aws-ai-guide','AWS + AI','클라우드·인프라']];
+  var f=location.pathname.split('/').pop().replace(/\.html$/,''),i=road.map(function(r){return r[0]}).indexOf(f);
+  var head=document.querySelector('header'),main=document.querySelector('main');
+  if(i<0||!head||!main)return;
+  function el(tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+  document.body.appendChild(el('div','dg-crumb','› '+road[i][2]+' › '+road[i][1]));
+  head.insertBefore(el('span','dg-step','STEP 0'+(i+1)+' · '+road[i][2]),head.firstChild);
+  var p=el('div','dg-pager',''),back=el('a','','← 메인으로 돌아가기');back.href='index.html';p.appendChild(back);
+  if(road[i+1]){var n=el('a','next','다음: '+road[i+1][1]+' →');n.href=road[i+1][0]+'.html';p.appendChild(n)}
+  main.appendChild(p);
+})();
+</script>
 <script>window.VMIG={"from":"chinese-hsk12-adverbs-words","idx":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76]};</script>
 <script>window.VSYNC_CONFIG={"apiKey": "AIzaSyCD996za8hTprOUaM5JaR8X_w8QwXPVMvw", "authDomain": "silent-autonomy-171206.firebaseapp.com", "projectId": "silent-autonomy-171206", "appId": "1:635100463955:web:dbe9f701721da3b872d7a6"};</script>
 <script>
@@ -803,6 +819,9 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     if(a==='fzdown'){saveFz(fz-10);return}
     if(a==='fzup'){saveFz(fz+10);return}
     if(a==='fzreset'){saveFz(100);return}
+    if(a==='ratedown'){saveRate(rate-1);return}
+    if(a==='rateup'){saveRate(rate+1);return}
+    if(a==='ratereset'){saveRate(9);return}
     if(a==='show')scope().forEach(function(l){reveal(l,true)});
     if(a==='hide')scope().forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
@@ -855,6 +874,13 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     var d=document.querySelector('[data-vact=fzdown]'),u=document.querySelector('[data-vact=fzup]');if(d)d.disabled=fz<=80;if(u)u.disabled=fz>=160}
   function saveFz(v){setFz(v);try{if(fz===100)localStorage.removeItem(ZK);else localStorage.setItem(ZK,fz)}catch(e){}}
   try{setFz(parseInt(localStorage.getItem(ZK),10)||100)}catch(e){}
+  /* 음성 속도: 0.1 단위를 정수로 다룬다(5~20 = 0.5x~2x). 모든 단어장에 공통으로 기억 */
+  var RK='vocab-rate',rate=9;
+  function setRate(v){rate=Math.min(20,Math.max(5,v));
+    var b=document.querySelector('[data-vact=ratereset]');if(b)b.textContent=rate/10+'x';
+    var d=document.querySelector('[data-vact=ratedown]'),u=document.querySelector('[data-vact=rateup]');if(d)d.disabled=rate<=5;if(u)u.disabled=rate>=20}
+  function saveRate(v){setRate(v);try{if(rate===9)localStorage.removeItem(RK);else localStorage.setItem(RK,rate)}catch(e){}}
+  try{setRate(parseInt(localStorage.getItem(RK),10)||9)}catch(e){}
   /* 페이지 모드에서는 스크롤 위치 대신 현재 섹션으로 사이드바 강조 (템플릿의 스크롤 스파이를 덮어씀) */
   function fixNav(){if(!PM)return;var ls=[].slice.call(document.querySelectorAll('nav a'));ls.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+secs[cur].id)})}
   window.addEventListener('scroll',fixNav,{passive:true});
@@ -896,7 +922,7 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     function done(){if(id===sayN)btn.classList.remove('playing')}
     /* queue 에 잡아 두지 않으면 Chrome 이 재생 전에 utterance 를 버려 end 가 오지 않을 수 있다 */
     queue=parts.map(function(p,i){
-      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=0.9;
+      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=rate/10;
       var pre=p[1].slice(0,2).toLowerCase(),v=p[2]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
       if(v)u.voice=v;else if(vs.length&&none.indexOf(p[1])<0)none.push(p[1]);
       u.onstart=function(){if(id===sayN)btn.classList.add('playing')};
@@ -1046,21 +1072,6 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
   document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight')schedUrl()});
   ready=true;
   count();
-})();
-</script>
-<script id="dg-theme-js">
-// 추천 학습 순서에 있는 가이드: 경로·단계 배지·다음 단계 버튼
-(function(){
-  var road=[['linux-guide','Linux·터미널','기초 도구'],['git-guide','Git','기초 도구'],['docker-guide','Docker','컨테이너·배포 자동화'],['kubernetes-guide','Kubernetes','컨테이너·배포 자동화'],['github-actions-guide','GitHub Actions','컨테이너·배포 자동화'],['terraform-guide','Terraform','클라우드·인프라'],['aws-ai-guide','AWS + AI','클라우드·인프라']];
-  var f=location.pathname.split('/').pop().replace(/\.html$/,''),i=road.map(function(r){return r[0]}).indexOf(f);
-  var head=document.querySelector('header'),main=document.querySelector('main');
-  if(i<0||!head||!main)return;
-  function el(tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
-  document.body.appendChild(el('div','dg-crumb','› '+road[i][2]+' › '+road[i][1]));
-  head.insertBefore(el('span','dg-step','STEP 0'+(i+1)+' · '+road[i][2]),head.firstChild);
-  var p=el('div','dg-pager',''),back=el('a','','← 메인으로 돌아가기');back.href='index.html';p.appendChild(back);
-  if(road[i+1]){var n=el('a','next','다음: '+road[i+1][1]+' →');n.href=road[i+1][0]+'.html';p.appendChild(n)}
-  main.appendChild(p);
 })();
 </script>
 </body>

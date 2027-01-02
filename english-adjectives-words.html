@@ -472,6 +472,7 @@ html:not(.nav-hidden) .dg-crumb{left:376px}
   <div class="vtool" data-lang="en-US">
     <button data-vact="view" aria-pressed="false" title="섹션을 한 장씩 넘겨 보기">📄 페이지 모드</button><span class="vpager"><button data-vact="prev" aria-label="이전 페이지">‹</button><select class="vpsel" aria-label="섹션 이동"></select><span class="vpg"></span><button data-vact="next" aria-label="다음 페이지">›</button></span>
     <span class="vfz"><button data-vact="fzdown" aria-label="글자 작게" title="글자 작게">가−</button><button data-vact="fzreset" title="기본 크기로">100%</button><button data-vact="fzup" aria-label="글자 크게" title="글자 크게">가＋</button></span>
+    <span class="vfz"><button data-vact="ratedown" aria-label="음성 느리게" title="음성 느리게">🔊−</button><button data-vact="ratereset" title="기본 속도(0.9x)로">0.9x</button><button data-vact="rateup" aria-label="음성 빠르게" title="음성 빠르게">🔊＋</button></span>
     <button data-vact="show">모두 보이기</button><button data-vact="hide">모두 가리기</button>
     <button data-vact="read" aria-pressed="false">읽기 가리기</button><button data-vact="rev" aria-pressed="false">한글→외국어</button><button data-vact="exonly" aria-pressed="false">예문만 보기</button><button data-vact="emo" aria-pressed="false" title="단어 앞 연상 이모지 숨기기/보이기">이모지 숨기기</button><button data-vact="mx" aria-pressed="false" title="혼합 예문 숨기기/보이기">혼합 예문 숨기기</button><button data-vact="mxonly" aria-pressed="false" title="펼치기 전에는 혼합 예문만 보기">혼합 예문만 보기</button><button data-vact="syn" aria-pressed="false" title="유의어 줄 숨기기/보이기">유의어 숨기기</button><button data-vact="nu" aria-pressed="false" title="뉘앙스 줄 숨기기/보이기">뉘앙스 숨기기</button><button data-vact="shuffle">섞기</button><button data-vact="hidemem" aria-pressed="false">외운 단어 숨기기</button><button data-vact="hideun" aria-pressed="false">안 외운 단어 숨기기</button>
     <button id="vsyncBtn" data-vact="sync" hidden>☁ 동기화 로그인</button><button id="vsyncNow" data-vact="syncnow" hidden>↻ 지금 동기화</button><button id="vsyncLoad" data-vact="syncload" hidden>⬇ 서버에서 불러오기</button>
@@ -1287,6 +1288,21 @@ document.addEventListener('click',function(e){
 var l=JSON.parse(localStorage.getItem('docs-recent')||'[]').filter(function(x){return x.f!==f});
 l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recent',JSON.stringify(l.slice(0,8)))}catch(e){}})();
 </script>
+<script id="dg-theme-js">
+// 추천 학습 순서에 있는 가이드: 경로·단계 배지·다음 단계 버튼
+(function(){
+  var road=[['linux-guide','Linux·터미널','기초 도구'],['git-guide','Git','기초 도구'],['docker-guide','Docker','컨테이너·배포 자동화'],['kubernetes-guide','Kubernetes','컨테이너·배포 자동화'],['github-actions-guide','GitHub Actions','컨테이너·배포 자동화'],['terraform-guide','Terraform','클라우드·인프라'],['aws-ai-guide','AWS + AI','클라우드·인프라']];
+  var f=location.pathname.split('/').pop().replace(/\.html$/,''),i=road.map(function(r){return r[0]}).indexOf(f);
+  var head=document.querySelector('header'),main=document.querySelector('main');
+  if(i<0||!head||!main)return;
+  function el(tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+  document.body.appendChild(el('div','dg-crumb','› '+road[i][2]+' › '+road[i][1]));
+  head.insertBefore(el('span','dg-step','STEP 0'+(i+1)+' · '+road[i][2]),head.firstChild);
+  var p=el('div','dg-pager',''),back=el('a','','← 메인으로 돌아가기');back.href='index.html';p.appendChild(back);
+  if(road[i+1]){var n=el('a','next','다음: '+road[i+1][1]+' →');n.href=road[i+1][0]+'.html';p.appendChild(n)}
+  main.appendChild(p);
+})();
+</script>
 <script>window.VMIG={"from":"english-cefr-words","idx":[103,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,332,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,522,526,529,537,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624,625,626,627,628,629,630,631,632,633,634,827,832,940,941,942,943,944,945,946,947,948,949,950,951,952,953,954,955,956,957,958,959,960,961,962,963,964,965,966,967,968,969,970,971,972,973,974,975,976,977,978,979,980,981,982,983,984,985,986,1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211,1212,1213,1214,1215,1216,1217,1218,1219,1220,1221,1222,1223,1224,1225,1302,1310,1319,1326,1331,1332,1333,1334,1335,1336,1337,1338,1339,1340,1341,1342,1343,1344,1345,1346,1347,1348,1472,1474,1475,1476,1477,1478,1479,1480,1481,1482,1483,1484,1485,1486,1487,1488,1489,1490,1491,1492,1493,1494,1495,1496,1497,1498,1499,1500,1501,1502,1503,1504,1560,1561,1562,1563,1564,1565,1566,1567,1617,1618,1623,1644,1646,1647,1702,1703,1704,1705,1720,1721,1722,1723,1724,1725,1726,1727,1731,1752,1753,1792,1814,1815,1838,1861,1872,1878,1899,1903,1908,1909,1910,1911,1912,1913,1914,1924,1925,1926,1927,1935,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2164,2165,2167,2168,2169,2179,2184,2185,2186,2188,2189,2190,2191,2194,2196,2197,2200,2204,2206,2213,2223,2233,2240,2254,2256,2335,2336,2337,2338,2339,2340,2341,2342,2343,2344,2345,2346,2347,2348,2349,2350,2351,2352,2353,2354,2355,2356,2357,2358,2359,2360,2361,2362,2363,2364,2365,2366,2367,2368,2369,2371,2372,2373,2374,2375,2379,2475,2480,2484,2507,2508,2509,2510,2511,2512,2513,2514,2515,2516,2517,2518,2519,2520,2521,2522,2523,2524,2525,2526,2527,2528,2529,2530,2531,2532,2533,2534,2535,2536,2537,2538,2539,2540,2541,2542,2543,2544,2545,2546,2547,2548,2549,2550,2551,2604,2606,2609,2611,2613,2621,2622,2633,2641,2654,2655,2658,2742,2775,2776,2777,2778,2779,2780,2781,2782,2787,2854,2855,2856,2857,2858,2859,2860,2861,2862,2863,2864,2865,2866,2867,2868,2900,2901,2902,2903,2904,2905,2906,2907,2930,2941,2942,2943,2944,2945,2946,2947,2948,2964,2982,2983,2991,2996,2997,2998,2999,3000,3001,3002,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3026,3027,3029,3030,3047,3057,3058,3059,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196,3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216,3217,3237,3239,3240,3242,3243,3244,3246,3248,3249,3252,3253,3254,3255]};</script>
 <script>window.VSYNC_CONFIG={"apiKey": "AIzaSyCD996za8hTprOUaM5JaR8X_w8QwXPVMvw", "authDomain": "silent-autonomy-171206.firebaseapp.com", "projectId": "silent-autonomy-171206", "appId": "1:635100463955:web:dbe9f701721da3b872d7a6"};</script>
 <script>
@@ -1368,6 +1384,9 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     if(a==='fzdown'){saveFz(fz-10);return}
     if(a==='fzup'){saveFz(fz+10);return}
     if(a==='fzreset'){saveFz(100);return}
+    if(a==='ratedown'){saveRate(rate-1);return}
+    if(a==='rateup'){saveRate(rate+1);return}
+    if(a==='ratereset'){saveRate(9);return}
     if(a==='show')scope().forEach(function(l){reveal(l,true)});
     if(a==='hide')scope().forEach(function(l){reveal(l,false)});
     if(a==='read'){var p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);[].forEach.call(document.querySelectorAll('.vocab'),function(u){u.classList.toggle('noread',p)})}
@@ -1420,6 +1439,13 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     var d=document.querySelector('[data-vact=fzdown]'),u=document.querySelector('[data-vact=fzup]');if(d)d.disabled=fz<=80;if(u)u.disabled=fz>=160}
   function saveFz(v){setFz(v);try{if(fz===100)localStorage.removeItem(ZK);else localStorage.setItem(ZK,fz)}catch(e){}}
   try{setFz(parseInt(localStorage.getItem(ZK),10)||100)}catch(e){}
+  /* 음성 속도: 0.1 단위를 정수로 다룬다(5~20 = 0.5x~2x). 모든 단어장에 공통으로 기억 */
+  var RK='vocab-rate',rate=9;
+  function setRate(v){rate=Math.min(20,Math.max(5,v));
+    var b=document.querySelector('[data-vact=ratereset]');if(b)b.textContent=rate/10+'x';
+    var d=document.querySelector('[data-vact=ratedown]'),u=document.querySelector('[data-vact=rateup]');if(d)d.disabled=rate<=5;if(u)u.disabled=rate>=20}
+  function saveRate(v){setRate(v);try{if(rate===9)localStorage.removeItem(RK);else localStorage.setItem(RK,rate)}catch(e){}}
+  try{setRate(parseInt(localStorage.getItem(RK),10)||9)}catch(e){}
   /* 페이지 모드에서는 스크롤 위치 대신 현재 섹션으로 사이드바 강조 (템플릿의 스크롤 스파이를 덮어씀) */
   function fixNav(){if(!PM)return;var ls=[].slice.call(document.querySelectorAll('nav a'));ls.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+secs[cur].id)})}
   window.addEventListener('scroll',fixNav,{passive:true});
@@ -1461,7 +1487,7 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
     function done(){if(id===sayN)btn.classList.remove('playing')}
     /* queue 에 잡아 두지 않으면 Chrome 이 재생 전에 utterance 를 버려 end 가 오지 않을 수 있다 */
     queue=parts.map(function(p,i){
-      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=0.9;
+      var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=rate/10;
       var pre=p[1].slice(0,2).toLowerCase(),v=p[2]||vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(pre)===0})[0];
       if(v)u.voice=v;else if(vs.length&&none.indexOf(p[1])<0)none.push(p[1]);
       u.onstart=function(){if(id===sayN)btn.classList.add('playing')};
@@ -1611,21 +1637,6 @@ l.unshift({f:f,t:document.title,at:Date.now()});localStorage.setItem('docs-recen
   document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight')schedUrl()});
   ready=true;
   count();
-})();
-</script>
-<script id="dg-theme-js">
-// 추천 학습 순서에 있는 가이드: 경로·단계 배지·다음 단계 버튼
-(function(){
-  var road=[['linux-guide','Linux·터미널','기초 도구'],['git-guide','Git','기초 도구'],['docker-guide','Docker','컨테이너·배포 자동화'],['kubernetes-guide','Kubernetes','컨테이너·배포 자동화'],['github-actions-guide','GitHub Actions','컨테이너·배포 자동화'],['terraform-guide','Terraform','클라우드·인프라'],['aws-ai-guide','AWS + AI','클라우드·인프라']];
-  var f=location.pathname.split('/').pop().replace(/\.html$/,''),i=road.map(function(r){return r[0]}).indexOf(f);
-  var head=document.querySelector('header'),main=document.querySelector('main');
-  if(i<0||!head||!main)return;
-  function el(tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
-  document.body.appendChild(el('div','dg-crumb','› '+road[i][2]+' › '+road[i][1]));
-  head.insertBefore(el('span','dg-step','STEP 0'+(i+1)+' · '+road[i][2]),head.firstChild);
-  var p=el('div','dg-pager',''),back=el('a','','← 메인으로 돌아가기');back.href='index.html';p.appendChild(back);
-  if(road[i+1]){var n=el('a','next','다음: '+road[i+1][1]+' →');n.href=road[i+1][0]+'.html';p.appendChild(n)}
-  main.appendChild(p);
 })();
 </script>
 </body>
